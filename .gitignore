@@ -1,0 +1,35 @@
+logs/
+npm-debug.log
+yarn-error.log
+node_modules/
+package-lock.json
+yarn.lock
+coverage/
+.i18n/
+.idea/
+run/
+.DS_Store
+*.sw*
+*.un~
+
+
+
+/fastkey.js
+
+# Owner-local maintenance entry point
+/git-backup.bat
+/fastkey.js.m
+/publish-all-plugins.ps1
+/publish-all-plugins.cmd
+*.db
+*.db-*
+*.sqlite*
+*.stackdump
+/debug.log
+/aa.txt
+.env
+.env.*
+!.env.example
+
+# Local task exports are not part of the shared runtime.
+/.codex-task-export/

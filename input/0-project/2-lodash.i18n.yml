@@ -1,0 +1,3343 @@
+defaultLocale: zh-CN
+cmd:
+  chain:
+    en: chain Chaining
+    zh-CN: chain 链式
+    zh-TW: chain 鏈式
+    ja: chain チェーン
+    es: chain Encadenamiento
+    de: chain Verkettung
+    fr: chain Chaînage
+    ko: "chain 체이닝"
+  commit:
+    en: commit Execute chain queue
+    zh-CN: commit 执行链式队列
+    zh-TW: commit 執行鏈式佇列
+    ja: commit チェーンのキューを実行
+    es: commit Ejecutar cola encadenada
+    de: commit Verkettete Warteschlange ausführen
+    fr: commit Exécuter la file chaînée
+    ko: "commit 체인 큐 실행"
+  plant:
+    en: plant Use existing chain
+    zh-CN: plant 使用已有链
+    zh-TW: plant 使用既有鏈
+    ja: plant 既存のチェーンを使用
+    es: plant Usar cadena existente
+    de: plant Vorhandene Kette verwenden
+    fr: plant Utiliser une chaîne existante
+    ko: "plant 기존 체인 사용"
+  tap:
+    en: tap Modify chain
+    zh-CN: tap 修改链
+    zh-TW: tap 修改鏈
+    ja: tap チェーンを変更
+    es: tap Modificar cadena
+    de: tap Kette ändern
+    fr: tap Modifier la chaîne
+    ko: "tap 체인 수정"
+  thru:
+    en: thru Replace chain
+    zh-CN: thru 替换链
+    zh-TW: thru 替換鏈
+    ja: thru チェーンを置換
+    es: thru Reemplazar cadena
+    de: thru Kette ersetzen
+    fr: thru Remplacer la chaîne
+    ko: "thru 체인 교체"
+  value:
+    en: value Unwrap chain
+    zh-CN: value 解链
+    zh-TW: value 解開鏈
+    ja: value チェーンを解除
+    es: value Desenvolver cadena
+    de: value Kette entpacken
+    fr: value Déballer la chaîne
+    ko: "value 체인 해제"
+  chunk:
+    en: chunk (Chunk|Split) array Batch
+    zh-CN: chunk (拆分|分割)数组 分批
+    zh-TW: chunk (拆分|分割)陣列 分批
+    ja: chunk (分割|区切り)配列 バッチ処理
+    es: chunk (Dividir|Separar) matriz Por lotes
+    de: chunk Array (aufteilen|trennen) Stapelweise
+    fr: chunk (Découper|Diviser) tableau Par lots
+    ko: "chunk 배열 묶기|분할 일괄 처리"
+  compact:
+    en: compact Filter falsy values Truthy values
+    zh-CN: compact 过滤假值 真值
+    zh-TW: compact 篩除假值 真值
+    ja: compact 偽とみなす値を除外 真とみなす値
+    es: compact Filtrar valores falsos Valores verdaderos
+    de: compact Falsche Werte filtern Wahre Werte
+    fr: compact Filtrer les valeurs fausses Valeurs vraies
+    ko: "compact 거짓으로 평가되는 값 제거 참으로 평가되는 값"
+  flattenDeep:
+    en: flattenDeep Flatten Unnest
+    zh-CN: flattenDeep 扁平化 展平
+    zh-TW: flattenDeep 扁平化 展平
+    ja: flattenDeep 平坦化 ネストを解除
+    es: flattenDeep Aplanar Desanidar
+    de: flattenDeep Abflachen Verschachtelung auflösen
+    fr: flattenDeep Aplatir Désimbriquer
+    ko: "flattenDeep 평탄화 중첩 해제"
+  flattenDepth:
+    en: flattenDepth Flatten Depth
+    zh-CN: flattenDepth 扁平化 深度
+    zh-TW: flattenDepth 扁平化 深度
+    ja: flattenDepth 平坦化 深さ
+    es: flattenDepth Aplanar Profundidad
+    de: flattenDepth Abflachen Tiefe
+    fr: flattenDepth Aplatir Profondeur
+    ko: "flattenDepth 지정 깊이까지 평탄화"
+  initial:
+    en: initial Head
+    zh-CN: initial 头
+    zh-TW: initial 頭部
+    ja: initial 先頭
+    es: initial Inicio
+    de: initial Anfang
+    fr: initial Début
+    ko: "initial 마지막을 제외한 앞부분"
+  tail:
+    en: tail Tail
+    zh-CN: tail 尾
+    zh-TW: tail 尾部
+    ja: tail 末尾
+    es: tail Cola
+    de: tail Ende
+    fr: tail Fin
+    ko: "tail 첫 번째를 제외한 뒷부분"
+  fromPairs:
+    en: fromPairs Key value pairs
+    zh-CN: fromPairs 键值对
+    zh-TW: fromPairs 鍵值對
+    ja: fromPairs キーと値のペア
+    es: fromPairs Pares de clave y valor
+    de: fromPairs Paare aus Schlüssel und Wert
+    fr: fromPairs Paires de clé et valeur
+    ko: "fromPairs 키-값 쌍"
+  concat:
+    en: concat Combine Concatenate
+    zh-CN: concat 组合 连接
+    zh-TW: concat 組合 連接
+    ja: concat 結合 連結
+    es: concat Combinar Concatenar
+    de: concat Kombinieren Verketten
+    fr: concat Combiner Concaténer
+    ko: "concat 합치기 연결"
+  difference:
+    en: difference Exclude array
+    zh-CN: difference 排除数组
+    zh-TW: difference 排除陣列
+    ja: difference 配列を除外
+    es: difference Excluir matriz
+    de: difference Array ausschließen
+    fr: difference Exclure un tableau
+    ko: "difference 배열 제외"
+  differenceBy:
+    en: differenceBy Exclude array
+    zh-CN: differenceBy 排除数组
+    zh-TW: differenceBy 排除陣列
+    ja: differenceBy 配列を除外
+    es: differenceBy Excluir matriz
+    de: differenceBy Array ausschließen
+    fr: differenceBy Exclure un tableau
+    ko: "differenceBy 배열 제외"
+  differenceWith:
+    en: differenceWith Exclude array
+    zh-CN: differenceWith 排除数组
+    zh-TW: differenceWith 排除陣列
+    ja: differenceWith 配列を除外
+    es: differenceWith Excluir matriz
+    de: differenceWith Array ausschließen
+    fr: differenceWith Exclure un tableau
+    ko: "differenceWith 배열 제외"
+  pullAll:
+    en: pullAll Remove array
+    zh-CN: pullAll 移除数组
+    zh-TW: pullAll 移除陣列
+    ja: pullAll 配列を削除
+    es: pullAll Eliminar matriz
+    de: pullAll Array entfernen
+    fr: pullAll Supprimer un tableau
+    ko: "pullAll 배열 제거"
+  pullAllBy:
+    en: pullAllBy Remove array
+    zh-CN: pullAllBy 移除数组
+    zh-TW: pullAllBy 移除陣列
+    ja: pullAllBy 配列を削除
+    es: pullAllBy Eliminar matriz
+    de: pullAllBy Array entfernen
+    fr: pullAllBy Supprimer un tableau
+    ko: "pullAllBy 배열 제거"
+  pullAllWith:
+    en: pullAllWith Remove array
+    zh-CN: pullAllWith 移除数组
+    zh-TW: pullAllWith 移除陣列
+    ja: pullAllWith 配列を削除
+    es: pullAllWith Eliminar matriz
+    de: pullAllWith Array entfernen
+    fr: pullAllWith Supprimer un tableau
+    ko: "pullAllWith 배열 제거"
+  pull:
+    en: pull Remove specified elements
+    zh-CN: pull 移除指定元素
+    zh-TW: pull 移除指定元素
+    ja: pull 指定要素を削除
+    es: pull Eliminar elementos especificados
+    de: pull Angegebene Elemente entfernen
+    fr: pull Supprimer les éléments indiqués
+    ko: "pull 지정한 요소 제거"
+  pullAt:
+    en: pullAt Remove elements at specified indexes
+    zh-CN: pullAt 移除指定索引的元素
+    zh-TW: pullAt 移除指定索引的元素
+    ja: pullAt 指定インデックスの要素を削除
+    es: pullAt Eliminar elementos de los índices indicados
+    de: pullAt Elemente an angegebenen Indizes entfernen
+    fr: pullAt Supprimer les éléments aux indices indiqués
+    ko: "pullAt 지정한 인덱스의 요소 제거"
+  without:
+    en: without Exclude specified elements
+    zh-CN: without 排除指定元素
+    zh-TW: without 排除指定元素
+    ja: without 指定要素を除外
+    es: without Excluir elementos especificados
+    de: without Angegebene Elemente ausschließen
+    fr: without Exclure les éléments indiqués
+    ko: "without 지정한 요소 제외"
+  remove:
+    en: remove Remove elements by
+    zh-CN: remove 移除元素 by
+    zh-TW: remove 移除元素 by
+    ja: remove 要素を削除 by
+    es: remove Eliminar elementos by
+    de: remove Elemente entfernen by
+    fr: remove Supprimer des éléments by
+    ko: "remove 조건에 따라 요소 제거"
+  slice:
+    en: slice Slice-array Cut array
+    zh-CN: slice 裁剪-数组 剪切数组
+    zh-TW: slice 裁剪-陣列 剪切陣列
+    ja: slice 切り出し-配列 配列を切り出す
+    es: slice Recortar-matriz Cortar matriz
+    de: slice Zuschneiden-Array Array ausschneiden
+    fr: slice Découper-tableau Tronquer le tableau
+    ko: "slice 배열 자르기"
+  drop:
+    en: drop Exclude first n elements
+    zh-CN: drop 排除前n个元素
+    zh-TW: drop 排除前n個元素
+    ja: drop 先頭のn個の要素を除外
+    es: drop Excluir los primeros n elementos
+    de: drop Erste n Elemente ausschließen
+    fr: drop Exclure les n premiers éléments
+    ko: "drop 처음 n개 요소 제외"
+  dropWhile:
+    en: dropWhile Exclude leading matching elements
+    zh-CN: dropWhile 排除前面满足条件的元素
+    zh-TW: dropWhile 排除前面符合條件的元素
+    ja: dropWhile 先頭から条件を満たす要素を除外
+    es: dropWhile Excluir elementos iniciales que cumplan la condición
+    de: dropWhile Passende Elemente am Anfang ausschließen
+    fr: dropWhile Exclure les premiers éléments correspondants
+    ko: "dropWhile 앞에서부터 조건에 맞는 요소 제외"
+  dropRight:
+    en: dropRight Exclude last n elements
+    zh-CN: dropRight 排除后n个元素
+    zh-TW: dropRight 排除後n個元素
+    ja: dropRight 末尾のn個の要素を除外
+    es: dropRight Excluir los últimos n elementos
+    de: dropRight Letzte n Elemente ausschließen
+    fr: dropRight Exclure les n derniers éléments
+    ko: "dropRight 마지막 n개 요소 제외"
+  dropRightWhile:
+    en: dropRightWhile Exclude trailing matching elements
+    zh-CN: dropRightWhile 排除后面满足条件的元素
+    zh-TW: dropRightWhile 排除後面符合條件的元素
+    ja: dropRightWhile 末尾から条件を満たす要素を除外
+    es: dropRightWhile Excluir elementos finales que cumplan la condición
+    de: dropRightWhile Passende Elemente am Ende ausschließen
+    fr: dropRightWhile Exclure les derniers éléments correspondants
+    ko: "dropRightWhile 뒤에서부터 조건에 맞는 요소 제외"
+  take:
+    en: take Take first n elements
+    zh-CN: take 取前n个元素
+    zh-TW: take 取前n個元素
+    ja: take 先頭のn個の要素を取得
+    es: take Tomar los primeros n elementos
+    de: take Erste n Elemente nehmen
+    fr: take Prendre les n premiers éléments
+    ko: "take 처음 n개 요소 가져오기"
+  takeWhile:
+    en: takeWhile Take leading matching elements
+    zh-CN: takeWhile 取前面满足条件的元素
+    zh-TW: takeWhile 取前面符合條件的元素
+    ja: takeWhile 先頭から条件を満たす要素を取得
+    es: takeWhile Tomar elementos iniciales que cumplan la condición
+    de: takeWhile Passende Elemente am Anfang nehmen
+    fr: takeWhile Prendre les premiers éléments correspondants
+    ko: "takeWhile 앞에서부터 조건에 맞는 요소 가져오기"
+  takeRight:
+    en: takeRight Take last n elements
+    zh-CN: takeRight 取后n个元素
+    zh-TW: takeRight 取後n個元素
+    ja: takeRight 末尾のn個の要素を取得
+    es: takeRight Tomar los últimos n elementos
+    de: takeRight Letzte n Elemente nehmen
+    fr: takeRight Prendre les n derniers éléments
+    ko: "takeRight 마지막 n개 요소 가져오기"
+  takeRightWhile:
+    en: takeRightWhile Take trailing matching elements
+    zh-CN: takeRightWhile 取后面满足条件的元素
+    zh-TW: takeRightWhile 取後面符合條件的元素
+    ja: takeRightWhile 末尾から条件を満たす要素を取得
+    es: takeRightWhile Tomar elementos finales que cumplan la condición
+    de: takeRightWhile Passende Elemente am Ende nehmen
+    fr: takeRightWhile Prendre les derniers éléments correspondants
+    ko: "takeRightWhile 뒤에서부터 조건에 맞는 요소 가져오기"
+  fill:
+    en: fill Fill
+    zh-CN: fill 填充
+    zh-TW: fill 填充
+    ja: fill 埋める
+    es: fill Rellenar
+    de: fill Füllen
+    fr: fill Remplir
+    ko: "fill 채우기"
+  findIndex:
+    en: findIndex Find index
+    zh-CN: findIndex 查找索引
+    zh-TW: findIndex 尋找索引
+    ja: findIndex インデックスを検索
+    es: findIndex Buscar índice
+    de: findIndex Index suchen
+    fr: findIndex Trouver un indice
+    ko: "findIndex 인덱스 찾기"
+  findLastIndex:
+    en: findLastIndex Find index
+    zh-CN: findLastIndex 查找索引
+    zh-TW: findLastIndex 尋找索引
+    ja: findLastIndex インデックスを検索
+    es: findLastIndex Buscar índice
+    de: findLastIndex Index suchen
+    fr: findLastIndex Trouver un indice
+    ko: "findLastIndex 인덱스 찾기"
+  indexOf:
+    en: indexOf Find index
+    zh-CN: indexOf 查找索引
+    zh-TW: indexOf 尋找索引
+    ja: indexOf インデックスを検索
+    es: indexOf Buscar índice
+    de: indexOf Index suchen
+    fr: indexOf Trouver un indice
+    ko: "indexOf 인덱스 찾기"
+  lastIndexOf:
+    en: lastIndexOf Find index
+    zh-CN: lastIndexOf 查找索引
+    zh-TW: lastIndexOf 尋找索引
+    ja: lastIndexOf インデックスを検索
+    es: lastIndexOf Buscar índice
+    de: lastIndexOf Index suchen
+    fr: lastIndexOf Trouver un indice
+    ko: "lastIndexOf 인덱스 찾기"
+  first:
+    en: first head First
+    zh-CN: first head 第一个
+    zh-TW: first head 第一個
+    ja: first head 最初
+    es: first head Primero
+    de: first head Erstes
+    fr: first head Premier
+    ko: "first head 첫 번째"
+  last:
+    en: last Last
+    zh-CN: last 最后一个
+    zh-TW: last 最後一個
+    ja: last 最後
+    es: last Último
+    de: last Letztes
+    fr: last Dernier
+    ko: "last 마지막"
+  nth:
+    en: nth Element n
+    zh-CN: nth 第n个
+    zh-TW: nth 第n個
+    ja: nth n番目
+    es: nth Elemento n
+    de: nth Element n
+    fr: nth Élément n
+    ko: "nth n번째 요소"
+  intersection:
+    en: intersection Intersection
+    zh-CN: intersection 交集
+    zh-TW: intersection 交集
+    ja: intersection 積集合
+    es: intersection Intersección
+    de: intersection Schnittmenge
+    fr: intersection Intersection
+    ko: "intersection 교집합"
+  union:
+    en: union Union
+    zh-CN: union 并集
+    zh-TW: union 聯集
+    ja: union 和集合
+    es: union Unión
+    de: union Vereinigung
+    fr: union Union
+    ko: "union 합집합"
+  xor:
+    en: xor Exclusive OR Symmetric difference
+    zh-CN: xor 异或 非交集
+    zh-TW: xor 互斥或 非交集
+    ja: xor 排他的論理和 対称差
+    es: xor O exclusivo Diferencia simétrica
+    de: xor Exklusives Oder Symmetrische Differenz
+    fr: xor OU exclusif Différence symétrique
+    ko: "xor 배타적 OR 대칭 차집합"
+  intersectionBy:
+    en: intersectionBy Intersection
+    zh-CN: intersectionBy 交集
+    zh-TW: intersectionBy 交集
+    ja: intersectionBy 積集合
+    es: intersectionBy Intersección
+    de: intersectionBy Schnittmenge
+    fr: intersectionBy Intersection
+    ko: "intersectionBy 교집합"
+  unionBy:
+    en: unionBy Union
+    zh-CN: unionBy 并集
+    zh-TW: unionBy 聯集
+    ja: unionBy 和集合
+    es: unionBy Unión
+    de: unionBy Vereinigung
+    fr: unionBy Union
+    ko: "unionBy 합집합"
+  xorBy:
+    en: xorBy Exclusive OR Symmetric difference
+    zh-CN: xorBy 异或 非交集
+    zh-TW: xorBy 互斥或 非交集
+    ja: xorBy 排他的論理和 対称差
+    es: xorBy O exclusivo Diferencia simétrica
+    de: xorBy Exklusives Oder Symmetrische Differenz
+    fr: xorBy OU exclusif Différence symétrique
+    ko: "xorBy 배타적 OR 대칭 차집합"
+  intersectionWith:
+    en: intersectionWith Intersection
+    zh-CN: intersectionWith 交集
+    zh-TW: intersectionWith 交集
+    ja: intersectionWith 積集合
+    es: intersectionWith Intersección
+    de: intersectionWith Schnittmenge
+    fr: intersectionWith Intersection
+    ko: "intersectionWith 교집합"
+  unionWith:
+    en: unionWith Union
+    zh-CN: unionWith 并集
+    zh-TW: unionWith 聯集
+    ja: unionWith 和集合
+    es: unionWith Unión
+    de: unionWith Vereinigung
+    fr: unionWith Union
+    ko: "unionWith 합집합"
+  xorWith:
+    en: xorWith Exclusive OR Symmetric difference
+    zh-CN: xorWith 异或 非交集
+    zh-TW: xorWith 互斥或 非交集
+    ja: xorWith 排他的論理和 対称差
+    es: xorWith O exclusivo Diferencia simétrica
+    de: xorWith Exklusives Oder Symmetrische Differenz
+    fr: xorWith OU exclusif Différence symétrique
+    ko: "xorWith 배타적 OR 대칭 차집합"
+  uniq:
+    en: uniq Deduplicate
+    zh-CN: uniq 去重
+    zh-TW: uniq 去除重複
+    ja: uniq 重複を削除
+    es: uniq Eliminar duplicados
+    de: uniq Duplikate entfernen
+    fr: uniq Supprimer les doublons
+    ko: "uniq 중복 제거"
+  duplicates:
+    en: duplicates Duplicate values
+    zh-CN: duplicates 重复值
+    zh-TW: duplicates 重複值
+    ja: duplicates 重複値
+    es: duplicates Valores duplicados
+    de: duplicates Doppelte Werte
+    fr: duplicates Valeurs en double
+    ko: "duplicates 중복 값"
+  uniqBy:
+    en: uniqBy Deduplicate
+    zh-CN: uniqBy 去重
+    zh-TW: uniqBy 去除重複
+    ja: uniqBy 重複を削除
+    es: uniqBy Eliminar duplicados
+    de: uniqBy Duplikate entfernen
+    fr: uniqBy Supprimer les doublons
+    ko: "uniqBy 중복 제거"
+  uniqWith:
+    en: uniqWith Deduplicate
+    zh-CN: uniqWith 去重
+    zh-TW: uniqWith 去除重複
+    ja: uniqWith 重複を削除
+    es: uniqWith Eliminar duplicados
+    de: uniqWith Duplikate entfernen
+    fr: uniqWith Supprimer les doublons
+    ko: "uniqWith 중복 제거"
+  zip:
+    en: zip Zip arrays
+    zh-CN: zip 压缩数组
+    zh-TW: zip 壓縮陣列
+    ja: zip 配列をまとめる
+    es: zip Combinar matrices
+    de: zip Arrays zusammenführen
+    fr: zip Combiner les tableaux
+    ko: "zip 배열을 짝지어 묶기"
+  unzip:
+    en: unzip Unzip array
+    zh-CN: unzip 解压数组
+    zh-TW: unzip 解壓陣列
+    ja: unzip 配列の組み合わせを展開
+    es: unzip Desagrupar matriz
+    de: unzip Array aufteilen
+    fr: unzip Séparer le tableau
+    ko: "unzip 짝지어 묶은 배열 풀기"
+  zipObject:
+    en: zipObject Zip into object
+    zh-CN: zipObject 压缩为对象
+    zh-TW: zipObject 壓縮為物件
+    ja: zipObject オブジェクトにまとめる
+    es: zipObject Combinar en un objeto
+    de: zipObject In Objekt zusammenführen
+    fr: zipObject Combiner en objet
+    ko: "zipObject 객체로 묶기"
+  zipObjectDeep:
+    en: zipObjectDeep Zip into object
+    zh-CN: zipObjectDeep 压缩为对象
+    zh-TW: zipObjectDeep 壓縮為物件
+    ja: zipObjectDeep オブジェクトにまとめる
+    es: zipObjectDeep Combinar en un objeto
+    de: zipObjectDeep In Objekt zusammenführen
+    fr: zipObjectDeep Combiner en objet
+    ko: "zipObjectDeep 객체로 묶기"
+  zipWith:
+    en: zipWith Zip arrays
+    zh-CN: zipWith 压缩数组
+    zh-TW: zipWith 壓縮陣列
+    ja: zipWith 配列をまとめる
+    es: zipWith Combinar matrices
+    de: zipWith Arrays zusammenführen
+    fr: zipWith Combiner les tableaux
+    ko: "zipWith 배열을 짝지어 묶기"
+  countBy:
+    en: countBy Count by category
+    zh-CN: countBy 分类统计
+    zh-TW: countBy 分類統計
+    ja: countBy 分類して集計
+    es: countBy Contar por categoría
+    de: countBy Nach Kategorie zählen
+    fr: countBy Compter par catégorie
+    ko: "countBy 분류별 개수"
+  groupBy:
+    en: groupBy Group by category
+    zh-CN: groupBy 分类汇总
+    zh-TW: groupBy 分類彙總
+    ja: groupBy 分類してグループ化
+    es: groupBy Agrupar por categoría
+    de: groupBy Nach Kategorie gruppieren
+    fr: groupBy Regrouper par catégorie
+    ko: "groupBy 분류별 그룹화"
+  partition:
+    en: partition Group by truth value
+    zh-CN: partition 真假汇总
+    zh-TW: partition 依真假值彙總
+    ja: partition 真偽値でグループ化
+    es: partition Agrupar por valor de verdad
+    de: partition Nach Wahrheitswert gruppieren
+    fr: partition Regrouper selon la valeur de vérité
+    ko: "partition 참/거짓 값으로 그룹화"
+  forEach:
+    en: forEach each Iterate
+    zh-CN: forEach each 遍历
+    zh-TW: forEach each 走訪
+    ja: forEach each 反復処理
+    es: forEach each Recorrer
+    de: forEach each Durchlaufen
+    fr: forEach each Parcourir
+    ko: "forEach each 순회"
+  forEachRight:
+    en: forEachRight .forer Iterate backward Reverse direction
+    zh-CN: forEachRight .forer 反向遍历 反方向
+    zh-TW: forEachRight .forer 反向走訪 反方向
+    ja: forEachRight .forer 逆順に反復 逆方向
+    es: forEachRight .forer Recorrer en orden inverso Dirección inversa
+    de: forEachRight .forer Rückwärts durchlaufen Umgekehrte Richtung
+    fr: forEachRight .forer Parcourir à rebours Sens inverse
+    ko: "forEachRight .forer 역방향 순회"
+  reduce:
+    en: reduce Accumulate Accumulator
+    zh-CN: reduce 积累 累加器
+    zh-TW: reduce 累積 累加器
+    ja: reduce 累積 アキュムレータ
+    es: reduce Acumular Acumulador
+    de: reduce Akkumulieren Akkumulator
+    fr: reduce Accumuler Accumulateur
+    ko: "reduce 누적 누산기"
+  reduceRight:
+    en: reduceRight Accumulate Accumulator
+    zh-CN: reduceRight 积累 累加器
+    zh-TW: reduceRight 累積 累加器
+    ja: reduceRight 累積 アキュムレータ
+    es: reduceRight Acumular Acumulador
+    de: reduceRight Akkumulieren Akkumulator
+    fr: reduceRight Accumuler Accumulateur
+    ko: "reduceRight 누적 누산기"
+  invokeMap:
+    en: invokeMap Map invocations
+    zh-CN: invokeMap 映射调用
+    zh-TW: invokeMap 映射呼叫
+    ja: invokeMap 呼び出しをマッピング
+    es: invokeMap Mapear llamadas
+    de: invokeMap Aufrufe abbilden
+    fr: invokeMap Appliquer des appels
+    ko: "invokeMap 호출 결과 매핑"
+  keyBy:
+    en: keyBy Create mapping
+    zh-CN: keyBy 创建映射
+    zh-TW: keyBy 建立映射
+    ja: keyBy マッピングを作成
+    es: keyBy Crear mapa
+    de: keyBy Zuordnung erstellen
+    fr: keyBy Créer une correspondance
+    ko: "keyBy 매핑 만들기"
+  every:
+    en: every all All
+    zh-CN: every all 都
+    zh-TW: every all 全部
+    ja: every all すべて
+    es: every all Todos
+    de: every all Alle
+    fr: every all Tous
+    ko: "every all 모두"
+  some:
+    en: some any Any
+    zh-CN: some any 有
+    zh-TW: some any 任一
+    ja: some any いずれか
+    es: some any Alguno
+    de: some any Mindestens eines
+    fr: some any Au moins un
+    ko: "some any 하나 이상"
+  filter:
+    en: filter Filter
+    zh-CN: filter 过滤
+    zh-TW: filter 篩選
+    ja: filter フィルタ
+    es: filter Filtrar
+    de: filter Filtern
+    fr: filter Filtrer
+    ko: "filter 필터링"
+  reject:
+    en: reject Filter
+    zh-CN: reject 过滤
+    zh-TW: reject 篩選
+    ja: reject フィルタ
+    es: reject Filtrar
+    de: reject Filtern
+    fr: reject Filtrer
+    ko: "reject 필터링"
+  find:
+    en: find Find element
+    zh-CN: find 查找元素
+    zh-TW: find 尋找元素
+    ja: find 要素を検索
+    es: find Buscar elemento
+    de: find Element suchen
+    fr: find Trouver un élément
+    ko: "find 요소 찾기"
+  findLast:
+    en: findLast Find element
+    zh-CN: findLast 查找元素
+    zh-TW: findLast 尋找元素
+    ja: findLast 要素を検索
+    es: findLast Buscar elemento
+    de: findLast Element suchen
+    fr: findLast Trouver un élément
+    ko: "findLast 요소 찾기"
+  flatMap:
+    en: flatMap Flatten
+    zh-CN: flatMap 扁平化
+    zh-TW: flatMap 扁平化
+    ja: flatMap 平坦化
+    es: flatMap Aplanar
+    de: flatMap Abflachen
+    fr: flatMap Aplatir
+    ko: "flatMap 평탄화"
+  flatMapDeep:
+    en: flatMapDeep Deep flatten
+    zh-CN: flatMapDeep 深度扁平化
+    zh-TW: flatMapDeep 深度扁平化
+    ja: flatMapDeep 深い階層まで平坦化
+    es: flatMapDeep Aplanar en profundidad
+    de: flatMapDeep Tief abflachen
+    fr: flatMapDeep Aplatir en profondeur
+    ko: "flatMapDeep 깊은 평탄화"
+  includes:
+    en: includes Includes - 换行1 逗号2 分号3
+    zh-CN: includes 包含 - 换行1 逗号2 分号3
+    zh-TW: includes 包含 - 换行1 逗号2 分号3
+    ja: includes 含む - 换行1 逗号2 分号3
+    es: includes Contiene - 换行1 逗号2 分号3
+    de: includes Enthält - 换行1 逗号2 分号3
+    fr: includes Contient - 换行1 逗号2 分号3
+    ko: "includes 포함 여부 - 换行1 逗号2 分号3"
+  sortBy:
+    en: sortBy Sort
+    zh-CN: sortBy 排序
+    zh-TW: sortBy 排序
+    ja: sortBy 並べ替え
+    es: sortBy Ordenar
+    de: sortBy Sortieren
+    fr: sortBy Trier
+    ko: "sortBy 정렬"
+  orderBy:
+    en: orderBy .sortBy Sort - 倒序1
+    zh-CN: orderBy .sortBy 排序 - 倒序1
+    zh-TW: orderBy .sortBy 排序 - 倒序1
+    ja: orderBy .sortBy 並べ替え - 倒序1
+    es: orderBy .sortBy Ordenar - 倒序1
+    de: orderBy .sortBy Sortieren - 倒序1
+    fr: orderBy .sortBy Trier - 倒序1
+    ko: "orderBy .sortBy 정렬 - 倒序1"
+  sortedIndex:
+    en: sortedIndex Position after sorting
+    zh-CN: sortedIndex 排序后的位置
+    zh-TW: sortedIndex 排序後的位置
+    ja: sortedIndex 並べ替え後の位置
+    es: sortedIndex Posición tras ordenar
+    de: sortedIndex Position nach dem Sortieren
+    fr: sortedIndex Position après le tri
+    ko: "sortedIndex 정렬 후 위치"
+  sortedIndexOf:
+    en: sortedIndexOf Position after sorting
+    zh-CN: sortedIndexOf 排序后的位置
+    zh-TW: sortedIndexOf 排序後的位置
+    ja: sortedIndexOf 並べ替え後の位置
+    es: sortedIndexOf Posición tras ordenar
+    de: sortedIndexOf Position nach dem Sortieren
+    fr: sortedIndexOf Position après le tri
+    ko: "sortedIndexOf 정렬 후 위치"
+  sortedLastIndexOf:
+    en: sortedLastIndexOf Position after sorting
+    zh-CN: sortedLastIndexOf 排序后的位置
+    zh-TW: sortedLastIndexOf 排序後的位置
+    ja: sortedLastIndexOf 並べ替え後の位置
+    es: sortedLastIndexOf Posición tras ordenar
+    de: sortedLastIndexOf Position nach dem Sortieren
+    fr: sortedLastIndexOf Position après le tri
+    ko: "sortedLastIndexOf 정렬 후 위치"
+  sortedIndexBy:
+    en: sortedIndexBy Position after sorting
+    zh-CN: sortedIndexBy 排序后的位置
+    zh-TW: sortedIndexBy 排序後的位置
+    ja: sortedIndexBy 並べ替え後の位置
+    es: sortedIndexBy Posición tras ordenar
+    de: sortedIndexBy Position nach dem Sortieren
+    fr: sortedIndexBy Position après le tri
+    ko: "sortedIndexBy 정렬 후 위치"
+  sortedLastIndexBy:
+    en: sortedLastIndexBy Position after sorting
+    zh-CN: sortedLastIndexBy 排序后的位置
+    zh-TW: sortedLastIndexBy 排序後的位置
+    ja: sortedLastIndexBy 並べ替え後の位置
+    es: sortedLastIndexBy Posición tras ordenar
+    de: sortedLastIndexBy Position nach dem Sortieren
+    fr: sortedLastIndexBy Position après le tri
+    ko: "sortedLastIndexBy 정렬 후 위치"
+  sortedUniq:
+    en: sortedUniq Deduplicate sorted values
+    zh-CN: sortedUniq 排序后去重
+    zh-TW: sortedUniq 排序後去除重複
+    ja: sortedUniq 並べ替え後に重複を削除
+    es: sortedUniq Eliminar duplicados tras ordenar
+    de: sortedUniq Sortierte Werte deduplizieren
+    fr: sortedUniq Supprimer les doublons après le tri
+    ko: "sortedUniq 정렬된 값의 중복 제거"
+  sortedUniqBy:
+    en: sortedUniqBy Deduplicate sorted values
+    zh-CN: sortedUniqBy 排序后去重
+    zh-TW: sortedUniqBy 排序後去除重複
+    ja: sortedUniqBy 並べ替え後に重複を削除
+    es: sortedUniqBy Eliminar duplicados tras ordenar
+    de: sortedUniqBy Sortierte Werte deduplizieren
+    fr: sortedUniqBy Supprimer les doublons après le tri
+    ko: "sortedUniqBy 정렬된 값의 중복 제거"
+  sample:
+    en: sample Sample Select sample
+    zh-CN: sample 抽样 取样
+    zh-TW: sample 抽樣 取樣
+    ja: sample サンプリング 標本を取得
+    es: sample Muestrear Tomar muestra
+    de: sample Stichprobe Probe entnehmen
+    fr: sample Échantillonner Prélever un échantillon
+    ko: "sample 표본 추출"
+  sampleSize:
+    en: sampleSize Sample Select sample
+    zh-CN: sampleSize 抽样 取样
+    zh-TW: sampleSize 抽樣 取樣
+    ja: sampleSize サンプリング 標本を取得
+    es: sampleSize Muestrear Tomar muestra
+    de: sampleSize Stichprobe Probe entnehmen
+    fr: sampleSize Échantillonner Prélever un échantillon
+    ko: "sampleSize 표본 추출"
+  shuffle:
+    en: shuffle Randomize Shuffle
+    zh-CN: shuffle 打乱 洗牌
+    zh-TW: shuffle 打亂 洗牌
+    ja: shuffle ランダム化 シャッフル
+    es: shuffle Aleatorizar Barajar
+    de: shuffle Zufällig anordnen Mischen
+    fr: shuffle Réordonner aléatoirement Mélanger
+    ko: "shuffle 무작위로 섞기"
+  size:
+    en: size .len Length
+    zh-CN: size .len 长度
+    zh-TW: size .len 長度
+    ja: size .len 長さ
+    es: size .len Longitud
+    de: size .len Länge
+    fr: size .len Longueur
+    ko: "size .len 길이"
+  once:
+    en: once Call only once
+    zh-CN: once 只能调用一次
+    zh-TW: once 只能呼叫一次
+    ja: once 1回だけ呼び出す
+    es: once Llamar solo una vez
+    de: once Nur einmal aufrufen
+    fr: once Appeler une seule fois
+    ko: "once 한 번만 호출"
+  after:
+    en: after Execute only after n calls
+    zh-CN: after n次后才执行
+    zh-TW: after n次後才執行
+    ja: after n回の呼び出し後に実行
+    es: after Ejecutar solo tras n llamadas
+    de: after Erst nach n Aufrufen ausführen
+    fr: after Exécuter après n appels
+    ko: "after n번 호출된 후에만 실행"
+  before:
+    en: before Limit call count
+    zh-CN: before 限制调用次数
+    zh-TW: before 限制呼叫次數
+    ja: before 呼び出し回数を制限
+    es: before Limitar número de llamadas
+    de: before Aufrufanzahl begrenzen
+    fr: before Limiter le nombre d'appels
+    ko: "before 호출 횟수 제한"
+  bind:
+    en: bind Bind
+    zh-CN: bind 绑定
+    zh-TW: bind 綁定
+    ja: bind バインド
+    es: bind Vincular
+    de: bind Binden
+    fr: bind Lier
+    ko: "bind 바인딩"
+  partial:
+    en: partial Bind Without binding this
+    zh-CN: partial 绑定 不绑定this
+    zh-TW: partial 綁定 不綁定this
+    ja: partial バインド thisをバインドしない
+    es: partial Vincular Sin vincular this
+    de: partial Binden Ohne this zu binden
+    fr: partial Lier Sans lier this
+    ko: "partial this 바인딩 없이 인수 바인딩"
+  partialRight:
+    en: partialRight Bind Without binding this Reverse arguments
+    zh-CN: partialRight 绑定 不绑定this 参数反转
+    zh-TW: partialRight 綁定 不綁定this 參數反轉
+    ja: partialRight バインド thisをバインドしない 引数を逆順にする
+    es: partialRight Vincular Sin vincular this Invertir argumentos
+    de: partialRight Binden Ohne this zu binden Argumente umkehren
+    fr: partialRight Lier Sans lier this Inverser les arguments
+    ko: "partialRight this 바인딩 없이 인수를 오른쪽부터 바인딩"
+  bindKey:
+    en: bindKey Bind obj[key](args)
+    zh-CN: bindKey 绑定 obj[key](args)
+    zh-TW: bindKey 綁定 obj[key](args)
+    ja: bindKey バインド obj[key](args)
+    es: bindKey Vincular obj[key](args)
+    de: bindKey Binden obj[key](args)
+    fr: bindKey Lier obj[key](args)
+    ko: "bindKey obj[key](args) 바인딩"
+  bindAll:
+    en: bindAll Bind object methods to the object itself
+    zh-CN: bindAll 绑定对象的方法到对象本身
+    zh-TW: bindAll 將物件方法綁定至物件本身
+    ja: bindAll オブジェクトのメソッドを自身にバインド
+    es: bindAll Vincular métodos del objeto al propio objeto
+    de: bindAll Objektmethoden an das Objekt selbst binden
+    fr: bindAll Lier les méthodes de l'objet à cet objet
+    ko: "bindAll 객체 메서드를 해당 객체에 바인딩"
+  curry:
+    en: curry Curry
+    zh-CN: curry 柯里化
+    zh-TW: curry 柯里化
+    ja: curry カリー化
+    es: curry Currificar
+    de: curry Currying
+    fr: curry Curryfication
+    ko: "curry 커링"
+  debounce:
+    en: debounce Debounce
+    zh-CN: debounce 防抖
+    zh-TW: debounce 防彈跳
+    ja: debounce デバウンス
+    es: debounce Evitar llamadas repetidas
+    de: debounce Entprellen
+    fr: debounce Antirebond
+    ko: "debounce 디바운스"
+  curryRight:
+    en: curryRight Curry Reverse arguments
+    zh-CN: curryRight 柯里化 参数反转
+    zh-TW: curryRight 柯里化 參數反轉
+    ja: curryRight カリー化 引数を逆順にする
+    es: curryRight Currificar Invertir argumentos
+    de: curryRight Currying Argumente umkehren
+    fr: curryRight Curryfication Inverser les arguments
+    ko: "curryRight 오른쪽부터 커링"
+  throttle:
+    en: throttle Throttle
+    zh-CN: throttle 节流
+    zh-TW: throttle 節流
+    ja: throttle スロットリング
+    es: throttle Limitar frecuencia
+    de: throttle Aufrufrate drosseln
+    fr: throttle Limiter la fréquence
+    ko: "throttle 스로틀"
+  delay:
+    en: delay sleep Delay
+    zh-CN: delay sleep 延迟
+    zh-TW: delay sleep 延遲
+    ja: delay sleep 遅延
+    es: delay sleep Retrasar
+    de: delay sleep Verzögern
+    fr: delay sleep Retarder
+    ko: "delay sleep 지연"
+  defer:
+    en: defer Defer
+    zh-CN: defer 推迟
+    zh-TW: defer 延後
+    ja: defer 後回しにする
+    es: defer Posponer
+    de: defer Aufschieben
+    fr: defer Différer
+    ko: "defer 실행 미루기"
+  flip:
+    en: flip Reverse arguments
+    zh-CN: flip 反转参数
+    zh-TW: flip 反轉參數
+    ja: flip 引数を逆順にする
+    es: flip Invertir argumentos
+    de: flip Argumente umkehren
+    fr: flip Inverser les arguments
+    ko: "flip 인수 순서 뒤집기"
+  rearg:
+    en: rearg Specify argument order
+    zh-CN: rearg 指定参数顺序
+    zh-TW: rearg 指定參數順序
+    ja: rearg 引数の順序を指定
+    es: rearg Especificar orden de argumentos
+    de: rearg Argumentreihenfolge festlegen
+    fr: rearg Définir l'ordre des arguments
+    ko: "rearg 인수 순서 지정"
+  overArgs:
+    en: overArgs Transform arguments
+    zh-CN: overArgs 处理参数
+    zh-TW: overArgs 處理參數
+    ja: overArgs 引数を処理
+    es: overArgs Transformar argumentos
+    de: overArgs Argumente verarbeiten
+    fr: overArgs Transformer les arguments
+    ko: "overArgs 인수 변환"
+  spread:
+    en: spread Pass arguments as an array
+    zh-CN: spread 数组方式传参
+    zh-TW: spread 以陣列方式傳入參數
+    ja: spread 配列で引数を渡す
+    es: spread Pasar argumentos como matriz
+    de: spread Argumente als Array übergeben
+    fr: spread Passer les arguments sous forme de tableau
+    ko: "spread 인수를 배열로 전달"
+  rest:
+    en: rest Pass arguments normally
+    zh-CN: rest 普通方式传参
+    zh-TW: rest 以一般方式傳入參數
+    ja: rest 通常の形式で引数を渡す
+    es: rest Pasar argumentos de forma normal
+    de: rest Argumente normal übergeben
+    fr: rest Passer les arguments normalement
+    ko: "rest 인수를 일반 방식으로 전달"
+  unary:
+    en: unary Accept at most one argument
+    zh-CN: unary 最多接受一个参数
+    zh-TW: unary 最多接受一個參數
+    ja: unary 最大1個の引数を受け取る
+    es: unary Aceptar como máximo un argumento
+    de: unary Höchstens ein Argument annehmen
+    fr: unary Accepter au plus un argument
+    ko: "unary 최대 한 개의 인수 허용"
+  ary:
+    en: ary Accept at most n arguments
+    zh-CN: ary 最多接受n个参数
+    zh-TW: ary 最多接受n個參數
+    ja: ary 最大n個の引数を受け取る
+    es: ary Aceptar como máximo n argumentos
+    de: ary Höchstens n Argumente annehmen
+    fr: ary Accepter au plus n arguments
+    ko: "ary 최대 n개의 인수 허용"
+  negate:
+    en: negate Negate
+    zh-CN: negate 取反
+    zh-TW: negate 取反
+    ja: negate 否定
+    es: negate Negar
+    de: negate Negieren
+    fr: negate Nier
+    ko: "negate 논리 부정"
+  toArray:
+    en: toArray Convert to array
+    zh-CN: toArray 转为数组
+    zh-TW: toArray 轉為陣列
+    ja: toArray 配列に変換
+    es: toArray Convertir en matriz
+    de: toArray In Array umwandeln
+    fr: toArray Convertir en tableau
+    ko: "toArray 배열로 변환"
+  castArray:
+    en: castArray Cast to array
+    zh-CN: castArray 强转为数组
+    zh-TW: castArray 強制轉為陣列
+    ja: castArray 配列にキャスト
+    es: castArray Forzar conversión a matriz
+    de: castArray In Array casten
+    fr: castArray Forcer la conversion en tableau
+    ko: "castArray 배열로 감싸기"
+  toPlainObject:
+    en: toPlainObject Convert to plain object
+    zh-CN: toPlainObject 转为普通对象
+    zh-TW: toPlainObject 轉為一般物件
+    ja: toPlainObject プレーンオブジェクトに変換
+    es: toPlainObject Convertir en objeto simple
+    de: toPlainObject In einfaches Objekt umwandeln
+    fr: toPlainObject Convertir en objet simple
+    ko: "toPlainObject 일반 객체로 변환"
+  toFinite:
+    en: toFinite Convert to finite number
+    zh-CN: toFinite 转为有限数字
+    zh-TW: toFinite 轉為有限數字
+    ja: toFinite 有限数に変換
+    es: toFinite Convertir en número finito
+    de: toFinite In endliche Zahl umwandeln
+    fr: toFinite Convertir en nombre fini
+    ko: "toFinite 유한한 수로 변환"
+  toSafeInteger:
+    en: toSafeInteger Convert to safe integer
+    zh-CN: toSafeInteger 转为安全整数
+    zh-TW: toSafeInteger 轉為安全整數
+    ja: toSafeInteger 安全な整数に変換
+    es: toSafeInteger Convertir en entero seguro
+    de: toSafeInteger In sichere Ganzzahl umwandeln
+    fr: toSafeInteger Convertir en entier sûr
+    ko: "toSafeInteger 안전한 정수로 변환"
+  toInteger:
+    en: toInteger Convert to integer
+    zh-CN: toInteger 转为整数
+    zh-TW: toInteger 轉為整數
+    ja: toInteger 整数に変換
+    es: toInteger Convertir en entero
+    de: toInteger In Ganzzahl umwandeln
+    fr: toInteger Convertir en entier
+    ko: "toInteger 정수로 변환"
+  toNumber:
+    en: toNumber Convert to number
+    zh-CN: toNumber 转为数字
+    zh-TW: toNumber 轉為數字
+    ja: toNumber 数値に変換
+    es: toNumber Convertir en número
+    de: toNumber In Zahl umwandeln
+    fr: toNumber Convertir en nombre
+    ko: "toNumber 숫자로 변환"
+  toLength:
+    en: toLength Convert to length Positive integer
+    zh-CN: toLength 转为长度 正整数
+    zh-TW: toLength 轉為長度 正整數
+    ja: toLength 長さに変換 正の整数
+    es: toLength Convertir en longitud Entero positivo
+    de: toLength In Länge umwandeln Positive Ganzzahl
+    fr: toLength Convertir en longueur Entier positif
+    ko: "toLength 길이용 양의 정수로 변환"
+  clone:
+    en: clone Shallow copy
+    zh-CN: clone 浅拷贝
+    zh-TW: clone 淺層複製
+    ja: clone 浅いコピー
+    es: clone Copia superficial
+    de: clone Flache Kopie
+    fr: clone Copie superficielle
+    ko: "clone 얕은 복사"
+  cloneDeep:
+    en: cloneDeep Deep copy
+    zh-CN: cloneDeep 深拷贝
+    zh-TW: cloneDeep 深層複製
+    ja: cloneDeep 深いコピー
+    es: cloneDeep Copia profunda
+    de: cloneDeep Tiefe Kopie
+    fr: cloneDeep Copie profonde
+    ko: "cloneDeep 깊은 복사"
+  toString:
+    en: toString Convert to string
+    zh-CN: toString 转为字符串
+    zh-TW: toString 轉為字串
+    ja: toString 文字列に変換
+    es: toString Convertir en cadena
+    de: toString In Zeichenfolge umwandeln
+    fr: toString Convertir en chaîne
+    ko: "toString 문자열로 변환"
+  cloneWith:
+    en: cloneWith Shallow copy
+    zh-CN: cloneWith 浅拷贝
+    zh-TW: cloneWith 淺層複製
+    ja: cloneWith 浅いコピー
+    es: cloneWith Copia superficial
+    de: cloneWith Flache Kopie
+    fr: cloneWith Copie superficielle
+    ko: "cloneWith 얕은 복사"
+  cloneDeepWith:
+    en: cloneDeepWith Deep copy
+    zh-CN: cloneDeepWith 深拷贝
+    zh-TW: cloneDeepWith 深層複製
+    ja: cloneDeepWith 深いコピー
+    es: cloneDeepWith Copia profunda
+    de: cloneDeepWith Tiefe Kopie
+    fr: cloneDeepWith Copie profonde
+    ko: "cloneDeepWith 깊은 복사"
+  isMatch:
+    en: isMatch Compare objects deeply
+    zh-CN: isMatch 深度比较对象
+    zh-TW: isMatch 深度比較物件
+    ja: isMatch オブジェクトを深く比較
+    es: isMatch Comparar objetos en profundidad
+    de: isMatch Objekte tief vergleichen
+    fr: isMatch Comparer les objets en profondeur
+    ko: "isMatch 객체 깊이 비교"
+  isMatchWith:
+    en: isMatchWith Compare objects deeply
+    zh-CN: isMatchWith 深度比较对象
+    zh-TW: isMatchWith 深度比較物件
+    ja: isMatchWith オブジェクトを深く比較
+    es: isMatchWith Comparar objetos en profundidad
+    de: isMatchWith Objekte tief vergleichen
+    fr: isMatchWith Comparer les objets en profondeur
+    ko: "isMatchWith 객체 깊이 비교"
+  isEqual:
+    en: isEqual Is equal
+    zh-CN: isEqual 是否相等
+    zh-TW: isEqual 是否相等
+    ja: isEqual 等しいか
+    es: isEqual Es igual
+    de: isEqual Ist gleich
+    fr: isEqual Est égal
+    ko: "isEqual 같은지 여부"
+  eq:
+    en: eq Is equal
+    zh-CN: eq 是否相等
+    zh-TW: eq 是否相等
+    ja: eq 等しいか
+    es: eq Es igual
+    de: eq Ist gleich
+    fr: eq Est égal
+    ko: "eq 같은지 여부"
+  isEqualWith:
+    en: isEqualWith Is equal
+    zh-CN: isEqualWith 是否相等
+    zh-TW: isEqualWith 是否相等
+    ja: isEqualWith 等しいか
+    es: isEqualWith Es igual
+    de: isEqualWith Ist gleich
+    fr: isEqualWith Est égal
+    ko: "isEqualWith 같은지 여부"
+  conformsTo:
+    en: conformsTo is Does conform
+    zh-CN: conformsTo is 是否符合
+    zh-TW: conformsTo is 是否符合
+    ja: conformsTo is 条件を満たすか
+    es: conformsTo is Cumple las condiciones
+    de: conformsTo is Erfüllt Bedingungen
+    fr: conformsTo is Respecte les conditions
+    ko: "conformsTo is 조건 충족 여부"
+  gt:
+    en: gt Greater than
+    zh-CN: gt 大于
+    zh-TW: gt 大於
+    ja: gt より大きい
+    es: gt Mayor que
+    de: gt Größer als
+    fr: gt Supérieur à
+    ko: "gt 보다 큼"
+  gte:
+    en: gte Greater than or equal
+    zh-CN: gte 大于等于
+    zh-TW: gte 大於等於
+    ja: gte 以上
+    es: gte Mayor o igual
+    de: gte Größer oder gleich
+    fr: gte Supérieur ou égal
+    ko: "gte 크거나 같음"
+  lt:
+    en: lt Less than
+    zh-CN: lt 小于
+    zh-TW: lt 小於
+    ja: lt より小さい
+    es: lt Menor que
+    de: lt Kleiner als
+    fr: lt Inférieur à
+    ko: "lt 보다 작음"
+  lte:
+    en: lte Less than or equal
+    zh-CN: lte 小于等于
+    zh-TW: lte 小於等於
+    ja: lte 以下
+    es: lte Menor o igual
+    de: lte Kleiner oder gleich
+    fr: lte Inférieur ou égal
+    ko: "lte 작거나 같음"
+  isArguments:
+    en: isArguments Is arguments
+    zh-CN: isArguments 是否参数
+    zh-TW: isArguments 是否引數
+    ja: isArguments 引数オブジェクトか
+    es: isArguments Es un objeto de argumentos
+    de: isArguments Ist ein Argumentobjekt
+    fr: isArguments Est un objet d'arguments
+    ko: "isArguments arguments 여부"
+  isArray:
+    en: isArray Is array
+    zh-CN: isArray 是否数组
+    zh-TW: isArray 是否陣列
+    ja: isArray 配列か
+    es: isArray Es una matriz
+    de: isArray Ist ein Array
+    fr: isArray Est un tableau
+    ko: "isArray 배열 여부"
+  isArrayBuffer:
+    en: isArrayBuffer Is array
+    zh-CN: isArrayBuffer 是否数组
+    zh-TW: isArrayBuffer 是否陣列
+    ja: isArrayBuffer 配列か
+    es: isArrayBuffer Es una matriz
+    de: isArrayBuffer Ist ein Array
+    fr: isArrayBuffer Est un tableau
+    ko: "isArrayBuffer 배열 버퍼 여부"
+  isArrayLike:
+    en: isArrayLike Is array
+    zh-CN: isArrayLike 是否数组
+    zh-TW: isArrayLike 是否陣列
+    ja: isArrayLike 配列か
+    es: isArrayLike Es una matriz
+    de: isArrayLike Ist ein Array
+    fr: isArrayLike Est un tableau
+    ko: "isArrayLike 유사 배열 여부"
+  isArrayLikeObject:
+    en: isArrayLikeObject Is array
+    zh-CN: isArrayLikeObject 是否数组
+    zh-TW: isArrayLikeObject 是否陣列
+    ja: isArrayLikeObject 配列か
+    es: isArrayLikeObject Es una matriz
+    de: isArrayLikeObject Ist ein Array
+    fr: isArrayLikeObject Est un tableau
+    ko: "isArrayLikeObject 유사 배열 객체 여부"
+  isTypedArray:
+    en: isTypedArray Is array
+    zh-CN: isTypedArray 是否数组
+    zh-TW: isTypedArray 是否陣列
+    ja: isTypedArray 配列か
+    es: isTypedArray Es una matriz
+    de: isTypedArray Ist ein Array
+    fr: isTypedArray Est un tableau
+    ko: "isTypedArray 형식화 배열 여부"
+  isObject:
+    en: isObject Is object
+    zh-CN: isObject 是否对象
+    zh-TW: isObject 是否物件
+    ja: isObject オブジェクトか
+    es: isObject Es un objeto
+    de: isObject Ist ein Objekt
+    fr: isObject Est un objet
+    ko: "isObject 객체 여부"
+  isObjectLike是否类对象:
+    en: isObjectLike Is like an object
+    zh-CN: isObjectLike是否类对象
+    zh-TW: isObjectLike是否類物件
+    ja: isObjectLike オブジェクトに類するか
+    es: isObjectLike Es similar a un objeto
+    de: isObjectLike Ist objektähnlich
+    fr: isObjectLike Est semblable à un objet
+    ko: "isObjectLike 객체 유사 값 여부"
+  isPlainObject:
+    en: isPlainObject Is plain object
+    zh-CN: isPlainObject 是否普通对象
+    zh-TW: isPlainObject 是否一般物件
+    ja: isPlainObject プレーンオブジェクトか
+    es: isPlainObject Es un objeto simple
+    de: isPlainObject Ist ein einfaches Objekt
+    fr: isPlainObject Est un objet simple
+    ko: "isPlainObject 일반 객체 여부"
+  isBoolean:
+    en: isBoolean Is boolean
+    zh-CN: isBoolean 是布尔型
+    zh-TW: isBoolean 是布林值
+    ja: isBoolean 真偽値か
+    es: isBoolean Es booleano
+    de: isBoolean Ist ein boolescher Wert
+    fr: isBoolean Est un booléen
+    ko: "isBoolean 불리언 여부"
+  isBuffer:
+    en: isBuffer Is buffer
+    zh-CN: isBuffer 是缓冲器
+    zh-TW: isBuffer 是緩衝區
+    ja: isBuffer バッファか
+    es: isBuffer Es un búfer
+    de: isBuffer Ist ein Puffer
+    fr: isBuffer Est un tampon
+    ko: "isBuffer 버퍼 여부"
+  isDate:
+    en: isDate Is date
+    zh-CN: isDate 是时间
+    zh-TW: isDate 是日期
+    ja: isDate 日付か
+    es: isDate Es una fecha
+    de: isDate Ist ein Datum
+    fr: isDate Est une date
+    ko: "isDate 날짜 여부"
+  isElement:
+    en: isElement Is dom element
+    zh-CN: isElement 是 dom 元素
+    zh-TW: isElement 是 dom 元素
+    ja: isElement dom 要素か
+    es: isElement Es un elemento dom
+    de: isElement Ist ein dom Element
+    fr: isElement Est un élément dom
+    ko: "isElement DOM 요소 여부"
+  isError:
+    en: isError Is error
+    zh-CN: isError 是错误
+    zh-TW: isError 是錯誤
+    ja: isError エラーか
+    es: isError Es un error
+    de: isError Ist ein Fehler
+    fr: isError Est une erreur
+    ko: "isError 오류 여부"
+  isFunction:
+    en: isFunction Is function
+    zh-CN: isFunction 是方法
+    zh-TW: isFunction 是函式
+    ja: isFunction 関数か
+    es: isFunction Es una función
+    de: isFunction Ist eine Funktion
+    fr: isFunction Est une fonction
+    ko: "isFunction 함수 여부"
+  isNative:
+    en: isNative Is native function
+    zh-CN: isNative 是原生函数
+    zh-TW: isNative 是原生函式
+    ja: isNative ネイティブ関数か
+    es: isNative Es una función nativa
+    de: isNative Ist eine native Funktion
+    fr: isNative Est une fonction native
+    ko: "isNative 네이티브 함수 여부"
+  isSymbol:
+    en: isSymbol Is unique identifier
+    zh-CN: isSymbol 是唯一标识
+    zh-TW: isSymbol 是唯一識別符
+    ja: isSymbol 一意の識別子か
+    es: isSymbol Es un identificador único
+    de: isSymbol Ist ein eindeutiger Bezeichner
+    fr: isSymbol Est un identifiant unique
+    ko: "isSymbol 고유 식별자 여부"
+  isNaN:
+    en: isNaN Is not a number
+    zh-CN: isNaN 不是数值
+    zh-TW: isNaN 不是數值
+    ja: isNaN 数値ではないか
+    es: isNaN No es un número
+    de: isNaN Ist keine Zahl
+    fr: isNaN N'est pas un nombre
+    ko: "isNaN NaN 여부"
+  isNumber:
+    en: isNumber Is number
+    zh-CN: isNumber 是数值
+    zh-TW: isNumber 是數值
+    ja: isNumber 数値か
+    es: isNumber Es un número
+    de: isNumber Ist eine Zahl
+    fr: isNumber Est un nombre
+    ko: "isNumber 숫자 여부"
+  isFinite:
+    en: isFinite Is finite number
+    zh-CN: isFinite 是有限数值
+    zh-TW: isFinite 是有限數值
+    ja: isFinite 有限数か
+    es: isFinite Es un número finito
+    de: isFinite Ist eine endliche Zahl
+    fr: isFinite Est un nombre fini
+    ko: "isFinite 유한한 수 여부"
+  isInteger:
+    en: isInteger Is integer
+    zh-CN: isInteger 是整数
+    zh-TW: isInteger 是整數
+    ja: isInteger 整数か
+    es: isInteger Es un entero
+    de: isInteger Ist eine Ganzzahl
+    fr: isInteger Est un entier
+    ko: "isInteger 정수 여부"
+  isSafeInteger:
+    en: isSafeInteger Is safe integer
+    zh-CN: isSafeInteger 是安全整数
+    zh-TW: isSafeInteger 是安全整數
+    ja: isSafeInteger 安全な整数か
+    es: isSafeInteger Es un entero seguro
+    de: isSafeInteger Ist eine sichere Ganzzahl
+    fr: isSafeInteger Est un entier sûr
+    ko: "isSafeInteger 안전한 정수 여부"
+  isLength:
+    en: isLength Is length
+    zh-CN: isLength 是长度
+    zh-TW: isLength 是長度
+    ja: isLength 長さか
+    es: isLength Es una longitud
+    de: isLength Ist eine Länge
+    fr: isLength Est une longueur
+    ko: "isLength 유효한 길이 여부"
+  isString:
+    en: isString Is string
+    zh-CN: isString 是字符串
+    zh-TW: isString 是字串
+    ja: isString 文字列か
+    es: isString Es una cadena
+    de: isString Ist eine Zeichenfolge
+    fr: isString Est une chaîne
+    ko: "isString 문자열 여부"
+  isRegExp:
+    en: isRegExp Is regular expression
+    zh-CN: isRegExp 是正则
+    zh-TW: isRegExp 是正規表示式
+    ja: isRegExp 正規表現か
+    es: isRegExp Es una expresión regular
+    de: isRegExp Ist ein regulärer Ausdruck
+    fr: isRegExp Est une expression régulière
+    ko: "isRegExp 정규식 여부"
+  isLower:
+    en: isLower Is lowercase
+    zh-CN: isLower 是小写
+    zh-TW: isLower 是小寫
+    ja: isLower 小文字か
+    es: isLower Está en minúsculas
+    de: isLower Ist kleingeschrieben
+    fr: isLower Est en minuscules
+    ko: "isLower 소문자 여부"
+  isUpper:
+    en: isUpper Is uppercase
+    zh-CN: isUpper 是大写
+    zh-TW: isUpper 是大寫
+    ja: isUpper 大文字か
+    es: isUpper Está en mayúsculas
+    de: isUpper Ist großgeschrieben
+    fr: isUpper Est en majuscules
+    ko: "isUpper 대문자 여부"
+  isEmpty:
+    en: isEmpty Is empty
+    zh-CN: isEmpty 是否空
+    zh-TW: isEmpty 是否為空
+    ja: isEmpty 空か
+    es: isEmpty Está vacío
+    de: isEmpty Ist leer
+    fr: isEmpty Est vide
+    ko: "isEmpty 비어 있는지 여부"
+  isBlank:
+    en: isBlank Is empty
+    zh-CN: isBlank 是否空
+    zh-TW: isBlank 是否為空
+    ja: isBlank 空か
+    es: isBlank Está vacío
+    de: isBlank Ist leer
+    fr: isBlank Est vide
+    ko: "isBlank 공백인지 여부"
+  add:
+    en: add Add
+    zh-CN: add 加
+    zh-TW: add 加
+    ja: add 加算
+    es: add Sumar
+    de: add Addieren
+    fr: add Additionner
+    ko: "add 더하기"
+  subtract:
+    en: subtract Subtract
+    zh-CN: subtract 减
+    zh-TW: subtract 減
+    ja: subtract 減算
+    es: subtract Restar
+    de: subtract Subtrahieren
+    fr: subtract Soustraire
+    ko: "subtract 빼기"
+  multiply:
+    en: multiply Multiply
+    zh-CN: multiply 乘
+    zh-TW: multiply 乘
+    ja: multiply 乗算
+    es: multiply Multiplicar
+    de: multiply Multiplizieren
+    fr: multiply Multiplier
+    ko: "multiply 곱하기"
+  divide:
+    en: divide Divide
+    zh-CN: divide 除
+    zh-TW: divide 除
+    ja: divide 除算
+    es: divide Dividir
+    de: divide Dividieren
+    fr: divide Diviser
+    ko: "divide 나누기"
+  max:
+    en: max Maximum
+    zh-CN: max 最大值
+    zh-TW: max 最大值
+    ja: max 最大値
+    es: max Máximo
+    de: max Maximum
+    fr: max Maximum
+    ko: "max 최댓값"
+  min:
+    en: min Minimum
+    zh-CN: min 最小值
+    zh-TW: min 最小值
+    ja: min 最小値
+    es: min Mínimo
+    de: min Minimum
+    fr: min Minimum
+    ko: "min 최솟값"
+  sum:
+    en: sum Sum Total
+    zh-CN: sum 和 合计
+    zh-TW: sum 總和 合計
+    ja: sum 総和 合計
+    es: sum Suma Total
+    de: sum Summe Gesamt
+    fr: sum Somme Total
+    ko: "sum 합계"
+  mean:
+    en: mean Average/Mean avg
+    zh-CN: mean 平均值/均值 avg
+    zh-TW: mean 平均值/均值 avg
+    ja: mean 平均値/平均 avg
+    es: mean Promedio/Media avg
+    de: mean Durchschnitt/Mittelwert avg
+    fr: mean Moyenne/ValeurMoyenne avg
+    ko: "mean 평균 avg"
+  maxBy:
+    en: maxBy Maximum
+    zh-CN: maxBy 最大值
+    zh-TW: maxBy 最大值
+    ja: maxBy 最大値
+    es: maxBy Máximo
+    de: maxBy Maximum
+    fr: maxBy Maximum
+    ko: "maxBy 최댓값"
+  minBy:
+    en: minBy Minimum
+    zh-CN: minBy 最小值
+    zh-TW: minBy 最小值
+    ja: minBy 最小値
+    es: minBy Mínimo
+    de: minBy Minimum
+    fr: minBy Minimum
+    ko: "minBy 최솟값"
+  sumBy:
+    en: sumBy Sum Total
+    zh-CN: sumBy 和 合计
+    zh-TW: sumBy 總和 合計
+    ja: sumBy 総和 合計
+    es: sumBy Suma Total
+    de: sumBy Summe Gesamt
+    fr: sumBy Somme Total
+    ko: "sumBy 합계"
+  meanBy:
+    en: meanBy Average/Mean avg
+    zh-CN: meanBy 平均值/均值 avg
+    zh-TW: meanBy 平均值/均值 avg
+    ja: meanBy 平均値/平均 avg
+    es: meanBy Promedio/Media avg
+    de: meanBy Durchschnitt/Mittelwert avg
+    fr: meanBy Moyenne/ValeurMoyenne avg
+    ko: "meanBy 평균 avg"
+  clamp:
+    en: clamp Clamp range Nearest value
+    zh-CN: clamp 限制范围 最接近的值
+    zh-TW: clamp 限制範圍 最接近的值
+    ja: clamp 範囲内に制限 最も近い値
+    es: clamp Limitar rango Valor más cercano
+    de: clamp Bereich begrenzen Nächster Wert
+    fr: clamp Limiter à un intervalle Valeur la plus proche
+    ko: "clamp 범위 내 가장 가까운 값으로 제한"
+  inRange:
+    en: inRange Is within range In interval
+    zh-CN: inRange 是否在区域中 在区间
+    zh-TW: inRange 是否在範圍內 在區間
+    ja: inRange 範囲内か 区間内
+    es: inRange Está en el rango En el intervalo
+    de: inRange Liegt im Bereich Im Intervall
+    fr: inRange Est dans la plage Dans l'intervalle
+    ko: "inRange 범위/구간 안에 있는지 여부"
+  random:
+    en: random Random number
+    zh-CN: random 随机数
+    zh-TW: random 隨機數
+    ja: random 乱数
+    es: random Número aleatorio
+    de: random Zufallszahl
+    fr: random Nombre aléatoire
+    ko: "random 난수"
+  assign:
+    en: assign Merge Assign Properties
+    zh-CN: assign 合并 分配 属性
+    zh-TW: assign 合併 指派 屬性
+    ja: assign 結合 割り当て プロパティ
+    es: assign Combinar Asignar Propiedades
+    de: assign Zusammenführen Zuweisen Eigenschaften
+    fr: assign Fusionner Affecter Propriétés
+    ko: "assign 속성 합치기 할당"
+  defaults:
+    en: defaults Merge Assign Properties
+    zh-CN: defaults 合并 分配 属性
+    zh-TW: defaults 合併 指派 屬性
+    ja: defaults 結合 割り当て プロパティ
+    es: defaults Combinar Asignar Propiedades
+    de: defaults Zusammenführen Zuweisen Eigenschaften
+    fr: defaults Fusionner Affecter Propriétés
+    ko: "defaults 속성 합치기 할당"
+  defaultsDeep:
+    en: defaultsDeep Merge Assign Properties
+    zh-CN: defaultsDeep 合并 分配 属性
+    zh-TW: defaultsDeep 合併 指派 屬性
+    ja: defaultsDeep 結合 割り当て プロパティ
+    es: defaultsDeep Combinar Asignar Propiedades
+    de: defaultsDeep Zusammenführen Zuweisen Eigenschaften
+    fr: defaultsDeep Fusionner Affecter Propriétés
+    ko: "defaultsDeep 속성 합치기 할당"
+  create:
+    en: create Merge Assign Inherited properties
+    zh-CN: create 合并 分配 类属性
+    zh-TW: create 合併 指派 繼承屬性
+    ja: create 結合 割り当て 継承プロパティ
+    es: create Combinar Asignar Propiedades heredadas
+    de: create Zusammenführen Zuweisen Geerbte Eigenschaften
+    fr: create Fusionner Affecter Propriétés héritées
+    ko: "create 상속 속성 합치기 할당"
+  merge:
+    en: merge Merge objects and arrays Assign
+    zh-CN: merge 合并对象数组 分配
+    zh-TW: merge 合併物件陣列 指派
+    ja: merge オブジェクトと配列を結合 割り当て
+    es: merge Combinar objetos y matrices Asignar
+    de: merge Objekte und Arrays zusammenführen Zuweisen
+    fr: merge Fusionner les objets et tableaux Affecter
+    ko: "merge 객체와 배열 병합 할당"
+  assignIn:
+    en: assignIn Merge objects Assign Include inherited properties
+    zh-CN: assignIn 合并对象 分配 含类属性
+    zh-TW: assignIn 合併物件 指派 含繼承屬性
+    ja: assignIn オブジェクトを結合 割り当て 継承プロパティを含む
+    es: assignIn Combinar objetos Asignar Incluir propiedades heredadas
+    de: assignIn Objekte zusammenführen Zuweisen Mit geerbten Eigenschaften
+    fr: assignIn Fusionner les objets Affecter Inclure les propriétés héritées
+    ko: "assignIn 상속 속성을 포함하여 객체 합치기 할당"
+  assignWith:
+    en: assignWith Merge Assign Properties
+    zh-CN: assignWith 合并 分配 属性
+    zh-TW: assignWith 合併 指派 屬性
+    ja: assignWith 結合 割り当て プロパティ
+    es: assignWith Combinar Asignar Propiedades
+    de: assignWith Zusammenführen Zuweisen Eigenschaften
+    fr: assignWith Fusionner Affecter Propriétés
+    ko: "assignWith 속성 합치기 할당"
+  assignInWith:
+    en: assignInWith Merge Assign Properties Include inherited properties
+    zh-CN: assignInWith 合并 分配 属性 含类属性
+    zh-TW: assignInWith 合併 指派 屬性 含繼承屬性
+    ja: assignInWith 結合 割り当て プロパティ 継承プロパティを含む
+    es: assignInWith Combinar Asignar Propiedades Incluir propiedades heredadas
+    de: assignInWith Zusammenführen Zuweisen Eigenschaften Mit geerbten Eigenschaften
+    fr: assignInWith Fusionner Affecter Propriétés Inclure les propriétés héritées
+    ko: "assignInWith 상속 속성을 포함하여 속성 합치기 할당"
+  mergeWith:
+    en: mergeWith Merge Assign Properties Include inherited properties
+    zh-CN: mergeWith 合并 分配 属性 含类属性
+    zh-TW: mergeWith 合併 指派 屬性 含繼承屬性
+    ja: mergeWith 結合 割り当て プロパティ 継承プロパティを含む
+    es: mergeWith Combinar Asignar Propiedades Incluir propiedades heredadas
+    de: mergeWith Zusammenführen Zuweisen Eigenschaften Mit geerbten Eigenschaften
+    fr: mergeWith Fusionner Affecter Propriétés Inclure les propriétés héritées
+    ko: "mergeWith 상속 속성을 포함하여 속성 병합 할당"
+  result:
+    en: result Get
+    zh-CN: result 获取
+    zh-TW: result 取得
+    ja: result 取得
+    es: result Obtener
+    de: result Abrufen
+    fr: result Obtenir
+    ko: "result 가져오기"
+  toPairs:
+    en: toPairs Key value pairs
+    zh-CN: toPairs 键值对
+    zh-TW: toPairs 鍵值對
+    ja: toPairs キーと値のペア
+    es: toPairs Pares de clave y valor
+    de: toPairs Paare aus Schlüssel und Wert
+    fr: toPairs Paires de clé et valeur
+    ko: "toPairs 키-값 쌍"
+  at:
+    en: at Get in bulk
+    zh-CN: at 批量获取
+    zh-TW: at 批次取得
+    ja: at 一括取得
+    es: at Obtener en lote
+    de: at Gesammelt abrufen
+    fr: at Obtenir en lot
+    ko: "at 일괄 가져오기"
+  has:
+    en: has Check Has property ↑↑↑↑↑↑
+    zh-CN: has 是否 有属性 ↑↑↑↑↑↑
+    zh-TW: has 是否 有屬性 ↑↑↑↑↑↑
+    ja: has 判定 プロパティがあるか ↑↑↑↑↑↑
+    es: has Comprobar Tiene propiedad ↑↑↑↑↑↑
+    de: has Prüfen Hat Eigenschaft ↑↑↑↑↑↑
+    fr: has Vérifier Possède une propriété ↑↑↑↑↑↑
+    ko: "has 속성 존재 여부 확인 ↑↑↑↑↑↑"
+  hasIn:
+    en: hasIn Check Has property Include inherited properties
+    zh-CN: hasIn 是否 有属性 含类属性
+    zh-TW: hasIn 是否 有屬性 含繼承屬性
+    ja: hasIn 判定 プロパティがあるか 継承プロパティを含む
+    es: hasIn Comprobar Tiene propiedad Incluir propiedades heredadas
+    de: hasIn Prüfen Hat Eigenschaft Mit geerbten Eigenschaften
+    fr: hasIn Vérifier Possède une propriété Inclure les propriétés héritées
+    ko: "hasIn 상속 속성을 포함하여 속성 존재 여부 확인"
+  set:
+    en: set Modify
+    zh-CN: set 修改
+    zh-TW: set 修改
+    ja: set 変更
+    es: set Modificar
+    de: set Ändern
+    fr: set Modifier
+    ko: "set 수정"
+  setWith:
+    en: setWith Modify
+    zh-CN: setWith 修改
+    zh-TW: setWith 修改
+    ja: setWith 変更
+    es: setWith Modificar
+    de: setWith Ändern
+    fr: setWith Modifier
+    ko: "setWith 수정"
+  update:
+    en: update Modify
+    zh-CN: update 修改
+    zh-TW: update 修改
+    ja: update 変更
+    es: update Modificar
+    de: update Ändern
+    fr: update Modifier
+    ko: "update 수정"
+  updateWith:
+    en: updateWith Modify
+    zh-CN: updateWith 修改
+    zh-TW: updateWith 修改
+    ja: updateWith 変更
+    es: updateWith Modificar
+    de: updateWith Ändern
+    fr: updateWith Modifier
+    ko: "updateWith 수정"
+  omit:
+    en: omit Omit Ignore Properties
+    zh-CN: omit 省略 忽略 属性
+    zh-TW: omit 省略 忽略 屬性
+    ja: omit 省略 除外 プロパティ
+    es: omit Omitir Ignorar Propiedades
+    de: omit Auslassen Ignorieren Eigenschaften
+    fr: omit Omettre Ignorer Propriétés
+    ko: "omit 속성 제외 무시"
+  pick:
+    en: pick Pick Properties
+    zh-CN: pick 挑选 属性
+    zh-TW: pick 挑選 屬性
+    ja: pick 選択 プロパティ
+    es: pick Seleccionar Propiedades
+    de: pick Auswählen Eigenschaften
+    fr: pick Sélectionner Propriétés
+    ko: "pick 속성 선택"
+  omitBy:
+    en: omitBy Omit Ignore Properties
+    zh-CN: omitBy 省略 忽略 属性
+    zh-TW: omitBy 省略 忽略 屬性
+    ja: omitBy 省略 除外 プロパティ
+    es: omitBy Omitir Ignorar Propiedades
+    de: omitBy Auslassen Ignorieren Eigenschaften
+    fr: omitBy Omettre Ignorer Propriétés
+    ko: "omitBy 속성 제외 무시"
+  pickBy:
+    en: pickBy Omit Ignore Properties
+    zh-CN: pickBy 省略 忽略 属性
+    zh-TW: pickBy 省略 忽略 屬性
+    ja: pickBy 省略 除外 プロパティ
+    es: pickBy Omitir Ignorar Propiedades
+    de: pickBy Auslassen Ignorieren Eigenschaften
+    fr: pickBy Omettre Ignorer Propriétés
+    ko: "pickBy 속성 선택"
+  keys:
+    en: keys Property names
+    zh-CN: keys 属性名
+    zh-TW: keys 屬性名稱
+    ja: keys プロパティ名
+    es: keys Nombres de propiedades
+    de: keys Eigenschaftsnamen
+    fr: keys Noms des propriétés
+    ko: "keys 속성 이름"
+  keysIn:
+    en: keysIn Property names Include inherited properties
+    zh-CN: keysIn 属性名 含类属性
+    zh-TW: keysIn 屬性名稱 含繼承屬性
+    ja: keysIn プロパティ名 継承プロパティを含む
+    es: keysIn Nombres de propiedades Incluir propiedades heredadas
+    de: keysIn Eigenschaftsnamen Mit geerbten Eigenschaften
+    fr: keysIn Noms des propriétés Inclure les propriétés héritées
+    ko: "keysIn 상속 속성을 포함한 속성 이름"
+  values:
+    en: values All values All property values
+    zh-CN: values 所有值 所有属性值
+    zh-TW: values 所有值 所有屬性值
+    ja: values すべての値 すべてのプロパティ値
+    es: values Todos los valores Todos los valores de propiedades
+    de: values Alle Werte Alle Eigenschaftswerte
+    fr: values Toutes les valeurs Toutes les valeurs de propriétés
+    ko: "values 모든 속성 값"
+  valuesIn:
+    en: valuesIn All property values Include inherited properties
+    zh-CN: valuesIn 所有属性值 含类属性
+    zh-TW: valuesIn 所有屬性值 含繼承屬性
+    ja: valuesIn すべてのプロパティ値 継承プロパティを含む
+    es: valuesIn Todos los valores de propiedades Incluir propiedades heredadas
+    de: valuesIn Alle Eigenschaftswerte Mit geerbten Eigenschaften
+    fr: valuesIn Toutes les valeurs de propriétés Inclure les propriétés héritées
+    ko: "valuesIn 상속 속성을 포함한 모든 속성 값"
+  entries:
+    en: entries Key value pairs
+    zh-CN: entries 键值对
+    zh-TW: entries 鍵值對
+    ja: entries キーと値のペア
+    es: entries Pares de clave y valor
+    de: entries Paare aus Schlüssel und Wert
+    fr: entries Paires de clé et valeur
+    ko: "entries 키-값 쌍"
+  entriesIn:
+    en: entriesIn Key value pairs Include inherited properties
+    zh-CN: entriesIn 键值对 含类属性
+    zh-TW: entriesIn 鍵值對 含繼承屬性
+    ja: entriesIn キーと値のペア 継承プロパティを含む
+    es: entriesIn Pares clave valor Incluir propiedades heredadas
+    de: entriesIn Paare aus Schlüssel und Wert Mit geerbten Eigenschaften
+    fr: entriesIn Paires de clé et valeur Inclure les propriétés héritées
+    ko: "entriesIn 상속 속성을 포함한 키-값 쌍"
+  findKey:
+    en: findKey Find property name
+    zh-CN: findKey 查找属性名
+    zh-TW: findKey 尋找屬性名稱
+    ja: findKey プロパティ名を検索
+    es: findKey Buscar nombre de propiedad
+    de: findKey Eigenschaftsnamen suchen
+    fr: findKey Trouver un nom de propriété
+    ko: "findKey 속성 이름 찾기"
+  findLastKey:
+    en: findLastKey Find property name Reverse direction
+    zh-CN: findLastKey 查找属性名 反方向
+    zh-TW: findLastKey 尋找屬性名稱 反方向
+    ja: findLastKey プロパティ名を検索 逆方向
+    es: findLastKey Buscar nombre de propiedad Dirección inversa
+    de: findLastKey Eigenschaftsnamen suchen Umgekehrte Richtung
+    fr: findLastKey Trouver un nom de propriété Sens inverse
+    ko: "findLastKey 역방향으로 속성 이름 찾기"
+  forOwn:
+    en: forOwn forkv Iterate object
+    zh-CN: forOwn forkv 遍历对象
+    zh-TW: forOwn forkv 走訪物件
+    ja: forOwn forkv オブジェクトを反復処理
+    es: forOwn forkv Recorrer objeto
+    de: forOwn forkv Objekt durchlaufen
+    fr: forOwn forkv Parcourir un objet
+    ko: "forOwn forkv 객체 순회"
+  forOwnRight:
+    en: forOwnRight Iterate object Reverse direction
+    zh-CN: forOwnRight 遍历对象 反方向
+    zh-TW: forOwnRight 走訪物件 反方向
+    ja: forOwnRight オブジェクトを反復処理 逆方向
+    es: forOwnRight Recorrer objeto Dirección inversa
+    de: forOwnRight Objekt durchlaufen Umgekehrte Richtung
+    fr: forOwnRight Parcourir un objet Sens inverse
+    ko: "forOwnRight 객체 역방향 순회"
+  forIn:
+    en: forIn Iterate object Include inherited properties
+    zh-CN: forIn 遍历对象 含类属性
+    zh-TW: forIn 走訪物件 含繼承屬性
+    ja: forIn オブジェクトを反復処理 継承プロパティを含む
+    es: forIn Recorrer objeto Incluir propiedades heredadas
+    de: forIn Objekt durchlaufen Mit geerbten Eigenschaften
+    fr: forIn Parcourir un objet Inclure les propriétés héritées
+    ko: "forIn 상속 속성을 포함하여 객체 순회"
+  forInRight:
+    en: forInRight Iterate object Reverse direction Include inherited properties
+    zh-CN: forInRight 遍历对象 反方向 含类属性
+    zh-TW: forInRight 走訪物件 反方向 含繼承屬性
+    ja: forInRight オブジェクトを反復処理 逆方向 継承プロパティを含む
+    es: forInRight Recorrer objeto Dirección inversa Incluir propiedades heredadas
+    de: forInRight Objekt durchlaufen Umgekehrte Richtung Mit geerbten Eigenschaften
+    fr: forInRight Parcourir un objet Sens inverse Inclure les propriétés héritées
+    ko: "forInRight 상속 속성을 포함하여 객체 역방향 순회"
+  functions:
+    en: functions Object methods
+    zh-CN: functions 对象方法
+    zh-TW: functions 物件方法
+    ja: functions オブジェクトのメソッド
+    es: functions Métodos de objeto
+    de: functions Objektmethoden
+    fr: functions Méthodes d'objet
+    ko: "functions 객체 메서드"
+  functionsIn:
+    en: functionsIn Object methods Include inherited properties
+    zh-CN: functionsIn 对象方法 含类属性
+    zh-TW: functionsIn 物件方法 含繼承屬性
+    ja: functionsIn オブジェクトのメソッド 継承プロパティを含む
+    es: functionsIn Métodos de objeto Incluir propiedades heredadas
+    de: functionsIn Objektmethoden Mit geerbten Eigenschaften
+    fr: functionsIn Méthodes d'objet Inclure les propriétés héritées
+    ko: "functionsIn 상속 속성을 포함한 객체 메서드"
+  invert:
+    en: invert Swap keys and values
+    zh-CN: invert 键值颠倒
+    zh-TW: invert 鍵值對調
+    ja: invert キーと値を入れ替え
+    es: invert Intercambiar claves y valores
+    de: invert Schlüssel und Werte vertauschen
+    fr: invert Inverser les clés et les valeurs
+    ko: "invert 키와 값 맞바꾸기"
+  invertBy:
+    en: invertBy Swap keys and values
+    zh-CN: invertBy 键值颠倒
+    zh-TW: invertBy 鍵值對調
+    ja: invertBy キーと値を入れ替え
+    es: invertBy Intercambiar claves y valores
+    de: invertBy Schlüssel und Werte vertauschen
+    fr: invertBy Inverser les clés et les valeurs
+    ko: "invertBy 키와 값 맞바꾸기"
+  invoke:
+    en: invoke Call Execute method on value at path
+    zh-CN: invoke 调用 执行 path 值上的方法
+    zh-TW: invoke 呼叫 執行 path 值上的方法
+    ja: invoke 呼び出し path の値のメソッドを実行
+    es: invoke Llamar Ejecutar método del valor en path
+    de: invoke Aufrufen Methode des Werts unter path ausführen
+    fr: invoke Appeler Exécuter la méthode de la valeur à path
+    ko: "invoke 경로에 있는 값의 메서드 호출 실행"
+  去重:
+    en: Deduplicate Object obj
+    zh-CN: 去重 对象 obj
+    zh-TW: 去除重複 物件 obj
+    ja: 重複を削除 オブジェクト obj
+    es: Eliminar duplicados Objeto obj
+    de: Duplikate entfernen Objekt obj
+    fr: Supprimer les doublons Objet obj
+    ko: "객체 중복 제거 obj"
+  camelCase:
+    en: camelCase Camel case naming
+    zh-CN: camelCase 驼峰命名
+    zh-TW: camelCase 駝峰命名
+    ja: camelCase キャメルケース命名
+    es: camelCase Nomenclatura de camello
+    de: camelCase Benennung in Kamelhöckerschreibweise
+    fr: camelCase Nommage en casse chameau
+    ko: "camelCase 카멜 표기법"
+  kebabCase:
+    en: kebabCase Hyphen separated naming
+    zh-CN: kebabCase 中划线命名
+    zh-TW: kebabCase 連字號命名
+    ja: kebabCase ハイフン区切り命名
+    es: kebabCase Nomenclatura con guiones
+    de: kebabCase Benennung mit Bindestrichen
+    fr: kebabCase Nommage avec des traits d'union
+    ko: "kebabCase 하이픈으로 구분한 표기법"
+  toLower:
+    en: toLower lower Lowercase All lowercase .↑↑↑
+    zh-CN: toLower lower 小写 全部小写 .↑↑↑
+    zh-TW: toLower lower 小寫 全部小寫 .↑↑↑
+    ja: toLower lower 小文字 すべて小文字 .↑↑↑
+    es: toLower lower Minúsculas Todo en minúsculas .↑↑↑
+    de: toLower lower Kleinschreibung Alles klein .↑↑↑
+    fr: toLower lower Minuscules Tout en minuscules .↑↑↑
+    ko: "toLower lower 모두 소문자로 .↑↑↑"
+  toUpper:
+    en: toUpper upper Uppercase All uppercase .↑↑↑
+    zh-CN: toUpper upper 大写 全部大写 .↑↑↑
+    zh-TW: toUpper upper 大寫 全部大寫 .↑↑↑
+    ja: toUpper upper 大文字 すべて大文字 .↑↑↑
+    es: toUpper upper Mayúsculas Todo en mayúsculas .↑↑↑
+    de: toUpper upper Großschreibung Alles groß .↑↑↑
+    fr: toUpper upper Majuscules Tout en majuscules .↑↑↑
+    ko: "toUpper upper 모두 대문자로 .↑↑↑"
+  lowerCase:
+    en: lowerCase Lowercase - ReplaceSpecialCharactersWithSpaces
+    zh-CN: lowerCase 小写 - 空格替换特殊字符
+    zh-TW: lowerCase 小寫 - 空格替換特殊字元
+    ja: lowerCase 小文字 - 特殊文字をスペースに置換
+    es: lowerCase Minúsculas - SustituirCaracteresEspecialesPorEspacios
+    de: lowerCase Kleinschreibung - SonderzeichenDurchLeerzeichenErsetzen
+    fr: lowerCase Minuscules - RemplacerCaractèresSpéciauxParEspaces
+    ko: "lowerCase 소문자 - 특수 문자를 공백으로 바꾸기"
+  upperCase:
+    en: upperCase Uppercase - ReplaceSpecialCharactersWithSpaces
+    zh-CN: upperCase 大写 - 空格替换特殊字符
+    zh-TW: upperCase 大寫 - 空格替換特殊字元
+    ja: upperCase 大文字 - 特殊文字をスペースに置換
+    es: upperCase Mayúsculas - SustituirCaracteresEspecialesPorEspacios
+    de: upperCase Großschreibung - SonderzeichenDurchLeerzeichenErsetzen
+    fr: upperCase Majuscules - RemplacerCaractèresSpéciauxParEspaces
+    ko: "upperCase 대문자 - 특수 문자를 공백으로 바꾸기"
+  snakeCase:
+    en: snakeCase Underscore Naming
+    zh-CN: snakeCase 下划线 命名
+    zh-TW: snakeCase 底線 命名
+    ja: snakeCase アンダースコア 命名
+    es: snakeCase Guion bajo Nomenclatura
+    de: snakeCase Unterstrich Benennung
+    fr: snakeCase Tiret bas Nommage
+    ko: "snakeCase 밑줄 표기법"
+  upperFirst:
+    en: upperFirst Uppercase first letter
+    zh-CN: upperFirst 首字母大写
+    zh-TW: upperFirst 首字母大寫
+    ja: upperFirst 先頭文字を大文字にする
+    es: upperFirst Poner inicial en mayúscula
+    de: upperFirst Ersten Buchstaben großschreiben
+    fr: upperFirst Mettre la première lettre en majuscule
+    ko: "upperFirst 첫 글자를 대문자로"
+  lowerFirst:
+    en: lowerFirst Lowercase first letter
+    zh-CN: lowerFirst 首字母小写
+    zh-TW: lowerFirst 首字母小寫
+    ja: lowerFirst 先頭文字を小文字にする
+    es: lowerFirst Poner inicial en minúscula
+    de: lowerFirst Ersten Buchstaben kleinschreiben
+    fr: lowerFirst Mettre la première lettre en minuscule
+    ko: "lowerFirst 첫 글자를 소문자로"
+  capitalize:
+    en: capitalize Capitalize only first letter
+    zh-CN: capitalize 仅首字母大写
+    zh-TW: capitalize 僅首字母大寫
+    ja: capitalize 先頭文字だけを大文字にする
+    es: capitalize Poner solo la inicial en mayúscula
+    de: capitalize Nur ersten Buchstaben großschreiben
+    fr: capitalize Mettre uniquement la première lettre en majuscule
+    ko: "capitalize 첫 글자만 대문자로"
+  deburr:
+    en: deburr Remove diacritics
+    zh-CN: deburr 去除音调
+    zh-TW: deburr 移除變音符號
+    ja: deburr ダイアクリティカルマークを除去
+    es: deburr Eliminar signos diacríticos
+    de: deburr Diakritische Zeichen entfernen
+    fr: deburr Supprimer les signes diacritiques
+    ko: "deburr 발음 구별 기호 제거"
+  escapeRegExp:
+    en: escapeRegExp Regular expression Special characters Escape
+    zh-CN: escapeRegExp 正则 特殊字符 转义
+    zh-TW: escapeRegExp 正規表示式 特殊字元 跳脫
+    ja: escapeRegExp 正規表現 特殊文字 エスケープ
+    es: escapeRegExp Expresión regular Caracteres especiales Escapar
+    de: escapeRegExp Regulärer Ausdruck Sonderzeichen Maskieren
+    fr: escapeRegExp Expression régulière Caractères spéciaux Échapper
+    ko: "escapeRegExp 정규식 특수 문자 이스케이프"
+  escape:
+    en: escape html Special characters Escape
+    zh-CN: escape html 特殊字符 转义
+    zh-TW: escape html 特殊字元 跳脫
+    ja: escape html 特殊文字 エスケープ
+    es: escape html Caracteres especiales Escapar
+    de: escape html Sonderzeichen Maskieren
+    fr: escape html Caractères spéciaux Échapper
+    ko: "escape html 특수 문자 이스케이프"
+  unescape:
+    en: unescape html Special characters Unescape
+    zh-CN: unescape html 特殊字符 反转义
+    zh-TW: unescape html 特殊字元 取消跳脫
+    ja: unescape html 特殊文字 エスケープを解除
+    es: unescape html Caracteres especiales Desescapar
+    de: unescape html Sonderzeichen Demaskieren
+    fr: unescape html Caractères spéciaux Déséchapper
+    ko: "unescape html 특수 문자 이스케이프 해제"
+  大写:
+    en: Uppercase *Naming *Underscore
+    zh-CN: 大写 *命名 *下划线
+    zh-TW: 大寫 *命名 *底線
+    ja: 大文字 *命名 *アンダースコア
+    es: Mayúsculas *Nomenclatura *GuionBajo
+    de: Großschreibung *Benennung *Unterstrich
+    fr: Majuscules *Nommage *TiretBas
+    ko: "대문자 *표기법 *밑줄"
+  大驼峰:
+    en: Upper camel case
+    zh-CN: 大驼峰
+    zh-TW: 大駝峰
+    ja: アッパーキャメルケース
+    es: Notación de camello con inicial mayúscula
+    de: Kamelhöckerschreibweise mit großem Anfangsbuchstaben
+    fr: Casse chameau à majuscule initiale
+    ko: "파스칼 표기법"
+  小驼峰:
+    en: Lower camel case
+    zh-CN: 小驼峰
+    zh-TW: 小駝峰
+    ja: ローワーキャメルケース
+    es: Notación de camello con inicial minúscula
+    de: Kamelhöckerschreibweise mit kleinem Anfangsbuchstaben
+    fr: Casse chameau à minuscule initiale
+    ko: "카멜 표기법"
+  pad:
+    en: pad Pad both sides
+    zh-CN: pad 左右填充
+    zh-TW: pad 左右填充
+    ja: pad 両端を埋める
+    es: pad Rellenar ambos lados
+    de: pad Beidseitig auffüllen
+    fr: pad Compléter des deux côtés
+    ko: "pad 양쪽 채우기"
+  padStart:
+    en: padStart Pad left
+    zh-CN: padStart 左填充
+    zh-TW: padStart 左側填充
+    ja: padStart 左側を埋める
+    es: padStart Rellenar a la izquierda
+    de: padStart Links auffüllen
+    fr: padStart Compléter à gauche
+    ko: "padStart 왼쪽 채우기"
+  padEnd:
+    en: padEnd Pad right
+    zh-CN: padEnd 右填充
+    zh-TW: padEnd 右側填充
+    ja: padEnd 右側を埋める
+    es: padEnd Rellenar a la derecha
+    de: padEnd Rechts auffüllen
+    fr: padEnd Compléter à droite
+    ko: "padEnd 오른쪽 채우기"
+  trim:
+    en: trim Trim surrounding spaces .去除空格 - 指定字符1
+    zh-CN: trim 去除首尾空格 .去除空格 - 指定字符1
+    zh-TW: trim 去除首尾空格 .去除空格 - 指定字符1
+    ja: trim 前後のスペースを除去 .去除空格 - 指定字符1
+    es: trim Quitar espacios de los extremos .去除空格 - 指定字符1
+    de: trim Äußere Leerzeichen entfernen .去除空格 - 指定字符1
+    fr: trim Supprimer les espaces autour .去除空格 - 指定字符1
+    ko: "trim 양끝 공백 제거 .去除空格 - 指定字符1"
+  trimStart:
+    en: trimStart Trim (Left|Start) spaces - 指定字符1
+    zh-CN: trimStart 去除 (左|开始)空格 - 指定字符1
+    zh-TW: trimStart 去除 (左|開頭)空格 - 指定字符1
+    ja: trimStart 除去 (左|先頭)のスペース - 指定字符1
+    es: trimStart Quitar espacios de (Izquierda|Inicio) - 指定字符1
+    de: trimStart (Links|Anfang) Leerzeichen entfernen - 指定字符1
+    fr: trimStart Supprimer les espaces de (Gauche|Début) - 指定字符1
+    ko: "trimStart 왼쪽|앞쪽 공백 제거 - 指定字符1"
+  trimEnd:
+    en: trimEnd Trim (Right|End) spaces - 指定字符1
+    zh-CN: trimEnd 去除 (右|尾部)空格 - 指定字符1
+    zh-TW: trimEnd 去除 (右|尾部)空格 - 指定字符1
+    ja: trimEnd 除去 (右|末尾)のスペース - 指定字符1
+    es: trimEnd Quitar espacios de (Derecha|Final) - 指定字符1
+    de: trimEnd (Rechts|Ende) Leerzeichen entfernen - 指定字符1
+    fr: trimEnd Supprimer les espaces de (Droite|Fin) - 指定字符1
+    ko: "trimEnd 오른쪽|뒤쪽 공백 제거 - 指定字符1"
+  repeat:
+    en: repeat Repeat
+    zh-CN: repeat 重复
+    zh-TW: repeat 重複
+    ja: repeat 繰り返す
+    es: repeat Repetir
+    de: repeat Wiederholen
+    fr: repeat Répéter
+    ko: "repeat 반복"
+  replace:
+    en: replace Replace - 单个1 .一个1 是否-修改2 .is2 .has2 str3|字符串3 换行4 正则5 全部6 命名7 la
+    zh-TW: replace 替換 - 单个1 .一个1 是否-修改2 .is2 .has2 str3|字符串3 换行4 正则5 全部6 命名7 la
+    ja: replace 置換 - 单个1 .一个1 是否-修改2 .is2 .has2 str3|字符串3 换行4 正则5 全部6 命名7 la
+    es: replace Reemplazar - 单个1 .一个1 是否-修改2 .is2 .has2 str3|字符串3 换行4 正则5 全部6 命名7 la
+    de: replace Ersetzen - 单个1 .一个1 是否-修改2 .is2 .has2 str3|字符串3 换行4 正则5 全部6 命名7 la
+    fr: replace Remplacer - 单个1 .一个1 是否-修改2 .is2 .has2 str3|字符串3 换行4 正则5 全部6 命名7 la
+    zh-CN: replace 替换 - 单个1 .一个1 是否-修改2 .is2 .has2 str3|字符串3 换行4 正则5 全部6 命名7 la
+    ko: "replace 바꾸기 - 单个1 .一个1 是否-修改2 .is2 .has2 str3|字符串3 换行4 正则5 全部6 命名7 la"
+  replaceLast:
+    en: replaceLast Replace *Last-one
+    zh-CN: replaceLast 替换 *最后-一个
+    zh-TW: replaceLast 替換 *最後-一個
+    ja: replaceLast 置換 *最後-一つ
+    es: replaceLast Reemplazar *Último-uno
+    de: replaceLast Ersetzen *Letztes-eines
+    fr: replaceLast Remplacer *Dernier-un
+    ko: "replaceLast 마지막 항목 바꾸기"
+  words:
+    en: words Split Divide Into words
+    zh-CN: words 分割 拆分 为单词
+    zh-TW: words 分割 拆分 為單字
+    ja: words 分割 分離 単語単位
+    es: words Dividir Separar En palabras
+    de: words Aufteilen Trennen In Wörter
+    fr: words Diviser Séparer En mots
+    ko: "words 단어로 분할"
+  parseInt:
+    en: parseInt Radix toInt Convert to integer
+    zh-CN: parseInt 进制 toInt 转整数
+    zh-TW: parseInt 進位制 toInt 轉整數
+    ja: parseInt 基数 toInt 整数に変換
+    es: parseInt Base toInt Convertir en entero
+    de: parseInt Zahlenbasis toInt In Ganzzahl umwandeln
+    fr: parseInt Base toInt Convertir en entier
+    ko: "parseInt 기수 toInt 정수로 변환"
+  startsWith:
+    en: startsWith Starts with
+    zh-CN: startsWith 以开头
+    zh-TW: startsWith 以此開頭
+    ja: startsWith で始まる
+    es: startsWith Empieza por
+    de: startsWith Beginnt mit
+    fr: startsWith Commence par
+    ko: "startsWith 시작 문자열 확인"
+  endsWith:
+    en: endsWith .ends Ends with .↑↑↑ - 空格1
+    zh-CN: endsWith .ends 以结尾 .↑↑↑ - 空格1
+    zh-TW: endsWith .ends 以此結尾 .↑↑↑ - 空格1
+    ja: endsWith .ends で終わる .↑↑↑ - 空格1
+    es: endsWith .ends Termina en .↑↑↑ - 空格1
+    de: endsWith .ends Endet mit .↑↑↑ - 空格1
+    fr: endsWith .ends Se termine par .↑↑↑ - 空格1
+    ko: "endsWith .ends 끝 문자열 확인 .↑↑↑ - 空格1"
+  template:
+    en: template Template function
+    zh-CN: template 模板方法
+    zh-TW: template 範本方法
+    ja: template テンプレート関数
+    es: template Función de plantilla
+    de: template Vorlagenfunktion
+    fr: template Fonction de modèle
+    ko: "template 템플릿 함수"
+  truncate:
+    en: truncate Truncate Abbreviate String
+    zh-CN: truncate 截断 省略 字符串
+    zh-TW: truncate 截斷 省略 字串
+    ja: truncate 切り詰め 省略 文字列
+    es: truncate Truncar Abreviar Cadena
+    de: truncate Abschneiden Kürzen Zeichenfolge
+    fr: truncate Tronquer Abréger Chaîne
+    ko: "truncate 문자열 자르기 축약"
+  attempt:
+    en: attempt Attempt to execute Function
+    zh-CN: attempt 尝试执行 函数
+    zh-TW: attempt 嘗試執行 函式
+    ja: attempt 実行を試みる 関数
+    es: attempt Intentar ejecutar Función
+    de: attempt Ausführung versuchen Funktion
+    fr: attempt Tenter d'exécuter Fonction
+    ko: "attempt 함수 실행 시도"
+  now:
+    en: now Timestamp
+    zh-CN: now 时间戳
+    zh-TW: now 時間戳記
+    ja: now タイムスタンプ
+    es: now Marca de tiempo
+    de: now Zeitstempel
+    fr: now Horodatage
+    ko: "now 타임스탬프"
+  Unix:
+    en: Unix Timestamp
+    zh-CN: Unix 时间戳
+    zh-TW: Unix 時間戳記
+    ja: Unix タイムスタンプ
+    es: Unix Marca de tiempo
+    de: Unix Zeitstempel
+    fr: Unix Horodatage
+    ko: "Unix 타임스탬프"
+  cond:
+    en: cond Predicate function pairs
+    zh-CN: cond 断言函数对
+    zh-TW: cond 斷言函式配對
+    ja: cond 述語と関数のペア
+    es: cond Pares de predicado y función
+    de: cond Paare aus Prädikat und Funktion
+    fr: cond Paires de prédicat et fonction
+    ko: "cond 판정 함수 쌍"
+  constant:
+    en: constant Create Return value Function
+    zh-CN: constant 构造 返回值 函数
+    zh-TW: constant 建立 回傳值 函式
+    ja: constant 作成 戻り値 関数
+    es: constant Crear Valor de retorno Función
+    de: constant Erstellen Rückgabewert Funktion
+    fr: constant Créer Valeur de retour Fonction
+    ko: "constant 값을 반환하는 함수 만들기"
+  defaultTo:
+    en: defaultTo If empty Default value
+    zh-CN: defaultTo 若空则 默认值
+    zh-TW: defaultTo 若空則 預設值
+    ja: defaultTo 空なら 既定値
+    es: defaultTo Si está vacío Valor predeterminado
+    de: defaultTo Wenn leer Standardwert
+    fr: defaultTo Si vide Valeur par défaut
+    ko: "defaultTo 비어 있으면 기본값 사용"
+  flow:
+    en: flow Call in sequence
+    zh-CN: flow 连续调用
+    zh-TW: flow 連續呼叫
+    ja: flow 連続して呼び出す
+    es: flow Llamar en secuencia
+    de: flow Nacheinander aufrufen
+    fr: flow Appeler en séquence
+    ko: "flow 순서대로 호출"
+  flowRight:
+    en: flowRight Call in sequence Reverse direction
+    zh-CN: flowRight 连续调用 反方向
+    zh-TW: flowRight 連續呼叫 反方向
+    ja: flowRight 連続して呼び出す 逆方向
+    es: flowRight Llamar en secuencia Dirección inversa
+    de: flowRight Nacheinander aufrufen Umgekehrte Richtung
+    fr: flowRight Appeler en séquence Sens inverse
+    ko: "flowRight 역순으로 호출"
+  identity:
+    en: identity First argument Initial argument
+    zh-CN: identity 首个参数 第一个参数
+    zh-TW: identity 首個參數 第一個參數
+    ja: identity 最初の引数 先頭の引数
+    es: identity Primer argumento Argumento inicial
+    de: identity Erstes Argument Anfangsargument
+    fr: identity Premier argument Argument initial
+    ko: "identity 첫 번째 인수 초기 인수"
+  nthArg:
+    en: nthArg Argument n
+    zh-CN: nthArg 第n个参数
+    zh-TW: nthArg 第n個參數
+    ja: nthArg n番目の引数
+    es: nthArg Argumento n
+    de: nthArg Argument n
+    fr: nthArg Argument n
+    ko: "nthArg n번째 인수"
+  iteratee:
+    en: iteratee Iterator
+    zh-CN: iteratee 迭代器
+    zh-TW: iteratee 迭代器
+    ja: iteratee イテレータ
+    es: iteratee Iterador
+    de: iteratee Iterator
+    fr: iteratee Itérateur
+    ko: "iteratee 반복자"
+  property:
+    en: property Property function
+    zh-CN: property 属性函数
+    zh-TW: property 屬性函式
+    ja: property プロパティ関数
+    es: property Función de propiedad
+    de: property Eigenschaftsfunktion
+    fr: property Fonction de propriété
+    ko: "property 속성 함수"
+  propertyOf:
+    en: propertyOf Property function
+    zh-CN: propertyOf 属性函数
+    zh-TW: propertyOf 屬性函式
+    ja: propertyOf プロパティ関数
+    es: propertyOf Función de propiedad
+    de: propertyOf Eigenschaftsfunktion
+    fr: propertyOf Fonction de propriété
+    ko: "propertyOf 속성 함수"
+  conforms:
+    en: conforms Property predicate function
+    zh-CN: conforms 属性断言函数
+    zh-TW: conforms 屬性斷言函式
+    ja: conforms プロパティ述語関数
+    es: conforms Función predicado de propiedad
+    de: conforms Prädikatfunktion für Eigenschaften
+    fr: conforms Fonction de prédicat de propriété
+    ko: "conforms 속성 판정 함수"
+  matches:
+    en: matches Matching function
+    zh-CN: matches 匹配函数
+    zh-TW: matches 比對函式
+    ja: matches 一致判定関数
+    es: matches Función de coincidencia
+    de: matches Abgleichfunktion
+    fr: matches Fonction de correspondance
+    ko: "matches 일치 판정 함수"
+  matchesProperty:
+    en: matchesProperty Property matching function
+    zh-CN: matchesProperty 属性匹配函数
+    zh-TW: matchesProperty 屬性比對函式
+    ja: matchesProperty プロパティ一致判定関数
+    es: matchesProperty Función de coincidencia de propiedad
+    de: matchesProperty Abgleichfunktion für Eigenschaften
+    fr: matchesProperty Fonction de correspondance de propriété
+    ko: "matchesProperty 속성 일치 판정 함수"
+  method:
+    en: method Call method at path
+    zh-CN: method 调用 path 上的方法
+    zh-TW: method 呼叫 path 上的方法
+    ja: method path のメソッドを呼び出す
+    es: method Llamar al método en path
+    de: method Methode unter path aufrufen
+    fr: method Appeler la méthode à path
+    ko: "method 경로의 메서드 호출"
+  methodOf:
+    en: methodOf Call method at path
+    zh-CN: methodOf 调用 path 上的方法
+    zh-TW: methodOf 呼叫 path 上的方法
+    ja: methodOf path のメソッドを呼び出す
+    es: methodOf Llamar al método en path
+    de: methodOf Methode unter path aufrufen
+    fr: methodOf Appeler la méthode à path
+    ko: "methodOf 경로의 메서드 호출"
+  runInContext:
+    en: runInContext Create *Context
+    zh-CN: runInContext 创建 *上下文
+    zh-TW: runInContext 建立 *上下文
+    ja: runInContext 作成 *コンテキスト
+    es: runInContext Crear *Contexto
+    de: runInContext Erstellen *Kontext
+    fr: runInContext Créer *Contexte
+    ko: "runInContext 컨텍스트 만들기"
+  mixin:
+    en: mixin Add properties to Context
+    zh-CN: mixin 添加属性到 上下文
+    zh-TW: mixin 新增屬性至 上下文
+    ja: mixin プロパティを追加 コンテキスト
+    es: mixin Añadir propiedades al Contexto
+    de: mixin Eigenschaften hinzufügen Zum Kontext
+    fr: mixin Ajouter des propriétés au Contexte
+    ko: "mixin 컨텍스트에 속성 추가"
+  over:
+    en: over Bulk Invoke
+    zh-CN: over 批量 调用
+    zh-TW: over 批次 呼叫
+    ja: over 一括 呼び出し
+    es: over En lote Invocar
+    de: over Gesammelt Aufrufen
+    fr: over En lot Appeler
+    ko: "over 일괄 호출"
+  overEvery:
+    en: overEvery Bulk Test All truthy Every result truthy
+    zh-CN: overEvery 批量 判断 全部为真 都为真
+    zh-TW: overEvery 批次 判斷 全部為真 都為真
+    ja: overEvery 一括 判定 すべて真 全結果が真
+    es: overEvery En lote Comprobar Todos verdaderos Cada resultado verdadero
+    de: overEvery Gesammelt Prüfen Alle wahr Jedes Ergebnis wahr
+    fr: overEvery En lot Tester Tous vrais Chaque résultat vrai
+    ko: "overEvery 모든 결과가 참으로 평가되는지 일괄 확인"
+  overSome:
+    en: overSome Bulk Test Any truthy result
+    zh-CN: overSome 批量 判断 有真值
+    zh-TW: overSome 批次 判斷 有真值
+    ja: overSome 一括 判定 真の結果がある
+    es: overSome En lote Comprobar Algún resultado verdadero
+    de: overSome Gesammelt Prüfen Mindestens ein wahres Ergebnis
+    fr: overSome En lot Tester Au moins un résultat vrai
+    ko: "overSome 하나 이상의 결과가 참으로 평가되는지 일괄 확인"
+  range:
+    en: range Range Interval
+    zh-CN: range 范围 区域
+    zh-TW: range 範圍 區間
+    ja: range 範囲 区間
+    es: range Rango Intervalo
+    de: range Bereich Intervall
+    fr: range Plage Intervalle
+    ko: "range 범위 구간"
+  rangeRight:
+    en: rangeRight Range Interval Descending
+    zh-CN: rangeRight 范围 区域 降序
+    zh-TW: rangeRight 範圍 區間 降冪
+    ja: rangeRight 範囲 区間 降順
+    es: rangeRight Rango Intervalo Descendente
+    de: rangeRight Bereich Intervall Absteigend
+    fr: rangeRight Plage Intervalle Décroissant
+    ko: "rangeRight 범위 구간 내림차순"
+  times:
+    en: times Execute Call n times
+    zh-CN: times 执行 调用 n 次
+    zh-TW: times 執行 呼叫 n 次
+    ja: times 実行 呼び出し n 回
+    es: times Ejecutar Llamar n veces
+    de: times Ausführen n Mal aufrufen
+    fr: times Exécuter Appeler n fois
+    ko: "times n번 실행 호출"
+  toPath:
+    en: toPath Path array
+    zh-CN: toPath 路径数组
+    zh-TW: toPath 路徑陣列
+    ja: toPath パス配列
+    es: toPath Matriz de ruta
+    de: toPath Pfadarray
+    fr: toPath Tableau de chemin
+    ko: "toPath 경로 배열"
+  uniqueId:
+    en: uniqueId Unique id
+    zh-CN: uniqueId 唯一id
+    zh-TW: uniqueId 唯一id
+    ja: uniqueId 一意のid
+    es: uniqueId id único
+    de: uniqueId Eindeutige id
+    fr: uniqueId id unique
+    ko: "uniqueId 고유 ID"
+  reverseArray:
+    en: reverse Reverse .反转
+    zh-TW: reverse 反轉 .反转
+    ja: reverse 逆順 .反转
+    es: reverse Invertir .反转
+    de: reverse Umkehren .反转
+    fr: reverse Inverser .反转
+    zh-CN: reverse 反转
+    ko: "reverse 순서 뒤집기 .反转"
+  reverseString:
+    en: reverse Reverse Invert str .反转 .颠倒
+    zh-TW: reverse 反轉 顛倒 str .反转 .颠倒
+    ja: reverse 逆順 反転 str .反转 .颠倒
+    es: reverse Invertir Voltear str .反转 .颠倒
+    de: reverse Umkehren Umdrehen str .反转 .颠倒
+    fr: reverse Inverser Retourner str .反转 .颠倒
+    zh-CN: reverse 反转 颠倒 str
+    ko: "reverse 문자열 순서 뒤집기 str .反转 .颠倒"
+  mapPropertyKeys:
+    en: mapKeys Change Modify Property names .改变 .修改 .属性名
+    zh-TW: mapKeys 改變 修改 屬性名稱 .改变 .修改 .属性名
+    ja: mapKeys 変更 修正 プロパティ名 .改变 .修改 .属性名
+    es: mapKeys Cambiar Modificar Nombres de propiedades .改变 .修改 .属性名
+    de: mapKeys Ändern Bearbeiten Eigenschaftsnamen .改变 .修改 .属性名
+    fr: mapKeys Changer Modifier Noms des propriétés .改变 .修改 .属性名
+    zh-CN: mapKeys 改变 修改 属性名
+    ko: "mapKeys 속성 이름 변경 수정 .改变 .修改 .属性名"
+  splitByRegex:
+    en: split Split Divide Regex - 换行1 逗号2 空格3 .分割 .拆分 .正则
+    zh-TW: split 分割 拆分 正規表示式 - 换行1 逗号2 空格3 .分割 .拆分 .正则
+    ja: split 分割 分離 正規表現 - 换行1 逗号2 空格3 .分割 .拆分 .正则
+    es: split Dividir Separar Expresión regular - 换行1 逗号2 空格3 .分割 .拆分 .正则
+    de: split Aufteilen Trennen Regulärer Ausdruck - 换行1 逗号2 空格3 .分割 .拆分 .正则
+    fr: split Diviser Séparer Expression régulière - 换行1 逗号2 空格3 .分割 .拆分 .正则
+    zh-CN: split 分割 拆分 正则 - 换行1 逗号2 空格3
+    ko: "split 정규식으로 분할 - 换行1 逗号2 空格3 .分割 .拆分 .正则"
+  splitByString:
+    en: split Split Divide String str .分割 .拆分 .字符串
+    zh-TW: split 分割 拆分 字串 str .分割 .拆分 .字符串
+    ja: split 分割 分離 文字列 str .分割 .拆分 .字符串
+    es: split Dividir Separar Cadena str .分割 .拆分 .字符串
+    de: split Aufteilen Trennen Zeichenfolge str .分割 .拆分 .字符串
+    fr: split Diviser Séparer Chaîne str .分割 .拆分 .字符串
+    zh-CN: split 分割 拆分 字符串 str
+    ko: "split 문자열로 분할 str .分割 .拆分 .字符串"
+  join:
+    en: join Specify - 换行1 逗号2 空格3
+    zh-TW: join 指定 - 换行1 逗号2 空格3
+    ja: join 指定 - 换行1 逗号2 空格3
+    es: join Especificar - 换行1 逗号2 空格3
+    de: join Festlegen - 换行1 逗号2 空格3
+    fr: join Spécifier - 换行1 逗号2 空格3
+    zh-CN: join 指定 - 换行1 逗号2 空格3
+    ko: "join 구분자 지정 - 换行1 逗号2 空格3"
+  round:
+    en: round Round Precision
+    zh-TW: round 四捨五入 精度
+    ja: round 四捨五入 精度
+    es: round Redondear Precisión
+    de: round Runden Genauigkeit
+    fr: round Arrondir Précision
+    zh-CN: round 四舍五入 精度
+    ko: "round 반올림 정밀도"
+  ceil:
+    en: ceil Round up Precision
+    zh-TW: ceil 向上取整 精度
+    ja: ceil 切り上げ 精度
+    es: ceil Redondear hacia arriba Precisión
+    de: ceil Aufrunden Genauigkeit
+    fr: ceil Arrondir vers le haut Précision
+    zh-CN: ceil 向上取整 精度
+    ko: "ceil 올림 정밀도"
+  floor:
+    en: floor Round down Precision
+    zh-TW: floor 向下取整 精度
+    ja: floor 切り捨て 精度
+    es: floor Redondear hacia abajo Precisión
+    de: floor Abrunden Genauigkeit
+    fr: floor Arrondir vers le bas Précision
+    zh-CN: floor 向下取整 精度
+    ko: "floor 내림 정밀도"
+  mapPropertyKeysLegacy:
+    en: mapKeys Map property keys (legacy value label) .改变 .修改 .属性值
+    zh-TW: mapKeys 映射屬性鍵（原值標籤） .改变 .修改 .属性值
+    ja: mapKeys プロパティキーを変換（旧値ラベル） .改变 .修改 .属性值
+    es: mapKeys Transformar claves de propiedades (etiqueta heredada de valores) .改变 .修改 .属性值
+    de: mapKeys Eigenschaftsschlüssel umwandeln (alte Wertebezeichnung) .改变 .修改 .属性值
+    fr: mapKeys Transformer les clés de propriétés (ancien libellé de valeurs) .改变 .修改 .属性值
+    zh-CN: mapKeys 改变 修改 属性值
+    ko: "mapKeys 속성 키 매핑 (기존 값 레이블) .改变 .修改 .属性值"
+commandOptions:
+  specify:
+    en: Specify
+    zh-CN: 指定
+    zh-TW: ["指定","Specify"]
+    ja: ["指定","Specify"]
+    es: ["Especificar","Specify"]
+    de: ["Festlegen","Specify"]
+    fr: ["Spécifier","Specify"]
+    ko: "지정"
+  precision:
+    en: Precision
+    zh-CN: 精度
+    zh-TW: [精度, Precision]
+    ja: [精度, Precision]
+    es: [Precisión, Precision]
+    de: [Genauigkeit, Precision]
+    fr: [Précision, Precision]
+    ko: "정밀도"
+text:
+  "[已解链] 不能再使用该链式方法":
+    en: "[Unwrapped] This chain method can no longer be used"
+    zh-CN: "[已解链] 不能再使用该链式方法"
+    zh-TW: "[已解鏈] 不能再使用此鏈式方法"
+    ja: "[アンラップ済み] このチェーンメソッドは使用できません"
+    es: "[Cadena desenvuelta] Ya no se puede usar este método encadenado"
+    de: "[Entpackt] Diese Verkettungsmethode kann nicht mehr verwendet werden"
+    fr: "[Chaîne déballée] Cette méthode chaînée ne peut plus être utilisée"
+    ko: "[해제됨] 이 체인 메서드는 더 이상 사용할 수 없습니다"
+  "[已解链] 不能再该方法":
+    en: "[Unwrapped] This method can no longer be used"
+    zh-CN: "[已解链] 不能再该方法"
+    zh-TW: "[已解鏈] 不能再使用此方法"
+    ja: "[アンラップ済み] このメソッドは使用できません"
+    es: "[Cadena desenvuelta] Ya no se puede usar este método"
+    de: "[Entpackt] Diese Methode kann nicht mehr verwendet werden"
+    fr: "[Chaîne déballée] Cette méthode ne peut plus être utilisée"
+    ko: "[해제됨] 이 메서드는 더 이상 사용할 수 없습니다"
+  "检索唯一值 (head) 或 返回原始值, 自动解链返回计算结果":
+    en: "Retrieving a single value (head) or returning a primitive automatically unwraps the chain and returns the result"
+    zh-CN: "检索唯一值 (head) 或 返回原始值, 自动解链返回计算结果"
+    zh-TW: "擷取單一值（head）或傳回原始值時，會自動解鏈並傳回計算結果"
+    ja: "単一値の取得（head）やプリミティブ値の返却では、自動的にチェーンを解除して計算結果を返す"
+    es: "Al obtener un valor único (head) o devolver un primitivo, la cadena se desenvuelve automáticamente y devuelve el resultado"
+    de: "Beim Abrufen eines Einzelwerts (head) oder Zurückgeben eines primitiven Werts wird die Kette automatisch entpackt und das Ergebnis zurückgegeben"
+    fr: "L’obtention d’une valeur unique (head) ou le retour d’une primitive déballe automatiquement la chaîne et renvoie le résultat"
+    ko: "단일 값(head)을 가져오거나 원시 값을 반환하면 체인이 자동으로 해제되고 결과가 반환됩니다"
+  "替换链 使用 thru":
+    en: "Use thru to replace the chain value"
+    zh-CN: "替换链 使用 thru"
+    zh-TW: "替換鏈值請使用 thru"
+    ja: "チェーンの値を置き換えるには thru を使用"
+    es: "Usa thru para sustituir el valor de la cadena"
+    de: "Zum Ersetzen des Kettenwerts thru verwenden"
+    fr: "Utiliser thru pour remplacer la valeur de la chaîne"
+    ko: "체인 값을 바꾸려면 thru 사용"
+  "修改链 使用 tap":
+    en: "Use tap to modify the chain value"
+    zh-CN: "修改链 使用 tap"
+    zh-TW: "修改鏈值請使用 tap"
+    ja: "チェーンの値を変更するには tap を使用"
+    es: "Usa tap para modificar el valor de la cadena"
+    de: "Zum Ändern des Kettenwerts tap verwenden"
+    fr: "Utiliser tap pour modifier la valeur de la chaîne"
+    ko: "체인 값을 수정하려면 tap 사용"
+  "返回 新数组":
+    en: "Returns a new array"
+    zh-CN: "返回 新数组"
+    zh-TW: "傳回新陣列"
+    ja: "新しい配列を返す"
+    es: "Devuelve un nuevo array"
+    de: "Gibt ein neues Array zurück"
+    fr: "Renvoie un nouveau tableau"
+    ko: "새 배열을 반환합니다"
+  "返回 原数组 改变原数组":
+    en: "Returns the original array and mutates it"
+    zh-CN: "返回 原数组 改变原数组"
+    zh-TW: "傳回原陣列並修改原陣列"
+    ja: "元の配列を変更して返す"
+    es: "Devuelve el array original y lo modifica"
+    de: "Gibt das ursprüngliche Array zurück und verändert es"
+    fr: "Renvoie le tableau d’origine et le modifie"
+    ko: "원래 배열을 변경하고 반환합니다"
+  "返回 移除元素组成的数组 改变原数组":
+    en: "Returns an array of removed elements and mutates the original array"
+    zh-CN: "返回 移除元素组成的数组 改变原数组"
+    zh-TW: "傳回被移除元素組成的陣列，並修改原陣列"
+    ja: "削除した要素の配列を返し、元の配列を変更する"
+    es: "Devuelve un array con los elementos eliminados y modifica el original"
+    de: "Gibt ein Array der entfernten Elemente zurück und verändert das ursprüngliche Array"
+    fr: "Renvoie un tableau des éléments supprimés et modifie le tableau d’origine"
+    ko: "제거한 요소의 배열을 반환하며 원래 배열을 변경합니다"
+  "不含":
+    en: "Exclusive"
+    zh-CN: "不含"
+    zh-TW: "不含"
+    ja: "含まない"
+    es: "Excluido"
+    de: "Exklusiv"
+    fr: "Exclu"
+    ko: "미포함"
+  "含":
+    en: "Inclusive"
+    zh-CN: "含"
+    zh-TW: "含"
+    ja: "含む"
+    es: "Incluido"
+    de: "Inklusiv"
+    fr: "Inclus"
+    ko: "포함"
+  "键值对":
+    en: "Key-value pairs"
+    zh-CN: "键值对"
+    zh-TW: "鍵值對"
+    ja: "キーと値のペア"
+    es: "Pares clave-valor"
+    de: "Schlüssel-Wert-Paare"
+    fr: "Paires clé-valeur"
+    ko: "키-값 쌍"
+  "值数组":
+    en: "Value array"
+    zh-CN: "值数组"
+    zh-TW: "值陣列"
+    ja: "値の配列"
+    es: "Array de valores"
+    de: "Wertearray"
+    fr: "Tableau de valeurs"
+    ko: "값 배열"
+  "键数组":
+    en: "Key array"
+    zh-CN: "键数组"
+    zh-TW: "鍵陣列"
+    ja: "キーの配列"
+    es: "Array de claves"
+    de: "Schlüsselarray"
+    fr: "Tableau de clés"
+    ko: "키 배열"
+  "path数组":
+    en: "Path array"
+    zh-CN: "path数组"
+    zh-TW: "path陣列"
+    ja: "pathの配列"
+    es: "Array de rutas"
+    de: "Pfadarray"
+    fr: "Tableau de chemins"
+    ko: "경로 배열"
+  "key 由迭代器返回":
+    en: "The iteratee returns the key"
+    zh-CN: "key 由迭代器返回"
+    zh-TW: "key 由迭代函式傳回"
+    ja: "キーは反復関数が返す"
+    es: "El iterador devuelve la clave"
+    de: "Die Iteratee-Funktion gibt den Schlüssel zurück"
+    fr: "La fonction d’itération renvoie la clé"
+    ko: "반복자가 키를 반환합니다"
+  "第一组真 第二组假":
+    en: "The first group is truthy; the second is falsy"
+    zh-CN: "第一组真 第二组假"
+    zh-TW: "第一組為真值，第二組為假值"
+    ja: "第1グループは真と評価され、第2グループは偽と評価される"
+    es: "El primer grupo es verdadero; el segundo es falso"
+    de: "Erste Gruppe: wahr; zweite Gruppe: falsch"
+    fr: "Premier groupe : valeurs vraies ; second : valeurs fausses"
+    ko: "첫 번째 그룹은 참으로, 두 번째 그룹은 거짓으로 평가됩니다"
+  "提前退出":
+    en: "Exit early"
+    zh-CN: "提前退出"
+    zh-TW: "提前結束"
+    ja: "途中で終了"
+    es: "Salir antes"
+    de: "Vorzeitig beenden"
+    fr: "Quitter prématurément"
+    ko: "조기 종료"
+  "初始值":
+    en: "Initial value"
+    zh-CN: "初始值"
+    zh-TW: "初始值"
+    ja: "初期値"
+    es: "Valor inicial"
+    de: "Anfangswert"
+    fr: "Valeur initiale"
+    ko: "초깃값"
+  "得到不满足条件的 使用 reject":
+    en: "Use reject to get values that do not satisfy the condition"
+    zh-CN: "得到不满足条件的 使用 reject"
+    zh-TW: "取得不符合條件的值請使用 reject"
+    ja: "条件を満たさない値を取得するには reject を使用"
+    es: "Usa reject para obtener los valores que no cumplen la condición"
+    de: "Für Werte, die die Bedingung nicht erfüllen, reject verwenden"
+    fr: "Utiliser reject pour obtenir les valeurs qui ne satisfont pas la condition"
+    ko: "조건을 충족하지 않는 값을 가져오려면 reject 사용"
+  "返回排序后的数组":
+    en: "Returns the sorted array"
+    zh-CN: "返回排序后的数组"
+    zh-TW: "傳回排序後的陣列"
+    ja: "ソート後の配列を返す"
+    es: "Devuelve el array ordenado"
+    de: "Gibt das sortierte Array zurück"
+    fr: "Renvoie le tableau trié"
+    ko: "정렬된 배열을 반환합니다"
+  "占位符":
+    en: "Placeholder"
+    zh-CN: "占位符"
+    zh-TW: "預留位置"
+    ja: "プレースホルダー"
+    es: "Marcador de posición"
+    de: "Platzhalter"
+    fr: "Espace réservé"
+    ko: "자리 표시자"
+  "参数反转":
+    en: "Reverse argument order"
+    zh-CN: "参数反转"
+    zh-TW: "參數反轉"
+    ja: "引数の順序を逆にする"
+    es: "Invertir el orden de los argumentos"
+    de: "Argumentreihenfolge umkehren"
+    fr: "Inverser l’ordre des arguments"
+    ko: "인수 순서 뒤집기"
+  "默认函数参数数量":
+    en: "Defaults to the function’s parameter count"
+    zh-CN: "默认函数参数数量"
+    zh-TW: "預設為函式參數數量"
+    ja: "既定値は関数の引数の数"
+    es: "Por defecto, el número de parámetros de la función"
+    de: "Standardmäßig die Parameteranzahl der Funktion"
+    fr: "Par défaut, le nombre de paramètres de la fonction"
+    ko: "기본값은 함수의 매개변수 개수입니다"
+  "参数数量":
+    en: "Parameter count"
+    zh-CN: "参数数量"
+    zh-TW: "參數數量"
+    ja: "引数の数"
+    es: "Número de parámetros"
+    de: "Parameteranzahl"
+    fr: "Nombre de paramètres"
+    ko: "매개변수 개수"
+  "延迟毫秒":
+    en: "Delay in milliseconds"
+    zh-CN: "延迟毫秒"
+    zh-TW: "延遲毫秒數"
+    ja: "遅延時間（ミリ秒）"
+    es: "Retraso en milisegundos"
+    de: "Verzögerung in Millisekunden"
+    fr: "Délai en millisecondes"
+    ko: "밀리초 단위 지연 시간"
+  "延迟前调用":
+    en: "Invoke before the delay"
+    zh-CN: "延迟前调用"
+    zh-TW: "延遲前呼叫"
+    ja: "遅延前に呼び出す"
+    es: "Invocar antes del retraso"
+    de: "Vor der Verzögerung aufrufen"
+    fr: "Appeler avant le délai"
+    ko: "지연 시작 시 호출"
+  "延迟最大值":
+    en: "Maximum delay"
+    zh-CN: "延迟最大值"
+    zh-TW: "延遲最大值"
+    ja: "最大遅延時間"
+    es: "Retraso máximo"
+    de: "Maximale Verzögerung"
+    fr: "Délai maximal"
+    ko: "최대 지연 시간"
+  "延迟结束后调用":
+    en: "Invoke after the delay"
+    zh-CN: "延迟结束后调用"
+    zh-TW: "延遲結束後呼叫"
+    ja: "遅延終了後に呼び出す"
+    es: "Invocar después del retraso"
+    de: "Nach der Verzögerung aufrufen"
+    fr: "Appeler après le délai"
+    ko: "지연 종료 후 호출"
+  "调用在节流开始前":
+    en: "Invoke at the start of the throttle interval"
+    zh-CN: "调用在节流开始前"
+    zh-TW: "在節流區間開始時呼叫"
+    ja: "スロットル区間の開始時に呼び出す"
+    es: "Invocar al inicio del intervalo de limitación"
+    de: "Zu Beginn des Drosselungsintervalls aufrufen"
+    fr: "Appeler au début de l’intervalle de limitation"
+    ko: "스로틀 구간 시작 시 호출"
+  "调用在节流结束后":
+    en: "Invoke at the end of the throttle interval"
+    zh-CN: "调用在节流结束后"
+    zh-TW: "在節流區間結束時呼叫"
+    ja: "スロットル区間の終了時に呼び出す"
+    es: "Invocar al final del intervalo de limitación"
+    de: "Am Ende des Drosselungsintervalls aufrufen"
+    fr: "Appeler à la fin de l’intervalle de limitation"
+    ko: "스로틀 구간 끝에 호출"
+  "参数的开始位置":
+    en: "Starting argument position"
+    zh-CN: "参数的开始位置"
+    zh-TW: "參數的開始位置"
+    ja: "引数の開始位置"
+    es: "Posición inicial de los argumentos"
+    de: "Startposition der Argumente"
+    fr: "Position de départ des arguments"
+    ko: "시작 인수 위치"
+  "参数2: 精度(0)":
+    en: "Parameter 2: precision (0)"
+    zh-CN: "参数2: 精度(0)"
+    zh-TW: "參數2：精度(0)"
+    ja: "第2引数: 精度（0）"
+    es: "Parámetro 2: precisión (0)"
+    de: "Parameter 2: Genauigkeit (0)"
+    fr: "Paramètre 2 : précision (0)"
+    ko: "매개변수 2: 정밀도 (0)"
+  "精度":
+    en: "Precision"
+    zh-CN: "精度"
+    zh-TW: "精度"
+    ja: "精度"
+    es: "Precisión"
+    de: "Genauigkeit"
+    fr: "Précision"
+    ko: "정밀도"
+  "属性名":
+    en: "Property name"
+    zh-CN: "属性名"
+    zh-TW: "屬性名稱"
+    ja: "プロパティ名"
+    es: "Nombre de propiedad"
+    de: "Eigenschaftsname"
+    fr: "Nom de propriété"
+    ko: "속성 이름"
+  "下限":
+    en: "Lower bound"
+    zh-CN: "下限"
+    zh-TW: "下限"
+    ja: "下限"
+    es: "Límite inferior"
+    de: "Untergrenze"
+    fr: "Borne inférieure"
+    ko: "하한"
+  "可以无下限":
+    en: "Lower bound is optional"
+    zh-CN: "可以无下限"
+    zh-TW: "可以不設下限"
+    ja: "下限は省略可能"
+    es: "El límite inferior es opcional"
+    de: "Untergrenze ist optional"
+    fr: "La borne inférieure est facultative"
+    ko: "하한은 선택 사항입니다"
+  "上限":
+    en: "Upper bound"
+    zh-CN: "上限"
+    zh-TW: "上限"
+    ja: "上限"
+    es: "Límite superior"
+    de: "Obergrenze"
+    fr: "Borne supérieure"
+    ko: "상한"
+  "是否小数":
+    en: "Allow floating-point values"
+    zh-CN: "是否小数"
+    zh-TW: "是否小數"
+    ja: "浮動小数点数を許可するか"
+    es: "Permitir decimales"
+    de: "Gleitkommazahlen zulassen"
+    fr: "Autoriser les valeurs décimales"
+    ko: "부동 소수점 값 허용"
+  "改变源对象":
+    en: "Mutates the source object"
+    zh-CN: "改变源对象"
+    zh-TW: "修改來源物件"
+    ja: "元のオブジェクトを変更"
+    es: "Modifica el objeto original"
+    de: "Verändert das ursprüngliche Objekt"
+    fr: "Modifie l’objet d’origine"
+    ko: "원본 객체를 변경합니다"
+  "返回 原对象 改变源对象":
+    en: "Returns the original object and mutates it"
+    zh-CN: "返回 原对象 改变源对象"
+    zh-TW: "傳回原物件並修改來源物件"
+    ja: "元のオブジェクトを変更して返す"
+    es: "Devuelve el objeto original y lo modifica"
+    de: "Gibt das ursprüngliche Objekt zurück und verändert es"
+    fr: "Renvoie l’objet d’origine et le modifie"
+    ko: "원래 객체를 변경하고 반환합니다"
+  "新增+覆盖":
+    en: "Add and overwrite"
+    zh-CN: "新增+覆盖"
+    zh-TW: "新增及覆寫"
+    ja: "追加と上書き"
+    es: "Añadir y sobrescribir"
+    de: "Hinzufügen und überschreiben"
+    fr: "Ajouter et remplacer"
+    ko: "추가 및 덮어쓰기"
+  "新增":
+    en: "Add missing properties"
+    zh-CN: "新增"
+    zh-TW: "新增"
+    ja: "不足するプロパティを追加"
+    es: "Añadir propiedades ausentes"
+    de: "Fehlende Eigenschaften hinzufügen"
+    fr: "Ajouter les propriétés manquantes"
+    ko: "없는 속성 추가"
+  "针对类属性 ➞ 返回新对象 (子类属性必须使用create)":
+    en: "For prototype properties ➞ returns a new object (use create for inherited properties)"
+    zh-CN: "针对类属性 ➞ 返回新对象 (子类属性必须使用create)"
+    zh-TW: "針對原型屬性 ➞ 傳回新物件（繼承屬性須使用create）"
+    ja: "プロトタイプのプロパティ用 ➞ 新しいオブジェクトを返す（継承プロパティにはcreateを使用）"
+    es: "Para propiedades del prototipo ➞ devuelve un objeto nuevo (usar create para propiedades heredadas)"
+    de: "Für Prototyp-Eigenschaften ➞ gibt ein neues Objekt zurück (für geerbte Eigenschaften create verwenden)"
+    fr: "Pour les propriétés du prototype ➞ renvoie un nouvel objet (utiliser create pour les propriétés héritées)"
+    ko: "프로토타입 속성의 경우 ➞ 새 객체 반환 (상속 속성에는 create 사용)"
+  "数组 按位置合并(新增+覆盖)":
+    en: "Merge arrays by position (add and overwrite)"
+    zh-CN: "数组 按位置合并(新增+覆盖)"
+    zh-TW: "陣列依位置合併（新增及覆寫）"
+    ja: "配列を位置ごとにマージ（追加と上書き）"
+    es: "Fusionar arrays por posición (añadir y sobrescribir)"
+    de: "Arrays positionsweise zusammenführen (hinzufügen und überschreiben)"
+    fr: "Fusionner les tableaux par position (ajouter et remplacer)"
+    ko: "위치별로 배열 병합 (추가 및 덮어쓰기)"
+  "get 是函数, 得到函数":
+    en: "get: if the value is a function, return the function"
+    zh-CN: "get 是函数, 得到函数"
+    zh-TW: "get：若值為函式，傳回函式本身"
+    ja: "get: 値が関数の場合は関数自体を返す"
+    es: "get: si el valor es una función, devuelve la función"
+    de: "get: Ist der Wert eine Funktion, die Funktion zurückgeben"
+    fr: "get : si la valeur est une fonction, renvoyer la fonction"
+    ko: "get: 값이 함수이면 함수를 반환합니다"
+  "result 是函数, 执行后获取结果":
+    en: "result: if the value is a function, invoke it and return its result"
+    zh-CN: "result 是函数, 执行后获取结果"
+    zh-TW: "result：若值為函式，執行後取得結果"
+    ja: "result: 値が関数の場合は実行して結果を返す"
+    es: "result: si el valor es una función, la invoca y devuelve el resultado"
+    de: "result: Ist der Wert eine Funktion, sie aufrufen und das Ergebnis zurückgeben"
+    fr: "result : si la valeur est une fonction, l’appeler et renvoyer son résultat"
+    ko: "result: 값이 함수이면 호출한 결과를 반환합니다"
+  "分配值":
+    en: "Assign a value"
+    zh-CN: "分配值"
+    zh-TW: "分配值"
+    ja: "値を割り当てる"
+    es: "Asignar un valor"
+    de: "Einen Wert zuweisen"
+    fr: "Affecter une valeur"
+    ko: "값 할당"
+  "返回新对象 排除忽略的属性":
+    en: "Returns a new object without the omitted properties"
+    zh-CN: "返回新对象 排除忽略的属性"
+    zh-TW: "傳回排除省略屬性的新物件"
+    ja: "省略したプロパティを除く新しいオブジェクトを返す"
+    es: "Devuelve un objeto nuevo sin las propiedades omitidas"
+    de: "Gibt ein neues Objekt ohne die ausgelassenen Eigenschaften zurück"
+    fr: "Renvoie un nouvel objet sans les propriétés omises"
+    ko: "제외한 속성이 없는 새 객체를 반환합니다"
+  "返回 新对象":
+    en: "Returns a new object"
+    zh-CN: "返回 新对象"
+    zh-TW: "傳回新物件"
+    ja: "新しいオブジェクトを返す"
+    es: "Devuelve un objeto nuevo"
+    de: "Gibt ein neues Objekt zurück"
+    fr: "Renvoie un nouvel objet"
+    ko: "새 객체를 반환합니다"
+  "返回新对象":
+    en: "Returns a new object"
+    zh-CN: "返回新对象"
+    zh-TW: "傳回新物件"
+    ja: "新しいオブジェクトを返す"
+    es: "Devuelve un objeto nuevo"
+    de: "Gibt ein neues Objekt zurück"
+    fr: "Renvoie un nouvel objet"
+    ko: "새 객체를 반환합니다"
+  "排除忽略的属性":
+    en: "Exclude omitted properties"
+    zh-CN: "排除忽略的属性"
+    zh-TW: "排除省略的屬性"
+    ja: "省略するプロパティを除外"
+    es: "Excluir las propiedades omitidas"
+    de: "Ausgelassene Eigenschaften ausschließen"
+    fr: "Exclure les propriétés omises"
+    ko: "지정한 속성 제외"
+  "挑选属性":
+    en: "Select properties"
+    zh-CN: "挑选属性"
+    zh-TW: "選取屬性"
+    ja: "プロパティを選択"
+    es: "Seleccionar propiedades"
+    de: "Eigenschaften auswählen"
+    fr: "Sélectionner les propriétés"
+    ko: "속성 선택"
+  "返回 属性名":
+    en: "Returns property names"
+    zh-CN: "返回 属性名"
+    zh-TW: "傳回屬性名稱"
+    ja: "プロパティ名を返す"
+    es: "Devuelve nombres de propiedades"
+    de: "Gibt Eigenschaftsnamen zurück"
+    fr: "Renvoie les noms des propriétés"
+    ko: "속성 이름을 반환합니다"
+  "值相同, 键会被后面替换":
+    en: "For duplicate values, later keys replace earlier keys"
+    zh-CN: "值相同, 键会被后面替换"
+    zh-TW: "值相同時，後面的鍵會取代前面的鍵"
+    ja: "値が同じ場合、後のキーで上書きする"
+    es: "Si los valores se repiten, las claves posteriores sustituyen a las anteriores"
+    de: "Bei gleichen Werten ersetzen spätere Schlüssel die früheren"
+    fr: "Si les valeurs sont identiques, les clés suivantes remplacent les précédentes"
+    ko: "값이 중복되면 나중 키가 이전 키를 대체합니다"
+  "值相同, 键会放到一个数组":
+    en: "For duplicate values, collect the keys in an array"
+    zh-CN: "值相同, 键会放到一个数组"
+    zh-TW: "值相同時，將鍵收集至同一陣列"
+    ja: "値が同じ場合、キーを配列にまとめる"
+    es: "Si los valores se repiten, reúne las claves en un array"
+    de: "Bei gleichen Werten werden die Schlüssel in einem Array gesammelt"
+    fr: "Si les valeurs sont identiques, regrouper les clés dans un tableau"
+    ko: "값이 중복되면 키를 배열로 모읍니다"
+  "填充后长度":
+    en: "Length after padding"
+    zh-CN: "填充后长度"
+    zh-TW: "填補後長度"
+    ja: "埋め合わせ後の長さ"
+    es: "Longitud tras rellenar"
+    de: "Länge nach dem Auffüllen"
+    fr: "Longueur après remplissage"
+    ko: "채운 후 길이"
+  "填充字符":
+    en: "Padding characters"
+    zh-CN: "填充字符"
+    zh-TW: "填補字元"
+    ja: "埋め合わせ文字"
+    es: "Caracteres de relleno"
+    de: "Füllzeichen"
+    fr: "Caractères de remplissage"
+    ko: "채울 문자"
+  "字符":
+    en: "Characters"
+    zh-CN: "字符"
+    zh-TW: "字元"
+    ja: "文字"
+    es: "Caracteres"
+    de: "Zeichen"
+    fr: "Caractères"
+    ko: "문자"
+  "参数2 指定去除的字符串":
+    en: "Parameter 2 specifies the characters to trim"
+    zh-CN: "参数2 指定去除的字符串"
+    zh-TW: "參數2指定要去除的字元"
+    ja: "第2引数で除去する文字を指定"
+    es: "El parámetro 2 indica los caracteres que se eliminan"
+    de: "Parameter 2 gibt die zu entfernenden Zeichen an"
+    fr: "Le paramètre 2 indique les caractères à supprimer"
+    ko: "매개변수 2는 제거할 문자를 지정합니다"
+  "命名分组":
+    en: "Named capture groups"
+    zh-CN: "命名分组"
+    zh-TW: "具名擷取群組"
+    ja: "名前付きキャプチャグループ"
+    es: "Grupos de captura con nombre"
+    de: "Benannte Erfassungsgruppen"
+    fr: "Groupes de capture nommés"
+    ko: "이름 있는 캡처 그룹"
+  "限制结果数量":
+    en: "Limit the number of results"
+    zh-CN: "限制结果数量"
+    zh-TW: "限制結果數量"
+    ja: "結果の数を制限"
+    es: "Limitar el número de resultados"
+    de: "Ergebnisanzahl begrenzen"
+    fr: "Limiter le nombre de résultats"
+    ko: "결과 개수 제한"
+  "进制 基数":
+    en: "Radix / base"
+    zh-CN: "进制 基数"
+    zh-TW: "進位制、基數"
+    ja: "基数"
+    es: "Base numérica"
+    de: "Zahlenbasis"
+    fr: "Base numérique"
+    ko: "기수 / 진법"
+  "检索位置":
+    en: "Search position"
+    zh-CN: "检索位置"
+    zh-TW: "搜尋位置"
+    ja: "検索位置"
+    es: "Posición de búsqueda"
+    de: "Suchposition"
+    fr: "Position de recherche"
+    ko: "검색 위치"
+  "查看详情 template":
+    en: "View template details"
+    zh-CN: "查看详情 template"
+    zh-TW: "查看 template 詳細資訊"
+    ja: "template の詳細を表示"
+    es: "Ver detalles de template"
+    de: "Details zu template anzeigen"
+    fr: "Voir les détails de template"
+    ko: "템플릿 세부 정보 보기"
+  "截断点":
+    en: "Truncation point"
+    zh-CN: "截断点"
+    zh-TW: "截斷點"
+    ja: "切り詰め位置"
+    es: "Punto de truncamiento"
+    de: "Kürzungsstelle"
+    fr: "Point de troncature"
+    ko: "잘라낼 위치"
+  "返回 结果|错误对象":
+    en: "Returns the result or an error object"
+    zh-CN: "返回 结果|错误对象"
+    zh-TW: "傳回結果或錯誤物件"
+    ja: "結果またはエラーオブジェクトを返す"
+    es: "Devuelve el resultado o un objeto de error"
+    de: "Gibt das Ergebnis oder ein Fehlerobjekt zurück"
+    fr: "Renvoie le résultat ou un objet d’erreur"
+    ko: "결과 또는 오류 객체를 반환합니다"
+  "索引":
+    en: "Index"
+    zh-CN: "索引"
+    zh-TW: "索引"
+    ja: "インデックス"
+    es: "Índice"
+    de: "Index"
+    fr: "Indice"
+    ko: "인덱스"
+  "对象 ➞ 判断":
+    en: "Object ➞ match predicate"
+    zh-CN: "对象 ➞ 判断"
+    zh-TW: "物件 ➞ 判斷"
+    ja: "オブジェクト ➞ 一致判定"
+    es: "Objeto ➞ predicado de coincidencia"
+    de: "Objekt ➞ Übereinstimmung prüfen"
+    fr: "Objet ➞ prédicat de correspondance"
+    ko: "객체 ➞ 일치 판정 함수"
+  "键值对 ➞ 判断":
+    en: "Key-value pair ➞ match predicate"
+    zh-CN: "键值对 ➞ 判断"
+    zh-TW: "鍵值對 ➞ 判斷"
+    ja: "キーと値のペア ➞ 一致判定"
+    es: "Par clave-valor ➞ predicado de coincidencia"
+    de: "Schlüssel-Wert-Paar ➞ Übereinstimmung prüfen"
+    fr: "Paire clé-valeur ➞ prédicat de correspondance"
+    ko: "키-값 쌍 ➞ 일치 판정 함수"
+  "字符串 ➞ 提取属性值":
+    en: "String ➞ extract property value"
+    zh-CN: "字符串 ➞ 提取属性值"
+    zh-TW: "字串 ➞ 擷取屬性值"
+    ja: "文字列 ➞ プロパティ値を取得"
+    es: "Cadena ➞ extraer el valor de la propiedad"
+    de: "Zeichenfolge ➞ Eigenschaftswert extrahieren"
+    fr: "Chaîne ➞ extraire la valeur de propriété"
+    ko: "문자열 ➞ 속성 값 추출"
+  "增量":
+    en: "Step"
+    zh-CN: "增量"
+    zh-TW: "增量"
+    ja: "ステップ"
+    es: "Incremento"
+    de: "Schrittweite"
+    fr: "Pas"
+    ko: "간격"
+  "返回调用结果的数组":
+    en: "Returns an array of invocation results"
+    zh-CN: "返回调用结果的数组"
+    zh-TW: "傳回呼叫結果的陣列"
+    ja: "呼び出し結果の配列を返す"
+    es: "Devuelve un array con los resultados de las llamadas"
+    de: "Gibt ein Array der Aufrufergebnisse zurück"
+    fr: "Renvoie un tableau des résultats des appels"
+    ko: "호출 결과의 배열을 반환합니다"
+  "针对容器":
+    en: "For containers"
+    zh-CN: "针对容器"
+    zh-TW: "適用容器"
+    ja: "対象のコンテナ"
+    es: "Para contenedores"
+    de: "Für Container"
+    fr: "Pour les conteneurs"
+    ko: "컨테이너용"
+  "集合":
+    en: "collection"
+    zh-CN: "集合"
+    zh-TW: "集合"
+    ja: "コレクション"
+    es: "colección"
+    de: "Sammlung"
+    fr: "collection"
+    ko: "컬렉션"
+  "修改输入数组。":
+    en: "Mutate input array."
+    zh-CN: "修改输入数组。"
+    zh-TW: "修改輸入陣列。"
+    ja: "入力配列を変更する。"
+    es: "Modificar el array de entrada."
+    de: "Eingabearray verändern."
+    fr: "Modifier le tableau d’entrée."
+    ko: "입력 배열을 변경합니다."
+  "数组、函数、对象、正则表达式":
+    en: "arrays, functions, objects, regexes"
+    zh-CN: "数组、函数、对象、正则表达式"
+    zh-TW: "陣列、函式、物件、正則運算式"
+    ja: "配列、関数、オブジェクト、正規表現"
+    es: "arrays, funciones, objetos, expresiones regulares"
+    de: "Arrays, Funktionen, Objekte, reguläre Ausdrücke"
+    fr: "tableaux, fonctions, objets, expressions régulières"
+    ko: "배열, 함수, 객체, 정규식"
+  "迭代顺序不保证":
+    en: "iteration order is not guaranteed"
+    zh-CN: "迭代顺序不保证"
+    zh-TW: "不保證迭代順序"
+    ja: "反復順序は保証されない"
+    es: "el orden de iteración no está garantizado"
+    de: "Iterationsreihenfolge ist nicht garantiert"
+    fr: "l’ordre d’itération n’est pas garanti"
+    ko: "순회 순서는 보장되지 않습니다"
+  "使用 _.property 迭代器简写。":
+    en: "The _.property iteratee shorthand."
+    zh-CN: "使用 _.property 迭代器简写。"
+    zh-TW: "使用 _.property 迭代函式簡寫。"
+    ja: "_.property 反復関数の短縮記法。"
+    es: "Forma abreviada de iterador _.property."
+    de: "Kurzschreibweise der Iteratee-Funktion _.property."
+    fr: "Forme abrégée de la fonction d’itération _.property."
+    ko: "_.property 반복자 단축 표기법."
+  "传入对象或键值对数组，判断是否匹配":
+    en: "Pass an object or key-value pair array to test for a match"
+    zh-CN: "传入对象或键值对数组，判断是否匹配"
+    zh-TW: "傳入物件或鍵值對陣列，判斷是否符合"
+    ja: "オブジェクトまたはキーと値のペアの配列を渡し、一致を判定"
+    es: "Pasar un objeto o un array de par clave-valor para comprobar coincidencias"
+    de: "Ein Objekt oder ein Schlüssel-Wert-Paar-Array übergeben, um auf Übereinstimmung zu prüfen"
+    fr: "Passer un objet ou un tableau de paire clé-valeur pour vérifier une correspondance"
+    ko: "일치 여부를 확인하려면 객체 또는 키-값 쌍의 배열을 전달하세요"
+  "传入字符串作为属性，提取属性值数组":
+    en: "Pass a string as the property name to extract an array of property values"
+    zh-CN: "传入字符串作为属性，提取属性值数组"
+    zh-TW: "傳入字串作為屬性名稱，擷取屬性值陣列"
+    ja: "プロパティ名として文字列を渡し、プロパティ値の配列を取得"
+    es: "Pasar una cadena como nombre de propiedad para extraer un array de sus valores"
+    de: "Eine Zeichenfolge als Eigenschaftsnamen übergeben, um ein Array der Eigenschaftswerte zu extrahieren"
+    fr: "Passer une chaîne comme nom de propriété pour extraire un tableau de ses valeurs"
+    ko: "속성 값의 배열을 추출하려면 속성 이름을 문자열로 전달하세요"

@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  临时剪切板:
+    en: Temporary clipboard
+    zh-TW: 暫存剪貼簿
+    ja: 一時クリップボード
+    es: Portapapeles temporal
+    de: Temporäre Zwischenablage
+    fr: Presse-papiers temporaire
+    ko: "임시 클립보드"

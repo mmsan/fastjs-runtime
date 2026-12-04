@@ -1,0 +1,571 @@
+defaultLocale: zh-CN
+cmd:
+  find:
+    en: find Find
+    zh-CN: find 查找
+    zh-TW: find 尋找
+    ja: find 検索
+    es: find Buscar
+    de: find Suchen
+    fr: find Rechercher
+    ko: "find 찾기"
+  insert:
+    en: insert save Insert
+    zh-CN: insert save 插入
+    zh-TW: insert save 插入
+    ja: insert save 挿入
+    es: insert save Insertar
+    de: insert save Einfügen
+    fr: insert save Insérer
+    ko: "insert save 삽입"
+  remove:
+    en: remove Delete
+    zh-CN: remove 删
+    zh-TW: remove 刪
+    ja: remove 削除
+    es: remove Eliminar
+    de: remove Löschen
+    fr: remove Supprimer
+    ko: "remove 삭제"
+  aggregate:
+    en: aggregate Aggregate
+    zh-CN: aggregate 聚合
+    zh-TW: aggregate 彙總
+    ja: aggregate 集約
+    es: aggregate Agregar
+    de: aggregate Aggregieren
+    fr: aggregate Agréger
+    ko: "aggregate 집계"
+  skip:
+    en: skip Skip
+    zh-CN: skip 跳过
+    zh-TW: skip 跳過
+    ja: skip スキップ
+    es: skip Omitir
+    de: skip Überspringen
+    fr: skip Ignorer
+    ko: "skip 건너뛰기"
+  sort:
+    en: sort Sort
+    zh-CN: sort 排序
+    zh-TW: sort 排序
+    ja: sort 並べ替え
+    es: sort Ordenar
+    de: sort Sortieren
+    fr: sort Trier
+    ko: "sort 정렬"
+  createIndex:
+    en: createIndex Create Index
+    zh-CN: createIndex 创建 索引
+    zh-TW: createIndex 建立 索引
+    ja: createIndex 作成 インデックス
+    es: createIndex Crear Índice
+    de: createIndex Erstellen Index
+    fr: createIndex Créer Index
+    ko: "createIndex 인덱스 만들기"
+  dropIndex:
+    en: dropIndex Delete Index
+    zh-CN: dropIndex 删除 索引
+    zh-TW: dropIndex 刪除 索引
+    ja: dropIndex 削除 インデックス
+    es: dropIndex Eliminar Índice
+    de: dropIndex Löschen Index
+    fr: dropIndex Supprimer Index
+    ko: "dropIndex 인덱스 삭제"
+  getIndexes:
+    en: getIndexes Query Find Index
+    zh-CN: getIndexes 查询 查找 索引
+    zh-TW: getIndexes 查詢 尋找 索引
+    ja: getIndexes 検索 検索 インデックス
+    es: getIndexes Consultar Buscar Índice
+    de: getIndexes Abfragen Suchen Index
+    fr: getIndexes Rechercher Rechercher Index
+    ko: "getIndexes 인덱스 조회 찾기"
+  update:
+    en: update Update
+    zh-CN: update 更新
+    zh-TW: update 更新
+    ja: update 更新
+    es: update Actualizar
+    de: update Aktualisieren
+    fr: update Mettre à jour
+    ko: "update 수정"
+  $project:
+    en: $project Projection
+    zh-CN: $project 投影
+    zh-TW: $project 投影
+    ja: $project 射影
+    es: $project Proyección
+    de: $project Projektion
+    fr: $project Projection
+    ko: "$project 프로젝션"
+  $set:
+    en: $set Update field
+    zh-CN: $set 更新字段
+    zh-TW: $set 更新欄位
+    ja: $set フィールドを更新
+    es: $set Actualizar campo
+    de: $set Feld aktualisieren
+    fr: $set Mettre à jour le champ
+    ko: "$set 필드 수정"
+  $unset:
+    en: $unset Remove field
+    zh-CN: $unset 删除字段
+    zh-TW: $unset 刪除欄位
+    ja: $unset フィールドを削除
+    es: $unset Eliminar campo
+    de: $unset Feld entfernen
+    fr: $unset Supprimer le champ
+    ko: "$unset 필드 제거"
+  $rename:
+    en: $rename Rename field
+    zh-CN: $rename 重命名字段
+    zh-TW: $rename 重新命名欄位
+    ja: $rename フィールド名を変更
+    es: $rename Renombrar campo
+    de: $rename Feld umbenennen
+    fr: $rename Renommer le champ
+    ko: "$rename 필드 이름 바꾸기"
+  $inc:
+    en: $inc Add Subtract
+    zh-CN: $inc 加 减
+    zh-TW: $inc 加 減
+    ja: $inc 加算 減算
+    es: $inc Sumar Restar
+    de: $inc Addieren Subtrahieren
+    fr: $inc Ajouter Soustraire
+    ko: "$inc 더하기 빼기"
+  $mul:
+    en: $mul Multiply Divide
+    zh-CN: $mul 乘 除
+    zh-TW: $mul 乘 除
+    ja: $mul 乗算 除算
+    es: $mul Multiplicar Dividir
+    de: $mul Multiplizieren Dividieren
+    fr: $mul Multiplier Diviser
+    ko: "$mul 곱하기 나누기"
+  $match:
+    en: $match Match conditions
+    zh-CN: $match 保留大值
+    zh-TW: $match 比對條件
+    ja: $match 条件に一致
+    es: $match Coincidir con condiciones
+    de: $match Bedingungen abgleichen
+    fr: $match Faire correspondre les conditions
+    ko: "$match 조건 일치"
+  $addToSet:
+    en: $addToSet Add elements Without duplicates
+    zh-CN: $addToSet 添加元素 不重复
+    zh-TW: $addToSet 新增元素 不重複
+    ja: $addToSet 要素を追加 重複なし
+    es: $addToSet Añadir elementos Sin duplicados
+    de: $addToSet Elemente hinzufügen Ohne Duplikate
+    fr: $addToSet Ajouter des éléments Sans doublons
+    ko: "$addToSet 중복 없이 요소 추가"
+  $pop:
+    en: $pop Remove elements
+    zh-CN: $pop 移除元素
+    zh-TW: $pop 移除元素
+    ja: $pop 要素を削除
+    es: $pop Quitar elementos
+    de: $pop Elemente entfernen
+    fr: $pop Retirer des éléments
+    ko: "$pop 요소 제거"
+  $pullAll:
+    en: $pullAll Remove elements
+    zh-CN: $pullAll 移除元素
+    zh-TW: $pullAll 移除元素
+    ja: $pullAll 要素を削除
+    es: $pullAll Quitar elementos
+    de: $pullAll Elemente entfernen
+    fr: $pullAll Retirer des éléments
+    ko: "$pullAll 요소 제거"
+  $pull:
+    en: $pull Remove elements By condition
+    zh-CN: $pull 移除元素 根据条件
+    zh-TW: $pull 移除元素 依條件
+    ja: $pull 要素を削除 条件で
+    es: $pull Quitar elementos Por condición
+    de: $pull Elemente entfernen Nach Bedingung
+    fr: $pull Retirer des éléments Selon une condition
+    ko: "$pull 조건에 따라 요소 제거"
+  $lt:
+    en: $lt Less than
+    zh-CN: $lt 小于
+    zh-TW: $lt 小於
+    ja: $lt 未満
+    es: $lt Menor que
+    de: $lt Kleiner als
+    fr: $lt Inférieur à
+    ko: "$lt 작음"
+  $lte:
+    en: $lte Less than or equal to
+    zh-CN: $lte 小于等于
+    zh-TW: $lte 小於等於
+    ja: $lte 以下
+    es: $lte Menor o igual que
+    de: $lte Kleiner oder gleich
+    fr: $lte Inférieur ou égal à
+    ko: "$lte 작거나 같음"
+  $gt:
+    en: $gt Greater than
+    zh-CN: $gt 大于
+    zh-TW: $gt 大於
+    ja: $gt より大きい
+    es: $gt Mayor que
+    de: $gt Größer als
+    fr: $gt Supérieur à
+    ko: "$gt 큼"
+  $gte:
+    en: $gte Greater than or equal to
+    zh-CN: $gte 大于等于
+    zh-TW: $gte 大於等於
+    ja: $gte 以上
+    es: $gte Mayor o igual que
+    de: $gte Größer oder gleich
+    fr: $gte Supérieur ou égal à
+    ko: "$gte 크거나 같음"
+  $ne:
+    en: $ne Not equal to
+    zh-CN: $ne 不等于
+    zh-TW: $ne 不等於
+    ja: $ne 等しくない
+    es: $ne Distinto de
+    de: $ne Ungleich
+    fr: $ne Différent de
+    ko: "$ne 같지 않음"
+  $not:
+    en: $not Not
+    zh-CN: $not 非
+    zh-TW: $not 非
+    ja: $not 否定
+    es: $not No
+    de: $not Nicht
+    fr: $not Non
+    ko: "$not 부정"
+  $type:
+    en: $type Type
+    zh-CN: $type 类型
+    zh-TW: $type 類型
+    ja: $type 型
+    es: $type Tipo
+    de: $type Typ
+    fr: $type Type
+    ko: "$type 형식"
+  $exists:
+    en: $exists Exists
+    zh-CN: $exists 存在
+    zh-TW: $exists 存在
+    ja: $exists 存在
+    es: $exists Existe
+    de: $exists Vorhanden
+    fr: $exists Existe
+    ko: "$exists 존재 여부"
+  $literal:
+    en: $literal Literal
+    zh-CN: $literal 常量
+    zh-TW: $literal 常量
+    ja: $literal リテラル
+    es: $literal Literal
+    de: $literal Literal
+    fr: $literal Littéral
+    ko: "$literal 리터럴"
+  $limit:
+    en: $limit Pipeline
+    zh-CN: $limit 管道
+    zh-TW: $limit 管線
+    ja: $limit パイプライン
+    es: $limit Canalización
+    de: $limit Pipeline
+    fr: $limit Pipeline
+    ko: "$limit 파이프라인"
+  $skip:
+    en: $skip Skip Pipeline
+    zh-CN: $skip 跳过 管道
+    zh-TW: $skip 跳過 管線
+    ja: $skip スキップ パイプライン
+    es: $skip Omitir Canalización
+    de: $skip Überspringen Pipeline
+    fr: $skip Ignorer Pipeline
+    ko: "$skip 건너뛰기 파이프라인"
+  $unwind:
+    en: $unwind Unwind array
+    zh-CN: $unwind 展开数组
+    zh-TW: $unwind 展開陣列
+    ja: $unwind 配列を展開
+    es: $unwind Descomponer arreglo
+    de: $unwind Array auflösen
+    fr: $unwind Décomposer le tableau
+    ko: "$unwind 배열 펼치기"
+  $sort:
+    en: $sort Sort
+    zh-CN: $sort 排序
+    zh-TW: $sort 排序
+    ja: $sort 並べ替え
+    es: $sort Ordenar
+    de: $sort Sortieren
+    fr: $sort Trier
+    ko: "$sort 정렬"
+  $group:
+    en: $group Group
+    zh-CN: $group 分组
+    zh-TW: $group 分組
+    ja: $group グループ化
+    es: $group Agrupar
+    de: $group Gruppieren
+    fr: $group Regrouper
+    ko: "$group 그룹화"
+  $multiply:
+    en: $multiply Multiply
+    zh-CN: $multiply 相乘
+    zh-TW: $multiply 相乘
+    ja: $multiply 乗算
+    es: $multiply Multiplicar
+    de: $multiply Multiplizieren
+    fr: $multiply Multiplier
+    ko: "$multiply 곱하기"
+  $sum:
+    en: $sum Sum
+    zh-CN: $sum 求和
+    zh-TW: $sum 求和
+    ja: $sum 合計
+    es: $sum Sumar
+    de: $sum Summieren
+    fr: $sum Somme
+    ko: "$sum 합계"
+  $avg:
+    en: $avg Average/Mean
+    zh-CN: $avg 平均值/均值
+    zh-TW: $avg 平均值/均值
+    ja: $avg 平均値/平均
+    es: $avg Promedio/Media
+    de: $avg Durchschnitt/Mittelwert
+    fr: $avg Moyenne/Moyenne
+    ko: "$avg 평균"
+  explain:
+    en: explain Performance
+    zh-CN: explain 性能
+    zh-TW: explain 效能
+    ja: explain パフォーマンス
+    es: explain Rendimiento
+    de: explain Leistung
+    fr: explain Performances
+    ko: "explain 성능"
+  countDocuments:
+    en: count
+    zh-CN: count
+    zh-TW: count
+    ja: count
+    es: count
+    de: count
+    fr: count
+    ko: "count"
+  updateMinimum:
+    en: $min Keep smaller value
+    zh-CN: $min 保留小值
+    zh-TW: $min 保留小值
+    ja: $min 小さい値を保持
+    es: $min Conservar el menor valor
+    de: $min Kleineren Wert behalten
+    fr: $min Conserver la plus petite valeur
+    ko: "$min 더 작은 값 유지"
+  updateMaximum:
+    en: $max Keep larger value
+    zh-CN: $max 保留大值
+    zh-TW: $max 保留大值
+    ja: $max 大きい値を保持
+    es: $max Conservar el mayor valor
+    de: $max Größeren Wert behalten
+    fr: $max Conserver la plus grande valeur
+    ko: "$max 더 큰 값 유지"
+  lookupJoin:
+    en: $lookup Join
+    zh-CN: $lookup 关联
+    zh-TW: $lookup 關聯
+    ja: $lookup 結合
+    es: $lookup Unir
+    de: $lookup Verknüpfen
+    fr: $lookup Jointure
+    ko: "$lookup 조인"
+  lookupPipeline:
+    en: $lookup Complex
+    zh-CN: $lookup 复杂
+    zh-TW: $lookup 複雜
+    ja: $lookup 複雑
+    es: $lookup Complejo
+    de: $lookup Komplex
+    fr: $lookup Complexe
+    ko: "$lookup 복합"
+  maximumFieldValue:
+    en: $max Pipeline
+    zh-CN: $max 管道
+    zh-TW: $max 管線
+    ja: $max パイプライン
+    es: $max Canalización
+    de: $max Pipeline
+    fr: $max Pipeline
+    ko: "$max 파이프라인"
+  minimumFieldValue:
+    en: $min Pipeline
+    zh-CN: $min 管道
+    zh-TW: $min 管線
+    ja: $min パイプライン
+    es: $min Canalización
+    de: $min Pipeline
+    fr: $min Pipeline
+    ko: "$min 파이프라인"
+  countGroupDocuments:
+    en: count Count
+    zh-CN: count 数量
+    zh-TW: count 數量
+    ja: count 件数
+    es: count Cantidad
+    de: count Anzahl
+    fr: count Nombre
+
+    ko: "count 개수"
+text:
+  "投影":
+    en: "projection"
+    zh-TW: "投影"
+    ja: "射影"
+    es: "proyección"
+    de: "Projektion"
+    fr: "projection"
+    ko: "프로젝션"
+  "没有则插入 (默认不插入)":
+    en: "Insert if absent (not inserted by default)"
+    zh-TW: "不存在則插入（預設不插入）"
+    ja: "存在しなければ挿入（既定では挿入しない）"
+    es: "Insertar si no existe (no se inserta de forma predeterminada)"
+    de: "Falls nicht vorhanden einfügen (standardmäßig nicht einfügen)"
+    fr: "Insérer si absent (pas d’insertion par défaut)"
+    ko: "없으면 삽입(기본적으로 삽입하지 않음)"
+  "更新所有 (默认一条)":
+    en: "Update all (one by default)"
+    zh-TW: "更新全部（預設一筆）"
+    ja: "すべて更新（既定は1件）"
+    es: "Actualizar todos (uno de forma predeterminada)"
+    de: "Alle aktualisieren (standardmäßig einen)"
+    fr: "Tout modifier (un seul par défaut)"
+    ko: "모두 수정(기본값은 하나)"
+  "1:包含, 0:不包含 (1)":
+    en: "1: include, 0: exclude (1)"
+    zh-TW: "1：包含，0：不包含 (1)"
+    ja: "1: 含む、0: 含まない (1)"
+    es: "1: incluir, 0: excluir (1)"
+    de: "1: einschließen, 0: ausschließen (1)"
+    fr: "1 : inclure, 0 : exclure (1)"
+    ko: "1: 포함, 0: 제외 (1)"
+  "负数为减":
+    en: "negative to subtract"
+    zh-TW: "負數為減"
+    ja: "負の値で減算"
+    es: "negativo para restar"
+    de: "negativ zum Subtrahieren"
+    fr: "négatif pour soustraire"
+    ko: "음수이면 빼기"
+  "小数为除":
+    en: "fraction to divide"
+    zh-TW: "小數為除"
+    ja: "小数で除算"
+    es: "fracción para dividir"
+    de: "Bruch zum Dividieren"
+    fr: "fraction pour diviser"
+    ko: "분수이면 나누기"
+  "-1:第一个, 1:最后一个":
+    en: "-1: first, 1: last"
+    zh-TW: "-1：第一個，1：最後一個"
+    ja: "-1: 最初、1: 最後"
+    es: "-1: primero, 1: último"
+    de: "-1: erster, 1: letzter"
+    fr: "-1 : premier, 1 : dernier"
+    ko: "-1: 첫 번째, 1: 마지막"
+  "指示常量字符串":
+    en: "Denotes the literal string"
+    zh-TW: "表示常值字串"
+    ja: "リテラル文字列を示す"
+    es: "Indica la cadena literal"
+    de: "Bezeichnet die literale Zeichenfolge"
+    fr: "Désigne la chaîne littérale"
+    ko: "리터럴 문자열을 나타냄"
+  "新增字段 index, 记录被展开元素在数组中的位置":
+    en: "Add field index to record the expanded element’s array position"
+    zh-TW: "新增 index 欄位，記錄展開元素在陣列中的位置"
+    ja: "index フィールドを追加し、展開要素の配列内位置を記録"
+    es: "Añadir index para registrar la posición del elemento expandido en la matriz"
+    de: "Feld index hinzufügen, um die Arrayposition des entfalteten Elements zu speichern"
+    fr: "Ajouter index pour enregistrer la position de l’élément développé dans le tableau"
+    ko: "펼쳐진 요소의 배열 내 위치를 기록할 index 필드 추가"
+  "允许空数组":
+    en: "Allow empty arrays"
+    zh-TW: "允許空陣列"
+    ja: "空の配列を許可"
+    es: "Permitir matrices vacías"
+    de: "Leere Arrays zulassen"
+    fr: "Autoriser les tableaux vides"
+    ko: "빈 배열 허용"
+  "1: 升序, (-1): 降序":
+    en: "1: ascending, (-1): descending"
+    zh-TW: "1：遞增，(-1)：遞減"
+    ja: "1: 昇順、(-1): 降順"
+    es: "1: ascendente, (-1): descendente"
+    de: "1: aufsteigend, (-1): absteigend"
+    fr: "1 : croissant, (-1) : décroissant"
+    ko: "1: 오름차순, (-1): 내림차순"
+  "对整个文档进行分组":
+    en: "Group all documents"
+    zh-TW: "對所有文件分組"
+    ja: "すべてのドキュメントをグループ化"
+    es: "Agrupar todos los documentos"
+    de: "Alle Dokumente gruppieren"
+    fr: "Regrouper tous les documents"
+    ko: "전체 문서 그룹화"
+  "总的有哪几种":
+    en: "All available kinds"
+    zh-TW: "全部有哪些種類"
+    ja: "存在するすべての種類"
+    es: "Todos los tipos disponibles"
+    de: "Alle vorhandenen Arten"
+    fr: "Tous les types disponibles"
+    ko: "사용 가능한 모든 종류"
+  "只能用于 find 不能用于管道":
+    en: "Only usable with find, not pipelines"
+    zh-TW: "僅能用於 find，不能用於管線"
+    ja: "find 専用、パイプラインでは使用不可"
+    es: "Solo para find, no para canalizaciones"
+    de: "Nur für find, nicht für Pipelines"
+    fr: "Utilisable avec find uniquement, pas dans les pipelines"
+    ko: "find에만 사용할 수 있고 파이프라인에는 사용할 수 없음"
+  "升序":
+    en: "ascending"
+    zh-TW: "遞增"
+    ja: "昇順"
+    es: "ascendente"
+    de: "aufsteigend"
+    fr: "croissant"
+    ko: "오름차순"
+  "降序":
+    en: "descending"
+    zh-TW: "遞減"
+    ja: "降順"
+    es: "descendente"
+    de: "absteigend"
+    fr: "décroissant"
+    ko: "내림차순"
+  "唯一性索引":
+    en: "unique index"
+    zh-TW: "唯一索引"
+    ja: "一意インデックス"
+    es: "índice único"
+    de: "eindeutiger Index"
+    fr: "index unique"
+    ko: "고유 인덱스"
+  "插入多个元素":
+    en: "Insert multiple elements"
+    zh-TW: "插入多個元素"
+    ja: "複数の要素を挿入"
+    es: "Insertar varios elementos"
+    de: "Mehrere Elemente einfügen"
+    fr: "Insérer plusieurs éléments"
+    ko: "여러 요소 삽입"

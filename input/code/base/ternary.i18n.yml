@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  三目:
+    en: Ternary operator
+    zh-TW: 三元 三元運算子
+    ja: 三項演算子
+    es: Operador ternario
+    de: Ternärer Operator
+    fr: Opérateur ternaire
+    ko: "삼항 연산자"

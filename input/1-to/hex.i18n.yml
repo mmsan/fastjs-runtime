@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  十六进制:
+    en: Hexadecimal
+    zh-TW: 十六進位
+    ja: 十六進数
+    es: Hexadecimal
+    de: Hexadezimal
+    fr: Hexadécimal
+    ko: "16진수"

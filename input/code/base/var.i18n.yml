@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  变量:
+    en: Variable va
+    zh-TW: 變數 va
+    ja: 変数 va
+    es: Variable va
+    de: Variable va
+    fr: Variable va
+    ko: "변수 va"

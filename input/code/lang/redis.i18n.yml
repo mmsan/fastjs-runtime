@@ -1,0 +1,1073 @@
+defaultLocale: zh-CN
+cmd:
+  client:
+    en: client Client
+    zh-CN: client 客户端
+    zh-TW: client 用戶端
+    ja: client クライアント
+    es: client Cliente
+    de: client Client
+    fr: client Client
+    ko: "client 클라이언트"
+  setx:
+    en: setx If present - x
+    zh-CN: setx 存在时 - x
+    zh-TW: setx 存在時 - x
+    ja: setx 存在する場合 - x
+    es: setx Si existe - x
+    de: setx Wenn vorhanden - x
+    fr: setx Si présent - x
+    ko: "setx 존재할 때 - x"
+  setnx:
+    en: setnx If absent - nx
+    zh-CN: setnx 不存在时 - nx
+    zh-TW: setnx 不存在時 - nx
+    ja: setnx 存在しない場合 - nx
+    es: setnx Si no existe - nx
+    de: setnx Wenn nicht vorhanden - nx
+    fr: setnx Si absent - nx
+    ko: "setnx 없을 때 - nx"
+  append:
+    en: append Append string
+    zh-CN: append 追加字符串
+    zh-TW: append 附加字串
+    ja: append 文字列を追加
+    es: append Anexar cadena
+    de: append Zeichenfolge anhängen
+    fr: append Ajouter une chaîne
+    ko: "append 문자열 덧붙이기"
+  sadd:
+    en: sadd Add .增加|添加 set Elements
+    zh-CN: sadd 增 .增加|添加 set 元素
+    zh-TW: sadd 增 .增加|添加 set 元素
+    ja: sadd 追加 .增加|添加 set 要素
+    es: sadd Añadir .增加|添加 set Elementos
+    de: sadd Hinzufügen .增加|添加 set Elemente
+    fr: sadd Ajouter .增加|添加 set Éléments
+    ko: "sadd 추가 .增加|添加 set 요소"
+  zadd:
+    en: zadd Add|Insert Sorted set|sort - /d
+    zh-CN: zadd 增加|添加 有序set|sort - /d
+    zh-TW: zadd 增加|新增 有序 set|sort - /d
+    ja: zadd 追加|追加 ソート済み set|sort - /d
+    es: zadd Añadir|Insertar Ordenado set|sort - /d
+    de: zadd Hinzufügen|Einfügen Sortiert set|sort - /d
+    fr: zadd Ajouter|Insérer Trié set|sort - /d
+    ko: "zadd 추가|삽입 정렬된 set|sort - /d"
+  ttl:
+    en: ttl *Get *Remaining Expiry time
+    zh-CN: ttl *获取 *剩余 过期时间
+    zh-TW: ttl *取得 *剩餘 到期時間
+    ja: ttl *取得 *残り 有効期限
+    es: ttl *Obtener *Restante Tiempo de caducidad
+    de: ttl *Abrufen *Verbleibend Ablaufzeit
+    fr: ttl *Obtenir *Restant Délai d’expiration
+    ko: "ttl *가져오기 *남은 만료 시간"
+  pttl:
+    en: pttl *Get *Remaining Expiry time Milliseconds|ms
+    zh-CN: pttl *获取 *剩余 过期时间 毫秒|ms
+    zh-TW: pttl *取得 *剩餘 到期時間 毫秒|ms
+    ja: pttl *取得 *残り 有効期限 ミリ秒|ms
+    es: pttl *Obtener *Restante Tiempo de caducidad Milisegundos|ms
+    de: pttl *Abrufen *Verbleibend Ablaufzeit Millisekunden|ms
+    fr: pttl *Obtenir *Restant Délai d’expiration Millisecondes|ms
+    ko: "pttl *가져오기 *남은 만료 시간 밀리초|ms"
+  type:
+    en: type Get type
+    zh-CN: type 获取类型
+    zh-TW: type 取得類型
+    ja: type 型を取得
+    es: type Obtener tipo
+    de: type Typ abrufen
+    fr: type Obtenir le type
+    ko: "type 형식 가져오기"
+  exists:
+    en: exists Check-existence
+    zh-CN: exists 是否-存在
+    zh-TW: exists 是否-存在
+    ja: exists 存在-確認
+    es: exists Comprobar-existencia
+    de: exists Existenz-prüfen
+    fr: exists Vérifier-existence
+    ko: "exists 존재 여부 확인"
+  del:
+    en: del Delete .remove
+    zh-CN: del 删除 .remove
+    zh-TW: del 刪除 .remove
+    ja: del 削除 .remove
+    es: del Eliminar .remove
+    de: del Löschen .remove
+    fr: del Supprimer .remove
+    ko: "del 삭제 .remove"
+  incr:
+    en: incr Increment
+    zh-CN: incr 递增
+    zh-TW: incr 遞增
+    ja: incr 増分
+    es: incr Incrementar
+    de: incr Inkrementieren
+    fr: incr Incrémenter
+    ko: "incr 증가"
+  decr:
+    en: decr Decrement
+    zh-CN: decr 递减
+    zh-TW: decr 遞減
+    ja: decr 減分
+    es: decr Decrementar
+    de: decr Dekrementieren
+    fr: decr Décrémenter
+    ko: "decr 감소"
+  hgetall:
+    en: hgetall All(Key value pairs|Dictionary|hash)
+    zh-CN: hgetall 所有(键值对|字典|hash)
+    zh-TW: hgetall 所有(鍵值對|字典|hash)
+    ja: hgetall すべて(キーと値のペア|辞書|hash)
+    es: hgetall Todos(Pares de clave y valor|Diccionario|hash)
+    de: hgetall Alle(Schlüsselwertpaare|Wörterbuch|hash)
+    fr: hgetall Tous(Paires clé valeur|Dictionnaire|hash)
+    ko: "hgetall 전체(키 값 쌍|딕셔너리|hash)"
+  hkeys:
+    en: hkeys Get-All keys Dictionary|hash|Key value pairs - keys
+    zh-CN: hkeys 获取-所有键 字典|hash|键值对 - keys
+    zh-TW: hkeys 取得-所有鍵 字典|hash|鍵值對 - keys
+    ja: hkeys 取得-すべてのキー 辞書|hash|キーと値のペア - keys
+    es: hkeys Obtener-Todas las claves Diccionario|hash|Pares de clave y valor - keys
+    de: hkeys Abrufen-Alle Schlüssel Wörterbuch|hash|Schlüsselwertpaare - keys
+    fr: hkeys Obtenir-Toutes les clés Dictionnaire|hash|Paires clé valeur - keys
+    ko: "hkeys 모든 키 가져오기 딕셔너리|hash|키 값 쌍 - keys"
+  hvals:
+    en: hvals Get-All values Dictionary|hash|Key value pairs - values
+    zh-CN: hvals 获取-所有值 字典|hash|键值对 - values
+    zh-TW: hvals 取得-所有值 字典|hash|鍵值對 - values
+    ja: hvals 取得-すべての値 辞書|hash|キーと値のペア - values
+    es: hvals Obtener-Todos los valores Diccionario|hash|Pares de clave y valor - values
+    de: hvals Abrufen-Alle Werte Wörterbuch|hash|Schlüsselwertpaare - values
+    fr: hvals Obtenir-Toutes les valeurs Dictionnaire|hash|Paires clé valeur - values
+    ko: "hvals 모든 값 가져오기 딕셔너리|hash|키 값 쌍 - values"
+  rpop:
+    en: rpop Right-Pop List|list - pop
+    zh-CN: rpop 右边-弹出 列表|list - pop
+    zh-TW: rpop 右邊-彈出 串列|list - pop
+    ja: rpop 右側-取り出す リスト|list - pop
+    es: rpop Derecha-Extraer Lista|list - pop
+    de: rpop Rechts-Entnehmen Liste|list - pop
+    fr: rpop Droite-Extraire Liste|list - pop
+    ko: "rpop 오른쪽에서 꺼내기 리스트|list - pop"
+  lpop:
+    en: lpop Left-Pop List|list
+    zh-CN: lpop 左边-弹出 列表|list
+    zh-TW: lpop 左邊-彈出 串列|list
+    ja: lpop 左側-取り出す リスト|list
+    es: lpop Izquierda-Extraer Lista|list
+    de: lpop Links-Entnehmen Liste|list
+    fr: lpop Gauche-Extraire Liste|list
+    ko: "lpop 왼쪽에서 꺼내기 리스트|list"
+  llen:
+    en: llen List|list-Length - len
+    zh-CN: llen 列表|list-长度 - len
+    zh-TW: llen 串列|list-長度 - len
+    ja: llen リスト|list-長さ - len
+    es: llen Lista|list-Longitud - len
+    de: llen Liste|list-Länge - len
+    fr: llen Liste|list-Longueur - len
+    ko: "llen 리스트|list 길이 - len"
+  hlen:
+    en: hlen (Dictionary|hash Key value pairs) Length - len
+    zh-CN: hlen (字典|hash键值对)长度 - len
+    zh-TW: hlen (字典|hash 鍵值對)長度 - len
+    ja: hlen (辞書|hash キーと値のペア)長さ - len
+    es: hlen (Diccionario|hash Pares de clave y valor) Longitud - len
+    de: hlen (Wörterbuch|hash Schlüsselwertpaare) Länge - len
+    fr: hlen (Dictionnaire|hash Paires clé valeur) Longueur - len
+    ko: "hlen (딕셔너리|hash 키 값 쌍) 길이 - len"
+  scard:
+    en: scard *Length set len
+    zh-CN: scard *长度 set len
+    zh-TW: scard *長度 set len
+    ja: scard *長さ set len
+    es: scard *Longitud set len
+    de: scard *Länge set len
+    fr: scard *Longueur set len
+    ko: "scard *길이 set len"
+  zcard:
+    en: zcard  Sorted zset|sort *Length - len
+    zh-CN: zcard  有序 zset|sort *长度 - len
+    zh-TW: zcard  有序 zset|sort *長度 - len
+    ja: zcard  ソート済み zset|sort *長さ - len
+    es: zcard  Ordenado zset|sort *Longitud - len
+    de: zcard  Sortiert zset|sort *Länge - len
+    fr: zcard  Trié zset|sort *Longueur - len
+    ko: "zcard  정렬된 zset|sort *길이 - len"
+  strlen:
+    en: strlen String Length - len
+    zh-CN: strlen 字符串 长度 - len
+    zh-TW: strlen 字串 長度 - len
+    ja: strlen 文字列 長さ - len
+    es: strlen Cadena Longitud - len
+    de: strlen Zeichenfolge Länge - len
+    fr: strlen Chaîne Longueur - len
+    ko: "strlen 문자열 길이 - len"
+  srandmember:
+    en: srandmember Random Get one element set
+    zh-CN: srandmember 随机 获取一个元素 set
+    zh-TW: srandmember 隨機 取得一個元素 set
+    ja: srandmember ランダム 要素を一つ取得 set
+    es: srandmember Aleatorio Obtener un elemento set
+    de: srandmember Zufällig Ein Element abrufen set
+    fr: srandmember Aléatoire Obtenir un élément set
+    ko: "srandmember 임의의 요소 하나 가져오기 set"
+  spop:
+    en: spop Random Pop one element set
+    zh-CN: spop 随机 弹出一个元素 set
+    zh-TW: spop 隨機 彈出一個元素 set
+    ja: spop ランダム 要素を一つ取り出す set
+    es: spop Aleatorio Extraer un elemento set
+    de: spop Zufällig Ein Element entnehmen set
+    fr: spop Aléatoire Extraire un élément set
+    ko: "spop 임의의 요소 하나 꺼내기 set"
+  smembers:
+    en: smembers All .all get set
+    zh-CN: smembers 所有 .all get set
+    zh-TW: smembers 所有 .all get set
+    ja: smembers すべて .all get set
+    es: smembers Todos .all get set
+    de: smembers Alle .all get set
+    fr: smembers Tous .all get set
+    ko: "smembers 전체 .all get set"
+  lindex:
+    en: lindex get Index .index List|list - /d
+    zh-CN: lindex get 索引 .index 列表|list - /d
+    zh-TW: lindex get 索引 .index 串列|list - /d
+    ja: lindex get インデックス .index リスト|list - /d
+    es: lindex get Índice .index Lista|list - /d
+    de: lindex get Index .index Liste|list - /d
+    fr: lindex get Index .index Liste|list - /d
+    ko: "lindex get 인덱스 .index 리스트|list - /d"
+  sismember:
+    en: sismember Contains|Exists in set
+    zh-CN: sismember 包含|存在 set 中
+    zh-TW: sismember 包含|存在 set 中
+    ja: sismember set 内に含む|存在
+    es: sismember Contiene|Existe en set
+    de: sismember Enthalten|Vorhanden in set
+    fr: sismember Contient|Existe dans set
+    ko: "sismember set에 포함|존재"
+  getrange:
+    en: getrange Extract-String - Offset start /d end /d2
+    zh-CN: getrange 截取-字符串 - 偏移 start /d end /d2
+    zh-TW: getrange 擷取-字串 - 位移 start /d end /d2
+    ja: getrange 抽出-文字列 - オフセット start /d end /d2
+    es: getrange Extraer-Cadena - Desplazamiento start /d end /d2
+    de: getrange Ausschneiden-Zeichenfolge - Versatz start /d end /d2
+    fr: getrange Extraire-Chaîne - Décalage start /d end /d2
+    ko: "getrange 문자열 추출 - 오프셋 시작 /d 끝 /d2"
+  setrange:
+    en: setrange Overwrite-String - Offset-Position /d
+    zh-CN: setrange 覆盖-字符串 - 偏移-位置 /d
+    zh-TW: setrange 覆寫-字串 - 位移-位置 /d
+    ja: setrange 上書き-文字列 - オフセット-位置 /d
+    es: setrange Sobrescribir-Cadena - Desplazamiento-Posición /d
+    de: setrange Überschreiben-Zeichenfolge - Versatz-Position /d
+    fr: setrange Écraser-Chaîne - Décalage-Position /d
+    ko: "setrange 문자열 덮어쓰기 - 오프셋 위치 /d"
+  keys:
+    en: keys Query
+    zh-CN: keys 查询
+    zh-TW: keys 查詢
+    ja: keys 検索
+    es: keys Consultar
+    de: keys Abfragen
+    fr: keys Rechercher
+    ko: "keys 조회"
+  incrby:
+    en: incrby *Increment|Add - /d
+    zh-CN: incrby *递增|增加 - /d
+    zh-TW: incrby *遞增|增加 - /d
+    ja: incrby *増分|追加 - /d
+    es: incrby *Incrementar|Añadir - /d
+    de: incrby *Inkrementieren|Hinzufügen - /d
+    fr: incrby *Incrémenter|Ajouter - /d
+    ko: "incrby *증가|추가 - /d"
+  incrbyfloat:
+    en: incrbyfloat  *Increment|Add Floating point - /d
+    zh-CN: incrbyfloat  *递增|增加 浮点 - /d
+    zh-TW: incrbyfloat  *遞增|增加 浮點 - /d
+    ja: incrbyfloat  *増分|追加 浮動小数点 - /d
+    es: incrbyfloat  *Incrementar|Añadir Punto flotante - /d
+    de: incrbyfloat  *Inkrementieren|Hinzufügen Fließkomma - /d
+    fr: incrbyfloat  *Incrémenter|Ajouter Virgule flottante - /d
+    ko: "incrbyfloat  *증가|추가 부동소수점 - /d"
+  decrby:
+    en: decrby Decrement|Decrease - /d
+    zh-CN: decrby 递减|减少 - /d
+    zh-TW: decrby 遞減|減少 - /d
+    ja: decrby 減分|減らす - /d
+    es: decrby Decrementar|Reducir - /d
+    de: decrby Dekrementieren|Verringern - /d
+    fr: decrby Décrémenter|Diminuer - /d
+    ko: "decrby 감소|빼기 - /d"
+  hincrby:
+    en: hincrby *Increment|Add Dictionary|hash|Key value pairs - /d
+    zh-CN: hincrby *递增|增加 字典|hash|键值对 - /d
+    zh-TW: hincrby *遞增|增加 字典|hash|鍵值對 - /d
+    ja: hincrby *増分|追加 辞書|hash|キーと値のペア - /d
+    es: hincrby *Incrementar|Añadir Diccionario|hash|Pares de clave y valor - /d
+    de: hincrby *Inkrementieren|Hinzufügen Wörterbuch|hash|Schlüsselwertpaare - /d
+    fr: hincrby *Incrémenter|Ajouter Dictionnaire|hash|Paires clé valeur - /d
+    ko: "hincrby *증가|추가 딕셔너리|hash|키 값 쌍 - /d"
+  hincrbyfloat:
+    en: hincrbyfloat *Increment|Add Dictionary|hash|Key value pairs Floating point - /d
+    zh-CN: hincrbyfloat *递增|增加 字典|hash|键值对 浮点 - /d
+    zh-TW: hincrbyfloat *遞增|增加 字典|hash|鍵值對 浮點 - /d
+    ja: hincrbyfloat *増分|追加 辞書|hash|キーと値のペア 浮動小数点 - /d
+    es: hincrbyfloat *Incrementar|Añadir Diccionario|hash|Pares de clave y valor Punto flotante - /d
+    de: hincrbyfloat *Inkrementieren|Hinzufügen Wörterbuch|hash|Schlüsselwertpaare Fließkomma - /d
+    fr: hincrbyfloat *Incrémenter|Ajouter Dictionnaire|hash|Paires clé valeur Virgule flottante - /d
+    ko: "hincrbyfloat *증가|추가 딕셔너리|hash|키 값 쌍 부동소수점 - /d"
+  lset:
+    en: lset Edit .修改 .set Index position *List *list - /d
+    zh-CN: lset 改 .修改 .set 索引位置 *列表 *list - /d
+    zh-TW: lset 改 .修改 .set 索引位置 *串列 *list - /d
+    ja: lset 変更 .修改 .set インデックス位置 *リスト *list - /d
+    es: lset Modificar .修改 .set Posición del índice *Lista *list - /d
+    de: lset Ändern .修改 .set Indexposition *Liste *list - /d
+    fr: lset Modifier .修改 .set Position de l’index *Liste *list - /d
+    ko: "lset 편집 .修改 .set 인덱스 위치 *리스트 *list - /d"
+  zlexcount:
+    en: zlexcount Query .查询 Count *Prefix Sorted zset|sort
+    zh-CN: zlexcount 查 .查询 数量 *前缀 有序 zset|sort
+    zh-TW: zlexcount 查 .查询 數量 *前綴 有序 zset|sort
+    ja: zlexcount 検索 .查询 件数 *プレフィックス ソート済み zset|sort
+    es: zlexcount Consultar .查询 Cantidad *Prefijo Ordenado zset|sort
+    de: zlexcount Abfragen .查询 Anzahl *Präfix Sortiert zset|sort
+    fr: zlexcount Rechercher .查询 Nombre *Préfixe Trié zset|sort
+    ko: "zlexcount 조회 .查询 개수 *접두사 정렬된 zset|sort"
+  zrangebylex:
+    en: zrangebylex Query .查询 *Prefix Sorted zset|sort
+    zh-CN: zrangebylex 查 .查询 *前缀 有序 zset|sort
+    zh-TW: zrangebylex 查 .查询 *前綴 有序 zset|sort
+    ja: zrangebylex 検索 .查询 *プレフィックス ソート済み zset|sort
+    es: zrangebylex Consultar .查询 *Prefijo Ordenado zset|sort
+    de: zrangebylex Abfragen .查询 *Präfix Sortiert zset|sort
+    fr: zrangebylex Rechercher .查询 *Préfixe Trié zset|sort
+    ko: "zrangebylex 조회 .查询 *접두사 정렬된 zset|sort"
+  zremrangebylex:
+    en: zremrangebylex Delete .删除 .del .remove *Prefix Sorted zset|sort
+    zh-CN: zremrangebylex 删 .删除 .del .remove *前缀 有序 zset|sort
+    zh-TW: zremrangebylex 刪 .删除 .del .remove *前綴 有序 zset|sort
+    ja: zremrangebylex 削除 .删除 .del .remove *プレフィックス ソート済み zset|sort
+    es: zremrangebylex Eliminar .删除 .del .remove *Prefijo Ordenado zset|sort
+    de: zremrangebylex Löschen .删除 .del .remove *Präfix Sortiert zset|sort
+    fr: zremrangebylex Supprimer .删除 .del .remove *Préfixe Trié zset|sort
+    ko: "zremrangebylex 삭제 .删除 .del .remove *접두사 정렬된 zset|sort"
+  zrevrank:
+    en: zrevrank *Rank|Position - Descending Sorted zset|sort
+    zh-CN: zrevrank *排名|名次 - 从大到小 有序 zset|sort
+    zh-TW: zrevrank *排名|名次 - 從大到小 有序 zset|sort
+    ja: zrevrank *順位|順位 - 降順 ソート済み zset|sort
+    es: zrevrank *Rango|Posición - Descendente Ordenado zset|sort
+    de: zrevrank *Rang|Position - Absteigend Sortiert zset|sort
+    fr: zrevrank *Rang|Position - Décroissant Trié zset|sort
+    ko: "zrevrank *순위|위치 - 내림차순 정렬된 zset|sort"
+  zrank:
+    en: zrank *Rank|Position - Ascending Sorted zset|sort
+    zh-CN: zrank *排名|名次 - 从小到大 有序 zset|sort
+    zh-TW: zrank *排名|名次 - 從小到大 有序 zset|sort
+    ja: zrank *順位|順位 - 昇順 ソート済み zset|sort
+    es: zrank *Rango|Posición - Ascendente Ordenado zset|sort
+    de: zrank *Rang|Position - Aufsteigend Sortiert zset|sort
+    fr: zrank *Rang|Position - Croissant Trié zset|sort
+    ko: "zrank *순위|위치 - 오름차순 정렬된 zset|sort"
+  rpoplpush:
+    en: rpoplpush Pop into List|list - pop to
+    zh-CN: rpoplpush 弹出到 列表|list - pop to
+    zh-TW: rpoplpush 彈出到 串列|list - pop to
+    ja: rpoplpush 取り出して移動 リスト|list - pop to
+    es: rpoplpush Extraer hacia Lista|list - pop to
+    de: rpoplpush Entnehmen nach Liste|list - pop to
+    fr: rpoplpush Extraire vers Liste|list - pop to
+    ko: "rpoplpush 꺼내서 넣기 리스트|list - pop to"
+  sdiff:
+    en: sdiff Difference
+    zh-CN: sdiff 差集
+    zh-TW: sdiff 差集
+    ja: sdiff 差集合
+    es: sdiff Diferencia
+    de: sdiff Differenzmenge
+    fr: sdiff Différence
+    ko: "sdiff 차집합"
+  sinter:
+    en: sinter Intersection
+    zh-CN: sinter 交集
+    zh-TW: sinter 交集
+    ja: sinter 積集合
+    es: sinter Intersección
+    de: sinter Schnittmenge
+    fr: sinter Intersection
+    ko: "sinter 교집합"
+  sunion:
+    en: sunion Union
+    zh-CN: sunion 并集
+    zh-TW: sunion 聯集
+    ja: sunion 和集合
+    es: sunion Unión
+    de: sunion Vereinigung
+    fr: sunion Union
+    ko: "sunion 합집합"
+  brpoplpush:
+    en: brpoplpush Pop into Blocking If empty-Wait List|list - pop to /d
+    zh-CN: brpoplpush 弹出到 阻塞 为空-等待 列表|list - pop to /d
+    zh-TW: brpoplpush 彈出到 阻塞 為空-等待 串列|list - pop to /d
+    ja: brpoplpush 取り出して移動 ブロッキング 空の場合-待機 リスト|list - pop to /d
+    es: brpoplpush Extraer hacia Bloqueante Si está vacío-Esperar Lista|list - pop to /d
+    de: brpoplpush Entnehmen nach Blockierend Wenn leer-Warten Liste|list - pop to /d
+    fr: brpoplpush Extraire vers Bloquant Si vide-Attendre Liste|list - pop to /d
+    ko: "brpoplpush 꺼내서 넣기 차단 비어 있으면 대기 리스트|list - pop to /d"
+  smove:
+    en: smove Specified element Move to set - move to
+    zh-CN: smove 指定元素 移动到 set - move to
+    zh-TW: smove 指定元素 移動到 set - move to
+    ja: smove 指定要素 移動先 set - move to
+    es: smove Elemento indicado Mover a set - move to
+    de: smove Angegebenes Element Verschieben nach set - move to
+    fr: smove Élément indiqué Déplacer vers set - move to
+    ko: "smove 지정한 요소 이동 set - move to"
+  sinterstore:
+    en: sinterstore Intersection Store in a set - to
+    zh-CN: sinterstore 交集 存到一个 set - to
+    zh-TW: sinterstore 交集 存到一個 set - to
+    ja: sinterstore 積集合 保存先 set - to
+    es: sinterstore Intersección Guardar en un set - to
+    de: sinterstore Schnittmenge Speichern in einem set - to
+    fr: sinterstore Intersection Stocker dans un set - to
+    ko: "sinterstore 교집합을 set에 저장 - to"
+  sdiffstore:
+    en: sdiffstore Difference Store in a set - to
+    zh-CN: sdiffstore 差集 存到一个 set - to
+    zh-TW: sdiffstore 差集 存到一個 set - to
+    ja: sdiffstore 差集合 保存先 set - to
+    es: sdiffstore Diferencia Guardar en un set - to
+    de: sdiffstore Differenzmenge Speichern in einem set - to
+    fr: sdiffstore Différence Stocker dans un set - to
+    ko: "sdiffstore 차집합을 set에 저장 - to"
+  sunionstore:
+    en: sunionstore Union Store in a set - to
+    zh-CN: sunionstore 并集 存到一个 set - to
+    zh-TW: sunionstore 聯集 存到一個 set - to
+    ja: sunionstore 和集合 保存先 set - to
+    es: sunionstore Unión Guardar en un set - to
+    de: sunionstore Vereinigung Speichern in einem set - to
+    fr: sunionstore Union Stocker dans un set - to
+    ko: "sunionstore 합집합을 set에 저장 - to"
+  zinterstore:
+    en: zinterstore Intersection Store in a Sorted zset|sort - to
+    zh-CN: zinterstore 交集 存到一个 有序 zset|sort - to
+    zh-TW: zinterstore 交集 存到一個 有序 zset|sort - to
+    ja: zinterstore 積集合 保存先 ソート済み zset|sort - to
+    es: zinterstore Intersección Guardar en un Ordenado zset|sort - to
+    de: zinterstore Schnittmenge Speichern in einem Sortiert zset|sort - to
+    fr: zinterstore Intersection Stocker dans un Trié zset|sort - to
+    ko: "zinterstore 교집합을 정렬된 zset|sort에 저장 - to"
+  zunionstore:
+    en: zunionstore Union Store in a Sorted zset|sort - to
+    zh-CN: zunionstore 并集 存到一个 有序 zset|sort - to
+    zh-TW: zunionstore 聯集 存到一個 有序 zset|sort - to
+    ja: zunionstore 和集合 保存先 ソート済み zset|sort - to
+    es: zunionstore Unión Guardar en un Ordenado zset|sort - to
+    de: zunionstore Vereinigung Speichern in einem Sortiert zset|sort - to
+    fr: zunionstore Union Stocker dans un Trié zset|sort - to
+    ko: "zunionstore 합집합을 정렬된 zset|sort에 저장 - to"
+  迭代1|遍历1:
+    en: 迭代1|遍历1 In batches list|List
+    zh-CN: 迭代1|遍历1 分批 list|列表
+    zh-TW: 迭代1|遍历1 分批 list|串列
+    ja: 迭代1|遍历1 バッチ単位 list|リスト
+    es: 迭代1|遍历1 Por lotes list|Lista
+    de: 迭代1|遍历1 Stapelweise list|Liste
+    fr: 迭代1|遍历1 Par lots list|Liste
+    ko: "迭代1|遍历1 일괄 처리 list|리스트"
+  rpush:
+    en: rpush add .增 Add Right List|list
+    zh-CN: rpush add .增 增加 右边 列表|list
+    zh-TW: rpush add .增 增加 右邊 串列|list
+    ja: rpush add .增 追加 右側 リスト|list
+    es: rpush add .增 Añadir Derecha Lista|list
+    de: rpush add .增 Hinzufügen Rechts Liste|list
+    fr: rpush add .增 Ajouter Droite Liste|list
+    ko: "rpush add .增 오른쪽에 추가 리스트|list"
+  lpush:
+    en: lpush .增 Add Left List|list - push
+    zh-CN: lpush .增 增加 左边 列表|list - push
+    zh-TW: lpush .增 增加 左邊 串列|list - push
+    ja: lpush .增 追加 左側 リスト|list - push
+    es: lpush .增 Añadir Izquierda Lista|list - push
+    de: lpush .增 Hinzufügen Links Liste|list - push
+    fr: lpush .增 Ajouter Gauche Liste|list - push
+    ko: "lpush .增 왼쪽에 추가 리스트|list - push"
+  rpushx:
+    en: rpushx Add .增加 Right *If present List|list
+    zh-CN: rpushx 增 .增加 右边 *存在时 列表|list
+    zh-TW: rpushx 增 .增加 右邊 *存在時 串列|list
+    ja: rpushx 追加 .增加 右側 *存在する場合 リスト|list
+    es: rpushx Añadir .增加 Derecha *Si existe Lista|list
+    de: rpushx Hinzufügen .增加 Rechts *Wenn vorhanden Liste|list
+    fr: rpushx Ajouter .增加 Droite *Si présent Liste|list
+    ko: "rpushx 추가 .增加 오른쪽 *존재할 때 리스트|list"
+  lpushx:
+    en: lpushx Add .增加 Left *If present List|list
+    zh-CN: lpushx 增 .增加 左边 *存在时 列表|list
+    zh-TW: lpushx 增 .增加 左邊 *存在時 串列|list
+    ja: lpushx 追加 .增加 左側 *存在する場合 リスト|list
+    es: lpushx Añadir .增加 Izquierda *Si existe Lista|list
+    de: lpushx Hinzufügen .增加 Links *Wenn vorhanden Liste|list
+    fr: lpushx Ajouter .增加 Gauche *Si présent Liste|list
+    ko: "lpushx 추가 .增加 왼쪽 *존재할 때 리스트|list"
+  srem:
+    en: srem Delete .删除 .del .remove set Elements
+    zh-CN: srem 删 .删除 .del .remove set 元素
+    zh-TW: srem 刪 .删除 .del .remove set 元素
+    ja: srem 削除 .删除 .del .remove set 要素
+    es: srem Eliminar .删除 .del .remove set Elementos
+    de: srem Löschen .删除 .del .remove set Elemente
+    fr: srem Supprimer .删除 .del .remove set Éléments
+    ko: "srem 삭제 .删除 .del .remove set 요소"
+  zrem:
+    en: zrem Delete .删除 .del .remove Sorted zset|sort Elements
+    zh-CN: zrem 删 .删除 .del .remove 有序 zset|sort 元素
+    zh-TW: zrem 刪 .删除 .del .remove 有序 zset|sort 元素
+    ja: zrem 削除 .删除 .del .remove ソート済み zset|sort 要素
+    es: zrem Eliminar .删除 .del .remove Ordenado zset|sort Elementos
+    de: zrem Löschen .删除 .del .remove Sortiert zset|sort Elemente
+    fr: zrem Supprimer .删除 .del .remove Trié zset|sort Éléments
+    ko: "zrem 삭제 .删除 .del .remove 정렬된 zset|sort 요소"
+  expire:
+    en: expire Expiry-Time Seconds - /d
+    zh-CN: expire 过期-时间 秒 - /d
+    zh-TW: expire 到期-時間 秒 - /d
+    ja: expire 有効期限-時刻 秒 - /d
+    es: expire Caducidad-Tiempo Segundos - /d
+    de: expire Ablauf-Zeit Sekunden - /d
+    fr: expire Expiration-Temps Secondes - /d
+    ko: "expire 만료 시간 초 - /d"
+  pexpire:
+    en: pexpire Expiry-Time Milliseconds|ms - /d
+    zh-CN: pexpire 过期-时间 毫秒|ms - /d
+    zh-TW: pexpire 到期-時間 毫秒|ms - /d
+    ja: pexpire 有効期限-時刻 ミリ秒|ms - /d
+    es: pexpire Caducidad-Tiempo Milisegundos|ms - /d
+    de: pexpire Ablauf-Zeit Millisekunden|ms - /d
+    fr: pexpire Expiration-Temps Millisecondes|ms - /d
+    ko: "pexpire 만료 시간 밀리초|ms - /d"
+  expireat:
+    en: expireat Expiry-Time Timestamp Seconds - /d
+    zh-CN: expireat 过期-时间 时间戳 秒 - /d
+    zh-TW: expireat 到期-時間 時間戳記 秒 - /d
+    ja: expireat 有効期限-時刻 タイムスタンプ 秒 - /d
+    es: expireat Caducidad-Tiempo Marca temporal Segundos - /d
+    de: expireat Ablauf-Zeit Zeitstempel Sekunden - /d
+    fr: expireat Expiration-Temps Horodatage Secondes - /d
+    ko: "expireat 만료 시간 타임스탬프 초 - /d"
+  pexpireat:
+    en: pexpireat Expiry-Time Timestamp Milliseconds|ms - /d
+    zh-CN: pexpireat 过期-时间 时间戳 毫秒|ms - /d
+    zh-TW: pexpireat 到期-時間 時間戳記 毫秒|ms - /d
+    ja: pexpireat 有効期限-時刻 タイムスタンプ ミリ秒|ms - /d
+    es: pexpireat Caducidad-Tiempo Marca temporal Milisegundos|ms - /d
+    de: pexpireat Ablauf-Zeit Zeitstempel Millisekunden|ms - /d
+    fr: pexpireat Expiration-Temps Horodatage Millisecondes|ms - /d
+    ko: "pexpireat 만료 시간 타임스탬프 밀리초|ms - /d"
+  setex:
+    en: setex Add|Edit .修改|增加|添加 +Expiry time - 一天1 /d
+    zh-CN: setex 增|改 .修改|增加|添加 +过期时间 - 一天1 /d
+    zh-TW: setex 增|改 .修改|增加|添加 +到期時間 - 一天1 /d
+    ja: setex 追加|変更 .修改|增加|添加 +有効期限 - 一天1 /d
+    es: setex Añadir|Modificar .修改|增加|添加 +Tiempo de caducidad - 一天1 /d
+    de: setex Hinzufügen|Ändern .修改|增加|添加 +Ablaufzeit - 一天1 /d
+    fr: setex Ajouter|Modifier .修改|增加|添加 +Délai d’expiration - 一天1 /d
+    ko: "setex 추가|편집 .修改|增加|添加 +만료 시간 - 一天1 /d"
+  psetex:
+    en: psetex Add|Edit .修改|增加|添加 +Expiry time Milliseconds|ms - /d
+    zh-CN: psetex 增|改 .修改|增加|添加 +过期时间 毫秒|ms - /d
+    zh-TW: psetex 增|改 .修改|增加|添加 +到期時間 毫秒|ms - /d
+    ja: psetex 追加|変更 .修改|增加|添加 +有効期限 ミリ秒|ms - /d
+    es: psetex Añadir|Modificar .修改|增加|添加 +Tiempo de caducidad Milisegundos|ms - /d
+    de: psetex Hinzufügen|Ändern .修改|增加|添加 +Ablaufzeit Millisekunden|ms - /d
+    fr: psetex Ajouter|Modifier .修改|增加|添加 +Délai d’expiration Millisecondes|ms - /d
+    ko: "psetex 추가|편집 .修改|增加|添加 +만료 시간 밀리초|ms - /d"
+  hget:
+    en: hget get|Get (Dictionary|hash|Key value pairs)
+    zh-CN: hget get|获取 (字典|hash|键值对)
+    zh-TW: hget get|取得 (字典|hash|鍵值對)
+    ja: hget get|取得 (辞書|hash|キーと値のペア)
+    es: hget get|Obtener (Diccionario|hash|Pares de clave y valor)
+    de: hget get|Abrufen (Wörterbuch|hash|Schlüsselwertpaare)
+    fr: hget get|Obtenir (Dictionnaire|hash|Paires clé valeur)
+    ko: "hget get|가져오기 (딕셔너리|hash|키 값 쌍)"
+  hdel:
+    en: hdel Delete(Dictionary|hash|Key value pairs)
+    zh-CN: hdel 删除(字典|hash|键值对)
+    zh-TW: hdel 刪除(字典|hash|鍵值對)
+    ja: hdel 削除(辞書|hash|キーと値のペア)
+    es: hdel Eliminar(Diccionario|hash|Pares de clave y valor)
+    de: hdel Löschen(Wörterbuch|hash|Schlüsselwertpaare)
+    fr: hdel Supprimer(Dictionnaire|hash|Paires clé valeur)
+    ko: "hdel 삭제(딕셔너리|hash|키 값 쌍)"
+  hexists:
+    en: hexists Check-existence Dictionary|hash Key value pairs xx
+    zh-CN: hexists 是否-存在 字典|hash 键值对xx
+    zh-TW: hexists 是否-存在 字典|hash 鍵值對xx
+    ja: hexists 存在-確認 辞書|hash キーと値のペア xx
+    es: hexists Comprobar-existencia Diccionario|hash Pares de clave y valor xx
+    de: hexists Existenz-prüfen Wörterbuch|hash Schlüsselwertpaare xx
+    fr: hexists Vérifier-existence Dictionnaire|hash Paires clé valeur xx
+    ko: "hexists 존재 여부 확인 딕셔너리|hash 키 값 쌍 xx"
+  hset:
+    en: hset set Add|Edit *Dictionary|hash|Key value pairs .修改|增加|添加
+    zh-CN: hset set 增|改 *字典|hash|键值对 .修改|增加|添加
+    zh-TW: hset set 增|改 *字典|hash|鍵值對 .修改|增加|添加
+    ja: hset set 追加|変更 *辞書|hash|キーと値のペア .修改|增加|添加
+    es: hset set Añadir|Modificar *Diccionario|hash|Pares de clave y valor .修改|增加|添加
+    de: hset set Hinzufügen|Ändern *Wörterbuch|hash|Schlüsselwertpaare .修改|增加|添加
+    fr: hset set Ajouter|Modifier *Dictionnaire|hash|Paires clé valeur .修改|增加|添加
+    ko: "hset set 추가|편집 *딕셔너리|hash|키 값 쌍 .修改|增加|添加"
+  hsetnx:
+    en: hsetnx Add|Edit Dictionary|hash|Key value pairs .修改|增加|添加 If absent - nx
+    zh-CN: hsetnx 增|改 字典|hash|键值对 .修改|增加|添加 不存在时 - nx
+    zh-TW: hsetnx 增|改 字典|hash|鍵值對 .修改|增加|添加 不存在時 - nx
+    ja: hsetnx 追加|変更 辞書|hash|キーと値のペア .修改|增加|添加 存在しない場合 - nx
+    es: hsetnx Añadir|Modificar Diccionario|hash|Pares de clave y valor .修改|增加|添加 Si no existe - nx
+    de: hsetnx Hinzufügen|Ändern Wörterbuch|hash|Schlüsselwertpaare .修改|增加|添加 Wenn nicht vorhanden - nx
+    fr: hsetnx Ajouter|Modifier Dictionnaire|hash|Paires clé valeur .修改|增加|添加 Si absent - nx
+    ko: "hsetnx 추가|편집 딕셔너리|hash|키 값 쌍 .修改|增加|添加 없을 때 - nx"
+  mget:
+    en: mget Batch get
+    zh-CN: mget 批量 get
+    zh-TW: mget 批次 get
+    ja: mget 一括 get
+    es: mget Por lotes get
+    de: mget Stapelweise get
+    fr: mget Par lots get
+    ko: "mget 일괄 가져오기"
+  hmget:
+    en: hmget *Batch (get|Get)(Dictionary|hash|Key value pairs)
+    zh-CN: hmget *批量 (get|获取)(字典|hash|键值对)
+    zh-TW: hmget *批次 (get|取得)(字典|hash|鍵值對)
+    ja: hmget *一括 (get|取得)(辞書|hash|キーと値のペア)
+    es: hmget *Por lotes (get|Obtener)(Diccionario|hash|Pares de clave y valor)
+    de: hmget *Stapelweise (get|Abrufen)(Wörterbuch|hash|Schlüsselwertpaare)
+    fr: hmget *Par lots (get|Obtenir)(Dictionnaire|hash|Paires clé valeur)
+    ko: "hmget *일괄 (get|가져오기)(딕셔너리|hash|키 값 쌍)"
+  mset:
+    en: mset Batch(Add|Edit) .修改|增加|添加
+    zh-CN: mset 批量(增|改) .修改|增加|添加
+    zh-TW: mset 批次(增|改) .修改|增加|添加
+    ja: mset 一括(追加|変更) .修改|增加|添加
+    es: mset Por lotes(Añadir|Modificar) .修改|增加|添加
+    de: mset Stapelweise(Hinzufügen|Ändern) .修改|增加|添加
+    fr: mset Par lots(Ajouter|Modifier) .修改|增加|添加
+    ko: "mset 일괄(추가|편집) .修改|增加|添加"
+  msetnx:
+    en: msetnx Batch(Add|Edit) .修改|增加|添加 If absent - nx
+    zh-CN: msetnx 批量(增|改) .修改|增加|添加 不存在时 - nx
+    zh-TW: msetnx 批次(增|改) .修改|增加|添加 不存在時 - nx
+    ja: msetnx 一括(追加|変更) .修改|增加|添加 存在しない場合 - nx
+    es: msetnx Por lotes(Añadir|Modificar) .修改|增加|添加 Si no existe - nx
+    de: msetnx Stapelweise(Hinzufügen|Ändern) .修改|增加|添加 Wenn nicht vorhanden - nx
+    fr: msetnx Par lots(Ajouter|Modifier) .修改|增加|添加 Si absent - nx
+    ko: "msetnx 일괄(추가|편집) .修改|增加|添加 없을 때 - nx"
+  hmset:
+    en: hmset Batch(Add|Edit) .修改|增加|添加 Dictionary|hash|Key value pairs
+    zh-CN: hmset 批量(增|改) .修改|增加|添加 字典|hash|键值对
+    zh-TW: hmset 批次(增|改) .修改|增加|添加 字典|hash|鍵值對
+    ja: hmset 一括(追加|変更) .修改|增加|添加 辞書|hash|キーと値のペア
+    es: hmset Por lotes(Añadir|Modificar) .修改|增加|添加 Diccionario|hash|Pares de clave y valor
+    de: hmset Stapelweise(Hinzufügen|Ändern) .修改|增加|添加 Wörterbuch|hash|Schlüsselwertpaare
+    fr: hmset Par lots(Ajouter|Modifier) .修改|增加|添加 Dictionnaire|hash|Paires clé valeur
+    ko: "hmset 일괄(추가|편집) .修改|增加|添加 딕셔너리|hash|키 값 쌍"
+  lrem:
+    en: lrem List|list .删除元素 Remove value - 所有1 从右边2 .右边2 从左边3 .左边3 /d
+    zh-CN: lrem 列表|list .删除元素 删除值 - 所有1 从右边2 .右边2 从左边3 .左边3 /d
+    zh-TW: lrem 串列|list .删除元素 刪除值 - 所有1 从右边2 .右边2 从左边3 .左边3 /d
+    ja: lrem リスト|list .删除元素 値を削除 - 所有1 从右边2 .右边2 从左边3 .左边3 /d
+    es: lrem Lista|list .删除元素 Eliminar valor - 所有1 从右边2 .右边2 从左边3 .左边3 /d
+    de: lrem Liste|list .删除元素 Wert entfernen - 所有1 从右边2 .右边2 从左边3 .左边3 /d
+    fr: lrem Liste|list .删除元素 Supprimer la valeur - 所有1 从右边2 .右边2 从左边3 .左边3 /d
+    ko: "lrem 리스트|list .删除元素 값 제거 - 所有1 从右边2 .右边2 从左边3 .左边3 /d"
+  linsert:
+    en: linsert Insert Add .增加 Index position List|list - 前1|后2
+    zh-CN: linsert 插入 增 .增加 索引位置 列表|list - 前1|后2
+    zh-TW: linsert 插入 增 .增加 索引位置 串列|list - 前1|后2
+    ja: linsert 挿入 追加 .增加 インデックス位置 リスト|list - 前1|后2
+    es: linsert Insertar Añadir .增加 Posición del índice Lista|list - 前1|后2
+    de: linsert Einfügen Hinzufügen .增加 Indexposition Liste|list - 前1|后2
+    fr: linsert Insérer Ajouter .增加 Position de l’index Liste|list - 前1|后2
+    ko: "linsert 삽입 추가 .增加 인덱스 위치 리스트|list - 前1|后2"
+  zincrby:
+    en: zincrby *Increase score *Add score Sorted set|sort - /d
+    zh-CN: zincrby *增加分数 *加分 有序set|sort - /d
+    zh-TW: zincrby *增加分數 *加分 有序 set|sort - /d
+    ja: zincrby *スコアを増加 *スコアを加算 ソート済み set|sort - /d
+    es: zincrby *Aumentar puntuación *Sumar puntuación Ordenado set|sort - /d
+    de: zincrby *Punktwert erhöhen *Punktwert addieren Sortiert set|sort - /d
+    fr: zincrby *Augmenter le score *Ajouter au score Trié set|sort - /d
+    ko: "zincrby *점수 증가 *점수 추가 정렬된 set|sort - /d"
+  rename:
+    en: rename Rename
+    zh-CN: rename 改名
+    zh-TW: rename 改名
+    ja: rename 名前変更
+    es: rename Renombrar
+    de: rename Umbenennen
+    fr: rename Renommer
+    ko: "rename 이름 바꾸기"
+  renamenx:
+    en: renamenx Rename If new name is absent - nx
+    zh-CN: renamenx 改名 新名不存在时 - nx
+    zh-TW: renamenx 改名 新名稱不存在時 - nx
+    ja: renamenx 名前変更 新しい名前が存在しない場合 - nx
+    es: renamenx Renombrar Si el nuevo nombre no existe - nx
+    de: renamenx Umbenennen Wenn der neue Name nicht existiert - nx
+    fr: renamenx Renommer Si le nouveau nom est absent - nx
+    ko: "renamenx 이름 바꾸기 새 이름이 없을 때 - nx"
+  multi:
+    en: multi Start transaction
+    zh-CN: multi 开启事务
+    zh-TW: multi 開始交易
+    ja: multi トランザクションを開始
+    es: multi Iniciar transacción
+    de: multi Transaktion starten
+    fr: multi Démarrer une transaction
+    ko: "multi 트랜잭션 시작"
+  exec:
+    en: exec Execute transaction Commit
+    zh-CN: exec 执行事务 提交
+    zh-TW: exec 執行交易 提交
+    ja: exec トランザクションを実行 コミット
+    es: exec Ejecutar transacción Confirmar
+    de: exec Transaktion ausführen Bestätigen
+    fr: exec Exécuter la transaction Valider
+    ko: "exec 트랜잭션 실행 커밋"
+  discard:
+    en: discard Roll back transaction
+    zh-CN: discard 回滚事务
+    zh-TW: discard 回復交易
+    ja: discard トランザクションをロールバック
+    es: discard Revertir transacción
+    de: discard Transaktion zurückrollen
+    fr: discard Annuler la transaction
+    ko: "discard 트랜잭션 롤백"
+  subscribe:
+    en: subscribe Subscribe
+    zh-CN: subscribe 订阅
+    zh-TW: subscribe 訂閱
+    ja: subscribe 購読
+    es: subscribe Suscribirse
+    de: subscribe Abonnieren
+    fr: subscribe S’abonner
+    ko: "subscribe 구독"
+  psubscribe:
+    en: psubscribe Subscribe Match
+    zh-CN: psubscribe 订阅 匹配
+    zh-TW: psubscribe 訂閱 比對
+    ja: psubscribe 購読 一致
+    es: psubscribe Suscribirse Coincidir
+    de: psubscribe Abonnieren Abgleichen
+    fr: psubscribe S’abonner Correspondance
+    ko: "psubscribe 구독 패턴 일치"
+  unsubscribe:
+    en: unsubscribe Unsubscribe
+    zh-CN: unsubscribe 退订
+    zh-TW: unsubscribe 取消訂閱
+    ja: unsubscribe 購読解除
+    es: unsubscribe Cancelar suscripción
+    de: unsubscribe Abbestellen
+    fr: unsubscribe Se désabonner
+    ko: "unsubscribe 구독 해제"
+  punsubscribe:
+    en: punsubscribe Unsubscribe Match
+    zh-CN: punsubscribe 退订 匹配
+    zh-TW: punsubscribe 取消訂閱 比對
+    ja: punsubscribe 購読解除 一致
+    es: punsubscribe Cancelar suscripción Coincidir
+    de: punsubscribe Abbestellen Abgleichen
+    fr: punsubscribe Se désabonner Correspondance
+    ko: "punsubscribe 구독 해제 패턴 일치"
+  publish:
+    en: publish Publish|Send|Broadcast
+    zh-CN: publish 发布|发送|广播
+    zh-TW: publish 發布|傳送|廣播
+    ja: publish 公開|送信|ブロードキャスト
+    es: publish Publicar|Enviar|Difundir
+    de: publish Veröffentlichen|Senden|Rundsenden
+    fr: publish Publier|Envoyer|Diffuser
+    ko: "publish 발행|전송|브로드캐스트"
+  pubsub:
+    en: pubsub View|Query Subscribe
+    zh-CN: pubsub 查看|查询 订阅
+    zh-TW: pubsub 檢視|查詢 訂閱
+    ja: pubsub 表示|検索 購読
+    es: pubsub Ver|Consultar Suscribirse
+    de: pubsub Anzeigen|Abfragen Abonnieren
+    fr: pubsub Afficher|Rechercher S’abonner
+    ko: "pubsub 보기|조회 구독"
+  on:
+    en: on Listen
+    zh-CN: on 监听
+    zh-TW: on 監聽
+    ja: on 監視
+    es: on Escuchar
+    de: on Lauschen
+    fr: on Écouter
+    ko: "on 수신 대기"
+  removeExpiry:
+    en: persist *Remove Expiry time No expiry
+    zh-CN: persist *移除 过期时间 不过期
+    zh-TW: persist *移除 到期時間 不過期
+    ja: persist *削除 有効期限 期限なし
+    es: persist *Quitar Tiempo de caducidad Sin caducidad
+    de: persist *Entfernen Ablaufzeit Ohne Ablauf
+    fr: persist *Retirer Délai d’expiration Sans expiration
+    ko: "persist *만료 시간 제거 만료 없음"
+  getSortedSetScore:
+    en: zscore Score get Sorted zset|sort
+    zh-CN: zscore 分数 get 有序 zset|sort
+    zh-TW: zscore 分數 get 有序 zset|sort
+    ja: zscore スコア get ソート済み zset|sort
+    es: zscore Puntuación get Ordenado zset|sort
+    de: zscore Punktwert get Sortiert zset|sort
+    fr: zscore Score get Trié zset|sort
+    ko: "zscore 점수 get 정렬된 zset|sort"
+  removeListIndex:
+    en: ltrim Delete *Index|index List|list - trim /d /d2
+    zh-CN: ltrim 删除 *索引|index 列表|list - trim /d /d2
+    zh-TW: ltrim 刪除 *索引|index 串列|list - trim /d /d2
+    ja: ltrim 削除 *インデックス|index リスト|list - trim /d /d2
+    es: ltrim Eliminar *Índice|index Lista|list - trim /d /d2
+    de: ltrim Löschen *Index|index Liste|list - trim /d /d2
+    fr: ltrim Supprimer *Index|index Liste|list - trim /d /d2
+    ko: "ltrim 삭제 *인덱스|index 리스트|list - trim /d /d2"
+  lrange:
+    en: lrange Query Index-Range|index List|list - 所有1 /d /d2
+    zh-CN: lrange 查询 索引-范围|index 列表|list - 所有1 /d /d2
+    zh-TW: lrange 查詢 索引-範圍|index 串列|list - 所有1 /d /d2
+    ja: lrange 検索 インデックス-範囲|index リスト|list - 所有1 /d /d2
+    es: lrange Consultar Índice-Rango|index Lista|list - 所有1 /d /d2
+    de: lrange Abfragen Index-Bereich|index Liste|list - 所有1 /d /d2
+    fr: lrange Rechercher Index-Plage|index Liste|list - 所有1 /d /d2
+    ko: "lrange 조회 인덱스 범위|index 리스트|list - 所有1 /d /d2"
+  trimListRange:
+    en: ltrim Remove outside Keep range *Index-Range|index List|list - trim /d /d2
+    zh-CN: ltrim 删除之外 保留范围 *索引-范围|index 列表|list - trim /d /d2
+    zh-TW: ltrim 刪除之外 保留範圍 *索引-範圍|index 串列|list - trim /d /d2
+    ja: ltrim 範囲外を削除 範囲を保持 *インデックス-範囲|index リスト|list - trim /d /d2
+    es: ltrim Eliminar fuera Conservar rango *Índice-Rango|index Lista|list - trim /d /d2
+    de: ltrim Außerhalb entfernen Bereich behalten *Index-Bereich|index Liste|list - trim /d /d2
+    fr: ltrim Supprimer en dehors Conserver la plage *Index-Plage|index Liste|list - trim /d /d2
+    ko: "ltrim 범위 밖 제거 범위 유지 *인덱스 범위|index 리스트|list - trim /d /d2"
+  zremrangebyrank:
+    en: zremrangebyrank Delete .删除 .del .remove *Range Sorted zset|sort - 所有1 - /d /d2
+    zh-CN: zremrangebyrank 删 .删除 .del .remove *范围 有序 zset|sort - 所有1 - /d /d2
+    zh-TW: zremrangebyrank 刪 .删除 .del .remove *範圍 有序 zset|sort - 所有1 - /d /d2
+    ja: zremrangebyrank 削除 .删除 .del .remove *範囲 ソート済み zset|sort - 所有1 - /d /d2
+    es: zremrangebyrank Eliminar .删除 .del .remove *Rango Ordenado zset|sort - 所有1 - /d /d2
+    de: zremrangebyrank Löschen .删除 .del .remove *Bereich Sortiert zset|sort - 所有1 - /d /d2
+    fr: zremrangebyrank Supprimer .删除 .del .remove *Plage Trié zset|sort - 所有1 - /d /d2
+    ko: "zremrangebyrank 삭제 .删除 .del .remove *범위 정렬된 zset|sort - 所有1 - /d /d2"
+  zremrangebyscore:
+    en: zremrangebyscore Delete .删除 .del .remove *Score Sorted zset|sort - /d /d2
+    zh-CN: zremrangebyscore 删 .删除 .del .remove *分数 有序 zset|sort - /d /d2
+    zh-TW: zremrangebyscore 刪 .删除 .del .remove *分數 有序 zset|sort - /d /d2
+    ja: zremrangebyscore 削除 .删除 .del .remove *スコア ソート済み zset|sort - /d /d2
+    es: zremrangebyscore Eliminar .删除 .del .remove *Puntuación Ordenado zset|sort - /d /d2
+    de: zremrangebyscore Löschen .删除 .del .remove *Punktwert Sortiert zset|sort - /d /d2
+    fr: zremrangebyscore Supprimer .删除 .del .remove *Score Trié zset|sort - /d /d2
+    ko: "zremrangebyscore 삭제 .删除 .del .remove *점수 정렬된 zset|sort - /d /d2"
+  zcount:
+    en: zcount Count *Score Sorted zset|sort - /d /d2
+    zh-CN: zcount 数量 *分数 有序 zset|sort - /d /d2
+    zh-TW: zcount 數量 *分數 有序 zset|sort - /d /d2
+    ja: zcount 件数 *スコア ソート済み zset|sort - /d /d2
+    es: zcount Cantidad *Puntuación Ordenado zset|sort - /d /d2
+    de: zcount Anzahl *Punktwert Sortiert zset|sort - /d /d2
+    fr: zcount Nombre *Score Trié zset|sort - /d /d2
+    ko: "zcount 개수 *점수 정렬된 zset|sort - /d /d2"
+  zrangebyscore:
+    en: zrangebyscore Query *Score Sorted zset|sort - 分数2 limit /d /d2
+    zh-CN: zrangebyscore 查询 *分数 有序 zset|sort - 分数2 limit /d /d2
+    zh-TW: zrangebyscore 查詢 *分數 有序 zset|sort - 分数2 limit /d /d2
+    ja: zrangebyscore 検索 *スコア ソート済み zset|sort - 分数2 limit /d /d2
+    es: zrangebyscore Consultar *Puntuación Ordenado zset|sort - 分数2 limit /d /d2
+    de: zrangebyscore Abfragen *Punktwert Sortiert zset|sort - 分数2 limit /d /d2
+    fr: zrangebyscore Rechercher *Score Trié zset|sort - 分数2 limit /d /d2
+    ko: "zrangebyscore 조회 *점수 정렬된 zset|sort - 分数2 limit /d /d2"
+  zrange:
+    en: zrange *Rank Query *Index-Range|index *Ascending|Sort Sorted zset|sort - 所有1 分数2 /d /d2
+    zh-CN: zrange *排名 查询 *索引-范围|index *从小到大|排序 有序 zset|sort - 所有1 分数2 /d /d2
+    zh-TW: zrange *排名 查詢 *索引-範圍|index *從小到大|排序 有序 zset|sort - 所有1 分数2 /d /d2
+    ja: zrange *順位 検索 *インデックス-範囲|index *昇順|並べ替え ソート済み zset|sort - 所有1 分数2 /d /d2
+    es: zrange *Rango Consultar *Índice-Rango|index *Ascendente|Ordenar Ordenado zset|sort - 所有1 分数2 /d /d2
+    de: zrange *Rang Abfragen *Index-Bereich|index *Aufsteigend|Sortieren Sortiert zset|sort - 所有1 分数2 /d /d2
+    fr: zrange *Rang Rechercher *Index-Plage|index *Croissant|Trier Trié zset|sort - 所有1 分数2 /d /d2
+    ko: "zrange *순위 조회 *인덱스 범위|index *오름차순|정렬 정렬된 zset|sort - 所有1 分数2 /d /d2"
+  zrevrange:
+    en: zrevrange *Rank Query *Index-Range|index *Descending|Reverse order .逆序 Sorted zset|sort - 所有1 分数2 /d /d2
+    zh-CN: zrevrange *排名 查询 *索引-范围|index *从大到小|倒序 .逆序 有序 zset|sort - 所有1 分数2 /d /d2
+    zh-TW: zrevrange *排名 查詢 *索引-範圍|index *從大到小|倒序 .逆序 有序 zset|sort - 所有1 分数2 /d /d2
+    ja: zrevrange *順位 検索 *インデックス-範囲|index *降順|逆順 .逆序 ソート済み zset|sort - 所有1 分数2 /d /d2
+    es: zrevrange *Rango Consultar *Índice-Rango|index *Descendente|Orden inverso .逆序 Ordenado zset|sort - 所有1 分数2 /d /d2
+    de: zrevrange *Rang Abfragen *Index-Bereich|index *Absteigend|Umgekehrte Reihenfolge .逆序 Sortiert zset|sort - 所有1 分数2 /d /d2
+    fr: zrevrange *Rang Rechercher *Index-Plage|index *Décroissant|Ordre inverse .逆序 Trié zset|sort - 所有1 分数2 /d /d2
+    ko: "zrevrange *순위 조회 *인덱스 범위|index *내림차순|역순 .逆序 정렬된 zset|sort - 所有1 分数2 /d /d2"
+  sscan:
+    en: sscan 迭代1|遍历1 In batches set - match|Match 所有1
+    zh-CN: sscan 迭代1|遍历1 分批 set - match|匹配 所有1
+    zh-TW: sscan 迭代1|遍历1 分批 set - match|比對 所有1
+    ja: sscan 迭代1|遍历1 バッチ単位 set - match|一致 所有1
+    es: sscan 迭代1|遍历1 Por lotes set - match|Coincidir 所有1
+    de: sscan 迭代1|遍历1 Stapelweise set - match|Abgleichen 所有1
+    fr: sscan 迭代1|遍历1 Par lots set - match|Correspondance 所有1
+    ko: "sscan 迭代1|遍历1 일괄 처리 set - match|일치 所有1"
+  zscan:
+    en: zscan 迭代1|遍历1 In batches Sorted zset|sort - match|Match 所有1
+    zh-CN: zscan 迭代1|遍历1 分批 有序 zset|sort - match|匹配 所有1
+    zh-TW: zscan 迭代1|遍历1 分批 有序 zset|sort - match|比對 所有1
+    ja: zscan 迭代1|遍历1 バッチ単位 ソート済み zset|sort - match|一致 所有1
+    es: zscan 迭代1|遍历1 Por lotes Ordenado zset|sort - match|Coincidir 所有1
+    de: zscan 迭代1|遍历1 Stapelweise Sortiert zset|sort - match|Abgleichen 所有1
+    fr: zscan 迭代1|遍历1 Par lots Trié zset|sort - match|Correspondance 所有1
+    ko: "zscan 迭代1|遍历1 일괄 처리 정렬된 zset|sort - match|일치 所有1"
+  hscan:
+    en: hscan 迭代1|遍历1 In batches hash|Dictionary|Key value pairs - match|Match 所有1
+    zh-CN: hscan 迭代1|遍历1 分批 hash|字典|键值对 - match|匹配 所有1
+    zh-TW: hscan 迭代1|遍历1 分批 hash|字典|鍵值對 - match|比對 所有1
+    ja: hscan 迭代1|遍历1 バッチ単位 hash|辞書|キーと値のペア - match|一致 所有1
+    es: hscan 迭代1|遍历1 Por lotes hash|Diccionario|Pares de clave y valor - match|Coincidir 所有1
+    de: hscan 迭代1|遍历1 Stapelweise hash|Wörterbuch|Schlüsselwertpaare - match|Abgleichen 所有1
+    fr: hscan 迭代1|遍历1 Par lots hash|Dictionnaire|Paires clé valeur - match|Correspondance 所有1
+    ko: "hscan 迭代1|遍历1 일괄 처리 hash|딕셔너리|키 값 쌍 - match|일치 所有1"
+  cancelExpiry:
+    en: persist Cancel-Expiry
+    zh-CN: persist 取消-过期
+    zh-TW: persist 取消-到期
+    ja: persist 解除-有効期限
+    es: persist Cancelar-Caducidad
+    de: persist Aufheben-Ablauf
+    fr: persist Annuler-Expiration
+    ko: "persist 만료 해제"
+  getMemberScore:
+    en: zscore Get score
+    zh-CN: zscore 获取分数
+    zh-TW: zscore 取得分數
+    ja: zscore スコアを取得
+    es: zscore Obtener puntuación
+    de: zscore Punktwert abrufen
+    fr: zscore Obtenir le score
+    ko: "zscore 점수 가져오기"
+commandOptions:
+  match:
+    en: Match
+    zh-CN: 匹配
+    zh-TW: ["比對","Match"]
+    ja: ["一致","Match"]
+    es: ["Coincidir","Match"]
+    de: ["Abgleichen","Match"]
+    fr: ["Correspondance","Match"]
+
+    ko: "일치"
+text:
+  "使用 redis client 获取客户端":
+    en: "Use redis client to obtain the client"
+    zh-TW: "使用 redis client 取得用戶端"
+    ja: "redis client でクライアントを取得"
+    es: "Usar redis client para obtener el cliente"
+    de: "Client mit redis client abrufen"
+    fr: "Utiliser redis client pour obtenir le client"
+    ko: "redis client를 사용해 클라이언트를 가져오세요"
+  "以 a 开头的":
+    en: "Starting with a"
+    zh-TW: "以 a 開頭"
+    ja: "a で始まる"
+    es: "Que empieza por a"
+    de: "Mit a beginnend"
+    fr: "Commençant par a"
+    ko: "a로 시작"
+  "不含":
+    en: "exclusive"
+    zh-TW: "不含"
+    ja: "含まない"
+    es: "excluido"
+    de: "exklusiv"
+    fr: "exclu"
+    ko: "포함하지 않음"
+  ":含":
+    en: ":inclusive"
+    zh-TW: ":含"
+    ja: ":含む"
+    es: ":incluido"
+    de: ":inklusiv"
+    fr: ":inclus"
+    ko: ":포함"
+  "所有":
+    en: "all"
+    zh-TW: "全部"
+    ja: "すべて"
+    es: "todos"
+    de: "alle"
+    fr: "tous"
+    ko: "전체"
+  "第一":
+    en: "first"
+    zh-TW: "第一"
+    ja: "最初"
+    es: "primero"
+    de: "erster"
+    fr: "premier"
+    ko: "첫 번째"
+  "游标(0) ➞ 上一次结果[0]":
+    en: "cursor(0) ➞ previous result[0]"
+    zh-TW: "游標(0) ➞ 上次結果[0]"
+    ja: "カーソル(0) ➞ 前の結果[0]"
+    es: "cursor(0) ➞ resultado anterior[0]"
+    de: "Cursor(0) ➞ vorheriges Ergebnis[0]"
+    fr: "curseur(0) ➞ résultat précédent[0]"
+    ko: "cursor(0) ➞ 이전 결과[0]"
+  "[[time 时间戳 s]]":
+    en: "[[time timestamp s]]"
+    zh-TW: "[[time 時間戳記 s]]"
+    ja: "[[time タイムスタンプ s]]"
+    es: "[[time marca de tiempo s]]"
+    de: "[[time Zeitstempel s]]"
+    fr: "[[time horodatage s]]"
+    ko: "[[시간 타임스탬프 s]]"
+  "[[time 时间戳 ms]]":
+    en: "[[time timestamp ms]]"
+    zh-TW: "[[time 時間戳記 ms]]"
+    ja: "[[time タイムスタンプ ms]]"
+    es: "[[time marca de tiempo ms]]"
+    de: "[[time Zeitstempel ms]]"
+    fr: "[[time horodatage ms]]"
+    ko: "[[시간 타임스탬프 ms]]"
+  "[[countDel 负值从右边 所有(0)]]":
+    en: "[[countDel negative: from right; all(0)]]"
+    zh-TW: "[[countDel 負值從右側 全部(0)]]"
+    ja: "[[countDel 負数は右から すべて(0)]]"
+    es: "[[countDel negativo: desde la derecha; todos(0)]]"
+    de: "[[countDel negativ: von rechts; alle(0)]]"
+    fr: "[[countDel négatif : depuis la droite ; tous(0)]]"
+    ko: "[[countDel 음수: 오른쪽부터; 전체(0)]]"
+  "匹配符":
+    en: "wildcard"
+    zh-TW: "萬用字元"
+    ja: "ワイルドカード"
+    es: "comodín"
+    de: "Platzhalter"
+    fr: "joker"
+    ko: "와일드카드"
+  "监听":
+    en: "Listen"
+    zh-TW: "監聽"
+    ja: "待ち受け"
+    es: "Escuchar"
+    de: "Überwachen"
+    fr: "Écouter"
+    ko: "수신 대기"

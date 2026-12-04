@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  区域:
+    en: Region code block
+    zh-TW: 區域 程式碼區塊
+    ja: リージョン コードブロック
+    es: Región bloque de código
+    de: Region Codeblock
+    fr: Région bloc de code
+    ko: "영역 코드 블록"

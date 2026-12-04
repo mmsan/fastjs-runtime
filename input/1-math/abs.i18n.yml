@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  绝对值:
+    en: Absolute value
+    zh-TW: 絕對值
+    ja: 絶対値
+    es: Valor absoluto
+    de: Absolutwert
+    fr: Valeur absolue
+    ko: "절댓값"

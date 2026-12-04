@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  语法:
+    en: Syntax .yf java1 JavaScript2 .js2 Vue3 yaml4 yml4 css5 sql6 Python7 Text8 .txt8 HTML9 Regexp10 .正则10
+    zh-TW: 語法 .yf java1 JavaScript2 .js2 Vue3 yaml4 yml4 css5 sql6 Python7 Text8 .txt8 HTML9 Regexp10 .正则10
+    ja: 構文 .yf java1 JavaScript2 .js2 Vue3 yaml4 yml4 css5 sql6 Python7 Text8 .txt8 HTML9 Regexp10 .正则10
+    es: Sintaxis .yf java1 JavaScript2 .js2 Vue3 yaml4 yml4 css5 sql6 Python7 Text8 .txt8 HTML9 Regexp10 .正则10
+    de: Syntax .yf java1 JavaScript2 .js2 Vue3 yaml4 yml4 css5 sql6 Python7 Text8 .txt8 HTML9 Regexp10 .正则10
+    fr: Syntaxe .yf java1 JavaScript2 .js2 Vue3 yaml4 yml4 css5 sql6 Python7 Text8 .txt8 HTML9 Regexp10 .正则10
+    ko: "구문 .yf java1 JavaScript2 .js2 Vue3 yaml4 yml4 css5 sql6 Python7 Text8 .txt8 HTML9 Regexp10 .正则10"

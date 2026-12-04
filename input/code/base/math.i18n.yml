@@ -1,0 +1,26 @@
+defaultLocale: zh-CN
+cmd:
+  fixed:
+    en: fixed Decimal places
+    zh-TW: fixed 小數位數
+    ja: fixed 小数点以下の桁数
+    es: fixed Cifras decimales
+    de: fixed Nachkommastellen
+    fr: fixed Nombre de décimales
+    ko: "fixed 소수 자릿수"
+  sqrt:
+    en: sqrt Square root
+    zh-TW: sqrt 開平方根
+    ja: sqrt 平方根
+    es: sqrt Raíz cuadrada
+    de: sqrt Quadratwurzel
+    fr: sqrt Racine carrée
+    ko: "sqrt 제곱근"
+  pow:
+    en: pow Power
+    zh-TW: pow 次方
+    ja: pow べき乗
+    es: pow Potencia
+    de: pow Potenz
+    fr: pow Puissance
+    ko: "pow 거듭제곱"

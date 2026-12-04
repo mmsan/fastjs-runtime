@@ -1,0 +1,316 @@
+defaultLocale: zh-CN
+cmd:
+  add:
+    en: add .Add - list1 hash2 sortedSet3 .zset3 set4 str5
+    zh-TW: add .新增 - list1 hash2 sortedSet3 .zset3 set4 str5
+    ja: add .追加 - list1 hash2 sortedSet3 .zset3 set4 str5
+    es: add .Añadir - list1 hash2 sortedSet3 .zset3 set4 str5
+    de: add .Hinzufügen - list1 hash2 sortedSet3 .zset3 set4 str5
+    fr: add .Ajouter - list1 hash2 sortedSet3 .zset3 set4 str5
+    ko: "add .Add - list1 hash2 sortedSet3 .zset3 set4 str5"
+  set:
+    en: set .Edit - list1 hash2 sortedSet3 .zset3 set4 str5
+    zh-TW: set .修改 - list1 hash2 sortedSet3 .zset3 set4 str5
+    ja: set .変更 - list1 hash2 sortedSet3 .zset3 set4 str5
+    es: set .Modificar - list1 hash2 sortedSet3 .zset3 set4 str5
+    de: set .Bearbeiten - list1 hash2 sortedSet3 .zset3 set4 str5
+    fr: set .Modifier - list1 hash2 sortedSet3 .zset3 set4 str5
+    ko: "set .Edit - list1 hash2 sortedSet3 .zset3 set4 str5"
+  取消过期:
+    en: Remove-expiration Restore-deleted
+    zh-TW: 取消到期 還原刪除
+    ja: 有効期限を解除 削除を復元
+    es: Quitar-caducidad Restaurar-eliminado
+    de: Ablauf-entfernen Gelöschtes-wiederherstellen
+    fr: Supprimer-expiration Restaurer-suppression
+    ko: "만료-해제 삭제-복원"
+  rename:
+    en: rename Rename .Rename
+    zh-TW: rename 改名 .重新命名
+    ja: rename 名前変更 .改名
+    es: rename Renombrar .Renombrar
+    de: rename Umbenennen .Umbenennen
+    fr: rename Renommer .Renommer
+    ko: "rename 이름 바꾸기 .Rename"
+  remove:
+    en: remove Delete
+    zh-TW: remove 刪除
+    ja: remove 削除
+    es: remove Eliminar
+    de: remove Löschen
+    fr: remove Supprimer
+    ko: "remove 삭제"
+  backup:
+    en: backup Backup
+    zh-TW: backup 備份
+    ja: backup バックアップ
+    es: backup Copia-de-seguridad
+    de: backup Sicherung
+    fr: backup Sauvegarde
+
+    ko: "backup 백업"
+text:
+  "已存在":
+    en: "Already exists"
+    zh-TW: "已存在"
+    ja: "既に存在します"
+    es: "Ya existe"
+    de: "Bereits vorhanden"
+    fr: "Existe déjà"
+    ko: "이미 존재합니다"
+  "未指定值":
+    en: "No value specified"
+    zh-TW: "未指定值"
+    ja: "値が指定されていません"
+    es: "No se especificó un valor"
+    de: "Kein Wert angegeben"
+    fr: "Aucune valeur spécifiée"
+    ko: "값이 지정되지 않았습니다"
+  "已修改":
+    en: "Updated"
+    zh-TW: "已修改"
+    ja: "更新しました"
+    es: "Actualizado"
+    de: "Aktualisiert"
+    fr: "Modifié"
+    ko: "수정되었습니다"
+  "score 异常":
+    en: "Invalid score"
+    zh-TW: "score 異常"
+    ja: "無効な score"
+    es: "score no válido"
+    de: "Ungültiger score"
+    fr: "score non valide"
+    ko: "잘못된 score"
+  "已添加":
+    en: "Added"
+    zh-TW: "已新增"
+    ja: "追加しました"
+    es: "Añadido"
+    de: "Hinzugefügt"
+    fr: "Ajouté"
+    ko: "추가되었습니다"
+  "参数异常":
+    en: "Invalid arguments"
+    zh-TW: "參數異常"
+    ja: "無効な引数"
+    es: "Argumentos no válidos"
+    de: "Ungültige Argumente"
+    fr: "Arguments non valides"
+    ko: "잘못된 인수"
+  "已取消过期":
+    en: "Expiration cancelled"
+    zh-TW: "已取消到期"
+    ja: "有効期限を解除しました"
+    es: "Caducidad cancelada"
+    de: "Ablauf aufgehoben"
+    fr: "Expiration annulée"
+    ko: "만료가 해제되었습니다"
+  "已经存在":
+    en: "Already exists"
+    zh-TW: "已經存在"
+    ja: "既に存在します"
+    es: "Ya existe"
+    de: "Bereits vorhanden"
+    fr: "Existe déjà"
+    ko: "이미 존재합니다"
+  "只能点击按钮删除":
+    en: "Delete using the button only"
+    zh-TW: "只能點擊按鈕刪除"
+    ja: "削除するにはボタンをクリックしてください"
+    es: "Solo se puede eliminar con el botón"
+    de: "Löschen nur über die Schaltfläche"
+    fr: "Utilisez uniquement le bouton pour supprimer"
+    ko: "버튼으로만 삭제할 수 있습니다"
+  "再次点击 彻底删除":
+    en: "Click again to permanently delete"
+    zh-TW: "再次點擊 永久刪除"
+    ja: "もう一度クリックすると完全に削除します"
+    es: "Pulse otra vez para eliminar definitivamente"
+    de: "Erneut klicken, um endgültig zu löschen"
+    fr: "Cliquez à nouveau pour supprimer définitivement"
+    ko: "다시 클릭하면 영구 삭제됩니다"
+  "再次点击 确定删除(3天后彻底删除)":
+    en: "Click again to confirm deletion (permanent after 3 days)"
+    zh-TW: "再次點擊 確定刪除(3天後永久刪除)"
+    ja: "もう一度クリックして削除を確定（3日後に完全削除）"
+    es: "Pulse otra vez para confirmar (eliminación definitiva en 3 días)"
+    de: "Erneut klicken zum Bestätigen (nach 3 Tagen endgültig gelöscht)"
+    fr: "Cliquez à nouveau pour confirmer (suppression définitive après 3 jours)"
+    ko: "다시 클릭하여 삭제 확인(3일 후 영구 삭제)"
+  "已删除":
+    en: "Deleted"
+    zh-TW: "已刪除"
+    ja: "削除しました"
+    es: "Eliminado"
+    de: "Gelöscht"
+    fr: "Supprimé"
+    ko: "삭제되었습니다"
+  "3天后 彻底删除":
+    en: "Permanently deleted after 3 days"
+    zh-TW: "3天後 永久刪除"
+    ja: "3日後に完全に削除されます"
+    es: "Se eliminará definitivamente en 3 días"
+    de: "Nach 3 Tagen endgültig gelöscht"
+    fr: "Suppression définitive après 3 jours"
+    ko: "3일 후 영구 삭제됩니다"
+  "再次点击 确定删除(彻底删除)":
+    en: "Click again to confirm permanent deletion"
+    zh-TW: "再次點擊 確定刪除(永久刪除)"
+    ja: "もう一度クリックして完全削除を確定"
+    es: "Pulse otra vez para confirmar la eliminación definitiva"
+    de: "Erneut klicken, um endgültiges Löschen zu bestätigen"
+    fr: "Cliquez à nouveau pour confirmer la suppression définitive"
+    ko: "다시 클릭하여 영구 삭제 확인"
+  "未指定 subkey":
+    en: "No subkey specified"
+    zh-TW: "未指定 subkey"
+    ja: "subkey が指定されていません"
+    es: "No se especificó subkey"
+    de: "Kein subkey angegeben"
+    fr: "Aucune subkey spécifiée"
+    ko: "subkey가 지정되지 않았습니다"
+  "未指定 key":
+    en: "No key specified"
+    zh-TW: "未指定 key"
+    ja: "key が指定されていません"
+    es: "No se especificó key"
+    de: "Kein key angegeben"
+    fr: "Aucune key spécifiée"
+    ko: "key가 지정되지 않았습니다"
+  "不存在 key":
+    en: "Key does not exist"
+    zh-TW: "key 不存在"
+    ja: "key が存在しません"
+    es: "La key no existe"
+    de: "Key nicht vorhanden"
+    fr: "La key n’existe pas"
+    ko: "key가 존재하지 않습니다"
+  "已备份":
+    en: "Backed up"
+    zh-TW: "已備份"
+    ja: "バックアップしました"
+    es: "Copia de seguridad creada"
+    de: "Gesichert"
+    fr: "Sauvegardé"
+    ko: "백업되었습니다"
+  "类型不支持单独编辑":
+    en: "Type does not support individual editing"
+    zh-TW: "類型不支援單獨編輯"
+    ja: "この型は個別編集に対応していません"
+    es: "El tipo no permite edición individual"
+    de: "Typ unterstützt keine Einzelbearbeitung"
+    fr: "Ce type ne prend pas en charge la modification individuelle"
+    ko: "이 형식은 개별 편집을 지원하지 않습니다"
+  " index 空格翻页(当前最后一页)":
+    en: " index Space to page (last page)"
+    zh-TW: " index 空白鍵翻頁(目前最後一頁)"
+    ja: " index スペースでページ移動（最終ページ）"
+    es: " index Espacio para cambiar de página (última página)"
+    de: " index Leertaste zum Blättern (letzte Seite)"
+    fr: " index Espace pour changer de page (dernière page)"
+    ko: " index Space로 페이지 이동(마지막 페이지)"
+  " index 空格翻页(当前第一页)":
+    en: " index Space to page (first page)"
+    zh-TW: " index 空白鍵翻頁(目前第一頁)"
+    ja: " index スペースでページ移動（最初のページ）"
+    es: " index Espacio para cambiar de página (primera página)"
+    de: " index Leertaste zum Blättern (erste Seite)"
+    fr: " index Espace pour changer de page (première page)"
+    ko: " index Space로 페이지 이동(첫 페이지)"
+  " index 空格翻页(当前 {page} 页)":
+    en: " index Space to page (page {page})"
+    zh-TW: " index 空白鍵翻頁(目前第 {page} 頁)"
+    ja: " index スペースでページ移動（{page} ページ）"
+    es: " index Espacio para cambiar de página (página {page})"
+    de: " index Leertaste zum Blättern (Seite {page})"
+    fr: " index Espace pour changer de page (page {page})"
+    ko: " index Space로 페이지 이동({page} 페이지)"
+  "删除":
+    en: "Delete"
+    zh-TW: "刪除"
+    ja: "削除"
+    es: "Eliminar"
+    de: "Löschen"
+    fr: "Supprimer"
+    ko: "삭제"
+  "编辑":
+    en: "Edit"
+    zh-TW: "編輯"
+    ja: "編集"
+    es: "Editar"
+    de: "Bearbeiten"
+    fr: "Modifier"
+    ko: "편집"
+  "过期时间":
+    en: "Expiration"
+    zh-TW: "到期時間"
+    ja: "有効期限"
+    es: "Caducidad"
+    de: "Ablaufzeit"
+    fr: "Expiration"
+    ko: "만료 시간"
+  "点击取消":
+    en: "Click to cancel"
+    zh-TW: "點擊取消"
+    ja: "クリックして解除"
+    es: "Pulse para cancelar"
+    de: "Zum Aufheben klicken"
+    fr: "Cliquez pour annuler"
+    ko: "클릭하여 취소"
+  "共 {count} 条":
+    en: "{count} entries total"
+    zh-TW: "共 {count} 筆"
+    ja: "合計 {count} 件"
+    es: "{count} entradas en total"
+    de: "Insgesamt {count} Einträge"
+    fr: "{count} entrées au total"
+    ko: "총 {count}개 항목"
+  " 找不到 key！":
+    en: " no key!"
+    zh-TW: " 找不到 key！"
+    ja: " key がありません！"
+    es: " ¡No hay key!"
+    de: " Kein key!"
+    fr: " Aucune key !"
+    ko: " key를 찾을 수 없습니다!"
+  " 已存在！":
+    en: " exist!"
+    zh-TW: " 已存在！"
+    ja: " 既に存在します！"
+    es: " ¡Ya existe!"
+    de: " Bereits vorhanden!"
+    fr: " Existe déjà !"
+    ko: " 이미 존재합니다!"
+  " 新名称":
+    en: " new name"
+    zh-TW: " 新名稱"
+    ja: " 新しい名前"
+    es: " nuevo nombre"
+    de: " neuer Name"
+    fr: " nouveau nom"
+    ko: " 새 이름"
+  " subkey | 新名称":
+    en: " subkey | new name"
+    zh-TW: " subkey | 新名稱"
+    ja: " subkey | 新しい名前"
+    es: " subkey | nuevo nombre"
+    de: " subkey | neuer Name"
+    fr: " subkey | nouveau nom"
+    ko: " subkey | 새 이름"
+  " 需要数字！":
+    en: " number!"
+    zh-TW: " 需要數字！"
+    ja: " 数値が必要です！"
+    es: " ¡Se requiere un número!"
+    de: " Zahl erforderlich!"
+    fr: " Nombre requis !"
+    ko: " 숫자가 필요합니다!"
+  " {key} 的 subkey":
+    en: " subkey of {key}"
+    zh-TW: " {key} 的 subkey"
+    ja: " {key} の subkey"
+    es: " subkey de {key}"
+    de: " subkey von {key}"
+    fr: " subkey de {key}"
+    ko: " {key}의 subkey"

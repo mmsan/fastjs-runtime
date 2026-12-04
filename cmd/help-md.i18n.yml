@@ -1,0 +1,571 @@
+defaultLocale: zh-CN
+cmd:
+  标题:
+    en: Heading
+    zh-TW: 標題
+    ja: 見出し
+    es: Encabezado
+    de: Überschrift
+    fr: Titre
+    ko: "제목"
+  引用:
+    en: Quote
+    zh-TW: 引用
+    ja: 引用
+    es: Cita
+    de: Zitat
+    fr: Citation
+    ko: "인용"
+  代码:
+    en: Code
+    zh-TW: 程式碼
+    ja: コード
+    es: Código
+    de: Code
+    fr: Code
+    ko: "코드"
+  图片:
+    en: Image
+    zh-TW: 圖片
+    ja: 画像
+    es: Imagen
+    de: Bild
+    fr: Image
+    ko: "이미지"
+  待办列表:
+    en: Checklist
+    zh-TW: 待辦清單
+    ja: チェックリスト
+    es: Lista-de-tareas
+    de: Aufgabenliste
+    fr: Liste-de-tâches
+    ko: "체크리스트"
+  标签:
+    en: Tag
+    zh-TW: 標籤
+    ja: タグ
+    es: Etiqueta
+    de: Tag
+    fr: Étiquette
+    ko: "태그"
+  链接:
+    en: Link
+    zh-TW: 連結
+    ja: リンク
+    es: Enlace
+    de: Link
+    fr: Lien
+    ko: "링크"
+  表格:
+    en: Table .table
+    zh-TW: 表格 .table
+    ja: 表 .table
+    es: Tabla .table
+    de: Tabelle .table
+    fr: Tableau .table
+    ko: "표 .table"
+  分割线:
+    en: Divider
+    zh-TW: 分隔線
+    ja: 区切り線
+    es: Separador
+    de: Trennlinie
+    fr: Séparateur
+    ko: "구분선"
+  加粗:
+    en: Bold Orange .Red
+    zh-TW: 粗體 橙色 .紅色
+    ja: 太字 オレンジ .赤
+    es: Negrita Naranja .Rojo
+    de: Fett Orange .Rot
+    fr: Gras Orange .Rouge
+    ko: "굵게 주황색 .Red"
+  提示:
+    en: Hint Gray
+    zh-TW: 提示 灰色
+    ja: ヒント 灰色
+    es: Ayuda Gris
+    de: Hinweis Grau
+    fr: Indication Gris
+    ko: "안내 회색"
+  多行:
+    en: Multiline Gray
+    zh-TW: 多行 灰色
+    ja: 複数行 灰色
+    es: Multilínea Gris
+    de: Mehrzeilig Grau
+    fr: Multiligne Gris
+    ko: "여러 줄 회색"
+  转义:
+    en: Escape
+    zh-TW: 跳脫
+    ja: エスケープ
+    es: Escape
+    de: Maskieren
+    fr: Échappement
+    ko: "이스케이프"
+  格式破坏符:
+    en: Formatting-break
+    zh-TW: 格式中斷符
+    ja: 書式解除記号
+    es: Separador-de-formato
+    de: Formatierungsunterbrechung
+    fr: Rupture-de-format
+    ko: "서식 해제 문자"
+  数学公式:
+    en: Math formulas
+    zh-TW: 數學公式
+    ja: 数式
+    es: Fórmulas matemáticas
+    de: Mathematische Formeln
+    fr: Formules mathématiques
+    ko: "수식"
+text:
+  标题:
+    en: Heading
+    zh-TW: 標題
+    ja: 見出し
+    es: Encabezado
+    de: Überschrift
+    fr: Titre
+    ko: "제목"
+  引用:
+    en: Quote
+    zh-TW: 引用
+    ja: 引用
+    es: Cita
+    de: Zitat
+    fr: Citation
+    ko: "인용"
+  代码:
+    en: Code
+    zh-TW: 程式碼
+    ja: コード
+    es: Código
+    de: Code
+    fr: Code
+    ko: "코드"
+  加粗 橙色 .红色:
+    en: Bold Orange .Red
+    zh-TW: 粗體 橙色 .紅色
+    ja: 太字 オレンジ .赤
+    es: Negrita Naranja .Rojo
+    de: Fett Orange .Rot
+    fr: Gras Orange .Rouge
+    ko: "굵게 주황색 .Red"
+  绿色:
+    en: Green
+    zh-TW: 綠色
+    ja: 緑
+    es: Verde
+    de: Grün
+    fr: Vert
+    ko: "초록색"
+  提示 灰色:
+    en: Hint Gray
+    zh-TW: 提示 灰色
+    ja: ヒント 灰色
+    es: Ayuda Gris
+    de: Hinweis Grau
+    fr: Indication Gris
+    ko: "안내 회색"
+  多行 灰色:
+    en: Multiline Gray
+    zh-TW: 多行 灰色
+    ja: 複数行 灰色
+    es: Multilínea Gris
+    de: Mehrzeilig Grau
+    fr: Multiligne Gris
+    ko: "여러 줄 회색"
+  标签:
+    en: Tag
+    zh-TW: 標籤
+    ja: タグ
+    es: Etiqueta
+    de: Tag
+    fr: Étiquette
+    ko: "태그"
+  表格 .table:
+    en: Table .table
+    zh-TW: 表格 .table
+    ja: 表 .table
+    es: Tabla .table
+    de: Tabelle .table
+    fr: Tableau .table
+    ko: "표 .table"
+  待办列表:
+    en: Checklist
+    zh-TW: 待辦清單
+    ja: チェックリスト
+    es: Lista-de-tareas
+    de: Aufgabenliste
+    fr: Liste-de-tâches
+    ko: "체크리스트"
+  图片:
+    en: Image
+    zh-TW: 圖片
+    ja: 画像
+    es: Imagen
+    de: Bild
+    fr: Image
+    ko: "이미지"
+  链接:
+    en: Link
+    zh-TW: 連結
+    ja: リンク
+    es: Enlace
+    de: Link
+    fr: Lien
+    ko: "링크"
+  转义:
+    en: Escape
+    zh-TW: 跳脫
+    ja: エスケープ
+    es: Escape
+    de: Maskieren
+    fr: Échappement
+    ko: "이스케이프"
+  格式破坏符:
+    en: Formatting-break
+    zh-TW: 格式中斷符
+    ja: 書式解除記号
+    es: Separador-de-formato
+    de: Formatierungsunterbrechung
+    fr: Rupture-de-format
+    ko: "서식 해제 문자"
+  分割线:
+    en: Divider
+    zh-TW: 分隔線
+    ja: 区切り線
+    es: Separador
+    de: Trennlinie
+    fr: Séparateur
+    ko: "구분선"
+  半行空行:
+    en: Half-height blank line
+    zh-TW: 半行空白行
+    ja: 半行分の空行
+    es: Línea en blanco de media altura
+    de: Halbhohe Leerzeile
+    fr: Ligne vide de demi-hauteur
+    ko: "반 높이 빈 줄"
+  数学公式:
+    en: Math formulas
+    zh-TW: 數學公式
+    ja: 数式
+    es: Fórmulas matemáticas
+    de: Mathematische Formeln
+    fr: Formules mathématiques
+    ko: "수식"
+  橙色:
+    en: Orange
+    zh-TW: 橙色
+    ja: オレンジ
+    es: Naranja
+    de: Orange
+    fr: Orange
+    ko: "주황색"
+  灰色:
+    en: Gray
+    zh-TW: 灰色
+    ja: グレー
+    es: Gris
+    de: Grau
+    fr: Gris
+    ko: "회색"
+  左对齐:
+    en: Align left
+    zh-TW: 靠左對齊
+    ja: 左揃え
+    es: Alinear a la izquierda
+    de: Linksbündig
+    fr: Aligner à gauche
+    ko: "왼쪽 정렬"
+  居中:
+    en: Center
+    zh-TW: 置中
+    ja: 中央揃え
+    es: Centrar
+    de: Zentriert
+    fr: Centrer
+    ko: "가운데 정렬"
+  右对齐:
+    en: Align right
+    zh-TW: 靠右對齊
+    ja: 右揃え
+    es: Alinear a la derecha
+    de: Rechtsbündig
+    fr: Aligner à droite
+    ko: "오른쪽 정렬"
+  制表符:
+    en: Tab character
+    zh-TW: 定位字元
+    ja: タブ文字
+    es: Tabulador
+    de: Tabulatorzeichen
+    fr: Tabulation
+    ko: "탭 문자"
+  显示对应竖线:
+    en: Show the corresponding vertical bar
+    zh-TW: 顯示對應豎線
+    ja: 対応する縦線を表示
+    es: Mostrar la barra vertical correspondiente
+    de: Entsprechenden senkrechten Strich anzeigen
+    fr: Afficher la barre verticale correspondante
+    ko: "해당 세로선 표시"
+  元:
+    en: " yuan"
+    zh-TW: 元
+    ja: 元
+    es: " yuanes"
+    de: " Yuan"
+    fr: " yuans"
+    ko: " 위안"
+  套表格样式:
+    en: Apply table styling
+    zh-TW: 套用表格樣式
+    ja: 表のスタイルを適用
+    es: Aplicar estilo de tabla
+    de: Tabellenstil anwenden
+    fr: Appliquer le style de tableau
+    ko: "표 스타일 적용"
+  可以为 url:
+    en: Can be a url
+    zh-TW: 可以是 url
+    ja: url も使用可能
+    es: Puede ser una url
+    de: Kann eine url sein
+    fr: Peut être une url
+    ko: "url 사용 가능"
+  链接名:
+    en: Link name
+    zh-TW: 連結名稱
+    ja: リンク名
+    es: Nombre del enlace
+    de: Linkname
+    fr: Nom du lien
+    ko: "링크 이름"
+  超链接 可以是本地路径:
+    en: Hyperlink can be a local path
+    zh-TW: 超連結 可以是本機路徑
+    ja: ハイパーリンクにはローカルパスも使用可能
+    es: El hipervínculo puede ser una ruta local
+    de: Hyperlink kann ein lokaler Pfad sein
+    fr: Le lien hypertexte peut être un chemin local
+    ko: "하이퍼링크에는 로컬 경로도 사용할 수 있습니다"
+  声音:
+    en: Sound
+    zh-TW: 聲音
+    ja: 音声
+    es: Sonido
+    de: Ton
+    fr: Son
+    ko: "소리"
+  剪辑:
+    en: Clip
+    zh-TW: 剪輯
+    ja: クリップ
+    es: Clip
+    de: Clip
+    fr: Clip
+    ko: "클립"
+  剪切板命令:
+    en: Clipboard command
+    zh-TW: 剪貼簿命令
+    ja: クリップボードコマンド
+    es: Comando del portapapeles
+    de: Zwischenablagebefehl
+    fr: Commande du presse-papiers
+    ko: "클립보드 명령"
+  执行第一个 copy:
+    en: Run the first copy
+    zh-TW: 執行第一個 copy
+    ja: 最初の copy を実行
+    es: Ejecutar el primer copy
+    de: Erstes copy ausführen
+    fr: Exécuter le premier copy
+    ko: "첫 번째 copy 실행"
+  复制:
+    en: Copy
+    zh-TW: 複製
+    ja: コピー
+    es: Copiar
+    de: Kopieren
+    fr: Copier
+    ko: "복사"
+  命令:
+    en: Command
+    zh-TW: 命令
+    ja: コマンド
+    es: Comando
+    de: Befehl
+    fr: Commande
+    ko: "명령"
+  执行名为 cmdName 匹配到的命令(优先当前文件):
+    en: Run the matching command named cmdName (current file first)
+    zh-TW: 執行符合 cmdName 名稱的命令(優先目前檔案)
+    ja: cmdName に一致する名前のコマンドを実行(現在のファイルを優先)
+    es: Ejecutar el comando coincidente llamado cmdName (prioridad al archivo actual)
+    de: Passenden Befehl namens cmdName ausführen (aktuelle Datei zuerst)
+    fr: Exécuter la commande correspondante nommée cmdName (priorité au fichier actuel)
+    ko: "cmdName이라는 이름과 일치하는 명령 실행(현재 파일 우선)"
+  鼠标悬浮提示:
+    en: Tooltip on hover
+    zh-TW: 滑鼠懸停提示
+    ja: マウスを重ねると表示するヒント
+    es: Información al pasar el cursor
+    de: Hinweis beim Darüberfahren
+    fr: Infobulle au survol
+    ko: "마우스를 올리면 툴팁 표시"
+  提示:
+    en: Hint
+    zh-TW: 提示
+    ja: ヒント
+    es: Indicación
+    de: Hinweis
+    fr: Indication
+    ko: "안내"
+  非 url|@:
+    en: Not url|@
+    zh-TW: 非 url|@
+    ja: url|@ 以外
+    es: No url|@
+    de: Kein url|@
+    fr: Hors url|@
+    ko: "url|@ 아님"
+  命令+提示:
+    en: Command+hint
+    zh-TW: 命令+提示
+    ja: コマンド+ヒント
+    es: Comando+indicación
+    de: Befehl+Hinweis
+    fr: Commande+indication
+    ko: "명령+안내"
+  提示信息:
+    en: Hint text
+    zh-TW: 提示資訊
+    ja: ヒントの内容
+    es: Texto de la indicación
+    de: Hinweistext
+    fr: Texte de l’indication
+    ko: "안내 문구"
+  参数:
+    en: Parameter
+    zh-TW: 參數
+    ja: パラメーター
+    es: Parámetro
+    de: Parameter
+    fr: Paramètre
+    ko: "매개변수"
+  包含关系:
+    en: Nesting
+    zh-TW: 巢狀關係
+    ja: 入れ子関係
+    es: Anidamiento
+    de: Verschachtelung
+    fr: Imbrication
+    ko: "중첩 관계"
+  名称:
+    en: Name
+    zh-TW: 名稱
+    ja: 名前
+    es: Nombre
+    de: Name
+    fr: Nom
+    ko: "이름"
+  颜色:
+    en: Color
+    zh-TW: 顏色
+    ja: 色
+    es: Color
+    de: Farbe
+    fr: Couleur
+    ko: "색상"
+  可以包含换行:
+    en: Can include line breaks
+    zh-TW: 可以包含換行
+    ja: 改行を含めることが可能
+    es: Puede incluir saltos de línea
+    de: Kann Zeilenumbrüche enthalten
+    fr: Peut contenir des sauts de ligne
+    ko: "줄바꿈을 포함할 수 있습니다"
+  转义失效:
+    en: Escaping has no effect
+    zh-TW: 跳脫失效
+    ja: エスケープは無効
+    es: El escape no tiene efecto
+    de: Maskierung ist wirkungslos
+    fr: L’échappement est sans effet
+    ko: "이스케이프가 적용되지 않습니다"
+  破坏符:
+    en: Break marker
+    zh-TW: 破壞符
+    ja: 解除マーカー
+    es: Marcador de ruptura
+    de: Unterbrechungszeichen
+    fr: Marqueur de rupture
+    ko: "해제 문자"
+  一个等号占一行, 可叠加使用:
+    en: One equals sign per line, can be repeated
+    zh-TW: 一個等號佔一行, 可疊加使用
+    ja: 等号を1行に1つ記述, 複数行を重ねて使用可能
+    es: Un signo igual por línea, se puede repetir
+    de: Ein Gleichheitszeichen pro Zeile, mehrfach verwendbar
+    fr: Un signe égal par ligne, peut être répété
+    ko: "등호 하나당 한 줄이며 반복해서 사용할 수 있습니다"
+  计算结果:
+    en: Calculation result
+    zh-TW: 計算結果
+    ja: 計算結果
+    es: Resultado del cálculo
+    de: Berechnungsergebnis
+    fr: Résultat du calcul
+    ko: "계산 결과"
+  行内公式:
+    en: Inline formula
+    zh-TW: 行內公式
+    ja: インライン数式
+    es: Fórmula en línea
+    de: Formel im Fließtext
+    fr: Formule en ligne
+    ko: "인라인 수식"
+  可以单独写一行 也可以跨行书写:
+    en: Can be written on its own line or across multiple lines
+    zh-TW: 可以單獨寫一行 也可以跨行書寫
+    ja: 独立した1行でも複数行でも記述可能
+    es: Se puede escribir en una línea independiente o en varias líneas
+    de: Kann in einer eigenen Zeile oder über mehrere Zeilen geschrieben werden
+    fr: Peut s’écrire sur une ligne distincte ou sur plusieurs lignes
+    ko: "별도의 한 줄이나 여러 줄에 걸쳐 작성할 수 있습니다"
+  公式写法参考:
+    en: Formula syntax reference
+    zh-TW: 公式寫法參考
+    ja: 数式の書き方の参考
+    es: Referencia de sintaxis de fórmulas
+    de: Referenz zur Formelsyntax
+    fr: Référence de syntaxe des formules
+    ko: "수식 구문 참고"
+  TeX / LaTeX 输入说明:
+    en: TeX / LaTeX input guide
+    zh-TW: TeX / LaTeX 輸入說明
+    ja: TeX / LaTeX 入力ガイド
+    es: Guía de entrada TeX / LaTeX
+    de: TeX / LaTeX Eingabeanleitung
+    fr: Guide de saisie TeX / LaTeX
+    ko: "TeX / LaTeX 입력 안내"
+  和:
+    en: " and "
+    zh-TW: 和
+    ja: と
+    es: " y "
+    de: " und "
+    fr: " et "
+    ko: " 및 "
+  命令与符号:
+    en: Commands and symbols
+    zh-TW: 命令與符號
+    ja: コマンドと記号
+    es: Comandos y símbolos
+    de: Befehle und Symbole
+    fr: Commandes et symboles
+    ko: "명령과 기호"

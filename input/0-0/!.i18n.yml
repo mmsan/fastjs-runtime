@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  not:
+    en: not 取反29 not ! .fe
+    zh-TW: not 取反29 非 ! .fe
+    ja: not 取反29 否定 ! .fe
+    es: not 取反29 no ! .fe
+    de: not 取反29 nicht ! .fe
+    fr: not 取反29 non ! .fe
+    ko: "not 取反29 not ! .fe"

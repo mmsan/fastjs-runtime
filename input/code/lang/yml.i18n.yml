@@ -1,0 +1,42 @@
+defaultLocale: zh-CN
+cmd:
+  引用值:
+    en: Reference value
+    zh-TW: 引用值
+    ja: 値を参照
+    es: Referenciar valor
+    de: Wert referenzieren
+    fr: Référencer la valeur
+    ko: "값 참조"
+  引用键值:
+    en: Reference key-value
+    zh-TW: 引用鍵值
+    ja: キーと値を参照
+    es: Referenciar clave-valor
+    de: Schlüssel-Wert referenzieren
+    fr: Référencer la clé-valeur
+    ko: "키 값 참조"
+  被引用:
+    en: Referenced definition reference
+    zh-TW: 被引用 定義 引用
+    ja: 参照先 定義 参照
+    es: Referenciado definición referencia
+    de: Referenziert Definition Referenz
+    fr: Référencé définition référence
+    ko: "참조할 정의 reference"
+  单行模式:
+    en: Single-line mode
+    zh-TW: 單行模式
+    ja: 単一行モード
+    es: Modo de una línea
+    de: Einzeiliger Modus
+    fr: Mode monoligne
+    ko: "한 줄 모드"
+  多行模式:
+    en: Multiline mode
+    zh-TW: 多行模式
+    ja: 複数行モード
+    es: Modo multilínea
+    de: Mehrzeiliger Modus
+    fr: Mode multiligne
+    ko: "여러 줄 모드"

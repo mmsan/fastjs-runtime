@@ -1,0 +1,20 @@
+defaultLocale: zh-CN
+cmd:
+  stringInterpolation:
+    zh-CN: j 字符串拼接 - 分号29
+    en: j String interpolation - 分号29
+    zh-TW: j 字串插值 - 分号29
+    ja: j 文字列補間 - 分号29
+    es: j Interpolación de cadenas - 分号29
+    de: j Zeichenketteninterpolation - 分号29
+    fr: j Interpolation de chaînes - 分号29
+    ko: "j 문자열 보간 - 分号29"
+  rustInterpolation:
+    zh-CN: j - 十六进制1 小数2 .有效2 格式化3 缩进4
+    en: j - 十六进制1 小数2 .有效2 格式化3 缩进4
+    zh-TW: j - 十六进制1 小数2 .有效2 格式化3 缩进4
+    ja: j - 十六进制1 小数2 .有效2 格式化3 缩进4
+    es: j - 十六进制1 小数2 .有效2 格式化3 缩进4
+    de: j - 十六进制1 小数2 .有效2 格式化3 缩进4
+    fr: j - 十六进制1 小数2 .有效2 格式化3 缩进4
+    ko: "j - 十六进制1 小数2 .有效2 格式化3 缩进4"

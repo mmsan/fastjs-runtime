@@ -1,0 +1,31 @@
+defaultLocale: zh-CN
+cmd:
+  vs:
+    en: vs Open VS project
+    zh-TW: vs 開啟 VS 專案
+    ja: vs VS プロジェクトを開く
+    es: vs Abrir proyecto de VS
+    de: vs VS-Projekt öffnen
+    fr: vs Ouvrir un projet VS
+
+    ko: "vs VS 프로젝트 열기"
+config:
+  objectsPath:
+    label:
+      zh-CN: "项目目录"
+      en: "Project folder"
+      zh-TW: "專案目錄"
+      ja: "プロジェクトフォルダー"
+      es: "Carpeta de proyectos"
+      de: "Projektordner"
+      fr: "Dossier des projets"
+      ko: "프로젝트 폴더"
+    desc:
+      zh-CN: "用于搜索 Visual Studio 项目的根目录。"
+      en: "Root folder searched for Visual Studio projects."
+      zh-TW: "用於搜尋 Visual Studio 專案的根目錄。"
+      ja: "Visual Studio プロジェクトを検索するルートフォルダー。"
+      es: "Carpeta raíz en la que buscar proyectos de Visual Studio."
+      de: "Stammordner für die Suche nach Visual Studio-Projekten."
+      fr: "Dossier racine où rechercher les projets Visual Studio."
+      ko: "Visual Studio 프로젝트를 검색할 루트 폴더입니다."

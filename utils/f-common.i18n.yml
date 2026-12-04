@@ -1,0 +1,42 @@
+defaultLocale: zh-CN
+text:
+  sendIpadTask 未指定 type:
+    en: sendIpadTask type was not specified
+    zh-TW: sendIpadTask 未指定 type
+    es: No se especificó type en sendIpadTask
+    ja: sendIpadTask で type が指定されていません
+    de: In sendIpadTask wurde kein type angegeben
+    fr: type n’a pas été spécifié dans sendIpadTask
+    ko: "sendIpadTask에 type이 지정되지 않았습니다"
+  进度:
+    en: Progress
+    zh-TW: 進度
+    es: Progreso
+    ja: 進捗
+    de: Fortschritt
+    fr: Progression
+    ko: "진행 상황"
+  邮件发送失败:
+    en: Email sending failed
+    zh-TW: 郵件傳送失敗
+    es: Error al enviar el correo
+    ja: メールの送信に失敗しました
+    de: E-Mail konnte nicht gesendet werden
+    fr: Échec de l’envoi du courriel
+    ko: "이메일 전송 실패"
+  邮件发送成功:
+    en: Email sent
+    zh-TW: 郵件已成功傳送
+    es: Correo enviado correctamente
+    ja: メールを送信しました
+    de: E-Mail erfolgreich gesendet
+    fr: E-mail envoyé
+    ko: "이메일 전송 완료"
+  跳转失败，继续使用原方式:
+    en: navigation failed; continuing with the original method
+    zh-TW: 跳轉失敗，繼續使用原方式
+    es: Falló la navegación; se continúa con el método original
+    ja: 移動に失敗したため、元の方法を続行します
+    de: Navigation fehlgeschlagen; die ursprüngliche Methode wird fortgesetzt
+    fr: La navigation a échoué ; la méthode d’origine est poursuivie
+    ko: "이동에 실패하여 기존 방식으로 계속합니다"

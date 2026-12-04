@@ -1,0 +1,557 @@
+defaultLocale: zh-CN
+cmd:
+  use:
+    en: use .yr Import
+    zh-TW: use .yr 引入
+    ja: use .yr インポート
+    es: use .yr Importar
+    de: use .yr Importieren
+    fr: use .yr Importer
+    ko: "use .yr 가져오기"
+  mut:
+    en: mut Mutable .m
+    zh-TW: mut 可變 .m
+    ja: mut 可変 .m
+    es: mut Mutable .m
+    de: mut Veränderlich .m
+    fr: mut Modifiable .m
+    ko: "mut 변경 가능 .m"
+  assert!:
+    en: assert! Assert
+    zh-TW: assert! 斷言
+    ja: assert! アサーション
+    es: assert! Aserción
+    de: assert! Zusicherung
+    fr: assert! Assertion
+    ko: "assert! 검증"
+  assert_eq!:
+    en: assert_eq! Equal
+    zh-TW: assert_eq! 相等
+    ja: assert_eq! 等しい
+    es: assert_eq! Igual
+    de: assert_eq! Gleich
+    fr: assert_eq! Égal
+    ko: "assert_eq! 같음"
+  assert_ne!:
+    en: assert_ne! Not-equal
+    zh-TW: assert_ne! 不等
+    ja: assert_ne! 等しくない
+    es: assert_ne! Distinto
+    de: assert_ne! Ungleich
+    fr: assert_ne! Différent
+    ko: "assert_ne! 같지 않음"
+  Some:
+    en: Some Has-value
+    zh-TW: Some 有值
+    ja: Some 値あり
+    es: Some Con-valor
+    de: Some Mit-Wert
+    fr: Some Avec-valeur
+    ko: "Some 값 있음"
+  match:
+    en: match Match - if1 Some1 Result2 Ok2 Err2 忽略值3
+    zh-TW: match 比對 - if1 Some1 Result2 Ok2 Err2 忽略值3
+    ja: match パターンマッチ - if1 Some1 Result2 Ok2 Err2 忽略值3
+    es: match Coincidencia - if1 Some1 Result2 Ok2 Err2 忽略值3
+    de: match Musterabgleich - if1 Some1 Result2 Ok2 Err2 忽略值3
+    fr: match Correspondance - if1 Some1 Result2 Ok2 Err2 忽略值3
+    ko: "match 일치 - if1 Some1 Result2 Ok2 Err2 忽略值3"
+  unwrap:
+    en: unwrap Unwrap
+    zh-TW: unwrap 取出包裝值
+    ja: unwrap 値を取り出す
+    es: unwrap Extraer-valor
+    de: unwrap Wert-entpacken
+    fr: unwrap Extraire-valeur
+    ko: "unwrap 값 꺼내기"
+  占位符:
+    en: Placeholder
+    zh-TW: 預留位置
+    ja: プレースホルダー
+    es: Marcador de posición
+    de: Platzhalter
+    fr: Espace réservé
+    ko: "자리 표시자"
+  字符串格式化:
+    en: String-formatting - .str format
+    zh-TW: 字串格式化 - .str format
+    ja: 文字列の書式設定 - .str format
+    es: Formato-de-cadenas - .str format
+    de: Zeichenkettenformatierung - .str format
+    fr: Formatage-de-chaîne - .str format
+    ko: "문자열 서식 지정 - .str format"
+  remove:
+    en: remove Remove - 返回1
+    zh-TW: remove 移除 - 返回1
+    ja: remove 削除 - 返回1
+    es: remove Eliminar - 返回1
+    de: remove Entfernen - 返回1
+    fr: remove Supprimer - 返回1
+    ko: "remove 제거 - 返回1"
+  drain:
+    en: drain Remove-range - 返回1
+    zh-TW: drain 刪除指定範圍 - 返回1
+    ja: drain 指定範囲を削除 - 返回1
+    es: drain Eliminar-rango - 返回1
+    de: drain Bereich-entfernen - 返回1
+    fr: drain Supprimer-plage - 返回1
+    ko: "drain 범위 제거 - 返回1"
+  split_off:
+    en: split_off Split-vector In-two
+    zh-TW: split_off 拆分向量 一分為二
+    ja: split_off ベクターを分割 二分割
+    es: split_off Dividir-vector En-dos
+    de: split_off Vektor-teilen Zweiteilen
+    fr: split_off Diviser-vecteur En-deux
+    ko: "split_off 벡터를 둘로 분할"
+  get:
+    en: get - Return Option
+    zh-TW: get - 傳回 Option
+    ja: get - Option を返す
+    es: get - Devolver Option
+    de: get - Rückgabe Option
+    fr: get - Retourner Option
+    ko: "get - Option 반환"
+  with_capacity:
+    en: with_capacity Set-capacity
+    zh-TW: with_capacity 指定容量
+    ja: with_capacity 容量を指定
+    es: with_capacity Especificar-capacidad
+    de: with_capacity Kapazität-festlegen
+    fr: with_capacity Définir-capacité
+    ko: "with_capacity 용량 설정"
+  reserve:
+    en: reserve Reserve-capacity
+    zh-TW: reserve 保留容量
+    ja: reserve 容量を確保
+    es: reserve Reservar-capacidad
+    de: reserve Kapazität-reservieren
+    fr: reserve Réserver-capacité
+    ko: "reserve 용량 예약"
+  sort_unstable:
+    en: sort_unstable - Equal-elements-order-not-preserved
+    zh-TW: sort_unstable - 不保留相等元素的順序
+    ja: sort_unstable - 等しい要素の順序を保持しない
+    es: sort_unstable - No-conserva-el-orden-de-elementos-iguales
+    de: sort_unstable - Reihenfolge-gleicher-Elemente-nicht-erhalten
+    fr: sort_unstable - Ordre-des-éléments-égaux-non-conservé
+    ko: "sort_unstable - 같은 요소의 순서가 유지되지 않음"
+  sort_unstable_by:
+    en: sort_unstable_by - Equal-elements-order-not-preserved
+    zh-TW: sort_unstable_by - 不保留相等元素的順序
+    ja: sort_unstable_by - 等しい要素の順序を保持しない
+    es: sort_unstable_by - No-conserva-el-orden-de-elementos-iguales
+    de: sort_unstable_by - Reihenfolge-gleicher-Elemente-nicht-erhalten
+    fr: sort_unstable_by - Ordre-des-éléments-égaux-non-conservé
+    ko: "sort_unstable_by - 같은 요소의 순서가 유지되지 않음"
+  datetime!:
+    en: datetime! parse Parse
+    zh-TW: datetime! parse 解析
+    ja: datetime! parse 解析
+    es: datetime! parse Analizar
+    de: datetime! parse Parsen
+    fr: datetime! parse Analyser
+    ko: "datetime! parse 파싱"
+  read:
+    en: read Read
+    zh-TW: read 讀取
+    ja: read 読み込み
+    es: read Leer
+    de: read Lesen
+    fr: read Lire
+    ko: "read 읽기"
+  write:
+    en: write Write
+    zh-TW: write 寫入
+    ja: write 書き込み
+    es: write Escribir
+    de: write Schreiben
+    fr: write Écrire
+    ko: "write 쓰기"
+  checked_add:
+    en: checked_add Checked addition
+    zh-TW: checked_add 檢查加法
+    ja: checked_add 検査付き加算
+    es: checked_add suma con comprobación
+    de: checked_add Addition mit Prüfung
+    fr: checked_add addition avec vérification
+    ko: "checked_add 검사된 덧셈"
+  checked_sub:
+    en: checked_sub Checked subtraction
+    zh-TW: checked_sub 檢查減法
+    ja: checked_sub 検査付き減算
+    es: checked_sub resta con comprobación
+    de: checked_sub Subtraktion mit Prüfung
+    fr: checked_sub soustraction avec vérification
+    ko: "checked_sub 검사된 뺄셈"
+  checked_mul:
+    en: checked_mul Checked multiplication
+    zh-TW: checked_mul 檢查乘法
+    ja: checked_mul 検査付き乗算
+    es: checked_mul multiplicación con comprobación
+    de: checked_mul Multiplikation mit Prüfung
+    fr: checked_mul multiplication avec vérification
+    ko: "checked_mul 검사된 곱셈"
+  checked_div:
+    en: checked_div Checked division
+    zh-TW: checked_div 檢查除法
+    ja: checked_div 検査付き除算
+    es: checked_div división con comprobación
+    de: checked_div Division mit Prüfung
+    fr: checked_div division avec vérification
+    ko: "checked_div 검사된 나눗셈"
+  checked_rem:
+    en: checked_rem Checked remainder
+    zh-TW: checked_rem 檢查餘數
+    ja: checked_rem 検査付き剰余
+    es: checked_rem resto con comprobación
+    de: checked_rem Rest mit Prüfung
+    fr: checked_rem reste avec vérification
+    ko: "checked_rem 검사된 나머지"
+  checked_neg:
+    en: checked_neg Checked negation
+    zh-TW: checked_neg 檢查取負
+    ja: checked_neg 検査付き符号反転
+    es: checked_neg negación con comprobación
+    de: checked_neg Negation mit Prüfung
+    fr: checked_neg négation avec vérification
+    ko: "checked_neg 검사된 부호 반전"
+  checked_abs:
+    en: checked_abs Checked absolute value
+    zh-TW: checked_abs 檢查絕對值
+    ja: checked_abs 検査付き絶対値
+    es: checked_abs valor absoluto con comprobación
+    de: checked_abs Absolutwert mit Prüfung
+    fr: checked_abs valeur absolue avec vérification
+    ko: "checked_abs 검사된 절댓값"
+  checked_pow:
+    en: checked_pow Checked power
+    zh-TW: checked_pow 檢查冪次
+    ja: checked_pow 検査付き累乗
+    es: checked_pow potencia con comprobación
+    de: checked_pow Potenz mit Prüfung
+    fr: checked_pow puissance avec vérification
+    ko: "checked_pow 검사된 거듭제곱"
+  checked_shl:
+    en: checked_shl Checked left shift
+    zh-TW: checked_shl 檢查向左位移
+    ja: checked_shl 検査付き左シフト
+    es: checked_shl desplazamiento a la izquierda con comprobación
+    de: checked_shl Linksverschiebung mit Prüfung
+    fr: checked_shl décalage à gauche avec vérification
+    ko: "checked_shl 검사된 왼쪽 시프트"
+  checked_shr:
+    en: checked_shr Checked right shift
+    zh-TW: checked_shr 檢查向右位移
+    ja: checked_shr 検査付き右シフト
+    es: checked_shr desplazamiento a la derecha con comprobación
+    de: checked_shr Rechtsverschiebung mit Prüfung
+    fr: checked_shr décalage à droite avec vérification
+    ko: "checked_shr 검사된 오른쪽 시프트"
+  wrapping_add:
+    en: wrapping_add addition with wrapping
+    zh-TW: wrapping_add 加法回繞
+    ja: wrapping_add 加算 ラップアラウンド
+    es: wrapping_add suma con desbordamiento modular
+    de: wrapping_add Addition mit Umlauf
+    fr: wrapping_add addition modulaire
+    ko: "wrapping_add 순환 덧셈"
+  wrapping_sub:
+    en: wrapping_sub subtraction with wrapping
+    zh-TW: wrapping_sub 減法回繞
+    ja: wrapping_sub 減算 ラップアラウンド
+    es: wrapping_sub resta con desbordamiento modular
+    de: wrapping_sub Subtraktion mit Umlauf
+    fr: wrapping_sub soustraction modulaire
+    ko: "wrapping_sub 순환 뺄셈"
+  wrapping_mul:
+    en: wrapping_mul multiplication with wrapping
+    zh-TW: wrapping_mul 乘法回繞
+    ja: wrapping_mul 乗算 ラップアラウンド
+    es: wrapping_mul multiplicación con desbordamiento modular
+    de: wrapping_mul Multiplikation mit Umlauf
+    fr: wrapping_mul multiplication modulaire
+    ko: "wrapping_mul 순환 곱셈"
+  wrapping_div:
+    en: wrapping_div division with wrapping
+    zh-TW: wrapping_div 除法回繞
+    ja: wrapping_div 除算 ラップアラウンド
+    es: wrapping_div división con desbordamiento modular
+    de: wrapping_div Division mit Umlauf
+    fr: wrapping_div division modulaire
+    ko: "wrapping_div 순환 나눗셈"
+  wrapping_rem:
+    en: wrapping_rem remainder with wrapping
+    zh-TW: wrapping_rem 餘數回繞
+    ja: wrapping_rem 剰余 ラップアラウンド
+    es: wrapping_rem resto con desbordamiento modular
+    de: wrapping_rem Rest mit Umlauf
+    fr: wrapping_rem reste modulaire
+    ko: "wrapping_rem 순환 나머지"
+  wrapping_neg:
+    en: wrapping_neg negation with wrapping
+    zh-TW: wrapping_neg 取負回繞
+    ja: wrapping_neg 符号反転 ラップアラウンド
+    es: wrapping_neg negación con desbordamiento modular
+    de: wrapping_neg Negation mit Umlauf
+    fr: wrapping_neg négation modulaire
+    ko: "wrapping_neg 순환 부호 반전"
+  wrapping_abs:
+    en: wrapping_abs absolute value with wrapping
+    zh-TW: wrapping_abs 絕對值回繞
+    ja: wrapping_abs 絶対値 ラップアラウンド
+    es: wrapping_abs valor absoluto con desbordamiento modular
+    de: wrapping_abs Absolutwert mit Umlauf
+    fr: wrapping_abs valeur absolue modulaire
+    ko: "wrapping_abs 순환 절댓값"
+  wrapping_pow:
+    en: wrapping_pow power with wrapping
+    zh-TW: wrapping_pow 冪次回繞
+    ja: wrapping_pow 累乗 ラップアラウンド
+    es: wrapping_pow potencia con desbordamiento modular
+    de: wrapping_pow Potenz mit Umlauf
+    fr: wrapping_pow puissance modulaire
+    ko: "wrapping_pow 순환 거듭제곱"
+  wrapping_shl:
+    en: wrapping_shl left shift with wrapping
+    zh-TW: wrapping_shl 向左位移回繞
+    ja: wrapping_shl 左シフト ラップアラウンド
+    es: wrapping_shl desplazamiento a la izquierda con desbordamiento modular
+    de: wrapping_shl Linksverschiebung mit Umlauf
+    fr: wrapping_shl décalage à gauche modulaire
+    ko: "wrapping_shl 순환 왼쪽 시프트"
+  wrapping_shr:
+    en: wrapping_shr right shift with wrapping
+    zh-TW: wrapping_shr 向右位移回繞
+    ja: wrapping_shr 右シフト ラップアラウンド
+    es: wrapping_shr desplazamiento a la derecha con desbordamiento modular
+    de: wrapping_shr Rechtsverschiebung mit Umlauf
+    fr: wrapping_shr décalage à droite modulaire
+    ko: "wrapping_shr 순환 오른쪽 시프트"
+  saturating_add:
+    en: saturating_add addition with saturation
+    zh-TW: saturating_add 飽和加法
+    ja: saturating_add 飽和加算
+    es: saturating_add suma con saturación
+    de: saturating_add Addition mit Sättigung
+    fr: saturating_add addition avec saturation
+    ko: "saturating_add 포화 덧셈"
+  saturating_sub:
+    en: saturating_sub subtraction with saturation
+    zh-TW: saturating_sub 飽和減法
+    ja: saturating_sub 飽和減算
+    es: saturating_sub resta con saturación
+    de: saturating_sub Subtraktion mit Sättigung
+    fr: saturating_sub soustraction avec saturation
+    ko: "saturating_sub 포화 뺄셈"
+  saturating_mul:
+    en: saturating_mul multiplication with saturation
+    zh-TW: saturating_mul 飽和乘法
+    ja: saturating_mul 飽和乗算
+    es: saturating_mul multiplicación con saturación
+    de: saturating_mul Multiplikation mit Sättigung
+    fr: saturating_mul multiplication avec saturation
+    ko: "saturating_mul 포화 곱셈"
+  saturating_neg:
+    en: saturating_neg negation with saturation
+    zh-TW: saturating_neg 飽和取負
+    ja: saturating_neg 飽和符号反転
+    es: saturating_neg negación con saturación
+    de: saturating_neg Negation mit Sättigung
+    fr: saturating_neg négation avec saturation
+    ko: "saturating_neg 포화 부호 반전"
+  saturating_abs:
+    en: saturating_abs absolute value with saturation
+    zh-TW: saturating_abs 飽和絕對值
+    ja: saturating_abs 飽和絶対値
+    es: saturating_abs valor absoluto con saturación
+    de: saturating_abs Absolutwert mit Sättigung
+    fr: saturating_abs valeur absolue avec saturation
+    ko: "saturating_abs 포화 절댓값"
+  saturating_pow:
+    en: saturating_pow power with saturation
+    zh-TW: saturating_pow 飽和冪次
+    ja: saturating_pow 飽和累乗
+    es: saturating_pow potencia con saturación
+    de: saturating_pow Potenz mit Sättigung
+    fr: saturating_pow puissance avec saturation
+    ko: "saturating_pow 포화 거듭제곱"
+  overflowing_add:
+    en: overflowing_add addition with overflow flag
+    zh-TW: overflowing_add 加法及溢位標記
+    ja: overflowing_add 加算とオーバーフロー判定
+    es: overflowing_add suma con indicador de desbordamiento
+    de: overflowing_add Addition mit Überlaufkennzeichen
+    fr: overflowing_add addition avec indicateur de dépassement
+    ko: "overflowing_add 오버플로 플래그가 있는 덧셈"
+  overflowing_sub:
+    en: overflowing_sub subtraction with overflow flag
+    zh-TW: overflowing_sub 減法及溢位標記
+    ja: overflowing_sub 減算とオーバーフロー判定
+    es: overflowing_sub resta con indicador de desbordamiento
+    de: overflowing_sub Subtraktion mit Überlaufkennzeichen
+    fr: overflowing_sub soustraction avec indicateur de dépassement
+    ko: "overflowing_sub 오버플로 플래그가 있는 뺄셈"
+  overflowing_mul:
+    en: overflowing_mul multiplication with overflow flag
+    zh-TW: overflowing_mul 乘法及溢位標記
+    ja: overflowing_mul 乗算とオーバーフロー判定
+    es: overflowing_mul multiplicación con indicador de desbordamiento
+    de: overflowing_mul Multiplikation mit Überlaufkennzeichen
+    fr: overflowing_mul multiplication avec indicateur de dépassement
+    ko: "overflowing_mul 오버플로 플래그가 있는 곱셈"
+  overflowing_div:
+    en: overflowing_div division with overflow flag
+    zh-TW: overflowing_div 除法及溢位標記
+    ja: overflowing_div 除算とオーバーフロー判定
+    es: overflowing_div división con indicador de desbordamiento
+    de: overflowing_div Division mit Überlaufkennzeichen
+    fr: overflowing_div division avec indicateur de dépassement
+    ko: "overflowing_div 오버플로 플래그가 있는 나눗셈"
+  overflowing_rem:
+    en: overflowing_rem remainder with overflow flag
+    zh-TW: overflowing_rem 餘數及溢位標記
+    ja: overflowing_rem 剰余とオーバーフロー判定
+    es: overflowing_rem resto con indicador de desbordamiento
+    de: overflowing_rem Rest mit Überlaufkennzeichen
+    fr: overflowing_rem reste avec indicateur de dépassement
+    ko: "overflowing_rem 오버플로 플래그가 있는 나머지"
+  overflowing_neg:
+    en: overflowing_neg negation with overflow flag
+    zh-TW: overflowing_neg 取負及溢位標記
+    ja: overflowing_neg 符号反転とオーバーフロー判定
+    es: overflowing_neg negación con indicador de desbordamiento
+    de: overflowing_neg Negation mit Überlaufkennzeichen
+    fr: overflowing_neg négation avec indicateur de dépassement
+    ko: "overflowing_neg 오버플로 플래그가 있는 부호 반전"
+  overflowing_abs:
+    en: overflowing_abs absolute value with overflow flag
+    zh-TW: overflowing_abs 絕對值及溢位標記
+    ja: overflowing_abs 絶対値とオーバーフロー判定
+    es: overflowing_abs valor absoluto con indicador de desbordamiento
+    de: overflowing_abs Absolutwert mit Überlaufkennzeichen
+    fr: overflowing_abs valeur absolue avec indicateur de dépassement
+    ko: "overflowing_abs 오버플로 플래그가 있는 절댓값"
+  overflowing_pow:
+    en: overflowing_pow power with overflow flag
+    zh-TW: overflowing_pow 冪次及溢位標記
+    ja: overflowing_pow 累乗とオーバーフロー判定
+    es: overflowing_pow potencia con indicador de desbordamiento
+    de: overflowing_pow Potenz mit Überlaufkennzeichen
+    fr: overflowing_pow puissance avec indicateur de dépassement
+    ko: "overflowing_pow 오버플로 플래그가 있는 거듭제곱"
+  overflowing_shl:
+    en: overflowing_shl left shift with overflow flag
+    zh-TW: overflowing_shl 向左位移及溢位標記
+    ja: overflowing_shl 左シフトとオーバーフロー判定
+    es: overflowing_shl desplazamiento a la izquierda con indicador de desbordamiento
+    de: overflowing_shl Linksverschiebung mit Überlaufkennzeichen
+    fr: overflowing_shl décalage à gauche avec indicateur de dépassement
+    ko: "overflowing_shl 오버플로 플래그가 있는 왼쪽 시프트"
+  overflowing_shr:
+    en: overflowing_shr right shift with overflow flag
+    zh-TW: overflowing_shr 向右位移及溢位標記
+    ja: overflowing_shr 右シフトとオーバーフロー判定
+    es: overflowing_shr desplazamiento a la derecha con indicador de desbordamiento
+    de: overflowing_shr Rechtsverschiebung mit Überlaufkennzeichen
+    fr: overflowing_shr décalage à droite avec indicateur de dépassement
+    ko: "overflowing_shr 오버플로 플래그가 있는 오른쪽 시프트"
+  eprintln!:
+    en: eprintln! - Print with newline
+    zh-TW: eprintln! - 列印並換行
+    ja: eprintln! - 改行付きで出力
+    es: eprintln! - Imprimir con salto de línea
+    de: eprintln! - Mit Zeilenumbruch ausgeben
+    fr: eprintln! - Afficher avec saut de ligne
+    ko: "eprintln! - 줄바꿈하여 출력"
+  derive:
+    en: derive Traits - debug1|格式化1 Copy3 Clone2 深拷贝2 PartialEq4 Eq5 PartialOrd6 Ord7 .order7 Default8 Hash9
+    zh-TW: derive 特徵 - debug1|格式化1 Copy3 Clone2 深拷贝2 PartialEq4 Eq5 PartialOrd6 Ord7 .order7 Default8 Hash9
+    ja: derive トレイト - debug1|格式化1 Copy3 Clone2 深拷贝2 PartialEq4 Eq5 PartialOrd6 Ord7 .order7 Default8 Hash9
+    es: derive Rasgos - debug1|格式化1 Copy3 Clone2 深拷贝2 PartialEq4 Eq5 PartialOrd6 Ord7 .order7 Default8 Hash9
+    de: derive Traits - debug1|格式化1 Copy3 Clone2 深拷贝2 PartialEq4 Eq5 PartialOrd6 Ord7 .order7 Default8 Hash9
+    fr: derive Traits - debug1|格式化1 Copy3 Clone2 深拷贝2 PartialEq4 Eq5 PartialOrd6 Ord7 .order7 Default8 Hash9
+    ko: "derive 트레이트 - debug1|格式化1 Copy3 Clone2 深拷贝2 PartialEq4 Eq5 PartialOrd6 Ord7 .order7 Default8 Hash9"
+  fn:
+    en: fn .fun Function - 返回1 .return1 ${f.types}
+    zh-TW: fn .fun 方法 - 返回1 .return1 ${f.types}
+    ja: fn .fun 関数 - 返回1 .return1 ${f.types}
+    es: fn .fun Función - 返回1 .return1 ${f.types}
+    de: fn .fun Funktion - 返回1 .return1 ${f.types}
+    fr: fn .fun Fonction - 返回1 .return1 ${f.types}
+    ko: "fn .fun 함수 - 返回1 .return1 ${f.types}"
+  implementCustomFormat:
+    zh-CN: impl 自定义格式 .实现格式化 - Debug Display1 .toString1
+    en: impl Custom formatting - Debug Display1 .toString1 .自定义格式 .实现格式化
+    zh-TW: impl 自訂格式 - Debug Display1 .toString1 .自定义格式 .实现格式化
+    ja: impl カスタム書式 - Debug Display1 .toString1 .自定义格式 .实现格式化
+    es: impl Formato personalizado - Debug Display1 .toString1 .自定义格式 .实现格式化
+    de: impl Benutzerdefinierte Formatierung - Debug Display1 .toString1 .自定义格式 .实现格式化
+    fr: impl Formatage personnalisé - Debug Display1 .toString1 .自定义格式 .实现格式化
+
+    ko: "impl 사용자 지정 서식 - Debug Display1 .toString1 .自定义格式 .实现格式化"
+text:
+  "剩下的为返回类型":
+    en: "The remaining type is the return type"
+    zh-TW: "剩下的為回傳類型"
+    ja: "残りは戻り値の型"
+    es: "El tipo restante es el tipo de retorno"
+    de: "Der verbleibende Typ ist der Rückgabetyp"
+    fr: "Le type restant est le type de retour"
+    ko: "나머지 형식이 반환 형식입니다"
+  "NaN时 自己!=自己":
+    en: "For NaN: self != self"
+    zh-TW: "NaN 時，自己 != 自己"
+    ja: "NaN の場合：自身 != 自身"
+    es: "Con NaN: self != self"
+    de: "Bei NaN: selbst != selbst"
+    fr: "Pour NaN : soi != soi"
+    ko: "NaN인 경우: self != self"
+  "NaN时 自己==自己":
+    en: "For NaN: self == self"
+    zh-TW: "NaN 時，自己 == 自己"
+    ja: "NaN の場合：自身 == 自身"
+    es: "Con NaN: self == self"
+    de: "Bei NaN: selbst == selbst"
+    fr: "Pour NaN : soi == soi"
+    ko: "NaN인 경우: self == self"
+  "基于 PartialEq 须同时使用PartialEq":
+    en: "Based on PartialEq; requires PartialEq too"
+    zh-TW: "基於 PartialEq，須同時使用 PartialEq"
+    ja: "PartialEq に基づき、PartialEq も必要"
+    es: "Basado en PartialEq; también requiere PartialEq"
+    de: "Basiert auf PartialEq; erfordert auch PartialEq"
+    fr: "Basé sur PartialEq ; nécessite aussi PartialEq"
+    ko: "PartialEq를 기반으로 하며 PartialEq도 필요합니다"
+  "确定性(必定存在`>` `==` `<`中的一个关系)":
+    en: "Total ordering: exactly one of >, == or < holds"
+    zh-TW: "全序：必定存在 >、==、< 其中一種關係"
+    ja: "全順序：>、==、< のいずれか1つが成立"
+    es: "Orden total: se cumple exactamente una relación >, == o <"
+    de: "Totale Ordnung: Genau eine Relation >, == oder < gilt"
+    fr: "Ordre total : exactement une relation >, == ou < est vérifiée"
+    ko: "전순서: >, ==, < 중 정확히 하나가 성립합니다"
+  "须同时使用PartialOrd":
+    en: "Requires PartialOrd too"
+    zh-TW: "須同時使用 PartialOrd"
+    ja: "PartialOrd も必要"
+    es: "También requiere PartialOrd"
+    de: "Erfordert auch PartialOrd"
+    fr: "Nécessite aussi PartialOrd"
+    ko: "PartialOrd도 필요합니다"
+  "可用于 struct enum union":
+    en: "Can be used with struct, enum and union"
+    zh-TW: "可用於 struct、enum、union"
+    ja: "struct、enum、union に使用可能"
+    es: "Se puede usar con struct, enum y union"
+    de: "Für struct, enum und union verwendbar"
+    fr: "Utilisable avec struct, enum et union"
+    ko: "struct, enum, union에 사용할 수 있습니다"
+  "从指定索引(包含)开始 ➞ 第二个 vec":
+    en: "From the specified index, inclusive ➞ second vec"
+    zh-TW: "從指定索引（含）開始 ➞ 第二個 vec"
+    ja: "指定インデックス（含む）以降 ➞ 2つ目の vec"
+    es: "Desde el índice indicado, incluido ➞ segundo vec"
+    de: "Ab angegebenem Index, einschließlich ➞ zweiter vec"
+    fr: "Depuis l’index indiqué, inclus ➞ second vec"
+    ko: "지정한 인덱스부터 포함하여 ➞ 두 번째 vec"

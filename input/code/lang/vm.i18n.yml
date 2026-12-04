@@ -1,0 +1,27 @@
+defaultLocale: zh-CN
+cmd:
+  包含:
+    en: Include
+    zh-TW: 包含
+    ja: インクルード
+    es: Incluir
+    de: Einbinden
+    fr: Inclure
+    ko: "포함"
+  引入:
+    en: Import
+    zh-TW: 引入
+    ja: インポート
+    es: Importar
+    de: Importieren
+    fr: Importer
+    ko: "가져오기"
+  inlineIf:
+    zh-CN: if line 行
+    en: if line Inline condition .行
+    zh-TW: if line 行內條件 .行
+    ja: if line インライン条件 .行
+    es: if line Condición en línea .行
+    de: if line Inline-Bedingung .行
+    fr: if line Condition en ligne .行
+    ko: "if line 인라인 조건 .行"

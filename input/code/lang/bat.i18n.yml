@@ -1,0 +1,98 @@
+defaultLocale: zh-CN
+cmd:
+  文件目录:
+    en: File directory current directory
+    zh-TW: 檔案目錄 目前目錄
+    ja: ファイルディレクトリ 現在のディレクトリ
+    es: Directorio del archivo directorio actual
+    de: Dateiverzeichnis aktuelles Verzeichnis
+    fr: Répertoire du fichier répertoire actuel
+    ko: "파일 디렉터리 현재 디렉터리"
+  exist:
+    en: exist Exists - not1
+    zh-TW: exist 存在 - not1
+    ja: exist 存在 - not1
+    es: exist Existe - not1
+    de: exist Vorhanden - not1
+    fr: exist Existe - not1
+    ko: "exist 존재 여부 - not1"
+  del:
+    en: del Delete-file
+    zh-TW: del 刪除-檔案
+    ja: del ファイル-削除
+    es: del Eliminar-archivo
+    de: del Datei-löschen
+    fr: del Supprimer-fichier
+    ko: "del 파일 삭제"
+  rd:
+    en: rd Delete-directory
+    zh-TW: rd 刪除-目錄
+    ja: rd ディレクトリ-削除
+    es: rd Eliminar-directorio
+    de: rd Verzeichnis-löschen
+    fr: rd Supprimer-répertoire
+    ko: "rd 디렉터리 삭제"
+  md:
+    en: md Create-directory
+    zh-TW: md 建立-目錄
+    ja: md ディレクトリ-作成
+    es: md Crear-directorio
+    de: md Verzeichnis-erstellen
+    fr: md Créer-répertoire
+    ko: "md 디렉터리 만들기"
+  taskkill:
+    en: taskkill Terminate process
+    zh-TW: taskkill 結束處理程序
+    ja: taskkill プロセスを終了
+    es: taskkill Finalizar proceso
+    de: taskkill Prozess beenden
+    fr: taskkill Terminer le processus
+    ko: "taskkill 프로세스 종료"
+  cd:
+    en: cd Change directory
+    zh-TW: cd 切換目錄
+    ja: cd ディレクトリを変更
+    es: cd Cambiar directorio
+    de: cd Verzeichnis wechseln
+    fr: cd Changer de répertoire
+    ko: "cd 디렉터리 변경"
+  findStr:
+    en: findStr Find
+    zh-TW: findStr 尋找
+    ja: findStr 検索
+    es: findStr Buscar
+    de: findStr Suchen
+    fr: findStr Rechercher
+    ko: "findStr 찾기"
+  pause:
+    en: pause Pause
+    zh-TW: pause 暫停
+    ja: pause 一時停止
+    es: pause Pausar
+    de: pause Pausieren
+    fr: pause Suspendre
+    ko: "pause 일시 중지"
+  mklink:
+    en: mklink link Link
+    zh-TW: mklink link 連結
+    ja: mklink link リンク
+    es: mklink link Enlace
+    de: mklink link Verknüpfung
+    fr: mklink link Lien
+    ko: "mklink link 링크"
+  UserProfile:
+    en: UserProfile User directory user
+    zh-TW: UserProfile 使用者目錄 user
+    ja: UserProfile ユーザーディレクトリ user
+    es: UserProfile Directorio del usuario user
+    de: UserProfile Benutzerverzeichnis user
+    fr: UserProfile Répertoire utilisateur user
+    ko: "UserProfile 사용자 디렉터리 user"
+  sleep:
+    en: sleep Delay
+    zh-TW: sleep 延遲
+    ja: sleep 遅延
+    es: sleep Retraso
+    de: sleep Verzögerung
+    fr: sleep Délai
+    ko: "sleep 지연"

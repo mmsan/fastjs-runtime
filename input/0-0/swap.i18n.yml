@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  交换:
+    en: Swap
+    zh-TW: 交換
+    ja: 入れ替え
+    es: Intercambiar
+    de: Tauschen
+    fr: Échanger
+    ko: "바꾸기"

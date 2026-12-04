@@ -1,0 +1,322 @@
+defaultLocale: zh-CN
+cmd:
+  describe:
+    en: describe Describe
+    zh-TW: describe 描述
+    ja: describe 記述
+    es: describe Describir
+    de: describe Beschreiben
+    fr: describe Décrire
+    ko: "describe 설명"
+  it:
+    en: it Test
+    zh-TW: it 測試
+    ja: it テスト
+    es: it Prueba
+    de: it Test
+    fr: it Test
+    ko: "it 테스트"
+  toMatch:
+    en: toMatch Match
+    zh-TW: toMatch 相符
+    ja: toMatch 一致
+    es: toMatch Coincidencia
+    de: toMatch Übereinstimmung
+    fr: toMatch Correspondance
+    ko: "toMatch 일치"
+  toBeDefined:
+    en: toBeDefined Defined
+    zh-TW: toBeDefined 定義
+    ja: toBeDefined 定義済み
+    es: toBeDefined Definido
+    de: toBeDefined Definiert
+    fr: toBeDefined Défini
+    ko: "toBeDefined 정의됨"
+  toBeUndefined:
+    en: toBeUndefined Undefined
+    zh-TW: toBeUndefined 未定義
+    ja: toBeUndefined 未定義
+    es: toBeUndefined No definido
+    de: toBeUndefined Undefiniert
+    fr: toBeUndefined Non défini
+    ko: "toBeUndefined 정의되지 않음"
+  expectToBe:
+    en: toBe Equal .相等
+    zh-TW: toBe 相等 .相等
+    ja: toBe 等しい .相等
+    es: toBe Igual .相等
+    de: toBe Gleich .相等
+    fr: toBe Égal .相等
+    ko: "toBe 같음 .相等"
+  expectNotToBe:
+    en: toBe Not equal .不等
+    zh-TW: toBe 不等 .不等
+    ja: toBe 等しくない .不等
+    es: toBe Distinto .不等
+    de: toBe Ungleich .不等
+    fr: toBe Différent .不等
+    ko: "toBe 같지 않음 .不等"
+  expectToEqual:
+    en: toEqual Equal .相等
+    zh-TW: toEqual 相等 .相等
+    ja: toEqual 等しい .相等
+    es: toEqual Igual .相等
+    de: toEqual Gleich .相等
+    fr: toEqual Égal .相等
+    ko: "toEqual 같음 .相等"
+  expectNotToEqual:
+    en: toEqual Not equal .不等
+    zh-TW: toEqual 不等 .不等
+    ja: toEqual 等しくない .不等
+    es: toEqual Distinto .不等
+    de: toEqual Ungleich .不等
+    fr: toEqual Différent .不等
+    ko: "toEqual 같지 않음 .不等"
+  expectToStrictEqual:
+    en: toStrictEqual Strictly equal .绝对相等
+    zh-TW: toStrictEqual 嚴格相等 .绝对相等
+    ja: toStrictEqual 厳密に等しい .绝对相等
+    es: toStrictEqual Estrictamente igual .绝对相等
+    de: toStrictEqual Strikt gleich .绝对相等
+    fr: toStrictEqual Strictement égal .绝对相等
+    ko: "toStrictEqual 엄격히 같음 .绝对相等"
+  expectNotToStrictEqual:
+    en: toStrictEqual Not strictly equal .不 .绝对相等
+    zh-TW: toStrictEqual 非嚴格相等 .不 .绝对相等
+    ja: toStrictEqual 厳密には等しくない .不 .绝对相等
+    es: toStrictEqual No estrictamente igual .不 .绝对相等
+    de: toStrictEqual Nicht strikt gleich .不 .绝对相等
+    fr: toStrictEqual Non strictement égal .不 .绝对相等
+    ko: "toStrictEqual 엄격히 같지 않음 .不 .绝对相等"
+  expectToBeCloseTo:
+    en: toBeCloseTo Approximately equal .小数相等
+    zh-TW: toBeCloseTo 小數近似相等 .小数相等
+    ja: toBeCloseTo 近似的に等しい .小数相等
+    es: toBeCloseTo Aproximadamente igual .小数相等
+    de: toBeCloseTo Annähernd gleich .小数相等
+    fr: toBeCloseTo Approximativement égal .小数相等
+    ko: "toBeCloseTo 근삿값이 같음 .小数相等"
+  expectNotToBeCloseTo:
+    en: toBeCloseTo Not approximately equal .不等 .小数
+    zh-TW: toBeCloseTo 小數非近似相等 .不等 .小数
+    ja: toBeCloseTo 近似的には等しくない .不等 .小数
+    es: toBeCloseTo No aproximadamente igual .不等 .小数
+    de: toBeCloseTo Nicht annähernd gleich .不等 .小数
+    fr: toBeCloseTo Non approximativement égal .不等 .小数
+    ko: "toBeCloseTo 근삿값이 같지 않음 .不等 .小数"
+  expectToBeGreaterThan:
+    en: toBeGreaterThan Greater than .大于
+    zh-TW: toBeGreaterThan 大於 .大于
+    ja: toBeGreaterThan より大きい .大于
+    es: toBeGreaterThan Mayor que .大于
+    de: toBeGreaterThan Größer als .大于
+    fr: toBeGreaterThan Supérieur à .大于
+    ko: "toBeGreaterThan 큼 .大于"
+  expectNotToBeGreaterThan:
+    en: toBeGreaterThan Not greater than .不大于
+    zh-TW: toBeGreaterThan 不大於 .不大于
+    ja: toBeGreaterThan より大きくない .不大于
+    es: toBeGreaterThan No mayor que .不大于
+    de: toBeGreaterThan Nicht größer als .不大于
+    fr: toBeGreaterThan Non supérieur à .不大于
+    ko: "toBeGreaterThan 크지 않음 .不大于"
+  expectToBeGreaterThanOrEqual:
+    en: toBeGreaterThanOrEqual Greater than or equal .大于等于
+    zh-TW: toBeGreaterThanOrEqual 大於等於 .大于等于
+    ja: toBeGreaterThanOrEqual 以上 .大于等于
+    es: toBeGreaterThanOrEqual Mayor o igual que .大于等于
+    de: toBeGreaterThanOrEqual Größer oder gleich .大于等于
+    fr: toBeGreaterThanOrEqual Supérieur ou égal à .大于等于
+    ko: "toBeGreaterThanOrEqual 크거나 같음 .大于等于"
+  expectNotToBeGreaterThanOrEqual:
+    en: toBeGreaterThanOrEqual Not greater than or equal .不大于等于
+    zh-TW: toBeGreaterThanOrEqual 非大於等於 .不大于等于
+    ja: toBeGreaterThanOrEqual 以上ではない .不大于等于
+    es: toBeGreaterThanOrEqual No mayor o igual que .不大于等于
+    de: toBeGreaterThanOrEqual Nicht größer oder gleich .不大于等于
+    fr: toBeGreaterThanOrEqual Non supérieur ou égal à .不大于等于
+    ko: "toBeGreaterThanOrEqual 크거나 같지 않음 .不大于等于"
+  expectToBeLessThan:
+    en: toBeLessThan Less than .小于
+    zh-TW: toBeLessThan 小於 .小于
+    ja: toBeLessThan より小さい .小于
+    es: toBeLessThan Menor que .小于
+    de: toBeLessThan Kleiner als .小于
+    fr: toBeLessThan Inférieur à .小于
+    ko: "toBeLessThan 작음 .小于"
+  expectNotToBeLessThan:
+    en: toBeLessThan Not less than .不小于
+    zh-TW: toBeLessThan 不小於 .不小于
+    ja: toBeLessThan より小さくない .不小于
+    es: toBeLessThan No menor que .不小于
+    de: toBeLessThan Nicht kleiner als .不小于
+    fr: toBeLessThan Non inférieur à .不小于
+    ko: "toBeLessThan 작지 않음 .不小于"
+  expectToBeLessThanOrEqual:
+    en: toBeLessThanOrEqual Less than or equal .小于等于
+    zh-TW: toBeLessThanOrEqual 小於等於 .小于等于
+    ja: toBeLessThanOrEqual 以下 .小于等于
+    es: toBeLessThanOrEqual Menor o igual que .小于等于
+    de: toBeLessThanOrEqual Kleiner oder gleich .小于等于
+    fr: toBeLessThanOrEqual Inférieur ou égal à .小于等于
+    ko: "toBeLessThanOrEqual 작거나 같음 .小于等于"
+  expectNotToBeLessThanOrEqual:
+    en: toBeLessThanOrEqual Not less than or equal .不小于等于
+    zh-TW: toBeLessThanOrEqual 非小於等於 .不小于等于
+    ja: toBeLessThanOrEqual 以下ではない .不小于等于
+    es: toBeLessThanOrEqual No menor o igual que .不小于等于
+    de: toBeLessThanOrEqual Nicht kleiner oder gleich .不小于等于
+    fr: toBeLessThanOrEqual Non inférieur ou égal à .不小于等于
+    ko: "toBeLessThanOrEqual 작거나 같지 않음 .不小于等于"
+  expectToContain:
+    en: toContain Contains .包含
+    zh-TW: toContain 包含 .包含
+    ja: toContain 含む .包含
+    es: toContain Contiene .包含
+    de: toContain Enthält .包含
+    fr: toContain Contient .包含
+    ko: "toContain 포함 .包含"
+  expectNotToContain:
+    en: toContain Does not contain .不包含
+    zh-TW: toContain 不包含 .不包含
+    ja: toContain 含まない .不包含
+    es: toContain No contiene .不包含
+    de: toContain Enthält nicht .不包含
+    fr: toContain Ne contient pas .不包含
+    ko: "toContain 포함하지 않음 .不包含"
+  expectNotToMatchObject:
+    en: toMatchObject Does not match .不匹配
+    zh-TW: toMatchObject 不相符 .不匹配
+    ja: toMatchObject 一致しない .不匹配
+    es: toMatchObject No coincide .不匹配
+    de: toMatchObject Stimmt nicht überein .不匹配
+    fr: toMatchObject Ne correspond pas .不匹配
+    ko: "toMatchObject 일치하지 않음 .不匹配"
+  expectToMatchObject:
+    en: toMatchObject Matches object .匹配对象
+    zh-TW: toMatchObject 符合物件 .匹配对象
+    ja: toMatchObject オブジェクトに一致 .匹配对象
+    es: toMatchObject Coincide con objeto .匹配对象
+    de: toMatchObject Entspricht Objekt .匹配对象
+    fr: toMatchObject Correspond à l’objet .匹配对象
+    ko: "toMatchObject 객체 일치 .匹配对象"
+  expectNotToMatchObjectShape:
+    en: toMatchObject Does not match object .不匹配对象
+    zh-TW: toMatchObject 不符合物件 .不匹配对象
+    ja: toMatchObject オブジェクトに一致しない .不匹配对象
+    es: toMatchObject No coincide con objeto .不匹配对象
+    de: toMatchObject Entspricht nicht dem Objekt .不匹配对象
+    fr: toMatchObject Ne correspond pas à l’objet .不匹配对象
+    ko: "toMatchObject 객체 불일치 .不匹配对象"
+  expectToHaveProperty:
+    en: toHaveProperty Has property .有属性
+    zh-TW: toHaveProperty 有屬性 .有属性
+    ja: toHaveProperty プロパティがある .有属性
+    es: toHaveProperty Tiene propiedad .有属性
+    de: toHaveProperty Hat Eigenschaft .有属性
+    fr: toHaveProperty Possède une propriété .有属性
+    ko: "toHaveProperty 속성 있음 .有属性"
+  expectNotToHaveProperty:
+    en: toHaveProperty Does not have property .不有属性
+    zh-TW: toHaveProperty 沒有屬性 .不有属性
+    ja: toHaveProperty プロパティがない .不有属性
+    es: toHaveProperty No tiene propiedad .不有属性
+    de: toHaveProperty Hat keine Eigenschaft .不有属性
+    fr: toHaveProperty Ne possède pas de propriété .不有属性
+    ko: "toHaveProperty 속성 없음 .不有属性"
+  expectToHaveLength:
+    en: toHaveLength Length equals .长度为
+    zh-TW: toHaveLength 長度為 .长度为
+    ja: toHaveLength 長さが等しい .长度为
+    es: toHaveLength Longitud igual a .长度为
+    de: toHaveLength Länge gleich .长度为
+    fr: toHaveLength Longueur égale à .长度为
+    ko: "toHaveLength 길이가 같음 .长度为"
+  expectNotToHaveLength:
+    en: toHaveLength Length does not equal .长度不为
+    zh-TW: toHaveLength 長度不為 .长度不为
+    ja: toHaveLength 長さが等しくない .长度不为
+    es: toHaveLength Longitud distinta de .长度不为
+    de: toHaveLength Länge ungleich .长度不为
+    fr: toHaveLength Longueur différente de .长度不为
+    ko: "toHaveLength 길이가 다름 .长度不为"
+  expectToBeNull:
+    en: toBeNull Is null .为空
+    zh-TW: toBeNull 為空 .为空
+    ja: toBeNull nullである .为空
+    es: toBeNull Es nulo .为空
+    de: toBeNull Ist null .为空
+    fr: toBeNull Est nul .为空
+    ko: "toBeNull null임 .为空"
+  expectNotToBeNull:
+    en: toBeNull Is not null .不为空
+    zh-TW: toBeNull 不為空 .不为空
+    ja: toBeNull nullではない .不为空
+    es: toBeNull No es nulo .不为空
+    de: toBeNull Ist nicht null .不为空
+    fr: toBeNull N’est pas nul .不为空
+    ko: "toBeNull null 아님 .不为空"
+  expectToBeFalsy:
+    en: toBeFalsy Falsy .假
+    zh-TW: toBeFalsy 假值 .假
+    ja: toBeFalsy 偽と評価 .假
+    es: toBeFalsy Falso lógico .假
+    de: toBeFalsy Falschwertig .假
+    fr: toBeFalsy Évalué comme faux .假
+    ko: "toBeFalsy 거짓으로 평가됨 .假"
+  expectNotToBeFalsy:
+    en: toBeFalsy Not falsy .不假
+    zh-TW: toBeFalsy 非假值 .不假
+    ja: toBeFalsy 偽と評価されない .不假
+    es: toBeFalsy No falso lógico .不假
+    de: toBeFalsy Nicht falschwertig .不假
+    fr: toBeFalsy Non évalué comme faux .不假
+    ko: "toBeFalsy 거짓으로 평가되지 않음 .不假"
+  expectToBeTruthy:
+    en: toBeTruthy Truthy .真
+    zh-TW: toBeTruthy 真值 .真
+    ja: toBeTruthy 真と評価 .真
+    es: toBeTruthy Verdadero lógico .真
+    de: toBeTruthy Wahrwertig .真
+    fr: toBeTruthy Évalué comme vrai .真
+    ko: "toBeTruthy 참으로 평가됨 .真"
+  expectNotToBeTruthy:
+    en: toBeTruthy Not truthy .不真
+    zh-TW: toBeTruthy 非真值 .不真
+    ja: toBeTruthy 真と評価されない .不真
+    es: toBeTruthy No verdadero lógico .不真
+    de: toBeTruthy Nicht wahrwertig .不真
+    fr: toBeTruthy Non évalué comme vrai .不真
+    ko: "toBeTruthy 참으로 평가되지 않음 .不真"
+  expectToHaveReturned:
+    en: toHaveReturned Has returned .有返回值
+    zh-TW: toHaveReturned 已傳回 .有返回值
+    ja: toHaveReturned 戻り値あり .有返回值
+    es: toHaveReturned Ha devuelto .有返回值
+    de: toHaveReturned Hat zurückgegeben .有返回值
+    fr: toHaveReturned A renvoyé .有返回值
+    ko: "toHaveReturned 반환됨 .有返回值"
+  expectNotToHaveReturned:
+    en: toHaveReturned Has not returned .不有返回值
+    zh-TW: toHaveReturned 未傳回 .不有返回值
+    ja: toHaveReturned 戻り値なし .不有返回值
+    es: toHaveReturned No ha devuelto .不有返回值
+    de: toHaveReturned Hat nicht zurückgegeben .不有返回值
+    fr: toHaveReturned N’a pas renvoyé .不有返回值
+    ko: "toHaveReturned 반환되지 않음 .不有返回值"
+  expectToThrow:
+    en: toThrow Throws .异常
+    zh-TW: toThrow 擲出例外 .异常
+    ja: toThrow 例外を送出 .异常
+    es: toThrow Lanza excepción .异常
+    de: toThrow Wirft Ausnahme .异常
+    fr: toThrow Lève une exception .异常
+    ko: "toThrow 예외 발생 .异常"
+  expectNotToThrow:
+    en: toThrow Does not throw .不异常
+    zh-TW: toThrow 不擲出例外 .不异常
+    ja: toThrow 例外を送出しない .不异常
+    es: toThrow No lanza excepción .不异常
+    de: toThrow Wirft keine Ausnahme .不异常
+    fr: toThrow Ne lève pas d’exception .不异常
+    ko: "toThrow 예외가 발생하지 않음 .不异常"

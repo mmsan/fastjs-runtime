@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  合并:
+    en: Merge
+    zh-TW: 合併
+    ja: 結合
+    es: Combinar
+    de: Zusammenführen
+    fr: Fusionner
+    ko: "합치기"

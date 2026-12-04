@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  idea:
+    en: idea Syntax comment statement
+    zh-TW: idea 語法 註解 敘述
+    ja: idea 構文 コメント 文
+    es: idea Sintaxis comentario sentencia
+    de: idea Syntax Kommentar Anweisung
+    fr: idea Syntaxe commentaire instruction
+    ko: "idea 구문 주석문"

@@ -1,0 +1,3931 @@
+defaultLocale: zh-CN
+cmd:
+  引入:
+    en: Import import *numpy *np
+    zh-TW: 引入 import *numpy *np
+    ja: インポート import *numpy *np
+    es: Importar import *numpy *np
+    de: Importieren import *numpy *np
+    fr: Importer import *numpy *np
+    ko: "Import import 가져오기 *numpy *np"
+  axis:
+    en: axis Specify axis - 0|1|-1|None Row|Column
+    zh-TW: axis 指定軸 - 0|1|-1|None 行|欄
+    ja: axis 軸を指定 - 0|1|-1|None 行|列
+    es: axis Especificar eje - 0|1|-1|None Fila|Columna
+    de: axis Achse angeben - 0|1|-1|None Zeile|Spalte
+    fr: axis Préciser l’axe - 0|1|-1|None Ligne|Colonne
+    ko: "axis 축 지정 - 0|1|-1|None 행|열"
+  sparse:
+    en: sparse Sparse
+    zh-TW: sparse 稀疏
+    ja: sparse 疎
+    es: sparse Disperso
+    de: sparse Dünn besetzt
+    fr: sparse Creux
+    ko: "sparse 희소"
+  mode:
+    en: mode Out of bounds handling raise|Raise error|wrap|Wrap|clip|Clamp
+    zh-TW: mode 越界處理 raise|例外|wrap|循環|clip|夾緊
+    ja: mode 範囲外の処理 raise|例外|wrap|循環|clip|範囲に制限
+    es: mode Tratamiento fuera de límites raise|Lanzar error|wrap|Circular|clip|Limitar
+    de: mode Behandlung von Grenzüberschreitungen raise|Fehler auslösen|wrap|Zyklisch|clip|Begrenzen
+    fr: mode Gestion des dépassements de limites raise|Lever une erreur|wrap|Boucler|clip|Borner
+    ko: "mode 범위 초과 처리 raise|오류 발생|wrap|순환|clip|경계로 제한"
+  dtype:
+    en: dtype Type
+    zh-TW: dtype 類型
+    ja: dtype 型
+    es: dtype Tipo
+    de: dtype Typ
+    fr: dtype Type
+    ko: "dtype 자료형"
+  ndim:
+    en: ndim Dimensions
+    zh-TW: ndim 維度
+    ja: ndim 次元
+    es: ndim Dimensiones
+    de: ndim Dimensionen
+    fr: ndim Dimensions
+    ko: "ndim 차원 수"
+  nbytes:
+    en: nbytes memory Memory Byte count
+    zh-TW: nbytes memory 記憶體 位元組數
+    ja: nbytes memory メモリ バイト数
+    es: nbytes memory Memoria Número de bytes
+    de: nbytes memory Speicher Byteanzahl
+    fr: nbytes memory Mémoire Nombre d’octets
+    ko: "nbytes memory 메모리 바이트 수"
+  shape:
+    en: shape Shape
+    zh-TW: shape 形狀
+    ja: shape 形状
+    es: shape Forma
+    de: shape Form
+    fr: shape Forme
+    ko: "shape 모양"
+  pi:
+    en: pi pai Pi constant
+    zh-TW: pi pai 圓周率
+    ja: pi pai 円周率
+    es: pi pai Constante pi
+    de: pi pai Kreiszahl
+    fr: pi pai Constante pi
+    ko: "pi pai 원주율 상수"
+  copy:
+    en: copy Deep copy
+    zh-TW: copy 深層複製
+    ja: copy 深いコピー
+    es: copy Copia profunda
+    de: copy Tiefe Kopie
+    fr: copy Copie profonde
+    ko: "copy 깊은 복사"
+  conj:
+    en: conj Conjugate
+    zh-TW: conj 共軛
+    ja: conj 共役
+    es: conj Conjugado
+    de: conj Konjugiert
+    fr: conj Conjugué
+    ko: "conj 켤레"
+  arrayFromValues:
+    en: array new arr|Array - ${f.types}
+    zh-TW: array new arr|陣列 - ${f.types}
+    ja: array new arr|配列 - ${f.types}
+    es: array new arr|Arreglo - ${f.types}
+    de: array new arr|Array - ${f.types}
+    fr: array new arr|Tableau - ${f.types}
+    ko: "array 새 arr|배열 - ${f.types}"
+  asarray:
+    en: asarray to arr|Array - ${f.types}
+    zh-TW: asarray to arr|陣列 - ${f.types}
+    ja: asarray to arr|配列 - ${f.types}
+    es: asarray to arr|Arreglo - ${f.types}
+    de: asarray to arr|Array - ${f.types}
+    fr: asarray to arr|Tableau - ${f.types}
+    ko: "asarray arr|배열로 변환 - ${f.types}"
+  asanyarray:
+    en: asanyarray to arr|Array - ${f.types}
+    zh-TW: asanyarray to arr|陣列 - ${f.types}
+    ja: asanyarray to arr|配列 - ${f.types}
+    es: asanyarray to arr|Arreglo - ${f.types}
+    de: asanyarray to arr|Array - ${f.types}
+    fr: asanyarray to arr|Tableau - ${f.types}
+    ko: "asanyarray arr|배열로 변환 - ${f.types}"
+  asarrayChkfinite:
+    en: asarrayChkfinite to arr|Array - Check(Valid|NaN|Infinite) ${f.types}
+    zh-TW: asarrayChkfinite to arr|陣列 - 檢查(有效|空值|無窮) ${f.types}
+    ja: asarrayChkfinite to arr|配列 - 検査(有効|NaN|無限大) ${f.types}
+    es: asarrayChkfinite to arr|Arreglo - Comprobar(Válido|NaN|Infinito) ${f.types}
+    de: asarrayChkfinite to arr|Array - Prüfen(Gültig|NaN|Unendlich) ${f.types}
+    fr: asarrayChkfinite to arr|Tableau - Vérifier(Valide|NaN|Infini) ${f.types}
+    ko: "asarrayChkfinite arr|배열로 변환 - (유효성|NaN|무한대) 검사 ${f.types}"
+  asfortranarray:
+    en: asfortranarray to Column major Contiguous array - ${f.types}
+    zh-TW: asfortranarray to 欄優先 連續陣列 - ${f.types}
+    ja: asfortranarray to 列優先 連続配列 - ${f.types}
+    es: asfortranarray to Orden por columnas Arreglo contiguo - ${f.types}
+    de: asfortranarray to Spaltenweise Zusammenhängendes Array - ${f.types}
+    fr: asfortranarray to Ordre par colonnes Tableau contigu - ${f.types}
+    ko: "asfortranarray 열 우선 연속 배열로 변환 - ${f.types}"
+  ascontiguousarray:
+    en: ascontiguousarray to Row major Contiguous array - ${f.types}
+    zh-TW: ascontiguousarray to 行優先 連續陣列 - ${f.types}
+    ja: ascontiguousarray to 行優先 連続配列 - ${f.types}
+    es: ascontiguousarray to Orden por filas Arreglo contiguo - ${f.types}
+    de: ascontiguousarray to Zeilenweise Zusammenhängendes Array - ${f.types}
+    fr: ascontiguousarray to Ordre par lignes Tableau contigu - ${f.types}
+    ko: "ascontiguousarray 행 우선 연속 배열로 변환 - ${f.types}"
+  order:
+    en: order Storage order Row major C|Column major Fortran
+    zh-TW: order 儲存順序 行優先C|欄優先Fortran
+    ja: order 格納順序 行優先C|列優先Fortran
+    es: order Orden de almacenamiento Orden por filas C|Orden por columnas Fortran
+    de: order Speicherreihenfolge Zeilenweise C|Spaltenweise Fortran
+    fr: order Ordre de stockage Ordre par lignes C|Ordre par colonnes Fortran
+    ko: "order 저장 순서 행 우선 C|열 우선 Fortran"
+  asfarray:
+    en: asfarray to Floating point array
+    zh-TW: asfarray to 浮點數陣列
+    ja: asfarray to 浮動小数点配列
+    es: asfarray to Arreglo de coma flotante
+    de: asfarray to Gleitkommaarray
+    fr: asfarray to Tableau de flottants
+    ko: "asfarray 부동 소수점 배열로 변환"
+  fromrecords:
+    en: fromrecords new record arr Record array Structured data - Specify type
+    zh-TW: fromrecords new record arr 記錄陣列 結構化資料 - 指定類型
+    ja: fromrecords new record arr レコード配列 構造化データ - 型を指定
+    es: fromrecords new record arr Arreglo de registros Datos estructurados - Especificar tipo
+    de: fromrecords new record arr Datensatzarray Strukturierte Daten - Typ angeben
+    fr: fromrecords new record arr Tableau d’enregistrements Données structurées - Préciser le type
+    ko: "fromrecords 새 record arr 레코드 배열 구조화 데이터 - 자료형 지정"
+  recordArray:
+    en: array new record arr Record array Structured data - Specify type
+    zh-TW: array new record arr 記錄陣列 結構化資料 - 指定類型
+    ja: array new record arr レコード配列 構造化データ - 型を指定
+    es: array new record arr Arreglo de registros Datos estructurados - Especificar tipo
+    de: array new record arr Datensatzarray Strukturierte Daten - Typ angeben
+    fr: array new record arr Tableau d’enregistrements Données structurées - Préciser le type
+    ko: "array 새 record arr 레코드 배열 구조화 데이터 - 자료형 지정"
+  fromarrays:
+    en: fromarrays new record arr Record array Structured data - Specify type
+    zh-TW: fromarrays new record arr 記錄陣列 結構化資料 - 指定類型
+    ja: fromarrays new record arr レコード配列 構造化データ - 型を指定
+    es: fromarrays new record arr Arreglo de registros Datos estructurados - Especificar tipo
+    de: fromarrays new record arr Datensatzarray Strukturierte Daten - Typ angeben
+    fr: fromarrays new record arr Tableau d’enregistrements Données structurées - Préciser le type
+    ko: "fromarrays 새 record arr 레코드 배열 구조화 데이터 - 자료형 지정"
+  frombuffer:
+    en: frombuffer arr|Array - Specify length ${f.types}
+    zh-TW: frombuffer arr|陣列 - 指定長度 ${f.types}
+    ja: frombuffer arr|配列 - 長さを指定 ${f.types}
+    es: frombuffer arr|Arreglo - Especificar longitud ${f.types}
+    de: frombuffer arr|Array - Länge angeben ${f.types}
+    fr: frombuffer arr|Tableau - Préciser la longueur ${f.types}
+    ko: "frombuffer arr|배열 - 길이 지정 ${f.types}"
+  asmatrix:
+    en: asmatrix to Matrix - ${f.types}
+    zh-TW: asmatrix to 矩陣 - ${f.types}
+    ja: asmatrix to 行列 - ${f.types}
+    es: asmatrix to Matriz - ${f.types}
+    de: asmatrix to Matrix - ${f.types}
+    fr: asmatrix to Matrice - ${f.types}
+    ko: "asmatrix 행렬로 변환 - ${f.types}"
+  mat:
+    en: mat to Matrix - ${f.types}
+    zh-TW: mat to 矩陣 - ${f.types}
+    ja: mat to 行列 - ${f.types}
+    es: mat to Matriz - ${f.types}
+    de: mat to Matrix - ${f.types}
+    fr: mat to Matrice - ${f.types}
+    ko: "mat 행렬로 변환 - ${f.types}"
+  matrix:
+    en: matrix to Matrix - ${f.types}
+    zh-TW: matrix to 矩陣 - ${f.types}
+    ja: matrix to 行列 - ${f.types}
+    es: matrix to Matriz - ${f.types}
+    de: matrix to Matrix - ${f.types}
+    fr: matrix to Matrice - ${f.types}
+    ko: "matrix 행렬로 변환 - ${f.types}"
+  bmat:
+    en: bmat Join matrices
+    zh-TW: bmat 拼接矩陣
+    ja: bmat 行列を連結
+    es: bmat Unir matrices
+    de: bmat Matrizen verbinden
+    fr: bmat Assembler des matrices
+    ko: "bmat 행렬 연결"
+  block:
+    en: block Join matrices
+    zh-TW: block 拼接矩陣
+    ja: block 行列を連結
+    es: block Unir matrices
+    de: block Matrizen verbinden
+    fr: block Assembler des matrices
+    ko: "block 행렬 연결"
+  save:
+    en: save toFile Save to file
+    zh-TW: save toFile 儲存至檔案
+    ja: save toFile ファイルに保存
+    es: save toFile Guardar en archivo
+    de: save toFile In Datei speichern
+    fr: save toFile Enregistrer dans un fichier
+    ko: "save toFile 파일로 저장"
+  savez:
+    en: savez toFile Multiple arrays Save to file
+    zh-TW: savez toFile 多個陣列 儲存至檔案
+    ja: savez toFile 複数の配列 ファイルに保存
+    es: savez toFile Varios arreglos Guardar en archivo
+    de: savez toFile Mehrere Arrays In Datei speichern
+    fr: savez toFile Plusieurs tableaux Enregistrer dans un fichier
+    ko: "savez toFile 여러 배열을 파일로 저장"
+  savez_compressed:
+    en: savez_compressed toFile Multiple Compress Save to file
+    zh-TW: savez_compressed toFile 多個 壓縮 儲存至檔案
+    ja: savez_compressed toFile 複数 圧縮 ファイルに保存
+    es: savez_compressed toFile Varios Comprimir Guardar en archivo
+    de: savez_compressed toFile Mehrere Komprimieren In Datei speichern
+    fr: savez_compressed toFile Plusieurs Compresser Enregistrer dans un fichier
+    ko: "savez_compressed toFile 여러 배열을 압축하여 파일로 저장"
+  load:
+    en: load read fromFile Read file
+    zh-TW: load read fromFile 讀取檔案
+    ja: load read fromFile ファイルを読み込む
+    es: load read fromFile Leer archivo
+    de: load read fromFile Datei lesen
+    fr: load read fromFile Lire un fichier
+    ko: "load read fromFile 파일 읽기"
+  loadtxt:
+    en: loadtxt from text|txt - Delimiter|Comma Converter Type
+    zh-TW: loadtxt from text|txt - 分隔符號|逗號 轉換器 類型
+    ja: loadtxt from text|txt - 区切り文字|カンマ 変換器 型
+    es: loadtxt from text|txt - Delimitador|Coma Conversor Tipo
+    de: loadtxt from text|txt - Trennzeichen|Komma Konverter Typ
+    fr: loadtxt from text|txt - Délimiteur|Virgule Convertisseur Type
+    ko: "loadtxt text|txt에서 읽기 - 구분자|쉼표 변환기 자료형"
+  genfromtxt:
+    en: genfromtxt from text|txt With missing values - Delimiter|Comma Converter Type
+    zh-TW: genfromtxt from text|txt 含遺漏值 - 分隔符號|逗號 轉換器 類型
+    ja: genfromtxt from text|txt 欠損値あり - 区切り文字|カンマ 変換器 型
+    es: genfromtxt from text|txt Con valores ausentes - Delimitador|Coma Conversor Tipo
+    de: genfromtxt from text|txt Mit fehlenden Werten - Trennzeichen|Komma Konverter Typ
+    fr: genfromtxt from text|txt Avec valeurs manquantes - Délimiteur|Virgule Convertisseur Type
+    ko: "genfromtxt 결측값이 있는 text|txt에서 읽기 - 구분자|쉼표 변환기 자료형"
+  fromregex:
+    en: fromregex from text|txt Regular expression
+    zh-TW: fromregex from text|txt 正規表示式
+    ja: fromregex from text|txt 正規表現
+    es: fromregex from text|txt Expresión regular
+    de: fromregex from text|txt Regulärer Ausdruck
+    fr: fromregex from text|txt Expression régulière
+    ko: "fromregex text|txt에서 정규식으로 읽기"
+  fromstring:
+    en: fromstring from str|String - ${f.types}
+    zh-TW: fromstring from str|字串 - ${f.types}
+    ja: fromstring from str|文字列 - ${f.types}
+    es: fromstring from str|Cadena - ${f.types}
+    de: fromstring from str|Zeichenfolge - ${f.types}
+    fr: fromstring from str|Chaîne - ${f.types}
+    ko: "fromstring str|문자열에서 읽기 - ${f.types}"
+  array2string:
+    en: array2string toStr - Delimiter|Comma Format
+    zh-TW: array2string toStr - 分隔符號|逗號 格式化
+    ja: array2string toStr - 区切り文字|カンマ 書式設定
+    es: array2string toStr - Delimitador|Coma Formatear
+    de: array2string toStr - Trennzeichen|Komma Formatieren
+    fr: array2string toStr - Délimiteur|Virgule Formater
+    ko: "array2string toStr - 구분자|쉼표 형식"
+  formatFloatPositional:
+    en: formatFloatPositional float to str Decimals-String - Precision
+    zh-TW: formatFloatPositional float to str 小數-字串 - 精度
+    ja: formatFloatPositional float to str 小数-文字列 - 精度
+    es: formatFloatPositional float to str Decimales-Cadena - Precisión
+    de: formatFloatPositional float to str Dezimalzahlen-Zeichenfolge - Genauigkeit
+    fr: formatFloatPositional float to str Décimaux-Chaîne - Précision
+    ko: "formatFloatPositional float를 str로 변환 소수-문자열 - 정밀도"
+  formatFloatScientific:
+    en: formatFloatScientific float to str Scientific notation - Precision
+    zh-TW: formatFloatScientific float to str 科學記號 - 精度
+    ja: formatFloatScientific float to str 科学表記 - 精度
+    es: formatFloatScientific float to str Notación científica - Precisión
+    de: formatFloatScientific float to str Wissenschaftliche Notation - Genauigkeit
+    fr: formatFloatScientific float to str Notation scientifique - Précision
+    ko: "formatFloatScientific float를 str로 변환 과학적 표기법 - 정밀도"
+  memmap:
+    en: memmap Memory mapping - r+|Read and write|r|Read only|w+|Create|c|Write to memory only
+    zh-TW: memmap 記憶體映射 - r+|讀寫|r|唯讀|w+|建立|c|僅寫入記憶體
+    ja: memmap メモリマッピング - r+|読み書き|r|読み取り専用|w+|作成|c|メモリのみに書き込む
+    es: memmap Mapeo de memoria - r+|Lectura y escritura|r|Solo lectura|w+|Crear|c|Escribir solo en memoria
+    de: memmap Speicherabbildung - r+|Lesen und schreiben|r|Nur lesen|w+|Erstellen|c|Nur im Speicher schreiben
+    fr: memmap Projection en mémoire - r+|Lecture et écriture|r|Lecture seule|w+|Créer|c|Écrire uniquement en mémoire
+    ko: "memmap 메모리 매핑 - r+|읽기 및 쓰기|r|읽기 전용|w+|생성|c|메모리에만 쓰기"
+  arange:
+    en: arange Range array - start|end|step ${f.types}
+    zh-TW: arange 範圍陣列 - start|end|step ${f.types}
+    ja: arange 範囲配列 - start|end|step ${f.types}
+    es: arange Arreglo de rango - start|end|step ${f.types}
+    de: arange Bereichsarray - start|end|step ${f.types}
+    fr: arange Tableau d’intervalle - start|end|step ${f.types}
+    ko: "arange 범위 배열 - start|end|step ${f.types}"
+  linspace:
+    en: linspace Evenly spaced
+    zh-TW: linspace 等間距
+    ja: linspace 等間隔
+    es: linspace Espaciado uniforme
+    de: linspace Gleichmäßig verteilt
+    fr: linspace Espacement régulier
+    ko: "linspace 등간격"
+  logspace:
+    en: logspace Logarithmically spaced - Specify base
+    zh-TW: logspace 對數間距 - 指定進位制
+    ja: logspace 対数間隔 - 底を指定
+    es: logspace Espaciado logarítmico - Especificar base
+    de: logspace Logarithmisch verteilt - Basis angeben
+    fr: logspace Espacement logarithmique - Préciser la base
+    ko: "logspace 로그 간격 - 밑 지정"
+  geomspace:
+    en: geomspace Geometrically spaced - Specify endpoint
+    zh-TW: geomspace 等比間距 - 指定端點
+    ja: geomspace 等比間隔 - 端点を指定
+    es: geomspace Espaciado geométrico - Especificar extremo
+    de: geomspace Geometrisch verteilt - Endpunkt angeben
+    fr: geomspace Espacement géométrique - Préciser l’extrémité
+    ko: "geomspace 등비 간격 - 끝점 지정"
+  mgrid:
+    en: mgrid Slice-(Coordinates|Grid)
+    zh-TW: mgrid 切片-(座標|網格)
+    ja: mgrid スライス-(座標|グリッド)
+    es: mgrid Segmento-(Coordenadas|Cuadrícula)
+    de: mgrid Ausschnitt-(Koordinaten|Gitter)
+    fr: mgrid Tranche-(Coordonnées|Grille)
+    ko: "mgrid 슬라이스-(좌표|격자)"
+  ogrid:
+    en: ogrid Sliced grid - Open Index
+    zh-TW: ogrid 切片網格 - 開放式 索引
+    ja: ogrid スライスグリッド - オープン インデックス
+    es: ogrid Cuadrícula por segmentos - Abierto Índice
+    de: ogrid Gitter aus Ausschnitten - Offen Index
+    fr: ogrid Grille par tranches - Ouvert Indice
+    ko: "ogrid 슬라이스 격자 - 열린 인덱스"
+  meshgrid:
+    en: meshgrid Discrete(Coordinates|Grid)
+    zh-TW: meshgrid 離散(座標|網格)
+    ja: meshgrid 離散(座標|グリッド)
+    es: meshgrid Discreto(Coordenadas|Cuadrícula)
+    de: meshgrid Diskret(Koordinaten|Gitter)
+    fr: meshgrid Discret(Coordonnées|Grille)
+    ko: "meshgrid 이산 (좌표|격자)"
+  rand:
+    en: rand Random Random numbers Decimals
+    zh-TW: rand 隨機 隨機數 小數
+    ja: rand ランダム 乱数 小数
+    es: rand Aleatorio Números aleatorios Decimales
+    de: rand Zufällig Zufallszahlen Dezimalzahlen
+    fr: rand Aléatoire Nombres aléatoires Décimaux
+    ko: "rand 난수 소수"
+  randn:
+    en: randn Random Random numbers - Standard normal distribution
+    zh-TW: randn 隨機 隨機數 - 標準常態分布
+    ja: randn ランダム 乱数 - 標準正規分布
+    es: randn Aleatorio Números aleatorios - Distribución normal estándar
+    de: randn Zufällig Zufallszahlen - Standardnormalverteilung
+    fr: randn Aléatoire Nombres aléatoires - Loi normale centrée réduite
+    ko: "randn 난수 - 표준 정규 분포"
+  uniform:
+    en: uniform Random decimals - Specify range
+    zh-TW: uniform 隨機小數 - 指定範圍
+    ja: uniform 小数の乱数 - 範囲を指定
+    es: uniform Decimales aleatorios - Especificar rango
+    de: uniform Zufällige Dezimalzahlen - Bereich angeben
+    fr: uniform Décimaux aléatoires - Préciser l’intervalle
+    ko: "uniform 난수 소수 - 범위 지정"
+  randint:
+    en: randint Random integers - Specify range ${f.types}
+    zh-TW: randint 隨機整數 - 指定範圍 ${f.types}
+    ja: randint 整数の乱数 - 範囲を指定 ${f.types}
+    es: randint Enteros aleatorios - Especificar rango ${f.types}
+    de: randint Zufällige Ganzzahlen - Bereich angeben ${f.types}
+    fr: randint Entiers aléatoires - Préciser l’intervalle ${f.types}
+    ko: "randint 난수 정수 - 범위 지정 ${f.types}"
+  randomChoiceWithReplacement:
+    en: choice Sample With replacement
+    zh-TW: choice 抽樣 重複
+    ja: choice 標本抽出 重複あり
+    es: choice Muestrear Con reemplazo
+    de: choice Stichprobe ziehen Mit Zurücklegen
+    fr: choice Échantillonner Avec remise
+    ko: "choice 복원 추출"
+  randomChoiceWithoutReplacement:
+    en: choice Sample Without replacement
+    zh-TW: choice 抽樣 不重複
+    ja: choice 標本抽出 重複なし
+    es: choice Muestrear Sin reemplazo
+    de: choice Stichprobe ziehen Ohne Zurücklegen
+    fr: choice Échantillonner Sans remise
+    ko: "choice 비복원 추출"
+  randomChoiceWithProbabilities:
+    en: choice Sample Probability
+    zh-TW: choice 抽樣 機率
+    ja: choice 標本抽出 確率
+    es: choice Muestrear Probabilidad
+    de: choice Stichprobe ziehen Wahrscheinlichkeit
+    fr: choice Échantillonner Probabilité
+    ko: "choice 표본 추출 확률"
+  ones:
+    en: ones Array filled with 1 - ${f.types}
+    zh-TW: ones 以1填滿陣列 - ${f.types}
+    ja: ones 1で埋めた配列 - ${f.types}
+    es: ones Arreglo relleno de 1 - ${f.types}
+    de: ones Mit 1 gefülltes Array - ${f.types}
+    fr: ones Tableau rempli de 1 - ${f.types}
+    ko: "ones 1로 채운 배열 - ${f.types}"
+  zeros:
+    en: zeros Array filled with 0 - ${f.types}
+    zh-TW: zeros 以0填滿陣列 - ${f.types}
+    ja: zeros 0で埋めた配列 - ${f.types}
+    es: zeros Arreglo relleno de 0 - ${f.types}
+    de: zeros Mit 0 gefülltes Array - ${f.types}
+    fr: zeros Tableau rempli de 0 - ${f.types}
+    ko: "zeros 0으로 채운 배열 - ${f.types}"
+  full:
+    en: full Array filled with a specified value - ${f.types}
+    zh-TW: full 指定值填滿陣列 - ${f.types}
+    ja: full 指定値で埋めた配列 - ${f.types}
+    es: full Arreglo relleno con un valor indicado - ${f.types}
+    de: full Array mit angegebenem Füllwert - ${f.types}
+    fr: full Tableau rempli d’une valeur donnée - ${f.types}
+    ko: "full 지정한 값으로 채운 배열 - ${f.types}"
+  emptyLike:
+    en: emptyLike new|from Empty array with the same shape and type - ${f.types}
+    zh-TW: emptyLike new|from 相同形狀與類型的空陣列 - ${f.types}
+    ja: emptyLike new|from 同じ形状と型の空配列 - ${f.types}
+    es: emptyLike new|from Arreglo vacío con la misma forma y tipo - ${f.types}
+    de: emptyLike new|from Leeres Array gleicher Form und gleichen Typs - ${f.types}
+    fr: emptyLike new|from Tableau vide de mêmes forme et type - ${f.types}
+    ko: "emptyLike 같은 모양과 자료형의 빈 배열 새로 생성 - ${f.types}"
+  onesLike:
+    en: onesLike new|from Ones array with the same shape and type - ${f.types}
+    zh-TW: onesLike new|from 相同形狀與類型的全一陣列 - ${f.types}
+    ja: onesLike new|from 同じ形状と型の全要素一の配列 - ${f.types}
+    es: onesLike new|from Arreglo de unos con la misma forma y tipo - ${f.types}
+    de: onesLike new|from Einsenarray gleicher Form und gleichen Typs - ${f.types}
+    fr: onesLike new|from Tableau de uns de mêmes forme et type - ${f.types}
+    ko: "onesLike 같은 모양과 자료형의 1로 채운 배열 새로 생성 - ${f.types}"
+  zerosLike:
+    en: zerosLike new|from Zeros array with the same shape and type - ${f.types}
+    zh-TW: zerosLike new|from 相同形狀與類型的全零陣列 - ${f.types}
+    ja: zerosLike new|from 同じ形状と型の全要素ゼロの配列 - ${f.types}
+    es: zerosLike new|from Arreglo de ceros con la misma forma y tipo - ${f.types}
+    de: zerosLike new|from Nullenarray gleicher Form und gleichen Typs - ${f.types}
+    fr: zerosLike new|from Tableau de zéros de mêmes forme et type - ${f.types}
+    ko: "zerosLike 같은 모양과 자료형의 0으로 채운 배열 새로 생성 - ${f.types}"
+  fullLike:
+    en: fullLike new|from Array with the same shape and type and a specified fill value - ${f.types}
+    zh-TW: fullLike new|from 相同形狀與類型的指定值填滿陣列 - ${f.types}
+    ja: fullLike new|from 同じ形状と型で指定値を埋めた配列 - ${f.types}
+    es: fullLike new|from Arreglo de igual forma y tipo con un valor de relleno indicado - ${f.types}
+    de: fullLike new|from Array gleicher Form und gleichen Typs mit angegebenem Füllwert - ${f.types}
+    fr: fullLike new|from Tableau de mêmes forme et type rempli d’une valeur donnée - ${f.types}
+    ko: "fullLike 같은 모양과 자료형의 지정한 값으로 채운 배열 새로 생성 - ${f.types}"
+  empty:
+    en: empty new Empty array Leave data uninitialized - ${f.types}
+    zh-TW: empty new 空陣列 不初始化資料 - ${f.types}
+    ja: empty new 空配列 データを初期化しない - ${f.types}
+    es: empty new Arreglo vacío Sin inicializar datos - ${f.types}
+    de: empty new Leeres Array Daten nicht initialisieren - ${f.types}
+    fr: empty new Tableau vide Sans initialiser les données - ${f.types}
+    ko: "empty 새 빈 배열 데이터 초기화 안 함 - ${f.types}"
+  eye:
+    en: eye Diagonal values - Specify offset
+    zh-TW: eye 對角線數值 - 指定位移
+    ja: eye 対角要素 - オフセットを指定
+    es: eye Valores diagonales - Especificar desplazamiento
+    de: eye Diagonalwerte - Versatz angeben
+    fr: eye Valeurs diagonales - Préciser le décalage
+    ko: "eye 대각선 값 - 오프셋 지정"
+  identity:
+    en: identity Identity array Diagonal values - Square eye
+    zh-TW: identity 單位陣列 對角線數值 - 正方形 eye
+    ja: identity 単位配列 対角要素 - 正方形 eye
+    es: identity Arreglo identidad Valores diagonales - Cuadrado eye
+    de: identity Identitätsarray Diagonalwerte - Quadratisch eye
+    fr: identity Tableau identité Valeurs diagonales - Carré eye
+    ko: "identity 단위 배열 대각선 값 - 정방형 eye"
+  diag:
+    en: diag (Extract|Create) Diagonal array - Specify offset
+    zh-TW: diag (擷取|建立)對角線陣列 - 指定位移
+    ja: diag (抽出|作成)対角配列 - オフセットを指定
+    es: diag (Extraer|Crear) Arreglo diagonal - Especificar desplazamiento
+    de: diag (Extrahieren|Erstellen) Diagonalarray - Versatz angeben
+    fr: diag (Extraire|Créer) Tableau diagonal - Préciser le décalage
+    ko: "diag 대각 배열 (추출|생성) - 오프셋 지정"
+  diagonal:
+    en: diagonal (Extract|Create) Diagonal array - Specify offset
+    zh-TW: diagonal (擷取|建立)對角線陣列 - 指定位移
+    ja: diagonal (抽出|作成)対角配列 - オフセットを指定
+    es: diagonal (Extraer|Crear) Arreglo diagonal - Especificar desplazamiento
+    de: diagonal (Extrahieren|Erstellen) Diagonalarray - Versatz angeben
+    fr: diagonal (Extraire|Créer) Tableau diagonal - Préciser le décalage
+    ko: "diagonal 대각 배열 (추출|생성) - 오프셋 지정"
+  diagIndices:
+    en: diagIndices Diagonal indices - Specify dimension
+    zh-TW: diagIndices 對角線索引 - 指定維度
+    ja: diagIndices 対角インデックス - 次元を指定
+    es: diagIndices Índices diagonales - Especificar dimensión
+    de: diagIndices Diagonalindizes - Dimension angeben
+    fr: diagIndices Indices diagonaux - Préciser la dimension
+    ko: "diagIndices 대각선 인덱스 - 차원 지정"
+  diagIndicesFrom:
+    en: diagIndicesFrom Get diagonal indices
+    zh-TW: diagIndicesFrom 取得對角線索引
+    ja: diagIndicesFrom 対角インデックスを取得
+    es: diagIndicesFrom Obtener índices diagonales
+    de: diagIndicesFrom Diagonalindizes abrufen
+    fr: diagIndicesFrom Obtenir les indices diagonaux
+    ko: "diagIndicesFrom 대각선 인덱스 가져오기"
+  fillDiagonal:
+    en: fillDiagonal Fill diagonal - wrap|Wrap
+    zh-TW: fillDiagonal 填滿對角線 - wrap|循環
+    ja: fillDiagonal 対角を埋める - wrap|循環
+    es: fillDiagonal Rellenar diagonal - wrap|Circular
+    de: fillDiagonal Diagonale füllen - wrap|Zyklisch
+    fr: fillDiagonal Remplir la diagonale - wrap|Boucler
+    ko: "fillDiagonal 대각선 채우기 - wrap|순환"
+  tri:
+    en: tri Triangular array - Specify offset
+    zh-TW: tri 三角陣列 - 指定位移
+    ja: tri 三角配列 - オフセットを指定
+    es: tri Arreglo triangular - Especificar desplazamiento
+    de: tri Dreiecksarray - Versatz angeben
+    fr: tri Tableau triangulaire - Préciser le décalage
+    ko: "tri 삼각 배열 - 오프셋 지정"
+  tril:
+    en: tril Lower triangle - Specify offset
+    zh-TW: tril 下三角 - 指定位移
+    ja: tril 下三角 - オフセットを指定
+    es: tril Triángulo inferior - Especificar desplazamiento
+    de: tril Unteres Dreieck - Versatz angeben
+    fr: tril Triangle inférieur - Préciser le décalage
+    ko: "tril 하삼각 - 오프셋 지정"
+  triu:
+    en: triu Upper triangle - Specify offset
+    zh-TW: triu 上三角 - 指定位移
+    ja: triu 上三角 - オフセットを指定
+    es: triu Triángulo superior - Especificar desplazamiento
+    de: triu Oberes Dreieck - Versatz angeben
+    fr: triu Triangle supérieur - Préciser le décalage
+    ko: "triu 상삼각 - 오프셋 지정"
+  triuIndices:
+    en: triuIndices Upper triangle indices - Specify offset
+    zh-TW: triuIndices 上三角索引 - 指定位移
+    ja: triuIndices 上三角インデックス - オフセットを指定
+    es: triuIndices Índices del triángulo superior - Especificar desplazamiento
+    de: triuIndices Indizes des oberen Dreiecks - Versatz angeben
+    fr: triuIndices Indices du triangle supérieur - Préciser le décalage
+    ko: "triuIndices 상삼각 인덱스 - 오프셋 지정"
+  trilIndices:
+    en: trilIndices Lower triangle indices - Specify offset
+    zh-TW: trilIndices 下三角索引 - 指定位移
+    ja: trilIndices 下三角インデックス - オフセットを指定
+    es: trilIndices Índices del triángulo inferior - Especificar desplazamiento
+    de: trilIndices Indizes des unteren Dreiecks - Versatz angeben
+    fr: trilIndices Indices du triangle inférieur - Préciser le décalage
+    ko: "trilIndices 하삼각 인덱스 - 오프셋 지정"
+  triuIndicesFrom:
+    en: triuIndicesFrom Get Upper triangle indices - Specify offset
+    zh-TW: triuIndicesFrom 取得 上三角索引 - 指定位移
+    ja: triuIndicesFrom 取得 上三角インデックス - オフセットを指定
+    es: triuIndicesFrom Obtener Índices del triángulo superior - Especificar desplazamiento
+    de: triuIndicesFrom Abrufen Indizes des oberen Dreiecks - Versatz angeben
+    fr: triuIndicesFrom Obtenir Indices du triangle supérieur - Préciser le décalage
+    ko: "triuIndicesFrom 상삼각 인덱스 가져오기 - 오프셋 지정"
+  trilIndicesFrom:
+    en: trilIndicesFrom Get Lower triangle indices - Specify offset
+    zh-TW: trilIndicesFrom 取得 下三角索引 - 指定位移
+    ja: trilIndicesFrom 取得 下三角インデックス - オフセットを指定
+    es: trilIndicesFrom Obtener Índices del triángulo inferior - Especificar desplazamiento
+    de: trilIndicesFrom Abrufen Indizes des unteren Dreiecks - Versatz angeben
+    fr: trilIndicesFrom Obtenir Indices du triangle inférieur - Préciser le décalage
+    ko: "trilIndicesFrom 하삼각 인덱스 가져오기 - 오프셋 지정"
+  mask_indices:
+    en: mask_indices Mask indices - (Upper|Lower) Triangle-Index
+    zh-TW: mask_indices 遮罩索引 - (上|下)三角-索引
+    ja: mask_indices マスクインデックス - (上|下)三角-インデックス
+    es: mask_indices Índices de máscara - (Superior|Inferior) Triángulo-Índice
+    de: mask_indices Maskenindizes - (Oberes|Unteres) Dreieck-Index
+    fr: mask_indices Indices de masque - (Supérieur|Inférieur) Triangle-Indice
+    ko: "mask_indices 마스크 인덱스 - (상|하) 삼각-인덱스"
+  vander:
+    en: vander Vandermonde matrix - Arrow(3 Line sum)
+    zh-TW: vander 范德蒙矩陣 - 箭頭(3線和)
+    ja: vander ヴァンデルモンド行列 - 矢印(3線の和)
+    es: vander Matriz de Vandermonde - Flecha(3 Suma de líneas)
+    de: vander Vandermondematrix - Pfeil(3 Liniensumme)
+    fr: vander Matrice de Vandermonde - Flèche(3 Somme de lignes)
+    ko: "vander 반데르몽드 행렬 - 화살표(3개 선의 합)"
+  atleast_1d:
+    en: atleast_1d Promote to one dimension
+    zh-TW: atleast_1d 提升為一維
+    ja: atleast_1d 一次元に拡張
+    es: atleast_1d Elevar a una dimensión
+    de: atleast_1d Auf eine Dimension erweitern
+    fr: atleast_1d Étendre à une dimension
+    ko: "atleast_1d 1차원 이상으로 확장"
+  atleast_2d:
+    en: atleast_2d Promote to two dimensions
+    zh-TW: atleast_2d 提升為二維
+    ja: atleast_2d 二次元に拡張
+    es: atleast_2d Elevar a dos dimensiones
+    de: atleast_2d Auf zwei Dimensionen erweitern
+    fr: atleast_2d Étendre à deux dimensions
+    ko: "atleast_2d 2차원 이상으로 확장"
+  atleast_3d:
+    en: atleast_3d Promote to three dimensions
+    zh-TW: atleast_3d 提升為三維
+    ja: atleast_3d 三次元に拡張
+    es: atleast_3d Elevar a tres dimensiones
+    de: atleast_3d Auf drei Dimensionen erweitern
+    fr: atleast_3d Étendre à trois dimensions
+    ko: "atleast_3d 3차원 이상으로 확장"
+  broadcast:
+    en: broadcast Simulate broadcasting
+    zh-TW: broadcast 模擬廣播
+    ja: broadcast ブロードキャストを模擬
+    es: broadcast Simular difusión
+    de: broadcast Broadcasting simulieren
+    fr: broadcast Simuler la diffusion
+    ko: "broadcast 브로드캐스팅 시뮬레이션"
+  broadcastTo:
+    en: broadcastTo Broadcast to a new array
+    zh-TW: broadcastTo 廣播為新陣列
+    ja: broadcastTo 新しい配列にブロードキャスト
+    es: broadcastTo Difundir a un nuevo arreglo
+    de: broadcastTo Auf ein neues Array broadcasten
+    fr: broadcastTo Diffuser vers un nouveau tableau
+    ko: "broadcastTo 새 배열로 브로드캐스팅"
+  broadcastArrays:
+    en: broadcastArrays Broadcast multiple arrays
+    zh-TW: broadcastArrays 廣播多個陣列
+    ja: broadcastArrays 複数配列をブロードキャスト
+    es: broadcastArrays Difundir varios arreglos
+    de: broadcastArrays Mehrere Arrays broadcasten
+    fr: broadcastArrays Diffuser plusieurs tableaux
+    ko: "broadcastArrays 여러 배열 브로드캐스팅"
+  expandDims:
+    en: expandDims (Enlarge|Expand)(Shape|Dimensions) Add dimension - Specify dimension Vertical
+    zh-TW: expandDims (擴大|擴展)(形狀|維度) 增加維度 - 指定維度 縱向
+    ja: expandDims (拡大|拡張)(形状|次元) 次元を追加 - 次元を指定 縦方向
+    es: expandDims (Ampliar|Expandir)(Forma|Dimensiones) Añadir dimensión - Especificar dimensión Vertical
+    de: expandDims (Vergrößern|Erweitern)(Form|Dimensionen) Dimension hinzufügen - Dimension angeben Vertikal
+    fr: expandDims (Agrandir|Étendre)(Forme|Dimensions) Ajouter une dimension - Préciser la dimension Vertical
+    ko: "expandDims (모양|차원) 확장 차원 추가 - 차원 지정 세로"
+  squeeze:
+    en: squeeze Squeeze - Specify dimension
+    zh-TW: squeeze 壓縮 - 指定維度
+    ja: squeeze 圧縮 - 次元を指定
+    es: squeeze Comprimir - Especificar dimensión
+    de: squeeze Zusammendrücken - Dimension angeben
+    fr: squeeze Compresser - Préciser la dimension
+    ko: "squeeze 차원 축소 - 차원 지정"
+  reshape:
+    en: reshape Change shape - Same element count
+    zh-TW: reshape 修改形狀 - 元素數量相同
+    ja: reshape 形状を変更 - 要素数が同じ
+    es: reshape Cambiar forma - Misma cantidad de elementos
+    de: reshape Form ändern - Gleiche Elementanzahl
+    fr: reshape Modifier la forme - Même nombre d’éléments
+    ko: "reshape 모양 변경 - 원소 수 동일"
+  resize:
+    en: resize Change shape - Different element count Modify original|Keep original unchanged
+    zh-TW: resize 修改形狀 - 元素數量不同 修改來源|不修改來源
+    ja: resize 形状を変更 - 要素数が異なる 元を変更|元を変更しない
+    es: resize Cambiar forma - Distinta cantidad de elementos Modificar original|Conservar original
+    de: resize Form ändern - Abweichende Elementanzahl Original ändern|Original unverändert lassen
+    fr: resize Modifier la forme - Nombre d’éléments différent Modifier l’original|Conserver l’original
+    ko: "resize 모양 변경 - 원소 수 다름 원본 수정|원본 유지"
+  ravel:
+    en: ravel Flatten - By row/By column
+    zh-TW: ravel 攤平 - 按行/按欄
+    ja: ravel 平坦化 - 行優先/列優先
+    es: ravel Aplanar - Por filas/Por columnas
+    de: ravel Abflachen - Zeilenweise/Spaltenweise
+    fr: ravel Aplatir - Par lignes/Par colonnes
+    ko: "ravel 평탄화 - 행별/열별"
+  flatten:
+    en: flatten Flatten - By row/By column Copy
+    zh-TW: flatten 攤平 - 按行/按欄 複製
+    ja: flatten 平坦化 - 行優先/列優先 コピー
+    es: flatten Aplanar - Por filas/Por columnas Copiar
+    de: flatten Abflachen - Zeilenweise/Spaltenweise Kopieren
+    fr: flatten Aplatir - Par lignes/Par colonnes Copier
+    ko: "flatten 평탄화 - 행별/열별 복사"
+  flatArrayView:
+    en: flat Flatten One dimensional(Iterator|Index)
+    zh-TW: flat 攤平 一維(迭代器|索引)
+    ja: flat 平坦化 一次元(イテレーター|インデックス)
+    es: flat Aplanar Unidimensional(Iterador|Índice)
+    de: flat Abflachen Eindimensional(Iterator|Index)
+    fr: flat Aplatir Unidimensionnel(Itérateur|Indice)
+    ko: "flat 평탄화 1차원 (반복자|인덱스)"
+  transpose:
+    en: transpose Transpose - T Specify
+    zh-TW: transpose 轉置 - T 指定
+    ja: transpose 転置 - T 指定
+    es: transpose Transponer - T Especificar
+    de: transpose Transponieren - T Angeben
+    fr: transpose Transposer - T Préciser
+    ko: "transpose 전치 - T 지정"
+  moveaxis:
+    en: moveaxis Move axis
+    zh-TW: moveaxis 移動軸
+    ja: moveaxis 軸を移動
+    es: moveaxis Mover eje
+    de: moveaxis Achse verschieben
+    fr: moveaxis Déplacer un axe
+    ko: "moveaxis 축 이동"
+  rollaxis:
+    en: rollaxis Move axis - Allow out of bounds
+    zh-TW: rollaxis 移動軸 - 允許越界
+    ja: rollaxis 軸を移動 - 境界外を許可
+    es: rollaxis Mover eje - Permitir fuera de límites
+    de: rollaxis Achse verschieben - Außerhalb der Grenzen erlauben
+    fr: rollaxis Déplacer un axe - Autoriser le dépassement des limites
+    ko: "rollaxis 축 이동 - 범위 초과 허용"
+  swapaxes:
+    en: swapaxes Swap axes
+    zh-TW: swapaxes 交換軸
+    ja: swapaxes 軸を交換
+    es: swapaxes Intercambiar ejes
+    de: swapaxes Achsen tauschen
+    fr: swapaxes Permuter les axes
+    ko: "swapaxes 축 교환"
+  arraySplitEqual:
+    en: split Split
+    zh-TW: split 拆分
+    ja: split 分割
+    es: split Dividir
+    de: split Aufteilen
+    fr: split Diviser
+    ko: "split 분할"
+  arraySplit:
+    en: arraySplit Split unevenly
+    zh-TW: arraySplit 不均等拆分
+    ja: arraySplit 不均等に分割
+    es: arraySplit Dividir de forma desigual
+    de: arraySplit Ungleichmäßig aufteilen
+    fr: arraySplit Diviser inégalement
+    ko: "arraySplit 불균등 분할"
+  hsplit:
+    en: hsplit (Horizontal|Horizontally) Split
+    zh-TW: hsplit (橫向|水平)拆分
+    ja: hsplit (横方向|水平)分割
+    es: hsplit (Horizontal|Horizontalmente) Dividir
+    de: hsplit (Horizontal|Waagerecht) Aufteilen
+    fr: hsplit (Horizontal|Horizontalement) Diviser
+    ko: "hsplit 가로 분할"
+  vsplit:
+    en: vsplit (Vertical|Vertically) Split
+    zh-TW: vsplit (縱向|垂直)拆分
+    ja: vsplit (縦方向|垂直)分割
+    es: vsplit (Vertical|Verticalmente) Dividir
+    de: vsplit (Vertikal|Senkrecht) Aufteilen
+    fr: vsplit (Vertical|Verticalement) Diviser
+    ko: "vsplit 세로 분할"
+  dsplit:
+    en: dsplit Split in depth
+    zh-TW: dsplit 深度拆分
+    ja: dsplit 奥行き方向に分割
+    es: dsplit Dividir en profundidad
+    de: dsplit In Tiefenrichtung aufteilen
+    fr: dsplit Diviser en profondeur
+    ko: "dsplit 깊이 방향 분할"
+  asStrided:
+    en: asStrided Split by strides Convolution kernel
+    zh-TW: asStrided 按步幅拆分 卷積核
+    ja: asStrided ストライドで分割 畳み込みカーネル
+    es: asStrided Dividir por pasos Núcleo de convolución
+    de: asStrided Nach Schrittweiten aufteilen Faltungskern
+    fr: asStrided Diviser par pas Noyau de convolution
+    ko: "asStrided 스트라이드 기준 분할 합성곱 커널"
+  concatenate:
+    en: concatenate Concatenate - 0|1|-1|None|Row|Column|Specify axis
+    zh-TW: concatenate 連接 - 0|1|-1|None|行|欄|指定軸
+    ja: concatenate 連結 - 0|1|-1|None|行|列|軸を指定
+    es: concatenate Concatenar - 0|1|-1|None|Fila|Columna|Especificar eje
+    de: concatenate Verketten - 0|1|-1|None|Zeile|Spalte|Achse angeben
+    fr: concatenate Concaténer - 0|1|-1|None|Ligne|Colonne|Préciser l’axe
+    ko: "concatenate 연결 - 0|1|-1|None|행|열|축 지정"
+  stack:
+    en: stack Stack - 0|1|-1|None|Row|Column|Specify axis
+    zh-TW: stack 堆疊 - 0|1|-1|None|行|欄|指定軸
+    ja: stack 積み重ね - 0|1|-1|None|行|列|軸を指定
+    es: stack Apilar - 0|1|-1|None|Fila|Columna|Especificar eje
+    de: stack Stapeln - 0|1|-1|None|Zeile|Spalte|Achse angeben
+    fr: stack Empiler - 0|1|-1|None|Ligne|Colonne|Préciser l’axe
+    ko: "stack 쌓기 - 0|1|-1|None|행|열|축 지정"
+  c_:
+    en: c_ Join along second axis Join columns ↓↓↓
+    zh-TW: c_ 沿第二軸連接 欄連接 ↓↓↓
+    ja: c_ 第二軸に沿って連結 列を連結 ↓↓↓
+    es: c_ Unir por el segundo eje Unir columnas ↓↓↓
+    de: c_ Entlang der zweiten Achse verbinden Spalten verbinden ↓↓↓
+    fr: c_ Joindre selon le deuxième axe Joindre les colonnes ↓↓↓
+    ko: "c_ 두 번째 축을 따라 연결 열 연결 ↓↓↓"
+  r_:
+    en: r_ Join along first axis Join rows ↓↓↓
+    zh-TW: r_ 沿第一軸連接 行連接 ↓↓↓
+    ja: r_ 第一軸に沿って連結 行を連結 ↓↓↓
+    es: r_ Unir por el primer eje Unir filas ↓↓↓
+    de: r_ Entlang der ersten Achse verbinden Zeilen verbinden ↓↓↓
+    fr: r_ Joindre selon le premier axe Joindre les lignes ↓↓↓
+    ko: "r_ 첫 번째 축을 따라 연결 행 연결 ↓↓↓"
+  vstack:
+    en: vstack (Vertical|Vertically) Stack
+    zh-TW: vstack (縱向|垂直)堆疊
+    ja: vstack (縦方向|垂直)積み重ね
+    es: vstack (Vertical|Verticalmente) Apilar
+    de: vstack (Vertikal|Senkrecht) Stapeln
+    fr: vstack (Vertical|Verticalement) Empiler
+    ko: "vstack 세로 쌓기"
+  hstack:
+    en: hstack (Horizontal|Horizontally) Stack
+    zh-TW: hstack (橫向|水平)堆疊
+    ja: hstack (横方向|水平)積み重ね
+    es: hstack (Horizontal|Horizontalmente) Apilar
+    de: hstack (Horizontal|Waagerecht) Stapeln
+    fr: hstack (Horizontal|Horizontalement) Empiler
+    ko: "hstack 가로 쌓기"
+  columnStack:
+    en: columnStack Stack columns
+    zh-TW: columnStack 欄堆疊
+    ja: columnStack 列を積み重ね
+    es: columnStack Apilar columnas
+    de: columnStack Spalten stapeln
+    fr: columnStack Empiler les colonnes
+    ko: "columnStack 열 쌓기"
+  dstack:
+    en: dstack Stack in depth
+    zh-TW: dstack 深度堆疊
+    ja: dstack 奥行き方向に積み重ね
+    es: dstack Apilar en profundidad
+    de: dstack In Tiefenrichtung stapeln
+    fr: dstack Empiler en profondeur
+    ko: "dstack 깊이 방향 쌓기"
+  tile:
+    en: tile Repeat - By shape
+    zh-TW: tile 重複 - 依形狀
+    ja: tile 繰り返し - 形状に従って
+    es: tile Repetir - Por forma
+    de: tile Wiederholen - Nach Form
+    fr: tile Répéter - Selon la forme
+    ko: "tile 반복 - 모양 기준"
+  repeat:
+    en: repeat Repeat - By element None|0|1|-1|Row|Column|Specify axis
+    zh-TW: repeat 重複 - 依元素 None|0|1|-1|行|欄|指定軸
+    ja: repeat 繰り返し - 要素ごと None|0|1|-1|行|列|軸を指定
+    es: repeat Repetir - Por elemento None|0|1|-1|Fila|Columna|Especificar eje
+    de: repeat Wiederholen - Nach Element None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: repeat Répéter - Par élément None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "repeat 반복 - 원소별 None|0|1|-1|행|열|축 지정"
+  delete:
+    en: delete Delete elements - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: delete 刪除元素 - None|0|1|-1|行|欄|指定軸
+    ja: delete 要素を削除 - None|0|1|-1|行|列|軸を指定
+    es: delete Eliminar elementos - None|0|1|-1|Fila|Columna|Especificar eje
+    de: delete Elemente löschen - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: delete Supprimer des éléments - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "delete 원소 삭제 - None|0|1|-1|행|열|축 지정"
+  insert:
+    en: insert Insert elements - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: insert 插入元素 - None|0|1|-1|行|欄|指定軸
+    ja: insert 要素を挿入 - None|0|1|-1|行|列|軸を指定
+    es: insert Insertar elementos - None|0|1|-1|Fila|Columna|Especificar eje
+    de: insert Elemente einfügen - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: insert Insérer des éléments - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "insert 원소 삽입 - None|0|1|-1|행|열|축 지정"
+  append:
+    en: append ad Append - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: append ad 附加 - None|0|1|-1|行|欄|指定軸
+    ja: append ad 追加 - None|0|1|-1|行|列|軸を指定
+    es: append ad Añadir al final - None|0|1|-1|Fila|Columna|Especificar eje
+    de: append ad Anhängen - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: append ad Ajouter à la fin - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "append ad 추가 - None|0|1|-1|행|열|축 지정"
+  unique:
+    en: unique Remove duplicates - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: unique 去除重複 - None|0|1|-1|行|欄|指定軸
+    ja: unique 重複を除去 - None|0|1|-1|行|列|軸を指定
+    es: unique Eliminar duplicados - None|0|1|-1|Fila|Columna|Especificar eje
+    de: unique Duplikate entfernen - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: unique Supprimer les doublons - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "unique 중복 제거 - None|0|1|-1|행|열|축 지정"
+  trimZeros:
+    en: trimZeros Trim leading and trailing 0 - start|end
+    zh-TW: trimZeros 刪除首尾的0 - start|end
+    ja: trimZeros 先頭と末尾から除去0 - start|end
+    es: trimZeros Eliminar al principio y al final 0 - start|end
+    de: trimZeros Am Anfang und Ende entfernen 0 - start|end
+    fr: trimZeros Supprimer au début et à la fin 0 - start|end
+    ko: "trimZeros 앞뒤의 0 제거 - start|end"
+  flip:
+    en: flip Flip - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: flip 翻轉 - None|0|1|-1|行|欄|指定軸
+    ja: flip 反転 - None|0|1|-1|行|列|軸を指定
+    es: flip Voltear - None|0|1|-1|Fila|Columna|Especificar eje
+    de: flip Umkehren - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: flip Retourner - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "flip 뒤집기 - None|0|1|-1|행|열|축 지정"
+  fliplr:
+    en: fliplr (Horizontally|Horizontal|Column) Flip
+    zh-TW: fliplr (水平|橫向|欄)翻轉
+    ja: fliplr (水平|横方向|列)反転
+    es: fliplr (Horizontalmente|Horizontal|Columna) Voltear
+    de: fliplr (Waagerecht|Horizontal|Spalte) Umkehren
+    fr: fliplr (Horizontalement|Horizontal|Colonne) Retourner
+    ko: "fliplr 가로|열 방향 뒤집기"
+  flipud:
+    en: flipud (Vertically|Vertical|Row) Flip
+    zh-TW: flipud (垂直|縱向|行)翻轉
+    ja: flipud (垂直|縦方向|行)反転
+    es: flipud (Verticalmente|Vertical|Fila) Voltear
+    de: flipud (Senkrecht|Vertikal|Zeile) Umkehren
+    fr: flipud (Verticalement|Vertical|Ligne) Retourner
+    ko: "flipud 세로|행 방향 뒤집기"
+  roll:
+    en: roll Roll - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: roll 滾動 - None|0|1|-1|行|欄|指定軸
+    ja: roll 循環移動 - None|0|1|-1|行|列|軸を指定
+    es: roll Desplazar circularmente - None|0|1|-1|Fila|Columna|Especificar eje
+    de: roll Zyklisch verschieben - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: roll Décaler circulairement - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "roll 순환 이동 - None|0|1|-1|행|열|축 지정"
+  rot90:
+    en: rot90 Rotate 90 Degrees - Specify axis
+    zh-TW: rot90 旋轉90度 - 指定軸
+    ja: rot90 回転90度 - 軸を指定
+    es: rot90 Rotar 90 Grados - Especificar eje
+    de: rot90 Drehen 90 Grad - Achse angeben
+    fr: rot90 Faire pivoter 90 Degrés - Préciser l’axe
+    ko: "rot90 90도 회전 - 축 지정"
+  sort:
+    en: sort Sort np
+    zh-TW: sort 排序 np
+    ja: sort ソート np
+    es: sort Ordenar np
+    de: sort Sortieren np
+    fr: sort Trier np
+    ko: "sort 정렬 np"
+  argmax:
+    en: argmax Maximum index
+    zh-TW: argmax 最大值索引
+    ja: argmax 最大値のインデックス
+    es: argmax Índice del máximo
+    de: argmax Index des Maximums
+    fr: argmax Indice du maximum
+    ko: "argmax 최댓값 인덱스"
+  nanargmax:
+    en: nanargmax Maximum index
+    zh-TW: nanargmax 最大值索引
+    ja: nanargmax 最大値のインデックス
+    es: nanargmax Índice del máximo
+    de: nanargmax Index des Maximums
+    fr: nanargmax Indice du maximum
+    ko: "nanargmax 최댓값 인덱스"
+  argmin:
+    en: argmin Minimum index
+    zh-TW: argmin 最小值索引
+    ja: argmin 最小値のインデックス
+    es: argmin Índice del mínimo
+    de: argmin Index des Minimums
+    fr: argmin Indice du minimum
+    ko: "argmin 최솟값 인덱스"
+  nanargmin:
+    en: nanargmin Minimum index
+    zh-TW: nanargmin 最小值索引
+    ja: nanargmin 最小値のインデックス
+    es: nanargmin Índice del mínimo
+    de: nanargmin Index des Minimums
+    fr: nanargmin Indice du minimum
+    ko: "nanargmin 최솟값 인덱스"
+  countNonzero:
+    en: countNonzero Nonzero Count
+    zh-TW: countNonzero 非零 數量
+    ja: countNonzero 非ゼロ 個数
+    es: countNonzero Distinto de cero Cantidad
+    de: countNonzero Ungleich null Anzahl
+    fr: countNonzero Non nul Nombre
+    ko: "countNonzero 0이 아닌 값의 개수"
+  每行最大值索引:
+    en: Maximum index per row
+    zh-TW: 每行最大值索引
+    ja: 各行の最大値のインデックス
+    es: Índice del máximo por fila
+    de: Index des Maximums je Zeile
+    fr: Indice du maximum par ligne
+    ko: "행별 최댓값 인덱스"
+  每列最大值索引:
+    en: Maximum index per column
+    zh-TW: 每欄最大值索引
+    ja: 各列の最大値のインデックス
+    es: Índice del máximo por columna
+    de: Index des Maximums je Spalte
+    fr: Indice du maximum par colonne
+    ko: "열별 최댓값 인덱스"
+  每行最小值索引:
+    en: Minimum index per row
+    zh-TW: 每行最小值索引
+    ja: 各行の最小値のインデックス
+    es: Índice del mínimo por fila
+    de: Index des Minimums je Zeile
+    fr: Indice du minimum par ligne
+    ko: "행별 최솟값 인덱스"
+  每列最小值索引:
+    en: Minimum index per column
+    zh-TW: 每欄最小值索引
+    ja: 各列の最小値のインデックス
+    es: Índice del mínimo por columna
+    de: Index des Minimums je Spalte
+    fr: Indice du minimum par colonne
+    ko: "열별 최솟값 인덱스"
+  nonzero:
+    en: nonzero Positions of nonzero elements
+    zh-TW: nonzero 非零元素的位置
+    ja: nonzero 非ゼロ要素の位置
+    es: nonzero Posiciones de elementos distintos de cero
+    de: nonzero Positionen der von null verschiedenen Elemente
+    fr: nonzero Positions des éléments non nuls
+    ko: "nonzero 0이 아닌 원소의 위치"
+  flatnonzero:
+    en: flatnonzero  Positions of nonzero elements
+    zh-TW: flatnonzero  非零元素的位置
+    ja: flatnonzero  非ゼロ要素の位置
+    es: flatnonzero  Posiciones de elementos distintos de cero
+    de: flatnonzero  Positionen der von null verschiedenen Elemente
+    fr: flatnonzero  Positions des éléments non nuls
+    ko: "flatnonzero 0이 아닌 원소의 위치"
+  searchsorted:
+    en: searchsorted (Find/Search)(Rank/Sort/Position) Towards(Left/Right)
+    zh-TW: searchsorted (尋找/查詢)(排名/排序/位置) 靠(左/右)
+    ja: searchsorted (検索/照会)(順位/ソート/位置) 寄せる(左/右)
+    es: searchsorted (Buscar/Consultar)(Rango/Ordenar/Posición) Hacia(Izquierda/Derecha)
+    de: searchsorted (Suchen/Abfragen)(Rang/Sortieren/Position) Richtung(Links/Rechts)
+    fr: searchsorted (Chercher/Rechercher)(Rang/Trier/Position) Vers(Gauche/Droite)
+    ko: "searchsorted (찾기/조회)(순위/정렬/위치) (왼쪽/오른쪽) 방향"
+  extract:
+    en: extract Extract Select excerpts Select
+    zh-TW: extract 擷取 摘錄 挑選
+    ja: extract 抽出 抜粋 選択
+    es: extract Extraer Seleccionar extractos Seleccionar
+    de: extract Extrahieren Auszüge wählen Auswählen
+    fr: extract Extraire Sélectionner des extraits Sélectionner
+    ko: "extract 추출 발췌 선택"
+  clip:
+    en: clip Clip
+    zh-TW: clip 截取
+    ja: clip クリップ
+    es: clip Recortar
+    de: clip Begrenzen
+    fr: clip Écrêter
+    ko: "clip 범위 제한"
+  where:
+    en: where Select elements Like a ternary expression
+    zh-TW: where 選擇元素 類似三元運算式
+    ja: where 要素を選択 三項式に類似
+    es: where Seleccionar elementos Similar a una expresión ternaria
+    de: where Elemente auswählen Wie ein ternärer Ausdruck
+    fr: where Sélectionner des éléments Comme une expression ternaire
+    ko: "where 원소 선택 삼항식과 유사"
+  putmask:
+    en: putmask Modify values matching a condition
+    zh-TW: putmask 修改符合條件的值
+    ja: putmask 条件に合う値を変更
+    es: putmask Modificar valores que cumplen una condición
+    de: putmask Werte ändern, die eine Bedingung erfüllen
+    fr: putmask Modifier les valeurs satisfaisant une condition
+    ko: "putmask 조건에 맞는 값 수정"
+  place:
+    en: place Modify values matching a condition
+    zh-TW: place 修改符合條件的值
+    ja: place 条件に合う値を変更
+    es: place Modificar valores que cumplen una condición
+    de: place Werte ändern, die eine Bedingung erfüllen
+    fr: place Modifier les valeurs satisfaisant une condition
+    ko: "place 조건에 맞는 값 수정"
+  copyto:
+    en: copyto Copy to another array Deep copy - Condition
+    zh-TW: copyto 複製至另一個陣列 深層複製 - 條件
+    ja: copyto 別の配列にコピー 深いコピー - 条件
+    es: copyto Copiar a otro arreglo Copia profunda - Condición
+    de: copyto In ein anderes Array kopieren Tiefe Kopie - Bedingung
+    fr: copyto Copier dans un autre tableau Copie profonde - Condition
+    ko: "copyto 다른 배열로 깊은 복사 - 조건"
+  put:
+    en: put Modify values at specified indices - raise|Raise error|wrap|Wrap|clip|Clamp
+    zh-TW: put 修改指定索引的值 - raise|例外|wrap|循環|clip|夾緊
+    ja: put 指定インデックスの値を変更 - raise|例外|wrap|循環|clip|範囲に制限
+    es: put Modificar valores en índices indicados - raise|Lanzar error|wrap|Circular|clip|Limitar
+    de: put Werte an angegebenen Indizes ändern - raise|Fehler auslösen|wrap|Zyklisch|clip|Begrenzen
+    fr: put Modifier les valeurs aux indices indiqués - raise|Lever une erreur|wrap|Boucler|clip|Borner
+    ko: "put 지정한 인덱스의 값 수정 - raise|오류 발생|wrap|순환|clip|경계로 제한"
+  put_along_axis:
+    en: put_along_axis Along a specified axis Modify values at specified indices - 0|1|-1|Row|Column|Specify axis
+    zh-TW: put_along_axis 沿指定軸 修改指定索引的值 - 0|1|-1|行|欄|指定軸
+    ja: put_along_axis 指定軸に沿って 指定インデックスの値を変更 - 0|1|-1|行|列|軸を指定
+    es: put_along_axis A lo largo de un eje indicado Modificar valores en índices indicados - 0|1|-1|Fila|Columna|Especificar eje
+    de: put_along_axis Entlang einer angegebenen Achse Werte an angegebenen Indizes ändern - 0|1|-1|Zeile|Spalte|Achse angeben
+    fr: put_along_axis Selon un axe donné Modifier les valeurs aux indices indiqués - 0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "put_along_axis 지정한 축을 따라 지정한 인덱스의 값 수정 - 0|1|-1|행|열|축 지정"
+  indices:
+    en: indices Indices for a specified shape Grid indices Box selection - Call directly
+    zh-TW: indices 指定形狀的索引 網格索引 框選 - 直接呼叫
+    ja: indices 指定形状のインデックス グリッドインデックス 矩形選択 - 直接呼び出す
+    es: indices Índices para una forma indicada Índices de cuadrícula Selección rectangular - Invocar directamente
+    de: indices Indizes für eine angegebene Form Gitterindizes Rechteckauswahl - Direkt aufrufen
+    fr: indices Indices pour une forme donnée Indices de grille Sélection rectangulaire - Appeler directement
+    ko: "indices 지정한 모양의 인덱스 격자 인덱스 영역 선택 - 직접 호출"
+  ix_:
+    en: ix_ Grid indices - Discrete indices
+    zh-TW: ix_ 網格索引 - 離散索引
+    ja: ix_ グリッドインデックス - 離散インデックス
+    es: ix_ Índices de cuadrícula - Índices discretos
+    de: ix_ Gitterindizes - Diskrete Indizes
+    fr: ix_ Indices de grille - Indices discrets
+    ko: "ix_ 격자 인덱스 - 이산 인덱스"
+  ravelMultiIndex:
+    en: ravelMultiIndex Flatten(Two dimensional|Multidimensional) Index - (Row|Column) Major
+    zh-TW: ravelMultiIndex 攤平(二維|多維)索引 - (行|欄)優先
+    ja: ravelMultiIndex 平坦化(二次元|多次元)インデックス - (行|列)優先
+    es: ravelMultiIndex Aplanar(Bidimensional|Multidimensional) Índice - (Fila|Columna) Prioritario
+    de: ravelMultiIndex Abflachen(Zweidimensional|Mehrdimensional) Index - (Zeile|Spalte) Bevorzugt
+    fr: ravelMultiIndex Aplatir(Bidimensionnel|Multidimensionnel) Indice - (Ligne|Colonne) Prioritaire
+    ko: "ravelMultiIndex (2차원|다차원) 인덱스 평탄화 - (행|열) 우선"
+  unravelIndex:
+    en: unravelIndex Flat index to (Two dimensional|Multidimensional) Index - (Row|Column) Major
+    zh-TW: unravelIndex 一維索引 to (二維|多維)索引 - (行|欄)優先
+    ja: unravelIndex 一次元インデックス to (二次元|多次元)インデックス - (行|列)優先
+    es: unravelIndex Índice unidimensional to (Bidimensional|Multidimensional) Índice - (Fila|Columna) Prioritario
+    de: unravelIndex Eindimensionaler Index to (Zweidimensional|Mehrdimensional) Index - (Zeile|Spalte) Bevorzugt
+    fr: unravelIndex Indice unidimensionnel to (Bidimensionnel|Multidimensionnel) Indice - (Ligne|Colonne) Prioritaire
+    ko: "unravelIndex 평탄 인덱스를 (2차원|다차원) 인덱스로 변환 - (행|열) 우선"
+  take:
+    en: take Take|Get from indices - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: take 拿|取 from indices - None|0|1|-1|行|欄|指定軸
+    ja: take 取得|取り出す from indices - None|0|1|-1|行|列|軸を指定
+    es: take Tomar|Obtener from indices - None|0|1|-1|Fila|Columna|Especificar eje
+    de: take Nehmen|Abrufen from indices - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: take Prendre|Extraire from indices - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "take 인덱스로 가져오기 - None|0|1|-1|행|열|축 지정"
+  takeAlongAxis:
+    en: takeAlongAxis Individually(Take|Get) - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: takeAlongAxis 分別(拿|取) - None|0|1|-1|行|欄|指定軸
+    ja: takeAlongAxis 個別に(取得|取り出す) - None|0|1|-1|行|列|軸を指定
+    es: takeAlongAxis Individualmente(Tomar|Obtener) - None|0|1|-1|Fila|Columna|Especificar eje
+    de: takeAlongAxis Einzeln(Nehmen|Abrufen) - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: takeAlongAxis Individuellement(Prendre|Extraire) - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "takeAlongAxis 개별 가져오기 - None|0|1|-1|행|열|축 지정"
+  choose:
+    en: choose Select by column Select one per column - raise|Raise error|wrap|Wrap|clip|Clamp
+    zh-TW: choose 按欄選取 每欄選一個 - raise|例外|wrap|循環|clip|夾緊
+    ja: choose 列ごとに選択 列ごとに一つ選択 - raise|例外|wrap|循環|clip|範囲に制限
+    es: choose Seleccionar por columna Seleccionar uno por columna - raise|Lanzar error|wrap|Circular|clip|Limitar
+    de: choose Spaltenweise auswählen Eines je Spalte auswählen - raise|Fehler auslösen|wrap|Zyklisch|clip|Begrenzen
+    fr: choose Sélectionner par colonne Sélectionner un élément par colonne - raise|Lever une erreur|wrap|Boucler|clip|Borner
+    ko: "choose 열별 선택 각 열에서 하나 선택 - raise|오류 발생|wrap|순환|clip|경계로 제한"
+  compress:
+    en: compress Compress Keep specified elements - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: compress 壓縮 保留指定元素 - None|0|1|-1|行|欄|指定軸
+    ja: compress 圧縮 指定要素を保持 - None|0|1|-1|行|列|軸を指定
+    es: compress Comprimir Conservar elementos indicados - None|0|1|-1|Fila|Columna|Especificar eje
+    de: compress Komprimieren Angegebene Elemente behalten - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: compress Compresser Conserver les éléments indiqués - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "compress 압축 지정한 원소 유지 - None|0|1|-1|행|열|축 지정"
+  select:
+    en: select Select by condition - Specify default value
+    zh-TW: select 依條件選擇 - 指定預設值
+    ja: select 条件で選択 - 既定値を指定
+    es: select Seleccionar según condiciones - Especificar valor predeterminado
+    de: select Nach Bedingung auswählen - Standardwert angeben
+    fr: select Sélectionner selon les conditions - Préciser la valeur par défaut
+    ko: "select 조건별 선택 - 기본값 지정"
+  索引:
+    en: Index Split
+    zh-TW: 索引 拆分
+    ja: インデックス 分割
+    es: Índice Dividir
+    de: Index Aufteilen
+    fr: Indice Diviser
+    ko: "인덱스 분할"
+  nanToNum:
+    en: nanToNum to0 Replace NaN with zero
+    zh-TW: nanToNum to0 空值轉為零
+    ja: nanToNum to0 NaNをゼロに置換
+    es: nanToNum to0 Sustituir NaN por cero
+    de: nanToNum to0 NaN durch null ersetzen
+    fr: nanToNum to0 Remplacer NaN par zéro
+    ko: "nanToNum to0 NaN을 0으로 대체"
+  applyAlongAxis:
+    en: applyAlongAxis One dimensional-Apply - 0|1|-1|None|Row|Column|Specify axis
+    zh-TW: applyAlongAxis 一維-呼叫 - 0|1|-1|None|行|欄|指定軸
+    ja: applyAlongAxis 一次元-適用 - 0|1|-1|None|行|列|軸を指定
+    es: applyAlongAxis Unidimensional-Aplicar - 0|1|-1|None|Fila|Columna|Especificar eje
+    de: applyAlongAxis Eindimensional-Anwenden - 0|1|-1|None|Zeile|Spalte|Achse angeben
+    fr: applyAlongAxis Unidimensionnel-Appliquer - 0|1|-1|None|Ligne|Colonne|Préciser l’axe
+    ko: "applyAlongAxis 1차원 적용 - 0|1|-1|None|행|열|축 지정"
+  applyOverAxes:
+    en: applyOverAxes Multidimensional-Apply repeatedly
+    zh-TW: applyOverAxes 多維-重複呼叫
+    ja: applyOverAxes 多次元-繰り返し適用
+    es: applyOverAxes Multidimensional-Aplicar repetidamente
+    de: applyOverAxes Mehrdimensional-Wiederholt anwenden
+    fr: applyOverAxes Multidimensionnel-Appliquer de façon répétée
+    ko: "applyOverAxes 다차원 반복 적용"
+  vectorize:
+    en: vectorize Create callable function
+    zh-TW: vectorize 產生可呼叫函式
+    ja: vectorize 呼び出し可能な関数を作成
+    es: vectorize Crear función invocable
+    de: vectorize Aufrufbare Funktion erzeugen
+    fr: vectorize Créer une fonction appelable
+    ko: "vectorize 호출 가능한 함수 생성"
+  frompyfunc:
+    en: frompyfunc Convert (python|Native) functions to np functions
+    zh-TW: frompyfunc 將(python|原生)函式轉為np函式
+    ja: frompyfunc (python|ネイティブ)関数をnp関数に変換
+    es: frompyfunc Convertir funciones (python|Nativas) en funciones np
+    de: frompyfunc (python|Native) Funktionen in np Funktionen umwandeln
+    fr: frompyfunc Convertir les fonctions (python|Natives) en fonctions np
+    ko: "frompyfunc (python|기본) 함수를 np 함수로 변환"
+  piecewise:
+    en: piecewise Apply conditionally Apply piecewise
+    zh-TW: piecewise 依條件呼叫 分段呼叫
+    ja: piecewise 条件付きで適用 区分的に適用
+    es: piecewise Aplicar según condiciones Aplicar por tramos
+    de: piecewise Bedingt anwenden Stückweise anwenden
+    fr: piecewise Appliquer selon les conditions Appliquer par morceaux
+    ko: "piecewise 조건별 적용 구간별 적용"
+  nditer:
+    en: nditer Iterator for - Read|Write|Read and write Multiple
+    zh-TW: nditer 迭代器 for - 讀|寫|讀寫 多個
+    ja: nditer イテレーター for - 読み取り|書き込み|読み書き 複数
+    es: nditer Iterador for - Leer|Escribir|Lectura y escritura Varios
+    de: nditer Iterator for - Lesen|Schreiben|Lesen und schreiben Mehrere
+    fr: nditer Itérateur for - Lire|Écrire|Lecture et écriture Plusieurs
+    ko: "nditer 반복자 for - 읽기|쓰기|읽기 및 쓰기 여러 개"
+  ndenumerate:
+    en: ndenumerate Index iterator foriv forkv
+    zh-TW: ndenumerate 索引迭代器 foriv forkv
+    ja: ndenumerate インデックスイテレーター foriv forkv
+    es: ndenumerate Iterador de índices foriv forkv
+    de: ndenumerate Indexiterator foriv forkv
+    fr: ndenumerate Itérateur d’indices foriv forkv
+    ko: "ndenumerate 인덱스 반복자 foriv forkv"
+  ndindex:
+    en: ndindex Index iterator fori
+    zh-TW: ndindex 索引迭代器 fori
+    ja: ndindex インデックスイテレーター fori
+    es: ndindex Iterador de índices fori
+    de: ndindex Indexiterator fori
+    fr: ndindex Itérateur d’indices fori
+    ko: "ndindex 인덱스 반복자 fori"
+  nested_iters:
+    en: nested_iters Nested iterator
+    zh-TW: nested_iters 巢狀迭代器
+    ja: nested_iters 入れ子のイテレーター
+    es: nested_iters Iterador anidado
+    de: nested_iters Verschachtelter Iterator
+    fr: nested_iters Itérateur imbriqué
+    ko: "nested_iters 중첩 반복자"
+  flatValueIterator:
+    en: flat Value iterator forv
+    zh-TW: flat 值迭代器 forv
+    ja: flat 値イテレーター forv
+    es: flat Iterador de valores forv
+    de: flat Wertiterator forv
+    fr: flat Itérateur de valeurs forv
+    ko: "flat 값 반복자 forv"
+  Arrayterator:
+    en: Arrayterator Buffered iterator
+    zh-TW: Arrayterator 緩衝迭代器
+    ja: Arrayterator バッファ付きイテレーター
+    es: Arrayterator Iterador con búfer
+    de: Arrayterator Gepufferter Iterator
+    fr: Arrayterator Itérateur avec tampon
+    ko: "Arrayterator 버퍼를 사용하는 반복자"
+  exp:
+    en: exp Natural exponential
+    zh-TW: exp 自然指數
+    ja: exp 自然指数関数
+    es: exp Exponencial natural
+    de: exp Natürliche Exponentialfunktion
+    fr: exp Exponentielle naturelle
+    ko: "exp 자연 지수"
+  exp2:
+    en: exp2 Base two exponential
+    zh-TW: exp2 二進位指數
+    ja: exp2 二を底とする指数
+    es: exp2 Exponencial en base dos
+    de: exp2 Exponentialfunktion zur Basis zwei
+    fr: exp2 Exponentielle de base deux
+    ko: "exp2 밑이 2인 지수"
+  log:
+    en: log Natural logarithm ↓↓↓
+    zh-TW: log 自然對數 ↓↓↓
+    ja: log 自然対数 ↓↓↓
+    es: log Logaritmo natural ↓↓↓
+    de: log Natürlicher Logarithmus ↓↓↓
+    fr: log Logarithme népérien ↓↓↓
+    ko: "log 자연 로그 ↓↓↓"
+  log10:
+    en: log10 Common logarithm ↓↓↓
+    zh-TW: log10 常用對數 ↓↓↓
+    ja: log10 常用対数 ↓↓↓
+    es: log10 Logaritmo decimal ↓↓↓
+    de: log10 Zehnerlogarithmus ↓↓↓
+    fr: log10 Logarithme décimal ↓↓↓
+    ko: "log10 상용 로그 ↓↓↓"
+  log2:
+    en: log2 Binary logarithm ↓↓↓
+    zh-TW: log2 二進位對數 ↓↓↓
+    ja: log2 二進対数 ↓↓↓
+    es: log2 Logaritmo binario ↓↓↓
+    de: log2 Binärer Logarithmus ↓↓↓
+    fr: log2 Logarithme binaire ↓↓↓
+    ko: "log2 이진 로그 ↓↓↓"
+  addNumbers:
+    en: add Add
+    zh-TW: add 加
+    ja: add 加算
+    es: add Sumar
+    de: add Addieren
+    fr: add Additionner
+    ko: "add 더하기"
+  subtract:
+    en: subtract Subtract
+    zh-TW: subtract 減
+    ja: subtract 減算
+    es: subtract Restar
+    de: subtract Subtrahieren
+    fr: subtract Soustraire
+    ko: "subtract 빼기"
+  multiplyNumbers:
+    en: multiply Multiply
+    zh-TW: multiply 乘
+    ja: multiply 乗算
+    es: multiply Multiplicar
+    de: multiply Multiplizieren
+    fr: multiply Multiplier
+    ko: "multiply 곱하기"
+  divide:
+    en: divide Divide
+    zh-TW: divide 除
+    ja: divide 除算
+    es: divide Dividir
+    de: divide Dividieren
+    fr: divide Diviser
+    ko: "divide 나누기"
+  power:
+    en: power Power Exponentiation
+    zh-TW: power 次方 指數冪
+    ja: power 累乗 べき乗
+    es: power Potencia Exponenciación
+    de: power Potenz Potenzieren
+    fr: power Puissance Élévation à une puissance
+    ko: "power 거듭제곱"
+  remainderValues:
+    en: mod Remainder Modulo
+    zh-TW: mod 餘數 取模
+    ja: mod 剰余 剰余演算
+    es: mod Resto Módulo
+    de: mod Rest Modulo
+    fr: mod Reste Modulo
+    ko: "mod 나머지 모듈로"
+  fmod:
+    en: fmod Remainder Modulo - Signed
+    zh-TW: fmod 餘數 取模 - 帶正負號
+    ja: fmod 剰余 剰余演算 - 符号付き
+    es: fmod Resto Módulo - Con signo
+    de: fmod Rest Modulo - Mit Vorzeichen
+    fr: fmod Reste Modulo - Signé
+    ko: "fmod 나머지 모듈로 - 부호 있음"
+  divmod:
+    en: divmod Quotient and remainder
+    zh-TW: divmod 商與餘數
+    ja: divmod 商と剰余
+    es: divmod Cociente y resto
+    de: divmod Quotient und Rest
+    fr: divmod Quotient et reste
+    ko: "divmod 몫과 나머지"
+  gcd:
+    en: gcd Greatest common divisor
+    zh-TW: gcd 最大公因數
+    ja: gcd 最大公約数
+    es: gcd Máximo común divisor
+    de: gcd Größter gemeinsamer Teiler
+    fr: gcd Plus grand commun diviseur
+    ko: "gcd 최대공약수"
+  lcm:
+    en: lcm Least common multiple
+    zh-TW: lcm 最小公倍數
+    ja: lcm 最小公倍数
+    es: lcm Mínimo común múltiplo
+    de: lcm Kleinstes gemeinsames Vielfaches
+    fr: lcm Plus petit commun multiple
+    ko: "lcm 최소공배수"
+  dot:
+    en: dot Dot product
+    zh-TW: dot 點積
+    ja: dot ドット積
+    es: dot Producto punto
+    de: dot Skalarprodukt
+    fr: dot Produit scalaire
+    ko: "dot 내적"
+  matmul:
+    en: matmul Matrix multiplication
+    zh-TW: matmul 矩陣相乘
+    ja: matmul 行列積
+    es: matmul Multiplicación matricial
+    de: matmul Matrixmultiplikation
+    fr: matmul Multiplication matricielle
+    ko: "matmul 행렬 곱셈"
+  multiDot:
+    en: multiDot Multiple dot products - Fast|Optimize
+    zh-TW: multiDot 多個點積 - 快速|最佳化
+    ja: multiDot 複数のドット積 - 高速|最適化
+    es: multiDot Varios productos punto - Rápido|Optimizar
+    de: multiDot Mehrere Skalarprodukte - Schnell|Optimieren
+    fr: multiDot Plusieurs produits scalaires - Rapide|Optimiser
+    ko: "multiDot 다중 내적 - 빠르게|최적화"
+  vdot:
+    en: vdot Vector dot product
+    zh-TW: vdot 向量點積
+    ja: vdot ベクトルのドット積
+    es: vdot Producto punto de vectores
+    de: vdot Skalarprodukt von Vektoren
+    fr: vdot Produit scalaire de vecteurs
+    ko: "vdot 벡터 내적"
+  inner:
+    en: inner Inner product Multiply then sum
+    zh-TW: inner 內積 相乘後相加
+    ja: inner 内積 乗算して加算
+    es: inner Producto interno Multiplicar y sumar
+    de: inner Inneres Produkt Multiplizieren, dann summieren
+    fr: inner Produit intérieur Multiplier puis sommer
+    ko: "inner 내적 곱한 후 합산"
+  tensordot:
+    en: tensordot Tensor product - Double dot product|Dyadic product|Dot product
+    zh-TW: tensordot 張量積 - 雙點積|並積|點積
+    ja: tensordot テンソル積 - 二重ドット積|ダイアディック積|ドット積
+    es: tensordot Producto tensorial - Producto punto doble|Producto diádico|Producto punto
+    de: tensordot Tensorprodukt - Doppeltes Skalarprodukt|Dyadisches Produkt|Skalarprodukt
+    fr: tensordot Produit tensoriel - Double produit scalaire|Produit dyadique|Produit scalaire
+    ko: "tensordot 텐서 곱 - 이중 내적|다이애딕 곱|내적"
+  outer:
+    en: outer Outer product
+    zh-TW: outer 外積
+    ja: outer 外積
+    es: outer Producto exterior
+    de: outer Äußeres Produkt
+    fr: outer Produit extérieur
+    ko: "outer 외적"
+  kron:
+    en: kron Kronecker product
+    zh-TW: kron 克羅內克積
+    ja: kron クロネッカー積
+    es: kron Producto de Kronecker
+    de: kron Kroneckerprodukt
+    fr: kron Produit de Kronecker
+    ko: "kron 크로네커 곱"
+  einsum:
+    en: einsum Einstein summation convention - Optimize|Specify Dot product|dot|Inner product|inner|Diagonal sum|trace
+    zh-TW: einsum 愛因斯坦求和慣例 - 最佳化|指定 點積|dot|內積|inner|對角線和|trace
+    ja: einsum アインシュタインの縮約規約 - 最適化|指定 ドット積|dot|内積|inner|対角和|trace
+    es: einsum Convenio de suma de Einstein - Optimizar|Especificar Producto punto|dot|Producto interno|inner|Suma diagonal|trace
+    de: einsum Einsteinsche Summenkonvention - Optimieren|Angeben Skalarprodukt|dot|Inneres Produkt|inner|Diagonalsumme|trace
+    fr: einsum Convention de sommation d’Einstein - Optimiser|Préciser Produit scalaire|dot|Produit intérieur|inner|Somme diagonale|trace
+    ko: "einsum 아인슈타인 합 규약 - 최적화|지정 내적|dot|내적|inner|대각합|trace"
+  einsumPath:
+    en: einsumPath Einstein summation optimization path
+    zh-TW: einsumPath 愛因斯坦求和最佳化路徑
+    ja: einsumPath アインシュタイン縮約の最適化経路
+    es: einsumPath Ruta optimizada de suma de Einstein
+    de: einsumPath Optimierungspfad der Einsteinsummation
+    fr: einsumPath Chemin optimisé de sommation d’Einstein
+    ko: "einsumPath 아인슈타인 합 최적화 경로"
+  trace:
+    en: trace Matrix trace - Diagonal sum
+    zh-TW: trace 矩陣的跡 - 對角線和
+    ja: trace 行列のトレース - 対角和
+    es: trace Traza de matriz - Suma diagonal
+    de: trace Spur der Matrix - Diagonalsumme
+    fr: trace Trace de la matrice - Somme diagonale
+    ko: "trace 행렬의 대각합"
+  reciprocal:
+    en: reciprocal Invert Reciprocal
+    zh-TW: reciprocal 求倒 倒數
+    ja: reciprocal 逆数を求める 逆数
+    es: reciprocal Invertir Recíproco
+    de: reciprocal Invertieren Kehrwert
+    fr: reciprocal Inverser Inverse
+    ko: "reciprocal 역수"
+  sqrt:
+    en: sqrt Square root Take root Take square root
+    zh-TW: sqrt 平方根 開方 開平方
+    ja: sqrt 平方根 根を求める 平方根を求める
+    es: sqrt Raíz cuadrada Extraer raíz Extraer raíz cuadrada
+    de: sqrt Quadratwurzel Wurzel ziehen Quadratwurzel ziehen
+    fr: sqrt Racine carrée Extraire la racine Extraire la racine carrée
+    ko: "sqrt 제곱근"
+  cbrt:
+    en: cbrt Cube root Take cube root
+    zh-TW: cbrt 立方根 開立方
+    ja: cbrt 立方根 立方根を求める
+    es: cbrt Raíz cúbica Extraer raíz cúbica
+    de: cbrt Kubikwurzel Kubikwurzel ziehen
+    fr: cbrt Racine cubique Extraire la racine cubique
+    ko: "cbrt 세제곱근"
+  square:
+    en: square Square
+    zh-TW: square 平方
+    ja: square 二乗
+    es: square Cuadrado
+    de: square Quadrat
+    fr: square Carré
+    ko: "square 제곱"
+  absolute:
+    en: absolute Absolute value
+    zh-TW: absolute 絕對值
+    ja: absolute 絶対値
+    es: absolute Valor absoluto
+    de: absolute Absolutwert
+    fr: absolute Valeur absolue
+    ko: "absolute 절댓값"
+  maximumValue:
+    en: maximum Maximum
+    zh-TW: maximum 最大值
+    ja: maximum 最大値
+    es: maximum Máximo
+    de: maximum Maximum
+    fr: maximum Maximum
+    ko: "maximum 최댓값"
+  minimumValue:
+    en: minimum Minimum
+    zh-TW: minimum 最小值
+    ja: minimum 最小値
+    es: minimum Mínimo
+    de: minimum Minimum
+    fr: minimum Minimum
+    ko: "minimum 최솟값"
+  negative:
+    en: negative Negative value Reverse sign
+    zh-TW: negative 負值 正負號反轉
+    ja: negative 負の値 符号を反転
+    es: negative Valor negativo Invertir signo
+    de: negative Negativer Wert Vorzeichen umkehren
+    fr: negative Valeur négative Inverser le signe
+    ko: "negative 음수 부호 반전"
+  fft:
+    en: fft Fourier-Transform
+    zh-TW: fft 傅立葉-轉換
+    ja: fft フーリエ-変換
+    es: fft Fourier-Transformada
+    de: fft Fourier-Transformation
+    fr: fft Fourier-Transformation
+    ko: "fft 푸리에 변환"
+  ifft:
+    en: ifft Fourier Inverse transform
+    zh-TW: ifft 傅立葉 反轉換
+    ja: ifft フーリエ 逆変換
+    es: ifft Fourier Transformada inversa
+    de: ifft Fourier Inverse Transformation
+    fr: ifft Fourier Transformation inverse
+    ko: "ifft 역푸리에 변환"
+  bitwiseAnd:
+    en: bitwiseAnd Bitwise AND - Bitwise operation(&)
+    zh-TW: bitwiseAnd 位元且 - 位元運算(&)
+    ja: bitwiseAnd ビット単位AND - ビット演算(&)
+    es: bitwiseAnd AND bit a bit - Operación de bits(&)
+    de: bitwiseAnd Bitweises UND - Bitoperation(&)
+    fr: bitwiseAnd ET bit à bit - Opération binaire(&)
+    ko: "bitwiseAnd 비트 AND - 비트 연산(&)"
+  bitwiseOr:
+    en: bitwiseOr Bitwise OR - Bitwise operation(|)
+    zh-TW: bitwiseOr 位元或 - 位元運算(|)
+    ja: bitwiseOr ビット単位OR - ビット演算(|)
+    es: bitwiseOr OR bit a bit - Operación de bits(|)
+    de: bitwiseOr Bitweises ODER - Bitoperation(|)
+    fr: bitwiseOr OU bit à bit - Opération binaire(|)
+    ko: "bitwiseOr 비트 OR - 비트 연산(|)"
+  bitwiseXor:
+    en: bitwiseXor Bitwise XOR - Bitwise operation(^)
+    zh-TW: bitwiseXor 位元互斥或 - 位元運算(^)
+    ja: bitwiseXor ビット単位XOR - ビット演算(^)
+    es: bitwiseXor XOR bit a bit - Operación de bits(^)
+    de: bitwiseXor Bitweises XOR - Bitoperation(^)
+    fr: bitwiseXor OU exclusif bit à bit - Opération binaire(^)
+    ko: "bitwiseXor 비트 XOR - 비트 연산(^)"
+  leftShift:
+    en: leftShift Bitwise left shift - Bitwise operation(<<)
+    zh-TW: leftShift 位元左移 - 位元運算(<<)
+    ja: leftShift 左ビットシフト - ビット演算(<<)
+    es: leftShift Desplazamiento de bits a la izquierda - Operación de bits(<<)
+    de: leftShift Bitweise Linksverschiebung - Bitoperation(<<)
+    fr: leftShift Décalage binaire à gauche - Opération binaire(<<)
+    ko: "leftShift 비트 왼쪽 이동 - 비트 연산(<<)"
+  rightShift:
+    en: rightShift Bitwise right shift - Bitwise operation(>>)
+    zh-TW: rightShift 位元右移 - 位元運算(>>)
+    ja: rightShift 右ビットシフト - ビット演算(>>)
+    es: rightShift Desplazamiento de bits a la derecha - Operación de bits(>>)
+    de: rightShift Bitweise Rechtsverschiebung - Bitoperation(>>)
+    fr: rightShift Décalage binaire à droite - Opération binaire(>>)
+    ko: "rightShift 비트 오른쪽 이동 - 비트 연산(>>)"
+  invert:
+    en: invert Bit (Reverse|Complement) - Bitwise operation(~)
+    zh-TW: invert 位元(反轉|取反) - 位元運算(~)
+    ja: invert ビット(反転|補数) - ビット演算(~)
+    es: invert Bits (Invertir|Complementar) - Operación de bits(~)
+    de: invert Bits (Umkehren|Komplementieren) - Bitoperation(~)
+    fr: invert Bits (Inverser|Complémenter) - Opération binaire(~)
+    ko: "invert 비트 (반전|보수) - 비트 연산(~)"
+  binaryRepr:
+    en: binaryRepr Binary string - Specify width
+    zh-TW: binaryRepr 二進位字串 - 指定寬度
+    ja: binaryRepr 二進文字列 - 幅を指定
+    es: binaryRepr Cadena binaria - Especificar ancho
+    de: binaryRepr Binäre Zeichenfolge - Breite angeben
+    fr: binaryRepr Chaîne binaire - Préciser la largeur
+    ko: "binaryRepr 이진 문자열 - 너비 지정"
+  baseRepr:
+    en: baseRepr String in a specified base - 16|Hexadecimal|8|Octal
+    zh-TW: baseRepr 指定進位制字串 - 16|十六進位|8|八進位
+    ja: baseRepr 指定基数の文字列 - 16|十六進数|8|八進数
+    es: baseRepr Cadena en una base indicada - 16|Hexadecimal|8|Octal
+    de: baseRepr Zeichenfolge in angegebener Basis - 16|Hexadezimal|8|Oktal
+    fr: baseRepr Chaîne dans une base donnée - 16|Hexadécimal|8|Octal
+    ko: "baseRepr 지정한 진법의 문자열 - 16|16진수|8|8진수"
+  packbits:
+    en: packbits Binary Pack into uint8 - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: packbits 二進位 封裝為 uint8 - None|0|1|-1|行|欄|指定軸
+    ja: packbits 二進数 パック先 uint8 - None|0|1|-1|行|列|軸を指定
+    es: packbits Binario Empaquetar en uint8 - None|0|1|-1|Fila|Columna|Especificar eje
+    de: packbits Binär Packen in uint8 - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: packbits Binaire Compacter en uint8 - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "packbits 이진 값을 uint8로 압축 - None|0|1|-1|행|열|축 지정"
+  unpackbits:
+    en: unpackbits uint8 Unpack into Binary - None|0|1|-1|Row|Column|Specify axis
+    zh-TW: unpackbits uint8 解封裝為 二進位 - None|0|1|-1|行|欄|指定軸
+    ja: unpackbits uint8 展開先 二進数 - None|0|1|-1|行|列|軸を指定
+    es: unpackbits uint8 Desempaquetar en Binario - None|0|1|-1|Fila|Columna|Especificar eje
+    de: unpackbits uint8 Entpacken in Binär - None|0|1|-1|Zeile|Spalte|Achse angeben
+    fr: unpackbits uint8 Décompacter en Binaire - None|0|1|-1|Ligne|Colonne|Préciser l’axe
+    ko: "unpackbits uint8을 이진 값으로 풀기 - None|0|1|-1|행|열|축 지정"
+  sin:
+    en: sin Sine
+    zh-TW: sin 正弦
+    ja: sin 正弦
+    es: sin Seno
+    de: sin Sinus
+    fr: sin Sinus
+    ko: "sin 사인"
+  cos:
+    en: cos Cosine
+    zh-TW: cos 餘弦
+    ja: cos 余弦
+    es: cos Coseno
+    de: cos Kosinus
+    fr: cos Cosinus
+    ko: "cos 코사인"
+  tan:
+    en: tan Tangent
+    zh-TW: tan 正切
+    ja: tan 正接
+    es: tan Tangente
+    de: tan Tangens
+    fr: tan Tangente
+    ko: "tan 탄젠트"
+  arcsin:
+    en: arcsin Arcsine
+    zh-TW: arcsin 反正弦
+    ja: arcsin 逆正弦
+    es: arcsin Arcoseno
+    de: arcsin Arkussinus
+    fr: arcsin Arc sinus
+    ko: "arcsin 아크사인"
+  arccos:
+    en: arccos Arccosine
+    zh-TW: arccos 反餘弦
+    ja: arccos 逆余弦
+    es: arccos Arcocoseno
+    de: arccos Arkuskosinus
+    fr: arccos Arc cosinus
+    ko: "arccos 아크코사인"
+  arctan:
+    en: arctan Arctangent
+    zh-TW: arctan 反正切
+    ja: arctan 逆正接
+    es: arctan Arcotangente
+    de: arctan Arkustangens
+    fr: arctan Arc tangente
+    ko: "arctan 아크탄젠트"
+  hypot:
+    en: hypot Right triangle Find hypotenuse
+    zh-TW: hypot 直角三角形 求斜邊
+    ja: hypot 直角三角形 斜辺を求める
+    es: hypot Triángulo rectángulo Calcular hipotenusa
+    de: hypot Rechtwinkliges Dreieck Hypotenuse bestimmen
+    fr: hypot Triangle rectangle Calculer l’hypoténuse
+    ko: "hypot 직각삼각형 빗변 구하기"
+  rad2deg:
+    en: rad2deg Radians to degrees
+    zh-TW: rad2deg 弧度轉角度
+    ja: rad2deg ラジアンから度へ
+    es: rad2deg Radianes a grados
+    de: rad2deg Bogenmaß in Grad
+    fr: rad2deg Radians en degrés
+    ko: "rad2deg 라디안을 도로 변환"
+  degrees:
+    en: degrees Radians to degrees
+    zh-TW: degrees 弧度轉角度
+    ja: degrees ラジアンから度へ
+    es: degrees Radianes a grados
+    de: degrees Bogenmaß in Grad
+    fr: degrees Radians en degrés
+    ko: "degrees 라디안을 도로 변환"
+  deg2rad:
+    en: deg2rad Degrees to radians
+    zh-TW: deg2rad 角度轉弧度
+    ja: deg2rad 度からラジアンへ
+    es: deg2rad Grados a radianes
+    de: deg2rad Grad in Bogenmaß
+    fr: deg2rad Degrés en radians
+    ko: "deg2rad 도를 라디안으로 변환"
+  radians:
+    en: radians Degrees to radians
+    zh-TW: radians 角度轉弧度
+    ja: radians 度からラジアンへ
+    es: radians Grados a radianes
+    de: radians Grad in Bogenmaß
+    fr: radians Degrés en radians
+    ko: "radians 도를 라디안으로 변환"
+  sinh:
+    en: sinh Hyperbolic sine
+    zh-TW: sinh 雙曲正弦
+    ja: sinh 双曲線正弦
+    es: sinh Seno hiperbólico
+    de: sinh Sinus hyperbolicus
+    fr: sinh Sinus hyperbolique
+    ko: "sinh 쌍곡사인"
+  cosh:
+    en: cosh Hyperbolic cosine
+    zh-TW: cosh 雙曲餘弦
+    ja: cosh 双曲線余弦
+    es: cosh Coseno hiperbólico
+    de: cosh Kosinus hyperbolicus
+    fr: cosh Cosinus hyperbolique
+    ko: "cosh 쌍곡코사인"
+  tanh:
+    en: tanh Hyperbolic tangent
+    zh-TW: tanh 雙曲正切
+    ja: tanh 双曲線正接
+    es: tanh Tangente hiperbólica
+    de: tanh Tangens hyperbolicus
+    fr: tanh Tangente hyperbolique
+    ko: "tanh 쌍곡탄젠트"
+  arcsinh:
+    en: arcsinh Inverse hyperbolic sine
+    zh-TW: arcsinh 反雙曲正弦
+    ja: arcsinh 逆双曲線正弦
+    es: arcsinh Seno hiperbólico inverso
+    de: arcsinh Areasinus hyperbolicus
+    fr: arcsinh Sinus hyperbolique inverse
+    ko: "arcsinh 역쌍곡사인"
+  arccosh:
+    en: arccosh Inverse hyperbolic cosine
+    zh-TW: arccosh 反雙曲餘弦
+    ja: arccosh 逆双曲線余弦
+    es: arccosh Coseno hiperbólico inverso
+    de: arccosh Areakosinus hyperbolicus
+    fr: arccosh Cosinus hyperbolique inverse
+    ko: "arccosh 역쌍곡코사인"
+  arctanh:
+    en: arctanh Inverse hyperbolic tangent
+    zh-TW: arctanh 反雙曲正切
+    ja: arctanh 逆双曲線正接
+    es: arctanh Tangente hiperbólica inversa
+    de: arctanh Areatangens hyperbolicus
+    fr: arctanh Tangente hyperbolique inverse
+    ko: "arctanh 역쌍곡탄젠트"
+  greater:
+    en: greater Greater than
+    zh-TW: greater 大於
+    ja: greater より大きい
+    es: greater Mayor que
+    de: greater Größer als
+    fr: greater Supérieur à
+    ko: "greater 초과"
+  greaterEqualValues:
+    en: greaterEqual Greater than or equal
+    zh-TW: greaterEqual 大於等於
+    ja: greaterEqual 以上
+    es: greaterEqual Mayor o igual
+    de: greaterEqual Größer oder gleich
+    fr: greaterEqual Supérieur ou égal
+    ko: "greaterEqual 이상"
+  lessValues:
+    en: less Less than
+    zh-TW: less 小於
+    ja: less 未満
+    es: less Menor que
+    de: less Kleiner als
+    fr: less Inférieur à
+    ko: "less 미만"
+  lessEqualValues:
+    en: lessEqual Less than or equal
+    zh-TW: lessEqual 小於等於
+    ja: lessEqual 以下
+    es: lessEqual Menor o igual
+    de: lessEqual Kleiner oder gleich
+    fr: lessEqual Inférieur ou égal
+    ko: "lessEqual 이하"
+  equalValues:
+    en: equal Equal
+    zh-TW: equal 等於
+    ja: equal 等しい
+    es: equal Igual
+    de: equal Gleich
+    fr: equal Égal
+    ko: "equal 같음"
+  notEqualValues:
+    en: notEqual Not equal
+    zh-TW: notEqual 不等
+    ja: notEqual 等しくない
+    es: notEqual Distinto
+    de: notEqual Ungleich
+    fr: notEqual Différent
+    ko: "notEqual 같지 않음"
+  logicalAnd:
+    en: logicalAnd AND - Logical(&)
+    zh-TW: logicalAnd 且 - 邏輯(&)
+    ja: logicalAnd 論理積 - 論理(&)
+    es: logicalAnd Y - Lógico(&)
+    de: logicalAnd UND - Logisch(&)
+    fr: logicalAnd ET - Logique(&)
+    ko: "logicalAnd AND - 논리(&)"
+  logicalOr:
+    en: logicalOr OR - Logical(|)
+    zh-TW: logicalOr 或 - 邏輯(|)
+    ja: logicalOr 論理和 - 論理(|)
+    es: logicalOr O - Lógico(|)
+    de: logicalOr ODER - Logisch(|)
+    fr: logicalOr OU - Logique(|)
+    ko: "logicalOr OR - 논리(|)"
+  logicalXor:
+    en: logicalXor XOR - Logical
+    zh-TW: logicalXor 互斥或 - 邏輯
+    ja: logicalXor 排他的論理和 - 論理
+    es: logicalXor O exclusivo - Lógico
+    de: logicalXor Exklusives ODER - Logisch
+    fr: logicalXor OU exclusif - Logique
+    ko: "logicalXor XOR - 논리"
+  logicalNot:
+    en: logicalNot Not - Logical
+    zh-TW: logicalNot 非 - 邏輯
+    ja: logicalNot 否定 - 論理
+    es: logicalNot No - Lógico
+    de: logicalNot Nicht - Logisch
+    fr: logicalNot Non - Logique
+    ko: "logicalNot 부정 - 논리"
+  maximumElements:
+    en: maximum Elementwise maximum
+    zh-TW: maximum 逐元素最大值
+    ja: maximum 要素ごとの最大値
+    es: maximum Máximo por elemento
+    de: maximum Elementweises Maximum
+    fr: maximum Maximum élément par élément
+    ko: "maximum 원소별 최댓값"
+  fmax:
+    en: fmax Elementwise maximum
+    zh-TW: fmax 逐元素最大值
+    ja: fmax 要素ごとの最大値
+    es: fmax Máximo por elemento
+    de: fmax Elementweises Maximum
+    fr: fmax Maximum élément par élément
+    ko: "fmax 원소별 최댓값"
+  minimumElements:
+    en: minimum Elementwise minimum
+    zh-TW: minimum 逐元素最小值
+    ja: minimum 要素ごとの最小値
+    es: minimum Mínimo por elemento
+    de: minimum Elementweises Minimum
+    fr: minimum Minimum élément par élément
+    ko: "minimum 원소별 최솟값"
+  fmin:
+    en: fmin Elementwise minimum
+    zh-TW: fmin 逐元素最小值
+    ja: fmin 要素ごとの最小値
+    es: fmin Mínimo por elemento
+    de: fmin Elementweises Minimum
+    fr: fmin Minimum élément par élément
+    ko: "fmin 원소별 최솟값"
+  prod:
+    en: prod Compute product Product
+    zh-TW: prod 求積 乘積
+    ja: prod 積を求める 積
+    es: prod Calcular producto Producto
+    de: prod Produkt berechnen Produkt
+    fr: prod Calculer le produit Produit
+    ko: "prod 곱 계산"
+  nanprod:
+    en: nanprod Compute product Product - Treat NaN as 1
+    zh-TW: nanprod 求積 乘積 - 空值視為1
+    ja: nanprod 積を求める 積 - NaNの代替値1
+    es: nanprod Calcular producto Producto - Tratar NaN como 1
+    de: nanprod Produkt berechnen Produkt - NaN behandeln als 1
+    fr: nanprod Calculer le produit Produit - Traiter NaN comme 1
+    ko: "nanprod 곱 계산 - NaN을 1로 처리"
+  sum:
+    en: sum Sum
+    zh-TW: sum 求和
+    ja: sum 総和
+    es: sum Sumar
+    de: sum Summieren
+    fr: sum Sommer
+    ko: "sum 합계"
+  nansum:
+    en: nansum Sum
+    zh-TW: nansum 求和
+    ja: nansum 総和
+    es: nansum Sumar
+    de: nansum Summieren
+    fr: nansum Sommer
+    ko: "nansum 합계"
+  cumprod:
+    en: cumprod Cumulative product
+    zh-TW: cumprod 累積乘積
+    ja: cumprod 累積積
+    es: cumprod Producto acumulado
+    de: cumprod Kumulatives Produkt
+    fr: cumprod Produit cumulé
+    ko: "cumprod 누적 곱"
+  nancumprod:
+    en: nancumprod Cumulative product - Treat NaN as 1
+    zh-TW: nancumprod 累積乘積 - 空值視為1
+    ja: nancumprod 累積積 - NaNの代替値1
+    es: nancumprod Producto acumulado - Tratar NaN como 1
+    de: nancumprod Kumulatives Produkt - NaN behandeln als 1
+    fr: nancumprod Produit cumulé - Traiter NaN comme 1
+    ko: "nancumprod 누적 곱 - NaN을 1로 처리"
+  cumsum:
+    en: cumsum Cumulative sum
+    zh-TW: cumsum 累積總和
+    ja: cumsum 累積和
+    es: cumsum Suma acumulada
+    de: cumsum Kumulative Summe
+    fr: cumsum Somme cumulée
+    ko: "cumsum 누적 합계"
+  nancumsum:
+    en: nancumsum Cumulative sum - Treat NaN as 0
+    zh-TW: nancumsum 累積總和 - 空值視為0
+    ja: nancumsum 累積和 - NaNの代替値0
+    es: nancumsum Suma acumulada - Tratar NaN como 0
+    de: nancumsum Kumulative Summe - NaN behandeln als 0
+    fr: nancumsum Somme cumulée - Traiter NaN comme 0
+    ko: "nancumsum 누적 합계 - NaN을 0으로 처리"
+  addStrings:
+    en: add str Concatenate
+    zh-TW: add str 連接
+    ja: add str 連結
+    es: add str Concatenar
+    de: add str Verketten
+    fr: add str Concaténer
+    ko: "add str 연결"
+  repeatStrings:
+    en: multiply str Multiply
+    zh-TW: multiply str 乘
+    ja: multiply str 乗算
+    es: multiply str Multiplicar
+    de: multiply str Multiplizieren
+    fr: multiply str Multiplier
+    ko: "multiply str 반복"
+  formatStrings:
+    en: mod str Format
+    zh-TW: mod str 格式化
+    ja: mod str 書式設定
+    es: mod str Formatear
+    de: mod str Formatieren
+    fr: mod str Formater
+    ko: "mod str 서식 지정"
+  capitalize:
+    en: capitalize Capitalize first letter
+    zh-TW: capitalize 首字母大寫
+    ja: capitalize 先頭文字を大文字化
+    es: capitalize Mayúscula inicial
+    de: capitalize Ersten Buchstaben großschreiben
+    fr: capitalize Mettre la première lettre en majuscule
+    ko: "capitalize 첫 글자를 대문자로"
+  center:
+    en: center Center string - Specify padding
+    zh-TW: center 字串置中 - 指定填補
+    ja: center 文字列を中央揃え - 埋め文字を指定
+    es: center Centrar cadena - Especificar relleno
+    de: center Zeichenfolge zentrieren - Füllzeichen angeben
+    fr: center Centrer la chaîne - Préciser le remplissage
+    ko: "center 문자열 가운데 정렬 - 채움 문자 지정"
+  ljust:
+    en: ljust Align left - Specify padding
+    zh-TW: ljust 靠左對齊 - 指定填補
+    ja: ljust 左揃え - 埋め文字を指定
+    es: ljust Alinear a la izquierda - Especificar relleno
+    de: ljust Linksbündig ausrichten - Füllzeichen angeben
+    fr: ljust Aligner à gauche - Préciser le remplissage
+    ko: "ljust 왼쪽 정렬 - 채움 문자 지정"
+  rjust:
+    en: rjust Align left - Specify padding
+    zh-TW: rjust 靠左對齊 - 指定填補
+    ja: rjust 左揃え - 埋め文字を指定
+    es: rjust Alinear a la izquierda - Especificar relleno
+    de: rjust Linksbündig ausrichten - Füllzeichen angeben
+    fr: rjust Aligner à gauche - Préciser le remplissage
+    ko: "rjust 오른쪽 정렬 - 채움 문자 지정"
+  decode:
+    en: decode Decode
+    zh-TW: decode 解碼
+    ja: decode デコード
+    es: decode Decodificar
+    de: decode Dekodieren
+    fr: decode Décoder
+    ko: "decode 디코딩"
+  encode:
+    en: encode Encode
+    zh-TW: encode 編碼
+    ja: encode エンコード
+    es: encode Codificar
+    de: encode Kodieren
+    fr: encode Encoder
+    ko: "encode 인코딩"
+  expandtabs:
+    en: expandtabs Replace tabs with spaces
+    zh-TW: expandtabs 定位字元換成空格
+    ja: expandtabs タブを空白に置換
+    es: expandtabs Sustituir tabuladores por espacios
+    de: expandtabs Tabulatoren durch Leerzeichen ersetzen
+    fr: expandtabs Remplacer les tabulations par des espaces
+    ko: "expandtabs 탭을 공백으로 대체"
+  lower:
+    en: lower Lowercase
+    zh-TW: lower 小寫
+    ja: lower 小文字
+    es: lower Minúsculas
+    de: lower Kleinschreibung
+    fr: lower Minuscules
+    ko: "lower 소문자"
+  upper:
+    en: upper Uppercase
+    zh-TW: upper 大寫
+    ja: upper 大文字
+    es: upper Mayúsculas
+    de: upper Großschreibung
+    fr: upper Majuscules
+    ko: "upper 대문자"
+  strip:
+    en: strip trim - Specify
+    zh-TW: strip trim - 指定
+    ja: strip trim - 指定
+    es: strip trim - Especificar
+    de: strip trim - Angeben
+    fr: strip trim - Préciser
+    ko: "strip 양쪽 공백 제거 - 지정"
+  lstrip:
+    en: lstrip trimStart - Specify
+    zh-TW: lstrip trimStart - 指定
+    ja: lstrip trimStart - 指定
+    es: lstrip trimStart - Especificar
+    de: lstrip trimStart - Angeben
+    fr: lstrip trimStart - Préciser
+    ko: "lstrip trimStart 앞쪽 공백 제거 - 지정"
+  rstrip:
+    en: rstrip trimEnd - Specify
+    zh-TW: rstrip trimEnd - 指定
+    ja: rstrip trimEnd - 指定
+    es: rstrip trimEnd - Especificar
+    de: rstrip trimEnd - Angeben
+    fr: rstrip trimEnd - Préciser
+    ko: "rstrip trimEnd 뒤쪽 공백 제거 - 지정"
+  stringSplit:
+    en: split Split
+    zh-TW: split 分割
+    ja: split 分割
+    es: split Dividir
+    de: split Teilen
+    fr: split Diviser
+    ko: "split 분할"
+  partition:
+    en: partition Split once
+    zh-TW: partition 分割一次
+    ja: partition 一回分割
+    es: partition Dividir una vez
+    de: partition Einmal teilen
+    fr: partition Diviser une fois
+    ko: "partition 한 번 분할"
+  splitlines:
+    en: splitlines Split into lines
+    zh-TW: splitlines 按行分割
+    ja: splitlines 行ごとに分割
+    es: splitlines Dividir en líneas
+    de: splitlines In Zeilen teilen
+    fr: splitlines Diviser en lignes
+    ko: "splitlines 줄 단위 분할"
+  zfill:
+    en: zfill Pad with zeros on the left
+    zh-TW: zfill 左側補零
+    ja: zfill 左側をゼロ埋め
+    es: zfill Rellenar con ceros a la izquierda
+    de: zfill Links mit Nullen auffüllen
+    fr: zfill Compléter à gauche par des zéros
+    ko: "zfill 왼쪽을 0으로 채우기"
+  stringEqual:
+    en: equal str Equal
+    zh-TW: equal str 相等
+    ja: equal str 等しい
+    es: equal str Igual
+    de: equal str Gleich
+    fr: equal str Égal
+    ko: "equal str 같음"
+  stringNotEqual:
+    en: notEqual str Not equal
+    zh-TW: notEqual str 不相等
+    ja: notEqual str 等しくない
+    es: notEqual str Distinto
+    de: notEqual str Ungleich
+    fr: notEqual str Différent
+    ko: "notEqual str 같지 않음"
+  stringGreaterEqual:
+    en: greaterEqual str Greater than or equal
+    zh-TW: greaterEqual str 大於等於
+    ja: greaterEqual str 以上
+    es: greaterEqual str Mayor o igual
+    de: greaterEqual str Größer oder gleich
+    fr: greaterEqual str Supérieur ou égal
+    ko: "greaterEqual str 이상"
+  stringLessEqual:
+    en: lessEqual str Less than or equal
+    zh-TW: lessEqual str 小於等於
+    ja: lessEqual str 以下
+    es: lessEqual str Menor o igual
+    de: lessEqual str Kleiner oder gleich
+    fr: lessEqual str Inférieur ou égal
+    ko: "lessEqual str 이하"
+  great:
+    en: great str Greater than
+    zh-TW: great str 大於
+    ja: great str より大きい
+    es: great str Mayor que
+    de: great str Größer als
+    fr: great str Supérieur à
+    ko: "great str 초과"
+  stringLess:
+    en: less str Less than
+    zh-TW: less str 小於
+    ja: less str 未満
+    es: less str Menor que
+    de: less str Kleiner als
+    fr: less str Inférieur à
+    ko: "less str 미만"
+  compareChararrays:
+    en: compareChararrays str Compare
+    zh-TW: compareChararrays str 比較
+    ja: compareChararrays str 比較
+    es: compareChararrays str Comparar
+    de: compareChararrays str Vergleichen
+    fr: compareChararrays str Comparer
+    ko: "compareChararrays str 비교"
+  count:
+    en: count str Count
+    zh-TW: count str 數量
+    ja: count str 個数
+    es: count str Cantidad
+    de: count str Anzahl
+    fr: count str Nombre
+    ko: "count str 개수"
+  startswith:
+    en: startswith Starts with Beginning with - start|end
+    zh-TW: startswith 以何者開頭 開頭為 - start|end
+    ja: startswith 指定文字列で始まる 先頭一致 - start|end
+    es: startswith Empieza por Comienza con - start|end
+    de: startswith Beginnt mit Anfang ist - start|end
+    fr: startswith Commence par Débute par - start|end
+    ko: "startswith 지정한 문자열로 시작 - start|end"
+  endswith:
+    en: endswith Ends with Ending with - start|end
+    zh-TW: endswith 以何者結尾 結尾為 - start|end
+    ja: endswith 指定文字列で終わる 末尾一致 - start|end
+    es: endswith Termina con Acaba con - start|end
+    de: endswith Endet mit Ende ist - start|end
+    fr: endswith Se termine par Finit par - start|end
+    ko: "endswith 지정한 문자열로 끝남 - start|end"
+  find:
+    en: find str Find first - start|end
+    zh-TW: find str 尋找第一個 - start|end
+    ja: find str 最初を検索 - start|end
+    es: find str Buscar primero - start|end
+    de: find str Erstes Vorkommen suchen - start|end
+    fr: find str Trouver le premier - start|end
+    ko: "find str 처음 일치하는 위치 찾기 - start|end"
+  rfind:
+    en: rfind str Find last - start|end
+    zh-TW: rfind str 尋找最後一個 - start|end
+    ja: rfind str 最後を検索 - start|end
+    es: rfind str Buscar último - start|end
+    de: rfind str Letztes Vorkommen suchen - start|end
+    fr: rfind str Trouver le dernier - start|end
+    ko: "rfind str 마지막 일치하는 위치 찾기 - start|end"
+  index:
+    en: index str Find first - start|end Error if not found
+    zh-TW: index str 尋找第一個 - start|end 找不到時拋出例外
+    ja: index str 最初を検索 - start|end 見つからなければ例外
+    es: index str Buscar primero - start|end Error si no se encuentra
+    de: index str Erstes Vorkommen suchen - start|end Fehler bei Nichtfund
+    fr: index str Trouver le premier - start|end Erreur si introuvable
+    ko: "index str 처음 일치하는 위치 찾기 - start|end 없으면 오류"
+  rindex:
+    en: rindex str Find last - start|end Error if not found
+    zh-TW: rindex str 尋找最後一個 - start|end 找不到時拋出例外
+    ja: rindex str 最後を検索 - start|end 見つからなければ例外
+    es: rindex str Buscar último - start|end Error si no se encuentra
+    de: rindex str Letztes Vorkommen suchen - start|end Fehler bei Nichtfund
+    fr: rindex str Trouver le dernier - start|end Erreur si introuvable
+    ko: "rindex str 마지막 일치하는 위치 찾기 - start|end 없으면 오류"
+  isalpha:
+    en: isalpha (Only|All) Letters
+    zh-TW: isalpha (全是|都是)字母
+    ja: isalpha (すべて|全部)文字
+    es: isalpha (Solo|Todos) Letras
+    de: isalpha (Nur|Alle) Buchstaben
+    fr: isalpha (Uniquement|Tous) Lettres
+    ko: "isalpha (오직|모두) 문자"
+  isalnum:
+    en: isalnum (Only|All) Alphanumeric characters
+    zh-TW: isalnum (全是|都是)字母與數字
+    ja: isalnum (すべて|全部)英数字
+    es: isalnum (Solo|Todos) Caracteres alfanuméricos
+    de: isalnum (Nur|Alle) Alphanumerische Zeichen
+    fr: isalnum (Uniquement|Tous) Caractères alphanumériques
+    ko: "isalnum (오직|모두) 문자와 숫자"
+  isdecimal:
+    en: isdecimal Decimal
+    zh-TW: isdecimal 十進位
+    ja: isdecimal 十進数
+    es: isdecimal Decimal
+    de: isdecimal Dezimal
+    fr: isdecimal Décimal
+    ko: "isdecimal 십진 숫자"
+  isdigit:
+    en: isdigit Digits
+    zh-TW: isdigit 數字
+    ja: isdigit 数字
+    es: isdigit Dígitos
+    de: isdigit Ziffern
+    fr: isdigit Chiffres
+    ko: "isdigit 숫자"
+  isnumeric:
+    en: isnumeric Digits
+    zh-TW: isnumeric 數字
+    ja: isnumeric 数字
+    es: isnumeric Dígitos
+    de: isnumeric Ziffern
+    fr: isnumeric Chiffres
+    ko: "isnumeric 숫자"
+  islower:
+    en: islower Lowercase
+    zh-TW: islower 小寫
+    ja: islower 小文字
+    es: islower Minúsculas
+    de: islower Kleinschreibung
+    fr: islower Minuscules
+    ko: "islower 소문자"
+  isupper:
+    en: isupper Uppercase
+    zh-TW: isupper 大寫
+    ja: isupper 大文字
+    es: isupper Mayúsculas
+    de: isupper Großschreibung
+    fr: isupper Majuscules
+    ko: "isupper 대문자"
+  isspace:
+    en: isspace (Only|All) Whitespace characters
+    zh-TW: isspace (全是|都是)空白字元
+    ja: isspace (すべて|全部)空白文字
+    es: isspace (Solo|Todos) Caracteres en blanco
+    de: isspace (Nur|Alle) Leerraumzeichen
+    fr: isspace (Uniquement|Tous) Caractères d’espacement
+    ko: "isspace (오직|모두) 공백 문자"
+  strLen:
+    en: strLen String length
+    zh-TW: strLen 字串長度
+    ja: strLen 文字列長
+    es: strLen Longitud de cadena
+    de: strLen Zeichenfolgenlänge
+    fr: strLen Longueur de chaîne
+    ko: "strLen 문자열 길이"
+  plot:
+    en: plot Sine wave
+    zh-TW: plot 正弦波
+    ja: plot 正弦波
+    es: plot Onda sinusoidal
+    de: plot Sinuswelle
+    fr: plot Onde sinusoïdale
+    ko: "plot 사인파"
+  画多条线:
+    en: Plot multiple lines
+    zh-TW: 繪製多條線
+    ja: 複数の線を描画
+    es: Trazar varias líneas
+    de: Mehrere Linien zeichnen
+    fr: Tracer plusieurs lignes
+    ko: "여러 선 그리기"
+  三维坐标:
+    en: Three dimensional coordinates
+    zh-TW: 三維座標
+    ja: 三次元座標
+    es: Coordenadas tridimensionales
+    de: Dreidimensionale Koordinaten
+    fr: Coordonnées tridimensionnelles
+    ko: "3차원 좌표"
+  isfinite:
+    en: isfinite Finite
+    zh-TW: isfinite 有限
+    ja: isfinite 有限
+    es: isfinite Finito
+    de: isfinite Endlich
+    fr: isfinite Fini
+    ko: "isfinite 유한한 값"
+  isinf:
+    en: isinf Infinite
+    zh-TW: isinf 無窮
+    ja: isinf 無限大
+    es: isinf Infinito
+    de: isinf Unendlich
+    fr: isinf Infini
+    ko: "isinf 무한대"
+  isnan:
+    en: isnan (Not|Not a) number
+    zh-TW: isnan (非|不是)數值
+    ja: isnan (非数|数値ではない)値
+    es: isnan (No numérico|No es) número
+    de: isnan (Keine|Ist keine) Zahl
+    fr: isnan (Non numérique|N’est pas un) nombre
+    ko: "isnan 숫자가 아닌 값"
+  isnat:
+    en: isnat (Not|Not a) time
+    zh-TW: isnat (非|不是)時間
+    ja: isnat (非時刻|時刻ではない)値
+    es: isnat (No temporal|No es) tiempo
+    de: isnat (Keine|Ist keine) Zeit
+    fr: isnat (Non temporel|N’est pas un) temps
+    ko: "isnat 시간이 아닌 값"
+  signbit:
+    en: signbit Less than zero
+    zh-TW: signbit 小於零
+    ja: signbit ゼロ未満
+    es: signbit Menor que cero
+    de: signbit Kleiner als null
+    fr: signbit Inférieur à zéro
+    ko: "signbit 0보다 작음"
+  modf:
+    en: modf Return fractional and integral parts
+    zh-TW: modf 傳回小數與整數部分
+    ja: modf 小数部と整数部を返す
+    es: modf Devolver partes fraccionaria y entera
+    de: modf Nachkommaanteil und Ganzzahlanteil zurückgeben
+    fr: modf Renvoyer les parties fractionnaire et entière
+    ko: "modf 소수부와 정수부 반환"
+  copysign:
+    en: copysign Copy sign
+    zh-TW: copysign 複製正負號
+    ja: copysign 符号をコピー
+    es: copysign Copiar signo
+    de: copysign Vorzeichen kopieren
+    fr: copysign Copier le signe
+    ko: "copysign 부호 복사"
+  ldexp:
+    en: ldexp Combine binary parts into floating point numbers - x1*2**x2
+    zh-TW: ldexp 合併二進位分量為浮點數 - x1*2**x2
+    ja: ldexp 二進数の成分から浮動小数点数を合成 - x1*2**x2
+    es: ldexp Combinar partes binarias en números de coma flotante - x1*2**x2
+    de: ldexp Binäre Komponenten zu Gleitkommazahlen zusammensetzen - x1*2**x2
+    fr: ldexp Combiner les composantes binaires en flottants - x1*2**x2
+    ko: "ldexp 이진 구성 요소를 부동 소수점 수로 결합 - x1*2**x2"
+  frexp:
+    en: frexp Decompose floating point numbers into binary parts Split into mantissa and binary exponent
+    zh-TW: frexp 將浮點數分解為二進位分量 分解為尾數與二進位指數
+    ja: frexp 浮動小数点数を二進数の成分に分解 仮数と二進指数に分解
+    es: frexp Descomponer números de coma flotante en partes binarias Separar en mantisa y exponente binario
+    de: frexp Gleitkommazahlen in binäre Komponenten zerlegen In Mantisse und Binärexponenten zerlegen
+    fr: frexp Décomposer les flottants en composantes binaires Décomposer en mantisse et exposant binaire
+    ko: "frexp 부동 소수점 수를 이진 구성 요소로 분해 가수와 이진 지수로 분리"
+  round:
+    en: round Round to nearest Round Precision
+    zh-TW: round 四捨五入 捨入 精度
+    ja: round 最も近い値に丸める 丸め 精度
+    es: round Redondear al más cercano Redondear Precisión
+    de: round Zur nächsten Zahl runden Runden Genauigkeit
+    fr: round Arrondir au plus proche Arrondir Précision
+    ko: "round 반올림 정밀도"
+  floor:
+    en: floor Round down
+    zh-TW: floor 向下取整
+    ja: floor 切り下げ
+    es: floor Redondear hacia abajo
+    de: floor Abrunden
+    fr: floor Arrondir vers le bas
+    ko: "floor 내림"
+  trunc:
+    en: trunc Truncate decimals - Same as floor
+    zh-TW: trunc 截斷小數 - 同floor
+    ja: trunc 小数部を切り捨て - と同じfloor
+    es: trunc Truncar decimales - Igual que floor
+    de: trunc Nachkommastellen abschneiden - Wie floor
+    fr: trunc Tronquer les décimales - Comme floor
+    ko: "trunc 소수부 버리기 - 0 방향으로 절삭"
+  ceil:
+    en: ceil Round up
+    zh-TW: ceil 向上取整
+    ja: ceil 切り上げ
+    es: ceil Redondear hacia arriba
+    de: ceil Aufrunden
+    fr: ceil Arrondir vers le haut
+    ko: "ceil 올림"
+  det:
+    en: det Determinant
+    zh-TW: det 行列式
+    ja: det 行列式
+    es: det Determinante
+    de: det Determinante
+    fr: det Déterminant
+    ko: "det 행렬식"
+  inv:
+    en: inv Inverse matrix
+    zh-TW: inv 反矩陣
+    ja: inv 逆行列
+    es: inv Matriz inversa
+    de: inv Inverse Matrix
+    fr: inv Matrice inverse
+    ko: "inv 역행렬"
+  qr:
+    en: qr Decomposition - Orthogonal triangular
+    zh-TW: qr 分解 - 正交三角
+    ja: qr 分解 - 直交三角
+    es: qr Descomposición - Ortogonal triangular
+    de: qr Zerlegung - Orthogonal und dreieckig
+    fr: qr Décomposition - Orthogonale triangulaire
+    ko: "qr 분해 - 직교 삼각 분해"
+  cholesky:
+    en: cholesky Decomposition - Square root method
+    zh-TW: cholesky 分解 - 平方根法
+    ja: cholesky 分解 - 平方根法
+    es: cholesky Descomposición - Método de raíz cuadrada
+    de: cholesky Zerlegung - Quadratwurzelverfahren
+    fr: cholesky Décomposition - Méthode de la racine carrée
+    ko: "cholesky 분해 - 제곱근법"
+  eigvals:
+    en: eigvals Eigenvalues
+    zh-TW: eigvals 特徵值
+    ja: eigvals 固有値
+    es: eigvals Valores propios
+    de: eigvals Eigenwerte
+    fr: eigvals Valeurs propres
+    ko: "eigvals 고윳값"
+  matrixPower:
+    en: matrixPower Matrix power
+    zh-TW: matrixPower 矩陣次方
+    ja: matrixPower 行列の累乗
+    es: matrixPower Potencia de matriz
+    de: matrixPower Matrixpotenz
+    fr: matrixPower Puissance de matrice
+    ko: "matrixPower 행렬 거듭제곱"
+  mask:
+    en: mask Mask
+    zh-TW: mask 遮罩
+    ja: mask マスク
+    es: mask Máscara
+    de: mask Maske
+    fr: mask Masque
+    ko: "mask 마스크"
+  s_:
+    en: s_ slice Slice
+    zh-TW: s_ slice 切片
+    ja: s_ slice スライス
+    es: s_ slice Segmento
+    de: s_ slice Ausschnitt
+    fr: s_ slice Tranche
+    ko: "s_ slice 슬라이스"
+  一维数组:
+    en: One dimensional array demo - 2|3|4|5|6|7|8|9
+    zh-TW: 一維陣列 demo - 2|3|4|5|6|7|8|9
+    ja: 一次元配列 demo - 2|3|4|5|6|7|8|9
+    es: Arreglo unidimensional demo - 2|3|4|5|6|7|8|9
+    de: Eindimensionales Array demo - 2|3|4|5|6|7|8|9
+    fr: Tableau unidimensionnel demo - 2|3|4|5|6|7|8|9
+    ko: "1차원 배열 데모 - 2|3|4|5|6|7|8|9"
+  二维数组:
+    en: Two dimensional array demo - 2|3|4|5|6|7|8|9
+    zh-TW: 二維陣列 demo - 2|3|4|5|6|7|8|9
+    ja: 二次元配列 demo - 2|3|4|5|6|7|8|9
+    es: Arreglo bidimensional demo - 2|3|4|5|6|7|8|9
+    de: Zweidimensionales Array demo - 2|3|4|5|6|7|8|9
+    fr: Tableau bidimensionnel demo - 2|3|4|5|6|7|8|9
+    ko: "2차원 배열 데모 - 2|3|4|5|6|7|8|9"
+  savetxt:
+    en: savetxt Save as text to text|txt
+    zh-CN: savetxt 保存为文本 to text|txt
+    zh-TW: savetxt 儲存為文字 to text|txt
+    ja: savetxt テキストとして保存 to text|txt
+    es: savetxt Guardar como texto to text|txt
+    de: savetxt Als Text speichern to text|txt
+    fr: savetxt Enregistrer en texte to text|txt
+    ko: "savetxt text|txt 텍스트로 저장"
+commandOptions:
+  上 上三角-索引:
+    en: Upper
+    zh-TW: ["上","Upper"]
+    ja: ["上","Upper"]
+    es: ["Superior","Upper"]
+    de: ["Oberes","Upper"]
+    fr: ["Supérieur","Upper"]
+    zh-CN: 上
+    ko: "상단"
+  下 下三角-索引:
+    en: Lower
+    zh-TW: ["下","Lower"]
+    ja: ["下","Lower"]
+    es: ["Inferior","Lower"]
+    de: ["Unteres","Lower"]
+    fr: ["Inférieur","Lower"]
+    zh-CN: 下
+    ko: "하단"
+  不修改源:
+    en: Keep original unchanged
+    zh-TW: ["不修改來源","Keep original unchanged"]
+    ja: ["元を変更しない","Keep original unchanged"]
+    es: ["Conservar original","Keep original unchanged"]
+    de: ["Original unverändert lassen","Keep original unchanged"]
+    fr: ["Conserver l’original","Keep original unchanged"]
+    zh-CN: 不修改源
+    ko: "원본 유지"
+  仅写内存:
+    en: Write to memory only
+    zh-TW: ["僅寫入記憶體","Write to memory only"]
+    ja: ["メモリのみに書き込む","Write to memory only"]
+    es: ["Escribir solo en memoria","Write to memory only"]
+    de: ["Nur im Speicher schreiben","Write to memory only"]
+    fr: ["Écrire uniquement en mémoire","Write to memory only"]
+    zh-CN: 仅写内存
+    ko: "메모리에만 쓰기"
+  优化:
+    en: Optimize
+    zh-TW: ["最佳化","Optimize"]
+    ja: ["最適化","Optimize"]
+    es: ["Optimizar","Optimize"]
+    de: ["Optimieren","Optimize"]
+    fr: ["Optimiser","Optimize"]
+    zh-CN: 优化
+    ko: "최적화"
+  八-进制:
+    en: Octal
+    zh-TW: ["八進位","Octal"]
+    ja: ["八進数","Octal"]
+    es: Octal
+    de: ["Oktal","Octal"]
+    fr: Octal
+    zh-CN: 八进制
+    ko: "8진수"
+  内积:
+    en: Inner product
+    zh-TW: ["內積","Inner product"]
+    ja: ["内積","Inner product"]
+    es: ["Producto interno","Inner product"]
+    de: ["Inneres Produkt","Inner product"]
+    fr: ["Produit intérieur","Inner product"]
+    zh-CN: 内积
+    ko: "내적"
+  写:
+    en: Write
+    zh-TW: ["寫","Write"]
+    ja: ["書き込み","Write"]
+    es: ["Escribir","Write"]
+    de: ["Schreiben","Write"]
+    fr: ["Écrire","Write"]
+    zh-CN: 写
+    ko: "쓰기"
+  分隔符:
+    en: Delimiter
+    zh-TW: ["分隔符號","Delimiter"]
+    ja: ["区切り文字","Delimiter"]
+    es: ["Delimitador","Delimiter"]
+    de: ["Trennzeichen","Delimiter"]
+    fr: ["Délimiteur","Delimiter"]
+    zh-CN: 分隔符
+    ko: "구분자"
+  列:
+    en: Column
+    zh-TW: ["欄","Column"]
+    ja: ["列","Column"]
+    es: ["Columna","Column"]
+    de: ["Spalte","Column"]
+    fr: ["Colonne","Column"]
+    zh-CN: 列
+    ko: "열"
+  列 列优先:
+    en: Column
+    zh-TW: ["欄","Column"]
+    ja: ["列","Column"]
+    es: ["Columna","Column"]
+    de: ["Spalte","Column"]
+    fr: ["Colonne","Column"]
+    zh-CN: 列
+    ko: "열"
+  列主序 F:
+    en: Column major
+    zh-TW: ["欄優先","Column major"]
+    ja: ["列優先","Column major"]
+    es: ["Orden por columnas","Column major"]
+    de: ["Spaltenweise","Column major"]
+    fr: ["Ordre par colonnes","Column major"]
+    zh-CN: 列主序
+    ko: "열 우선"
+  创建:
+    en: Create
+    zh-TW: ["建立","Create"]
+    ja: ["作成","Create"]
+    es: ["Crear","Create"]
+    de: ["Erstellen","Create"]
+    fr: ["Créer","Create"]
+    zh-CN: 创建
+    ko: "생성"
+  十六-进制:
+    en: Hexadecimal
+    zh-TW: ["十六進位","Hexadecimal"]
+    ja: ["十六進数","Hexadecimal"]
+    es: Hexadecimal
+    de: ["Hexadezimal","Hexadecimal"]
+    fr: ["Hexadécimal","Hexadecimal"]
+    zh-CN: 十六进制
+    ko: "16진수"
+  双点积:
+    en: Double dot product
+    zh-TW: ["雙點積","Double dot product"]
+    ja: ["二重ドット積","Double dot product"]
+    es: ["Producto punto doble","Double dot product"]
+    de: ["Doppeltes Skalarprodukt","Double dot product"]
+    fr: ["Double produit scalaire","Double dot product"]
+    zh-CN: 双点积
+    ko: "이중 내적"
+  只读:
+    en: Read only
+    zh-TW: ["唯讀","Read only"]
+    ja: ["読み取り専用","Read only"]
+    es: ["Solo lectura","Read only"]
+    de: ["Nur lesen","Read only"]
+    fr: ["Lecture seule","Read only"]
+    zh-CN: 只读
+    ko: "읽기 전용"
+  多个:
+    en: Multiple
+    zh-TW: ["多個","Multiple"]
+    ja: ["複数","Multiple"]
+    es: ["Varios","Multiple"]
+    de: ["Mehrere","Multiple"]
+    fr: ["Plusieurs","Multiple"]
+    zh-CN: 多个
+    ko: "여러 개"
+  夹紧:
+    en: Clamp
+    zh-TW: ["夾緊","Clamp"]
+    ja: ["範囲に制限","Clamp"]
+    es: ["Limitar","Clamp"]
+    de: ["Begrenzen","Clamp"]
+    fr: ["Borner","Clamp"]
+    zh-CN: 夹紧
+    ko: "경계로 제한"
+  对角线和:
+    en: Diagonal sum
+    zh-TW: ["對角線和","Diagonal sum"]
+    ja: ["対角和","Diagonal sum"]
+    es: ["Suma diagonal","Diagonal sum"]
+    de: ["Diagonalsumme","Diagonal sum"]
+    fr: ["Somme diagonale","Diagonal sum"]
+    zh-CN: 对角线和
+    ko: "대각합"
+  异常:
+    en: Raise error
+    zh-TW: ["例外","Raise error"]
+    ja: ["例外","Raise error"]
+    es: ["Lanzar error","Raise error"]
+    de: ["Fehler auslösen","Raise error"]
+    fr: ["Lever une erreur","Raise error"]
+    zh-CN: 异常
+    ko: "오류 발생"
+  循环:
+    en: Wrap
+    zh-TW: ["循環","Wrap"]
+    ja: ["循環","Wrap"]
+    es: ["Circular","Wrap"]
+    de: ["Zyklisch","Wrap"]
+    fr: ["Boucler","Wrap"]
+    zh-CN: 循环
+    ko: "순환"
+  指定:
+    en: Specify
+    zh-TW: ["指定","Specify"]
+    ja: ["指定","Specify"]
+    es: ["Especificar","Specify"]
+    de: ["Angeben","Specify"]
+    fr: ["Préciser","Specify"]
+    zh-CN: 指定
+    ko: "지정"
+  指定-偏移:
+    en: Specify offset
+    zh-TW: ["指定位移","Specify offset"]
+    ja: ["オフセットを指定","Specify offset"]
+    es: ["Especificar desplazamiento","Specify offset"]
+    de: ["Versatz angeben","Specify offset"]
+    fr: ["Préciser le décalage","Specify offset"]
+    zh-CN: 指定偏移
+    ko: "오프셋 지정"
+  指定-填充:
+    en: Specify padding
+    zh-TW: ["指定填補","Specify padding"]
+    ja: ["埋め文字を指定","Specify padding"]
+    es: ["Especificar relleno","Specify padding"]
+    de: ["Füllzeichen angeben","Specify padding"]
+    fr: ["Préciser le remplissage","Specify padding"]
+    zh-CN: 指定填充
+    ko: "채움 문자 지정"
+  指定-宽度:
+    en: Specify width
+    zh-TW: ["指定寬度","Specify width"]
+    ja: ["幅を指定","Specify width"]
+    es: ["Especificar ancho","Specify width"]
+    de: ["Breite angeben","Specify width"]
+    fr: ["Préciser la largeur","Specify width"]
+    zh-CN: 指定宽度
+    ko: "너비 지정"
+  指定-维度:
+    en: Specify dimension
+    zh-TW: ["指定維度","Specify dimension"]
+    ja: ["次元を指定","Specify dimension"]
+    es: ["Especificar dimensión","Specify dimension"]
+    de: ["Dimension angeben","Specify dimension"]
+    fr: ["Préciser la dimension","Specify dimension"]
+    zh-CN: 指定维度
+    ko: "차원 지정"
+  指定-维度 纵向:
+    en:
+      - Specify dimension
+      - Vertical
+    zh-TW: ["指定維度","縱向","Specify dimension","Vertical"]
+    ja: ["次元を指定","縦方向","Specify dimension","Vertical"]
+    es: ["Especificar dimensión","Vertical","Specify dimension"]
+    de: ["Dimension angeben","Vertikal","Specify dimension","Vertical"]
+    fr: ["Préciser la dimension","Vertical","Specify dimension"]
+    zh-CN:
+      - 指定维度
+      - 纵向
+    ko: ["차원 지정 - 세로"]
+  指定-轴:
+    en: Specify axis
+    zh-TW: ["指定軸","Specify axis"]
+    ja: ["軸を指定","Specify axis"]
+    es: ["Especificar eje","Specify axis"]
+    de: ["Achse angeben","Specify axis"]
+    fr: ["Préciser l’axe","Specify axis"]
+    zh-CN: 指定轴
+    ko: "축 지정"
+  指定-进制:
+    en: Specify base
+    zh-TW: ["指定進位制","Specify base"]
+    ja: ["底を指定","Specify base"]
+    es: ["Especificar base","Specify base"]
+    de: ["Basis angeben","Specify base"]
+    fr: ["Préciser la base","Specify base"]
+    zh-CN: 指定进制
+    ko: "밑 지정"
+  指定-长度:
+    en: Specify length
+    zh-TW: ["指定長度","Specify length"]
+    ja: ["長さを指定","Specify length"]
+    es: ["Especificar longitud","Specify length"]
+    de: ["Länge angeben","Specify length"]
+    fr: ["Préciser la longueur","Specify length"]
+    zh-CN: 指定长度
+    ko: "길이 지정"
+  指定-默认值:
+    en: Specify default value
+    zh-TW: ["指定預設值","Specify default value"]
+    ja: ["既定値を指定","Specify default value"]
+    es: ["Especificar valor predeterminado","Specify default value"]
+    de: ["Standardwert angeben","Specify default value"]
+    fr: ["Préciser la valeur par défaut","Specify default value"]
+    zh-CN: 指定默认值
+    ko: "기본값 지정"
+  指定类型:
+    en: Specify type
+    zh-TW: ["指定類型","Specify type"]
+    ja: ["型を指定","Specify type"]
+    es: ["Especificar tipo","Specify type"]
+    de: ["Typ angeben","Specify type"]
+    fr: ["Préciser le type","Specify type"]
+    zh-CN: 指定类型
+    ko: "자료형 지정"
+  指定轴:
+    en: Specify axis
+    zh-TW: ["指定軸","Specify axis"]
+    ja: ["軸を指定","Specify axis"]
+    es: ["Especificar eje","Specify axis"]
+    de: ["Achse angeben","Specify axis"]
+    fr: ["Préciser l’axe","Specify axis"]
+    zh-CN: 指定轴
+    ko: "축 지정"
+  按-列:
+    en: By column
+    zh-TW: ["按欄","By column"]
+    ja: ["列優先","By column"]
+    es: ["Por columnas","By column"]
+    de: ["Spaltenweise","By column"]
+    fr: ["Par colonnes","By column"]
+    zh-CN: 按列
+    ko: "열별"
+  条件:
+    en: Condition
+    zh-TW: ["條件","Condition"]
+    ja: ["条件","Condition"]
+    es: ["Condición","Condition"]
+    de: ["Bedingung","Condition"]
+    fr: Condition
+    zh-CN: 条件
+    ko: "조건"
+  格式化:
+    en: Format
+    zh-TW: ["格式化","Format"]
+    ja: ["書式設定","Format"]
+    es: ["Formatear","Format"]
+    de: ["Formatieren","Format"]
+    fr: ["Formater","Format"]
+    zh-CN: 格式化
+    ko: "형식"
+  点积:
+    en: Dot product
+    zh-TW: ["點積","Dot product"]
+    ja: ["ドット積","Dot product"]
+    es: ["Producto punto","Dot product"]
+    de: ["Skalarprodukt","Dot product"]
+    fr: ["Produit scalaire","Dot product"]
+    zh-CN: 点积
+    ko: "내적"
+  直接调用:
+    en: Call directly
+    zh-TW: ["直接呼叫","Call directly"]
+    ja: ["直接呼び出す","Call directly"]
+    es: ["Invocar directamente","Call directly"]
+    de: ["Direkt aufrufen","Call directly"]
+    fr: ["Appeler directement","Call directly"]
+    zh-CN: 直接调用
+    ko: "직접 호출"
+  类型:
+    en: Type
+    zh-TW: ["類型","Type"]
+    ja: ["型","Type"]
+    es: ["Tipo","Type"]
+    de: ["Typ","Type"]
+    fr: Type
+    zh-CN: 类型
+    ko: "자료형"
+  精度:
+    en: Precision
+    zh-TW: ["精度","Precision"]
+    ja: ["精度","Precision"]
+    es: ["Precisión","Precision"]
+    de: ["Genauigkeit","Precision"]
+    fr: ["Précision","Precision"]
+    zh-CN: 精度
+    ko: "정밀도"
+  行:
+    en: Row
+    zh-TW: ["行","Row"]
+    ja: ["行","Row"]
+    es: ["Fila","Row"]
+    de: ["Zeile","Row"]
+    fr: ["Ligne","Row"]
+    zh-CN: 行
+    ko: "행"
+  行 行优先:
+    en: Row
+    zh-TW: ["行","Row"]
+    ja: ["行","Row"]
+    es: ["Fila","Row"]
+    de: ["Zeile","Row"]
+    fr: ["Ligne","Row"]
+    zh-CN: 行
+    ko: "행"
+  行主序 C:
+    en: Row major
+    zh-TW: ["行優先","Row major"]
+    ja: ["行優先","Row major"]
+    es: ["Orden por filas","Row major"]
+    de: ["Zeilenweise","Row major"]
+    fr: ["Ordre par lignes","Row major"]
+    zh-CN: 行主序
+    ko: "행 우선"
+  读:
+    en: Read
+    zh-TW: ["讀","Read"]
+    ja: ["読み取り","Read"]
+    es: ["Leer","Read"]
+    de: ["Lesen","Read"]
+    fr: ["Lire","Read"]
+    zh-CN: 读
+    ko: "읽기"
+  读写:
+    en: Read and write
+    zh-TW: ["讀寫","Read and write"]
+    ja: ["読み書き","Read and write"]
+    es: ["Lectura y escritura","Read and write"]
+    de: ["Lesen und schreiben","Read and write"]
+    fr: ["Lecture et écriture","Read and write"]
+    zh-CN: 读写
+    ko: "읽기 및 쓰기"
+  转换-器:
+    en: Converter
+    zh-TW: ["轉換器","Converter"]
+    ja: ["変換器","Converter"]
+    es: ["Conversor","Converter"]
+    de: ["Konverter","Converter"]
+    fr: ["Convertisseur","Converter"]
+    zh-CN: 转换器
+    ko: "변환기"
+  逗号:
+    en: Comma
+    zh-TW: ["逗號","Comma"]
+    ja: ["カンマ","Comma"]
+    es: ["Coma","Comma"]
+    de: ["Komma","Comma"]
+    fr: ["Virgule","Comma"]
+    zh-CN: 逗号
+
+    ko: "쉼표"
+text:
+  "最后一轴":
+    en: "Last axis"
+    zh-CN: "最后一轴"
+    zh-TW: "最後一軸"
+    ja: "最後の軸"
+    es: "Último eje"
+    de: "Letzte Achse"
+    fr: "Dernier axe"
+    ko: "마지막 축"
+  "变成一维":
+    en: "Flatten to one dimension"
+    zh-CN: "变成一维"
+    zh-TW: "變成一維"
+    ja: "1 次元に平坦化"
+    es: "Aplanar a una dimensión"
+    de: "Auf eine Dimension abflachen"
+    fr: "Aplatir en une dimension"
+    ko: "1차원으로 평탄화"
+  "当数据源是 ndarray:":
+    en: "When the source is an ndarray:"
+    zh-CN: "当数据源是 ndarray:"
+    zh-TW: "當資料來源是 ndarray:"
+    ja: "データソースが ndarray の場合:"
+    es: "Cuando el origen es un ndarray:"
+    de: "Wenn die Quelle ein ndarray ist:"
+    fr: "Lorsque la source est un ndarray:"
+    ko: "원본이 ndarray인 경우:"
+  "array 会 copy 出一个副本":
+    en: "array creates a copy"
+    zh-CN: "array 会 copy 出一个副本"
+    zh-TW: "array 會 copy 出一個副本"
+    ja: "array はコピーを作成する"
+    es: "array crea una copia"
+    de: "array erstellt eine Kopie"
+    fr: "array crée une copie"
+    ko: "array는 복사본을 만듭니다"
+  "asarray 不会":
+    en: "asarray does not copy"
+    zh-CN: "asarray 不会"
+    zh-TW: "asarray 不會複製"
+    ja: "asarray はコピーしない"
+    es: "asarray no copia"
+    de: "asarray kopiert nicht"
+    fr: "asarray ne copie pas"
+    ko: "asarray는 복사하지 않습니다"
+  "asarray 只返回 ndarray":
+    en: "asarray only returns ndarray"
+    zh-CN: "asarray 只返回 ndarray"
+    zh-TW: "asarray 只回傳 ndarray"
+    ja: "asarray は ndarray のみを返す"
+    es: "asarray solo devuelve ndarray"
+    de: "asarray gibt nur ndarray zurück"
+    fr: "asarray renvoie uniquement ndarray"
+    ko: "asarray는 ndarray만 반환합니다"
+  "asanyarray 会返回 ndarray 或者 ndarray 的子类":
+    en: "asanyarray returns ndarray or an ndarray subclass"
+    zh-CN: "asanyarray 会返回 ndarray 或者 ndarray 的子类"
+    zh-TW: "asanyarray 會回傳 ndarray 或 ndarray 的子類別"
+    ja: "asanyarray は ndarray またはそのサブクラスを返す"
+    es: "asanyarray devuelve ndarray o una subclase de ndarray"
+    de: "asanyarray gibt ndarray oder eine ndarray-Unterklasse zurück"
+    fr: "asanyarray renvoie ndarray ou une sous-classe de ndarray"
+    ko: "asanyarray는 ndarray 또는 ndarray 하위 클래스를 반환합니다"
+  "对于 ndarray 的子类, asanyarray 不会复制":
+    en: "For ndarray subclasses, asanyarray does not copy"
+    zh-CN: "对于 ndarray 的子类, asanyarray 不会复制"
+    zh-TW: "對於 ndarray 的子類別, asanyarray 不會複製"
+    ja: "ndarray のサブクラスの場合、asanyarray はコピーしない"
+    es: "Para subclases de ndarray, asanyarray no copia"
+    de: "Bei ndarray-Unterklassen erstellt asanyarray keine Kopie"
+    fr: "Pour les sous-classes de ndarray, asanyarray ne copie pas"
+    ko: "ndarray 하위 클래스인 경우 asanyarray는 복사하지 않습니다"
+  "行主序 一行中的元素在内存中是相互邻近":
+    en: "Row-major: elements in a row are adjacent in memory"
+    zh-CN: "行主序 一行中的元素在内存中是相互邻近"
+    zh-TW: "行優先排列 同一行的元素在記憶體中相鄰"
+    ja: "行優先: 同じ行の要素はメモリ上で隣接する"
+    es: "Orden por filas: los elementos de una fila son contiguos en memoria"
+    de: "Zeilenweise: Elemente einer Zeile liegen im Speicher nebeneinander"
+    fr: "Ordre par lignes : les éléments d’une ligne sont contigus en mémoire"
+    ko: "행 우선: 같은 행의 원소가 메모리에서 인접합니다"
+  "列主序 一列中的元素在内存中是相互邻近":
+    en: "Column-major: elements in a column are adjacent in memory"
+    zh-CN: "列主序 一列中的元素在内存中是相互邻近"
+    zh-TW: "欄優先排列 同一欄的元素在記憶體中相鄰"
+    ja: "列優先: 同じ列の要素はメモリ上で隣接する"
+    es: "Orden por columnas: los elementos de una columna son contiguos en memoria"
+    de: "Spaltenweise: Elemente einer Spalte liegen im Speicher nebeneinander"
+    fr: "Ordre par colonnes : les éléments d’une colonne sont contigus en mémoire"
+    ko: "열 우선: 같은 열의 원소가 메모리에서 인접합니다"
+  "a.flags 中查看":
+    en: "Inspect a.flags"
+    zh-CN: "a.flags 中查看"
+    zh-TW: "在 a.flags 中查看"
+    ja: "a.flags で確認"
+    es: "Consultar a.flags"
+    de: "In a.flags nachsehen"
+    fr: "Consulter a.flags"
+    ko: "a.flags 확인"
+  "一列对应一个 arr":
+    en: "One arr per column"
+    zh-CN: "一列对应一个 arr"
+    zh-TW: "一欄對應一個 arr"
+    ja: "1 列につき 1 つの arr"
+    es: "Un arr por columna"
+    de: "Ein arr pro Spalte"
+    fr: "Un arr par colonne"
+    ko: "열마다 arr 하나"
+  "单个":
+    en: "Single"
+    zh-CN: "单个"
+    zh-TW: "單個"
+    ja: "単一"
+    es: "Uno"
+    de: "Einzeln"
+    fr: "Un seul"
+    ko: "단일"
+  "多个":
+    en: "Multiple"
+    zh-CN: "多个"
+    zh-TW: "多個"
+    ja: "複数"
+    es: "Varios"
+    de: "Mehrere"
+    fr: "Plusieurs"
+    ko: "여러 개"
+  "缺失值":
+    en: "Missing value"
+    zh-CN: "缺失值"
+    zh-TW: "缺失值"
+    ja: "欠損値"
+    es: "Valor ausente"
+    de: "Fehlender Wert"
+    fr: "Valeur manquante"
+    ko: "결측값"
+  "一维":
+    en: "One dimension"
+    zh-CN: "一维"
+    zh-TW: "一維"
+    ja: "1 次元"
+    es: "Una dimensión"
+    de: "Eine Dimension"
+    fr: "Une dimension"
+    ko: "1차원"
+  "不用把数据读到内存":
+    en: "No need to load the data into memory"
+    zh-CN: "不用把数据读到内存"
+    zh-TW: "不必將資料讀入記憶體"
+    ja: "データをメモリに読み込む必要はない"
+    es: "No es necesario cargar los datos en memoria"
+    de: "Die Daten müssen nicht in den Arbeitsspeicher geladen werden"
+    fr: "Inutile de charger les données en mémoire"
+    ko: "데이터를 메모리에 불러올 필요가 없습니다"
+  "保存":
+    en: "Save"
+    zh-CN: "保存"
+    zh-TW: "儲存"
+    ja: "保存"
+    es: "Guardar"
+    de: "Speichern"
+    fr: "Enregistrer"
+    ko: "저장"
+  "含":
+    en: "inclusive"
+    zh-CN: "含"
+    zh-TW: "含"
+    ja: "含む"
+    es: "incluido"
+    de: "inklusive"
+    fr: "inclus"
+    ko: "경계 포함"
+  "不含":
+    en: "exclusive"
+    zh-CN: "不含"
+    zh-TW: "不含"
+    ja: "含まない"
+    es: "excluido"
+    de: "exklusive"
+    fr: "exclu"
+    ko: "경계 제외"
+  "指定端点":
+    en: "Specify endpoints"
+    zh-CN: "指定端点"
+    zh-TW: "指定端點"
+    ja: "端点を指定"
+    es: "Especificar extremos"
+    de: "Endpunkte angeben"
+    fr: "Préciser les extrémités"
+    ko: "끝점 지정"
+  "j点数":
+    en: "j: number of points"
+    zh-CN: "j点数"
+    zh-TW: "j點數"
+    ja: "j: 点の数"
+    es: "j: número de puntos"
+    de: "j: Punktanzahl"
+    fr: "j : nombre de points"
+    ko: "j: 점의 개수"
+  "坐标":
+    en: "Coordinates"
+    zh-CN: "坐标"
+    zh-TW: "座標"
+    ja: "座標"
+    es: "Coordenadas"
+    de: "Koordinaten"
+    fr: "Coordonnées"
+    ko: "좌표"
+  "j表示点数":
+    en: "j specifies the number of points"
+    zh-CN: "j表示点数"
+    zh-TW: "j 表示點數"
+    ja: "j は点の数を表す"
+    es: "j indica el número de puntos"
+    de: "j gibt die Anzahl der Punkte an"
+    fr: "j indique le nombre de points"
+    ko: "j는 점의 개수를 지정합니다"
+  "坐标向量 ➞ 坐标矩阵":
+    en: "Coordinate vectors ➞ coordinate matrices"
+    zh-CN: "坐标向量 ➞ 坐标矩阵"
+    zh-TW: "座標向量 ➞ 座標矩陣"
+    ja: "座標ベクトル ➞ 座標行列"
+    es: "Vectores de coordenadas ➞ matrices de coordenadas"
+    de: "Koordinatenvektoren ➞ Koordinatenmatrizen"
+    fr: "Vecteurs de coordonnées ➞ matrices de coordonnées"
+    ko: "좌표 벡터 ➞ 좌표 행렬"
+  "维度":
+    en: "dimensions"
+    zh-CN: "维度"
+    zh-TW: "維度"
+    ja: "次元"
+    es: "dimensiones"
+    de: "Dimensionen"
+    fr: "dimensions"
+    ko: "차원"
+  "随机数填充, 均匀分布":
+    en: "Fill with random numbers, uniform distribution"
+    zh-CN: "随机数填充, 均匀分布"
+    zh-TW: "以隨機數填充，均勻分布"
+    ja: "一様分布の乱数で埋める"
+    es: "Rellenar con números aleatorios de distribución uniforme"
+    de: "Mit gleichverteilten Zufallszahlen füllen"
+    fr: "Remplir de nombres aléatoires de distribution uniforme"
+    ko: "균등 분포 난수로 채우기"
+  "随机数填充, 标准正太分布":
+    en: "Fill with random numbers, standard normal distribution"
+    zh-CN: "随机数填充, 标准正太分布"
+    zh-TW: "以隨機數填充，標準常態分布"
+    ja: "標準正規分布の乱数で埋める"
+    es: "Rellenar con números aleatorios de distribución normal estándar"
+    de: "Mit standardnormalverteilten Zufallszahlen füllen"
+    fr: "Remplir de nombres aléatoires de distribution normale centrée réduite"
+    ko: "표준 정규 분포 난수로 채우기"
+  "行":
+    en: "rows"
+    zh-CN: "行"
+    zh-TW: "行"
+    ja: "行"
+    es: "filas"
+    de: "Zeilen"
+    fr: "lignes"
+    ko: "행"
+  "列":
+    en: "columns"
+    zh-CN: "列"
+    zh-TW: "欄"
+    ja: "列"
+    es: "columnas"
+    de: "Spalten"
+    fr: "colonnes"
+    ko: "열"
+  "上偏":
+    en: "above"
+    zh-CN: "上偏"
+    zh-TW: "上偏"
+    ja: "上側"
+    es: "arriba"
+    de: "oben"
+    fr: "au-dessus"
+    ko: "위"
+  "下偏":
+    en: "below"
+    zh-CN: "下偏"
+    zh-TW: "下偏"
+    ja: "下側"
+    es: "abajo"
+    de: "unten"
+    fr: "en dessous"
+    ko: "아래"
+  "提取":
+    en: "Extract"
+    zh-CN: "提取"
+    zh-TW: "擷取"
+    ja: "抽出"
+    es: "Extraer"
+    de: "Extrahieren"
+    fr: "Extraire"
+    ko: "추출"
+  "创建":
+    en: "Create"
+    zh-CN: "创建"
+    zh-TW: "建立"
+    ja: "作成"
+    es: "Crear"
+    de: "Erstellen"
+    fr: "Créer"
+    ko: "생성"
+  "扁平":
+    en: "Flattened"
+    zh-CN: "扁平"
+    zh-TW: "攤平"
+    ja: "平坦化"
+    es: "Aplanado"
+    de: "Abgeflacht"
+    fr: "Aplati"
+    ko: "평탄화됨"
+  "修改前后 数量可以不一致":
+    en: "The number of elements may change"
+    zh-CN: "修改前后 数量可以不一致"
+    zh-TW: "修改前後的元素數量可以不同"
+    ja: "変更前後で要素数が異なってもよい"
+    es: "La cantidad de elementos puede cambiar"
+    de: "Die Anzahl der Elemente darf sich ändern"
+    fr: "Le nombre d’éléments peut changer"
+    ko: "원소 수가 변경될 수 있습니다"
+  "改变原数组":
+    en: "Modifies the original array"
+    zh-CN: "改变原数组"
+    zh-TW: "變更原陣列"
+    ja: "元の配列を変更する"
+    es: "Modifica el arreglo original"
+    de: "Ändert das ursprüngliche Array"
+    fr: "Modifie le tableau d’origine"
+    ko: "원래 배열을 수정합니다"
+  "不改变原数组":
+    en: "Does not modify the original array"
+    zh-CN: "不改变原数组"
+    zh-TW: "不變更原陣列"
+    ja: "元の配列を変更しない"
+    es: "No modifica el arreglo original"
+    de: "Ändert das ursprüngliche Array nicht"
+    fr: "Ne modifie pas le tableau d’origine"
+    ko: "원래 배열을 수정하지 않습니다"
+  "返回新数组":
+    en: "Returns a new array"
+    zh-CN: "返回新数组"
+    zh-TW: "回傳新陣列"
+    ja: "新しい配列を返す"
+    es: "Devuelve un arreglo nuevo"
+    de: "Gibt ein neues Array zurück"
+    fr: "Renvoie un nouveau tableau"
+    ko: "새 배열을 반환합니다"
+  "自动整形":
+    en: "Infer the dimension automatically"
+    zh-CN: "自动整形"
+    zh-TW: "自動推算維度"
+    ja: "次元を自動で推定"
+    es: "Inferir la dimensión automáticamente"
+    de: "Dimension automatisch ableiten"
+    fr: "Déduire automatiquement la dimension"
+    ko: "차원 자동 추론"
+  "视图(view) 修改会影响原数组":
+    en: "View: modifications affect the original array"
+    zh-CN: "视图(view) 修改会影响原数组"
+    zh-TW: "檢視(view)：修改會影響原陣列"
+    ja: "ビュー(view): 変更は元の配列に反映される"
+    es: "Vista (view): los cambios afectan al arreglo original"
+    de: "Ansicht (view): Änderungen wirken sich auf das ursprüngliche Array aus"
+    fr: "Vue (view) : les modifications affectent le tableau d’origine"
+    ko: "뷰: 수정하면 원래 배열에도 반영됩니다"
+  "拷贝一份数组":
+    en: "Copy of the array"
+    zh-CN: "拷贝一份数组"
+    zh-TW: "複製一份陣列"
+    ja: "配列のコピー"
+    es: "Copia del arreglo"
+    de: "Kopie des Arrays"
+    fr: "Copie du tableau"
+    ko: "배열의 복사본"
+  "F按列 C按行":
+    en: "F: column-major; C: row-major"
+    zh-CN: "F按列 C按行"
+    zh-TW: "F 按欄，C 按行"
+    ja: "F: 列優先、C: 行優先"
+    es: "F: por columnas; C: por filas"
+    de: "F: spaltenweise; C: zeilenweise"
+    fr: "F : par colonnes ; C : par lignes"
+    ko: "F: 열 우선; C: 행 우선"
+  "第一轴移到最后":
+    en: "Move the first axis to the end"
+    zh-CN: "第一轴移到最后"
+    zh-TW: "將第一軸移到最後"
+    ja: "最初の軸を最後に移動"
+    es: "Mover el primer eje al final"
+    de: "Erste Achse ans Ende verschieben"
+    fr: "Déplacer le premier axe à la fin"
+    ko: "첫 번째 축을 끝으로 이동합니다"
+  "第一轴移到最后 -1无效":
+    en: "Move the first axis to the end; -1 does not work"
+    zh-CN: "第一轴移到最后 -1无效"
+    zh-TW: "將第一軸移到最後；-1 無效"
+    ja: "最初の軸を最後に移動。-1 は無効"
+    es: "Mover el primer eje al final; -1 no funciona"
+    de: "Erste Achse ans Ende verschieben; -1 funktioniert nicht"
+    fr: "Déplacer le premier axe à la fin ; -1 ne fonctionne pas"
+    ko: "첫 번째 축을 끝으로 이동합니다. -1은 사용할 수 없습니다"
+  "可以不均等":
+    en: "Unequal sizes are allowed"
+    zh-CN: "可以不均等"
+    zh-TW: "大小可以不相等"
+    ja: "サイズが等しくなくてもよい"
+    es: "Se permiten tamaños desiguales"
+    de: "Ungleiche Größen sind zulässig"
+    fr: "Des tailles inégales sont possibles"
+    ko: "크기가 달라도 됩니다"
+  "跨度":
+    en: "strides"
+    zh-CN: "跨度"
+    zh-TW: "步幅"
+    ja: "ストライド"
+    es: "pasos"
+    de: "Schrittweiten"
+    fr: "pas"
+    ko: "스트라이드"
+  "跨度 = 元素个数 × bytes":
+    en: "Stride = number of elements × bytes"
+    zh-CN: "跨度 = 元素个数 × bytes"
+    zh-TW: "步幅 = 元素個數 × bytes"
+    ja: "ストライド = 要素数 × bytes"
+    es: "Paso = número de elementos × bytes"
+    de: "Schrittweite = Elementanzahl × bytes"
+    fr: "Pas = nombre d’éléments × bytes"
+    ko: "스트라이드 = 원소 수 × 바이트"
+  "扁平后相对第一个元素的跨度":
+    en: "Stride relative to the first element after flattening"
+    zh-CN: "扁平后相对第一个元素的跨度"
+    zh-TW: "攤平後相對於第一個元素的步幅"
+    ja: "平坦化後の最初の要素からのストライド"
+    es: "Paso relativo al primer elemento tras aplanar"
+    de: "Schrittweite relativ zum ersten Element nach dem Abflachen"
+    fr: "Pas relatif au premier élément après aplatissement"
+    ko: "평탄화 후 첫 번째 원소 기준 스트라이드"
+  "所有轴都翻转":
+    en: "Reverse all axes"
+    zh-CN: "所有轴都翻转"
+    zh-TW: "翻轉所有軸"
+    ja: "すべての軸を反転"
+    es: "Invertir todos los ejes"
+    de: "Alle Achsen umkehren"
+    fr: "Inverser tous les axes"
+    ko: "모든 축 뒤집기"
+  "指定多个轴":
+    en: "Specify multiple axes"
+    zh-CN: "指定多个轴"
+    zh-TW: "指定多個軸"
+    ja: "複数の軸を指定"
+    es: "Especificar varios ejes"
+    de: "Mehrere Achsen angeben"
+    fr: "Préciser plusieurs axes"
+    ko: "여러 축 지정"
+  "扁平迭代滚动":
+    en: "Roll over the flattened array"
+    zh-CN: "扁平迭代滚动"
+    zh-TW: "沿攤平陣列循環位移"
+    ja: "平坦化した配列を循環シフト"
+    es: "Desplazar circularmente el arreglo aplanado"
+    de: "Das abgeflachte Array zyklisch verschieben"
+    fr: "Décaler circulairement le tableau aplati"
+    ko: "평탄화된 배열을 순환 이동합니다"
+  "所有轴都滚动":
+    en: "Roll along all axes"
+    zh-CN: "所有轴都滚动"
+    zh-TW: "沿所有軸循環位移"
+    ja: "すべての軸で循環シフト"
+    es: "Desplazar circularmente en todos los ejes"
+    de: "Entlang aller Achsen zyklisch verschieben"
+    fr: "Décaler circulairement selon tous les axes"
+    ko: "모든 축을 따라 순환 이동합니다"
+  "分别指定每个轴的滚动":
+    en: "Specify the shift for each axis"
+    zh-CN: "分别指定每个轴的滚动"
+    zh-TW: "分別指定每個軸的位移"
+    ja: "各軸のシフト量を指定"
+    es: "Especificar el desplazamiento de cada eje"
+    de: "Verschiebung für jede Achse angeben"
+    fr: "Préciser le décalage de chaque axe"
+    ko: "축별 이동량 지정"
+  "指定多个的轴":
+    en: "Specify multiple axes"
+    zh-CN: "指定多个的轴"
+    zh-TW: "指定多個軸"
+    ja: "複数の軸を指定"
+    es: "Especificar varios ejes"
+    de: "Mehrere Achsen angeben"
+    fr: "Préciser plusieurs axes"
+    ko: "여러 축 지정"
+  "逆时针旋转次数":
+    en: "Number of counterclockwise rotations"
+    zh-CN: "逆时针旋转次数"
+    zh-TW: "逆時針旋轉次數"
+    ja: "反時計回りの回転回数"
+    es: "Número de giros antihorarios"
+    de: "Anzahl der Drehungen gegen den Uhrzeigersinn"
+    fr: "Nombre de rotations antihoraires"
+    ko: "반시계 방향 회전 횟수"
+  "逆时针旋转 1 个 90°":
+    en: "Rotate 90° counterclockwise once"
+    zh-CN: "逆时针旋转 1 个 90°"
+    zh-TW: "逆時針旋轉一次 90°"
+    ja: "反時計回りに 90° 回転"
+    es: "Girar una vez 90° en sentido antihorario"
+    de: "Einmal um 90° gegen den Uhrzeigersinn drehen"
+    fr: "Effectuer une rotation de 90° dans le sens antihoraire"
+    ko: "반시계 방향으로 90° 한 번 회전"
+  "返回索引":
+    en: "Returns indices"
+    zh-CN: "返回索引"
+    zh-TW: "回傳索引"
+    ja: "インデックスを返す"
+    es: "Devuelve índices"
+    de: "Gibt Indizes zurück"
+    fr: "Renvoie les indices"
+    ko: "인덱스를 반환합니다"
+  "默认当一维数组":
+    en: "Treat as a one-dimensional array by default"
+    zh-CN: "默认当一维数组"
+    zh-TW: "預設視為一維陣列"
+    ja: "既定で 1 次元配列として扱う"
+    es: "Tratar como arreglo unidimensional de forma predeterminada"
+    de: "Standardmäßig als eindimensionales Array behandeln"
+    fr: "Traiter par défaut comme un tableau à une dimension"
+    ko: "기본적으로 1차원 배열로 처리합니다"
+  "查找插入元素保持顺序的索引":
+    en: "Find insertion indices that preserve order"
+    zh-CN: "查找插入元素保持顺序的索引"
+    zh-TW: "尋找插入元素後仍維持順序的索引"
+    ja: "順序を保つ挿入位置のインデックスを検索"
+    es: "Buscar índices de inserción que mantengan el orden"
+    de: "Einfügeindizes finden, die die Reihenfolge erhalten"
+    fr: "Trouver les indices d’insertion qui préservent l’ordre"
+    ko: "순서를 유지하는 삽입 인덱스 찾기"
+  "查询插入元素的索引":
+    en: "Find the insertion index"
+    zh-CN: "查询插入元素的索引"
+    zh-TW: "查詢插入元素的索引"
+    ja: "挿入位置のインデックスを検索"
+    es: "Buscar el índice de inserción"
+    de: "Einfügeindex suchen"
+    fr: "Trouver l’indice d’insertion"
+    ko: "삽입 인덱스 찾기"
+  "维持顺序":
+    en: "Preserve order"
+    zh-CN: "维持顺序"
+    zh-TW: "維持順序"
+    ja: "順序を維持"
+    es: "Mantener el orden"
+    de: "Reihenfolge beibehalten"
+    fr: "Préserver l’ordre"
+    ko: "순서 유지"
+  "多条件+括号":
+    en: "Multiple conditions + parentheses"
+    zh-CN: "多条件+括号"
+    zh-TW: "多條件+括號"
+    ja: "複数条件+括弧"
+    es: "Varias condiciones + paréntesis"
+    de: "Mehrere Bedingungen + Klammern"
+    fr: "Plusieurs conditions + parenthèses"
+    ko: "여러 조건 + 괄호"
+  "shape 一致":
+    en: "Matching shape"
+    zh-CN: "shape 一致"
+    zh-TW: "shape 一致"
+    ja: "shape が一致"
+    es: "Misma shape"
+    de: "Übereinstimmende shape"
+    fr: "Même shape"
+    ko: "일치하는 모양"
+  "连续网格":
+    en: "Dense grid"
+    zh-CN: "连续网格"
+    zh-TW: "密集網格"
+    ja: "密なグリッド"
+    es: "Cuadrícula densa"
+    de: "Dichtes Gitter"
+    fr: "Grille dense"
+    ko: "밀집 격자"
+  "直接切片调用:":
+    en: "Direct slicing:"
+    zh-CN: "直接切片调用:"
+    zh-TW: "直接切片呼叫:"
+    ja: "スライスで直接呼び出す:"
+    es: "Uso directo de segmentos:"
+    de: "Direkter Aufruf mit Slicing:"
+    fr: "Appel direct par découpage :"
+    ko: "직접 슬라이싱:"
+  "离散网格":
+    en: "Sparse grid"
+    zh-CN: "离散网格"
+    zh-TW: "稀疏網格"
+    ja: "疎なグリッド"
+    es: "Cuadrícula dispersa"
+    de: "Dünn besetztes Gitter"
+    fr: "Grille creuse"
+    ko: "희소 격자"
+  "逆向":
+    en: "Reverse operation"
+    zh-CN: "逆向"
+    zh-TW: "反向操作"
+    ja: "逆操作"
+    es: "Operación inversa"
+    de: "Umgekehrte Operation"
+    fr: "Opération inverse"
+    ko: "역연산"
+  "扩维":
+    en: "Add dimensions"
+    zh-CN: "扩维"
+    zh-TW: "增加維度"
+    ja: "次元を追加"
+    es: "Añadir dimensiones"
+    de: "Dimensionen hinzufügen"
+    fr: "Ajouter des dimensions"
+    ko: "차원 추가"
+  "沿指定轴分别取":
+    en: "Take separately along the specified axis"
+    zh-CN: "沿指定轴分别取"
+    zh-TW: "沿指定軸分別擷取"
+    ja: "指定した軸に沿って個別に取得"
+    es: "Tomar por separado a lo largo del eje indicado"
+    de: "Entlang der angegebenen Achse getrennt auswählen"
+    fr: "Prendre séparément selon l’axe indiqué"
+    ko: "지정한 축을 따라 개별적으로 가져오기"
+  "对应列选指定行":
+    en: "Select the specified row in each corresponding column"
+    zh-CN: "对应列选指定行"
+    zh-TW: "在對應欄選取指定行"
+    ja: "対応する列で指定した行を選択"
+    es: "Seleccionar la fila indicada en cada columna correspondiente"
+    de: "In jeder zugehörigen Spalte die angegebene Zeile auswählen"
+    fr: "Sélectionner la ligne indiquée dans chaque colonne correspondante"
+    ko: "대응하는 각 열에서 지정한 행 선택"
+  "size 可以小于 a.size":
+    en: "size may be less than a.size"
+    zh-CN: "size 可以小于 a.size"
+    zh-TW: "size 可以小於 a.size"
+    ja: "size は a.size より小さくてもよい"
+    es: "size puede ser menor que a.size"
+    de: "size darf kleiner als a.size sein"
+    fr: "size peut être inférieur à a.size"
+    ko: "size가 a.size보다 작을 수 있습니다"
+  "索引拆分":
+    en: "Split indices"
+    zh-CN: "索引拆分"
+    zh-TW: "拆分索引"
+    ja: "インデックスを分割"
+    es: "Dividir índices"
+    de: "Indizes aufteilen"
+    fr: "Diviser les indices"
+    ko: "분할 인덱스"
+  "输入参数个数(1)":
+    en: "Number of input arguments (1)"
+    zh-CN: "输入参数个数(1)"
+    zh-TW: "輸入參數個數(1)"
+    ja: "入力引数の数 (1)"
+    es: "Número de argumentos de entrada (1)"
+    de: "Anzahl der Eingabeargumente (1)"
+    fr: "Nombre d’arguments d’entrée (1)"
+    ko: "입력 인수 수 (1)"
+  "返回结果个数(1)":
+    en: "Number of return values (1)"
+    zh-CN: "返回结果个数(1)"
+    zh-TW: "回傳結果個數(1)"
+    ja: "戻り値の数 (1)"
+    es: "Número de valores devueltos (1)"
+    de: "Anzahl der Rückgabewerte (1)"
+    fr: "Nombre de valeurs renvoyées (1)"
+    ko: "반환값 수 (1)"
+  "条件":
+    en: "Conditions"
+    zh-CN: "条件"
+    zh-TW: "條件"
+    ja: "条件"
+    es: "Condiciones"
+    de: "Bedingungen"
+    fr: "Conditions"
+    ko: "조건"
+  "对应方法":
+    en: "Corresponding functions"
+    zh-CN: "对应方法"
+    zh-TW: "對應函式"
+    ja: "対応する関数"
+    es: "Funciones correspondientes"
+    de: "Zugehörige Funktionen"
+    fr: "Fonctions correspondantes"
+    ko: "대응하는 함수"
+  "为 None 时会分配":
+    en: "Allocates when None"
+    zh-CN: "为 None 时会分配"
+    zh-TW: "為 None 時會配置"
+    ja: "None の場合に割り当てる"
+    es: "Asigna cuando es None"
+    de: "Wird bei None zugewiesen"
+    fr: "Alloue si None"
+    ko: "None이면 할당합니다"
+  "线性代数中, 点积的结果是一个标量(只有数值, 无方向)":
+    en: "In linear algebra, a dot product yields a scalar (a value without direction)"
+    zh-CN: "线性代数中, 点积的结果是一个标量(只有数值, 无方向)"
+    zh-TW: "在線性代數中，點積的結果是純量（只有數值，無方向）"
+    ja: "線形代数では内積の結果はスカラー（方向を持たない値）になる"
+    es: "En álgebra lineal, el producto escalar da un escalar (un valor sin dirección)"
+    de: "In der linearen Algebra liefert das Skalarprodukt einen Skalar (einen Wert ohne Richtung)"
+    fr: "En algèbre linéaire, le produit scalaire donne un scalaire (une valeur sans direction)"
+    ko: "선형 대수에서 내적은 스칼라(방향이 없는 값)를 반환합니다"
+  "变一维 ➞ 对应位置 ➞ 相乘 ➞ 相加":
+    en: "Flatten ➞ align positions ➞ multiply ➞ sum"
+    zh-CN: "变一维 ➞ 对应位置 ➞ 相乘 ➞ 相加"
+    zh-TW: "轉為一維 ➞ 對應位置 ➞ 相乘 ➞ 相加"
+    ja: "1 次元化 ➞ 位置を対応 ➞ 乗算 ➞ 加算"
+    es: "Aplanar ➞ alinear posiciones ➞ multiplicar ➞ sumar"
+    de: "Abflachen ➞ Positionen zuordnen ➞ multiplizieren ➞ summieren"
+    fr: "Aplatir ➞ aligner les positions ➞ multiplier ➞ additionner"
+    ko: "평탄화 ➞ 위치 맞추기 ➞ 곱하기 ➞ 합산"
+  "并集(张量积): 向量×向量 ➞ 矩阵 (扩维)":
+    en: "Outer product (tensor product): vector × vector ➞ matrix (adds dimensions)"
+    zh-CN: "并集(张量积): 向量×向量 ➞ 矩阵 (扩维)"
+    zh-TW: "外積（張量積）：向量×向量 ➞ 矩陣（增加維度）"
+    ja: "外積（テンソル積）: ベクトル×ベクトル ➞ 行列（次元を追加）"
+    es: "Producto exterior (tensorial): vector × vector ➞ matriz (añade dimensiones)"
+    de: "Äußeres Produkt (Tensorprodukt): Vektor × Vektor ➞ Matrix (fügt Dimensionen hinzu)"
+    fr: "Produit extérieur (tensoriel) : vecteur × vecteur ➞ matrice (ajoute des dimensions)"
+    ko: "외적(텐서 곱): 벡터 × 벡터 ➞ 행렬 (차원 증가)"
+  "点积":
+    en: "Dot product"
+    zh-CN: "点积"
+    zh-TW: "點積"
+    ja: "内積"
+    es: "Producto escalar"
+    de: "Skalarprodukt"
+    fr: "Produit scalaire"
+    ko: "내적"
+  "双点积: 对应位置 相乘 ➞ 相加 (降维)":
+    en: "Double contraction: multiply corresponding positions ➞ sum (reduces dimensions)"
+    zh-CN: "双点积: 对应位置 相乘 ➞ 相加 (降维)"
+    zh-TW: "雙點積：對應位置相乘 ➞ 相加（降低維度）"
+    ja: "二重縮約: 対応する位置を乗算 ➞ 加算（次元を削減）"
+    es: "Doble contracción: multiplicar posiciones correspondientes ➞ sumar (reduce dimensiones)"
+    de: "Doppelte Kontraktion: entsprechende Positionen multiplizieren ➞ summieren (reduziert Dimensionen)"
+    fr: "Double contraction : multiplier les positions correspondantes ➞ additionner (réduit les dimensions)"
+    ko: "이중 축약: 대응하는 위치끼리 곱하기 ➞ 합산 (차원 감소)"
+  "取对角线":
+    en: "Extract the diagonal"
+    zh-CN: "取对角线"
+    zh-TW: "取對角線"
+    ja: "対角成分を抽出"
+    es: "Extraer la diagonal"
+    de: "Diagonale extrahieren"
+    fr: "Extraire la diagonale"
+    ko: "대각선 추출"
+  "转置":
+    en: "Transpose"
+    zh-CN: "转置"
+    zh-TW: "轉置"
+    ja: "転置"
+    es: "Transponer"
+    de: "Transponieren"
+    fr: "Transposer"
+    ko: "전치"
+  "求和":
+    en: "Sum"
+    zh-CN: "求和"
+    zh-TW: "求和"
+    ja: "合計"
+    es: "Sumar"
+    de: "Summieren"
+    fr: "Sommer"
+    ko: "합계"
+  "对角线和":
+    en: "Sum of the diagonal"
+    zh-CN: "对角线和"
+    zh-TW: "對角線總和"
+    ja: "対角成分の合計"
+    es: "Suma de la diagonal"
+    de: "Summe der Diagonale"
+    fr: "Somme de la diagonale"
+    ko: "대각선의 합"
+  "按行求和":
+    en: "Sum by row"
+    zh-CN: "按行求和"
+    zh-TW: "逐行求和"
+    ja: "行ごとに合計"
+    es: "Sumar por fila"
+    de: "Zeilenweise summieren"
+    fr: "Sommer par ligne"
+    ko: "행별 합계"
+  "按列求和":
+    en: "Sum by column"
+    zh-CN: "按列求和"
+    zh-TW: "逐欄求和"
+    ja: "列ごとに合計"
+    es: "Sumar por columna"
+    de: "Spaltenweise summieren"
+    fr: "Sommer par colonne"
+    ko: "열별 합계"
+  "除第一个维度剩下的累加":
+    en: "Sum over all dimensions except the first"
+    zh-CN: "除第一个维度剩下的累加"
+    zh-TW: "累加第一個維度以外的所有維度"
+    ja: "最初の次元以外を合計"
+    es: "Sumar todas las dimensiones excepto la primera"
+    de: "Über alle Dimensionen außer der ersten summieren"
+    fr: "Sommer toutes les dimensions sauf la première"
+    ko: "첫 번째 차원을 제외한 모든 차원의 합계"
+  "除最后一个维度剩下的累加":
+    en: "Sum over all dimensions except the last"
+    zh-CN: "除最后一个维度剩下的累加"
+    zh-TW: "累加最後一個維度以外的所有維度"
+    ja: "最後の次元以外を合計"
+    es: "Sumar todas las dimensiones excepto la última"
+    de: "Über alle Dimensionen außer der letzten summieren"
+    fr: "Sommer toutes les dimensions sauf la dernière"
+    ko: "마지막 차원을 제외한 모든 차원의 합계"
+  "对应位置相乘相加":
+    en: "Multiply corresponding positions and sum"
+    zh-CN: "对应位置相乘相加"
+    zh-TW: "對應位置相乘後相加"
+    ja: "対応する位置を乗算して合計"
+    es: "Multiplicar posiciones correspondientes y sumar"
+    de: "Entsprechende Positionen multiplizieren und summieren"
+    fr: "Multiplier les positions correspondantes et additionner"
+    ko: "대응하는 위치끼리 곱한 후 합산"
+  "对应位置相乘":
+    en: "Multiply corresponding positions"
+    zh-CN: "对应位置相乘"
+    zh-TW: "對應位置相乘"
+    ja: "対応する位置を乗算"
+    es: "Multiplicar posiciones correspondientes"
+    de: "Entsprechende Positionen multiplizieren"
+    fr: "Multiplier les positions correspondantes"
+    ko: "대응하는 위치끼리 곱하기"
+  "只支持数值(不支持数组)":
+    en: "Only scalar values are supported (not arrays)"
+    zh-CN: "只支持数值(不支持数组)"
+    zh-TW: "只支援數值（不支援陣列）"
+    ja: "数値のみ対応（配列は非対応）"
+    es: "Solo se admiten valores escalares (no arreglos)"
+    de: "Nur skalare Werte werden unterstützt (keine Arrays)"
+    fr: "Seules les valeurs scalaires sont acceptées (pas les tableaux)"
+    ko: "스칼라 값만 지원합니다 (배열은 지원하지 않음)"
+  "末尾补零":
+    en: "Pad with trailing zeros"
+    zh-CN: "末尾补零"
+    zh-TW: "在末尾補零"
+    ja: "末尾をゼロで埋める"
+    es: "Rellenar con ceros al final"
+    de: "Am Ende mit Nullen auffüllen"
+    fr: "Compléter par des zéros à la fin"
+    ko: "뒤쪽을 0으로 채우기"
+  "比较前 会删除末尾空格":
+    en: "Trailing spaces are removed before comparison"
+    zh-CN: "比较前 会删除末尾空格"
+    zh-TW: "比較前會移除末尾空格"
+    ja: "比較前に末尾の空白を削除"
+    es: "Se eliminan los espacios finales antes de comparar"
+    de: "Nachgestellte Leerzeichen werden vor dem Vergleich entfernt"
+    fr: "Les espaces finaux sont supprimés avant la comparaison"
+    ko: "비교하기 전에 뒤쪽 공백을 제거합니다"
+  "同上":
+    en: "Same as above"
+    zh-CN: "同上"
+    zh-TW: "同上"
+    ja: "同上"
+    es: "Igual que arriba"
+    de: "Wie oben"
+    fr: "Comme ci-dessus"
+    ko: "위와 같음"
+  "复数表示点数":
+    en: "A complex number specifies the number of points"
+    zh-CN: "复数表示点数"
+    zh-TW: "複數表示點數"
+    ja: "複素数で点の数を指定"
+    es: "Un número complejo indica el número de puntos"
+    de: "Eine komplexe Zahl gibt die Punktanzahl an"
+    fr: "Un nombre complexe indique le nombre de points"
+    ko: "복소수는 점의 개수를 지정합니다"
+  "浮点数值 = 尾数 * 底数 ^ 指数":
+    en: "Floating-point value = mantissa * base ^ exponent"
+    zh-CN: "浮点数值 = 尾数 * 底数 ^ 指数"
+    zh-TW: "浮點數值 = 尾數 * 底數 ^ 指數"
+    ja: "浮動小数点値 = 仮数 * 基数 ^ 指数"
+    es: "Valor de coma flotante = mantisa * base ^ exponente"
+    de: "Gleitkommawert = Mantisse * Basis ^ Exponent"
+    fr: "Valeur flottante = mantisse * base ^ exposant"
+    ko: "부동 소수점 값 = 가수 * 밑 ^ 지수"
+  "二进制浮点数":
+    en: "Binary floating-point number"
+    zh-CN: "二进制浮点数"
+    zh-TW: "二進位浮點數"
+    ja: "2 進浮動小数点数"
+    es: "Número de coma flotante binario"
+    de: "Binäre Gleitkommazahl"
+    fr: "Nombre flottant binaire"
+    ko: "이진 부동 소수점 수"
+  "逆向操作":
+    en: "Inverse operations"
+    zh-CN: "逆向操作"
+    zh-TW: "反向操作"
+    ja: "逆操作"
+    es: "Operaciones inversas"
+    de: "Umkehroperationen"
+    fr: "Opérations inverses"
+    ko: "서로 역연산"
+  "正交矩阵":
+    en: "Orthogonal matrix"
+    zh-CN: "正交矩阵"
+    zh-TW: "正交矩陣"
+    ja: "直交行列"
+    es: "Matriz ortogonal"
+    de: "Orthogonale Matrix"
+    fr: "Matrice orthogonale"
+    ko: "직교 행렬"
+  "上三角形矩阵":
+    en: "Upper triangular matrix"
+    zh-CN: "上三角形矩阵"
+    zh-TW: "上三角矩陣"
+    ja: "上三角行列"
+    es: "Matriz triangular superior"
+    de: "Obere Dreiecksmatrix"
+    fr: "Matrice triangulaire supérieure"
+    ko: "상삼각 행렬"
+  "精度":
+    en: "precision"
+    zh-CN: "精度"
+    zh-TW: "精度"
+    ja: "精度"
+    es: "precisión"
+    de: "Genauigkeit"
+    fr: "précision"
+    ko: "정밀도"
+  "元素":
+    en: "item"
+    zh-CN: "元素"
+    zh-TW: "項目"
+    ja: "要素"
+    es: "elemento"
+    de: "Element"
+    fr: "élément"
+    ko: "항목"
+  "缺失":
+    en: "missing"
+    zh-CN: "缺失"
+    zh-TW: "缺失"
+    ja: "欠損"
+    es: "ausente"
+    de: "fehlend"
+    fr: "manquant"
+    ko: "누락"

@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  age1:
+    en: age1 用时1 毫秒2 .ms2 - 分钟29 .minute29 时28 .小时28 .hour28 天27 .日27 .day27 月26 .month26 年25 .year25
+    zh-TW: age1 用时1 毫秒2 .ms2 - 分钟29 .minute29 时28 .小时28 .hour28 天27 .日27 .day27 月26 .month26 年25 .year25
+    ja: age1 用时1 毫秒2 .ms2 - 分钟29 .minute29 时28 .小时28 .hour28 天27 .日27 .day27 月26 .month26 年25 .year25
+    es: age1 用时1 毫秒2 .ms2 - 分钟29 .minute29 时28 .小时28 .hour28 天27 .日27 .day27 月26 .month26 年25 .year25
+    de: age1 用时1 毫秒2 .ms2 - 分钟29 .minute29 时28 .小时28 .hour28 天27 .日27 .day27 月26 .month26 年25 .year25
+    fr: age1 用时1 毫秒2 .ms2 - 分钟29 .minute29 时28 .小时28 .hour28 天27 .日27 .day27 月26 .month26 年25 .year25
+    ko: "age1 用时1 毫秒2 .ms2 - 分钟29 .minute29 时28 .小时28 .hour28 天27 .日27 .day27 月26 .month26 年25 .year25"

@@ -1,0 +1,38 @@
+defaultLocale: zh-CN
+cmd:
+  escapeXml:
+    zh-CN: xml 转义
+    en: xml Escape
+    zh-TW: xml 跳脫
+    ja: xml エスケープ
+    es: xml Escapar
+    de: xml Maskieren
+    fr: xml Échapper
+    ko: "xml 이스케이프"
+  unescapeXml:
+    zh-CN: xml 反转义
+    en: xml Unescape
+    zh-TW: xml 反向跳脫
+    ja: xml エスケープ解除
+    es: xml Desescapar
+    de: xml Demaskieren
+    fr: xml Déséchapper
+    ko: "xml 이스케이프 해제"
+  escapeHtml:
+    zh-CN: html 转义
+    en: html Escape
+    zh-TW: html 跳脫
+    ja: html エスケープ
+    es: html Escapar
+    de: html Maskieren
+    fr: html Échapper
+    ko: "html 이스케이프"
+  unescapeHtml:
+    zh-CN: html 反转义
+    en: html Unescape
+    zh-TW: html 反向跳脫
+    ja: html エスケープ解除
+    es: html Desescapar
+    de: html Demaskieren
+    fr: html Déséchapper
+    ko: "html 이스케이프 해제"

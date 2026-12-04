@@ -1,0 +1,74 @@
+defaultLocale: zh-CN
+cmd:
+  select:
+    en: select Query
+    zh-TW: select 查詢
+    ja: select クエリ
+    es: select Consulta
+    de: select Abfrage
+    fr: select Requête
+    ko: "select 조회"
+  count:
+    en: count Count
+    zh-TW: count 數量
+    ja: count 個数
+    es: count Cantidad
+    de: count Anzahl
+    fr: count Nombre
+    ko: "count 개수"
+  修改:
+    en: Update update Change
+    zh-TW: 修改 update 改
+    ja: 更新 update 変更
+    es: Actualizar update Cambiar
+    de: Aktualisieren update Ändern
+    fr: Mettre à jour update Modifier
+    ko: "수정 update 변경"
+  删除:
+    en: Delete delete Remove
+    zh-TW: 刪除 delete 刪
+    ja: 削除 delete 除去
+    es: Eliminar delete Quitar
+    de: Löschen delete Entfernen
+    fr: Supprimer delete Retirer
+    ko: "삭제 delete 제거"
+  删除表:
+    en: Delete table
+    zh-TW: 刪除資料表
+    ja: テーブルを削除
+    es: Eliminar tabla
+    de: Tabelle löschen
+    fr: Supprimer la table
+    ko: "테이블 삭제"
+  drop:
+    en: drop Delete column
+    zh-TW: drop 刪除欄位
+    ja: drop 列を削除
+    es: drop Eliminar columna
+    de: drop Spalte löschen
+    fr: drop Supprimer la colonne
+    ko: "drop 열 삭제"
+  add:
+    en: add Add column
+    zh-TW: add 新增欄位
+    ja: add 列を追加
+    es: add Añadir columna
+    de: add Spalte hinzufügen
+    fr: add Ajouter une colonne
+    ko: "add 열 추가"
+  视图:
+    en: View
+    zh-TW: 檢視表
+    ja: ビュー
+    es: Vista
+    de: Ansicht
+    fr: Vue
+    ko: "뷰"
+  事务:
+    en: Transaction
+    zh-TW: 交易
+    ja: トランザクション
+    es: Transacción
+    de: Transaktion
+    fr: Transaction
+    ko: "트랜잭션"

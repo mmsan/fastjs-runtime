@@ -1,0 +1,587 @@
+defaultLocale: zh-CN
+cmd:
+  struct:
+    en: struct Struct
+    zh-CN: struct 结构体
+    zh-TW: struct 結構
+    ja: struct 構造体
+    es: struct Estructura
+    de: struct Struktur
+    fr: struct Structure
+    ko: "struct 구조체"
+  interface:
+    en: interface Interface
+    zh-CN: interface 接口
+    zh-TW: interface 介面
+    ja: interface インターフェース
+    es: interface Interfaz
+    de: interface Schnittstelle
+    fr: interface Interface
+    ko: "interface 인터페이스"
+  空接口:
+    en: Empty interface
+    zh-CN: 空接口
+    zh-TW: 空介面
+    ja: 空インターフェース
+    es: Interfaz vacía
+    de: Leere Schnittstelle
+    fr: Interface vide
+    ko: "빈 인터페이스"
+  反射:
+    en: Reflection
+    zh-CN: 反射
+    zh-TW: 反射
+    ja: リフレクション
+    es: Reflexión
+    de: Reflexion
+    fr: Réflexion
+    ko: "리플렉션"
+  打印类型:
+    en: Print type
+    zh-CN: 打印类型
+    zh-TW: 列印型別
+    ja: 型を表示
+    es: Imprimir tipo
+    de: Typ ausgeben
+    fr: Afficher le type
+    ko: "형식 출력"
+  defer:
+    en: defer Deferred call
+    zh-CN: defer 延时调用
+    zh-TW: defer 延後呼叫
+    ja: defer 遅延呼び出し
+    es: defer Llamada diferida
+    de: defer Verzögerter Aufruf
+    fr: defer Appel différé
+    ko: "defer 지연 호출"
+  recover:
+    en: recover Catch exception
+    zh-CN: recover 捕获异常 异常捕获
+    zh-TW: recover 捕捉例外
+    ja: recover 例外を捕捉
+    es: recover Capturar excepción
+    de: recover Ausnahme abfangen
+    fr: recover Intercepter une exception
+    ko: "recover 예외 처리"
+  panic:
+    en: panic Throw exception throw
+    zh-CN: panic 抛出异常 throw
+    zh-TW: panic 擲出例外 throw
+    ja: panic 例外を送出 throw
+    es: panic Lanzar excepción throw
+    de: panic Ausnahme auslösen throw
+    fr: panic Lever une exception throw
+    ko: "panic 예외 발생 throw"
+  内存大小:
+    en: Memory size
+    zh-CN: 内存大小
+    zh-TW: 記憶體大小
+    ja: メモリサイズ
+    es: Tamaño de memoria
+    de: Speichergröße
+    fr: Taille mémoire
+    ko: "메모리 크기"
+  类型推断:
+    en: Type inference
+    zh-CN: 类型推断
+    zh-TW: 型別推斷
+    ja: 型推論
+    es: Inferencia de tipo
+    de: Typinferenz
+    fr: Inférence de type
+    ko: "형식 추론"
+  lock:
+    en: lock Mutex
+    zh-CN: lock 互斥锁
+    zh-TW: lock 互斥鎖
+    ja: lock ミューテックス
+    es: lock Bloqueo de exclusión mutua
+    de: lock Mutex
+    fr: lock Verrou d’exclusion mutuelle
+    ko: "lock 뮤텍스"
+  rwlock:
+    en: rwlock Read and write lock
+    zh-CN: rwlock 读写锁
+    zh-TW: rwlock 讀寫鎖
+    ja: rwlock 読み書きロック
+    es: rwlock Bloqueo de lectura y escritura
+    de: rwlock Lese und Schreibsperre
+    fr: rwlock Verrou de lecture et écriture
+    ko: "rwlock 읽기 및 쓰기 잠금"
+  读锁:
+    en: Read lock
+    zh-CN: 读锁
+    zh-TW: 讀取鎖
+    ja: 読み取りロック
+    es: Bloqueo de lectura
+    de: Lesesperre
+    fr: Verrou de lecture
+    ko: "읽기 잠금"
+  写锁:
+    en: Write lock
+    zh-CN: 写锁
+    zh-TW: 寫入鎖
+    ja: 書き込みロック
+    es: Bloqueo de escritura
+    de: Schreibsperre
+    fr: Verrou d’écriture
+    ko: "쓰기 잠금"
+  chan:
+    en: chan Communication
+    zh-CN: chan 通信
+    zh-TW: chan 通訊
+    ja: chan 通信
+    es: chan Comunicación
+    de: chan Kommunikation
+    fr: chan Communication
+    ko: "chan 통신"
+  发送:
+    en: Send message
+    zh-CN: 发送 消息
+    zh-TW: 傳送訊息
+    ja: メッセージを送信
+    es: Enviar mensaje
+    de: Nachricht senden
+    fr: Envoyer un message
+    ko: "메시지 보내기"
+  获取:
+    en: Receive message
+    zh-CN: 获取 接受 消息
+    zh-TW: 接收訊息
+    ja: メッセージを受信
+    es: Recibir mensaje
+    de: Nachricht empfangen
+    fr: Recevoir un message
+    ko: "메시지 받기"
+  海象:
+    en: Short variable declaration local
+    zh-CN: 海象 局部
+    zh-TW: 短變數宣告 區域
+    ja: 短縮変数宣言 ローカル
+    es: Declaración corta de variable local
+    de: Kurze lokale Variablendeklaration
+    fr: Déclaration courte de variable locale
+    ko: "짧은 변수 선언 지역 변수"
+  arr:
+    en: arr Array - ${f.types}
+    zh-CN: arr 数组 - ${f.types}
+    zh-TW: arr 陣列 - ${f.types}
+    ja: arr 配列 - ${f.types}
+    es: arr Array - ${f.types}
+    de: arr Array - ${f.types}
+    fr: arr Tableau - ${f.types}
+    ko: "arr 배열 - ${f.types}"
+  定义数组:
+    en: Declare array - ${f.types}}}
+    zh-CN: 定义数组 - ${f.types}}}
+    zh-TW: 宣告陣列 - ${f.types}}}
+    ja: 配列を宣言 - ${f.types}}}
+    es: Declarar array - ${f.types}}}
+    de: Array deklarieren - ${f.types}}}
+    fr: Déclarer un tableau - ${f.types}}}
+    ko: "배열 선언 - ${f.types}}}"
+  切片:
+    en: Slice
+    zh-CN: 切片
+    zh-TW: 切片
+    ja: スライス
+    es: Segmento
+    de: Slice
+    fr: Tranche
+    ko: "슬라이스"
+  list:
+    en: list Linked list
+    zh-CN: list 链表
+    zh-TW: list 鏈結串列
+    ja: list 連結リスト
+    es: list Lista enlazada
+    de: list Verkettete Liste
+    fr: list Liste chaînée
+    ko: "list 연결 리스트"
+  PushBack:
+    en: PushBack append add - 数组1
+    zh-CN: PushBack append add - 数组1
+    zh-TW: PushBack append add - 数组1
+    ja: PushBack append add - 数组1
+    es: PushBack append add - 数组1
+    de: PushBack append add - 数组1
+    fr: PushBack append add - 数组1
+    ko: "PushBack append add - 数组1"
+  itoa:
+    en: itoa Number ➞ String
+    zh-CN: itoa 数值 ➞ 字符串
+    zh-TW: itoa 數值 ➞ 字串
+    ja: itoa 数値 ➞ 文字列
+    es: itoa Número ➞ Cadena
+    de: itoa Zahl ➞ Zeichenfolge
+    fr: itoa Nombre ➞ Chaîne
+    ko: "itoa 숫자 ➞ 문자열"
+  Atoi:
+    en: Atoi String ➞ Number
+    zh-CN: Atoi 字符串 ➞ 数值
+    zh-TW: Atoi 字串 ➞ 數值
+    ja: Atoi 文字列 ➞ 数値
+    es: Atoi Cadena ➞ Número
+    de: Atoi Zeichenfolge ➞ Zahl
+    fr: Atoi Chaîne ➞ Nombre
+    ko: "Atoi 문자열 ➞ 숫자"
+  不序列号该字段:
+    en: Exclude this field from serialization
+    zh-CN: 不序列号该字段
+    zh-TW: 不序列化此欄位
+    ja: このフィールドをシリアライズしない
+    es: Excluir este campo de la serialización
+    de: Dieses Feld von der Serialisierung ausschließen
+    fr: Exclure ce champ de la sérialisation
+    ko: "이 필드를 직렬화에서 제외"
+  时间戳:
+    en: Timestamp
+    zh-CN: 时间戳
+    zh-TW: 時間戳記
+    ja: タイムスタンプ
+    es: Marca de tiempo
+    de: Zeitstempel
+    fr: Horodatage
+    ko: "타임스탬프"
+  分组:
+    en: Group gin
+    zh-CN: 分组 gin
+    zh-TW: 分組 gin
+    ja: グループ gin
+    es: Grupo gin
+    de: Gruppe gin
+    fr: Groupe gin
+    ko: "그룹 gin"
+  表单验证:
+    en: Form validation
+    zh-CN: 表单验证
+    zh-TW: 表單驗證
+    ja: フォーム検証
+    es: Validación de formulario
+    de: Formularvalidierung
+    fr: Validation de formulaire
+    ko: "폼 유효성 검사"
+  中文:
+    en: Chinese translation
+    zh-CN: 中文 翻译
+    zh-TW: 中文翻譯
+    ja: 中国語翻訳
+    es: Traducción al chino
+    de: Chinesische Übersetzung
+    fr: Traduction en chinois
+    ko: "중국어 번역"
+  翻译:
+    en: Translate
+    zh-CN: 翻译
+    zh-TW: 翻譯
+    ja: 翻訳
+    es: Traducir
+    de: Übersetzen
+    fr: Traduire
+    ko: "번역"
+  中间件:
+    en: Middleware
+    zh-CN: 中间件
+    zh-TW: 中介軟體
+    ja: ミドルウェア
+    es: Middleware
+    de: Middleware
+    fr: Intergiciel
+    ko: "미들웨어"
+  functionDeclaration:
+    en: func
+    zh-CN: func
+    zh-TW: func
+    ja: func
+    es: func
+    de: func
+    fr: func
+    ko: "func"
+  functionWithError:
+    en: func err
+    zh-CN: func err
+    zh-TW: func err
+    ja: func err
+    es: func err
+    de: func err
+    fr: func err
+    ko: "func err"
+  structMethod:
+    en: func struct Struct method class method
+    zh-CN: func struct 结构体方法 类方法
+    zh-TW: func struct 結構方法 類別方法
+    ja: func struct 構造体メソッド クラスメソッド
+    es: func struct Método de estructura método de clase
+    de: func struct Strukturmethode Klassenmethode
+    fr: func struct Méthode de structure méthode de classe
+    ko: "func struct 구조체 메서드 클래스 메서드"
+  allocateValue:
+    en: new
+    zh-CN: new
+    zh-TW: new
+    ja: new
+    es: new
+    de: new
+    fr: new
+    ko: "new"
+  newError:
+    en: new error
+    zh-CN: new error
+    zh-TW: new error
+    ja: new error
+    es: new error
+    de: new error
+    fr: new error
+    ko: "new error"
+  importPackage:
+    en: import
+    zh-CN: import
+    zh-TW: import
+    ja: import
+    es: import
+    de: import
+    fr: import
+    ko: "import"
+  waitGroupDeclaration:
+    en: wg
+    zh-CN: wg
+    zh-TW: wg
+    ja: wg
+    es: wg
+    de: wg
+    fr: wg
+    ko: "wg"
+  waitGroupAdd:
+    en: wg add
+    zh-CN: wg add
+    zh-TW: wg add
+    ja: wg add
+    es: wg add
+    de: wg add
+    fr: wg add
+    ko: "wg add"
+  waitGroupDone:
+    en: wg done
+    zh-CN: wg done
+    zh-TW: wg done
+    ja: wg done
+    es: wg done
+    de: wg done
+    fr: wg done
+    ko: "wg done"
+  waitGroupWait:
+    en: wg wait
+    zh-CN: wg wait
+    zh-TW: wg wait
+    ja: wg wait
+    es: wg wait
+    de: wg wait
+    fr: wg wait
+    ko: "wg wait"
+  mapLookupCondition:
+    en: get
+    zh-CN: get
+    zh-TW: get
+    ja: get
+    es: get
+    de: get
+    fr: get
+    ko: "get"
+  stringFlag:
+    en: Argument parsing
+    zh-CN: 参数 解析
+    zh-TW: 參數解析
+    ja: 引数解析
+    es: Análisis de argumentos
+    de: Argumentanalyse
+    fr: Analyse des arguments
+    ko: "인수 파싱"
+  integerFlag:
+    en: Argument parsing int
+    zh-CN: 参数 解析 int
+    zh-TW: 參數解析 int
+    ja: 引数解析 int
+    es: Análisis de argumentos int
+    de: Argumentanalyse int
+    fr: Analyse des arguments int
+    ko: "인수 파싱 int"
+  parseFlags:
+    en: Parse arguments invoke
+    zh-CN: 参数 解析 调用
+    zh-TW: 解析參數 呼叫
+    ja: 引数解析を呼び出す
+    es: Invocar análisis de argumentos
+    de: Argumentanalyse aufrufen
+    fr: Appeler l’analyse des arguments
+    ko: "인수 파싱 호출"
+  mapLookup:
+    en: get map
+    zh-CN: get map
+    zh-TW: get map
+    ja: get map
+    es: get map
+    de: get map
+    fr: get map
+    ko: "get map"
+  rangeLoop:
+    en: for
+    zh-CN: for
+    zh-TW: for
+    ja: for
+    es: for
+    de: for
+    fr: for
+    ko: "for"
+  indexedLoop:
+    en: fori
+    zh-CN: fori
+    zh-TW: fori
+    ja: fori
+    es: fori
+    de: fori
+    fr: fori
+    ko: "fori"
+  lengthLoop:
+    en: fori size count len
+    zh-CN: fori size count len
+    zh-TW: fori size count len
+    ja: fori size count len
+    es: fori size count len
+    de: fori size count len
+    fr: fori size count len
+    ko: "fori size count len"
+  mapEntryLoop:
+    en: for kv
+    zh-CN: for kv
+    zh-TW: for kv
+    ja: for kv
+    es: for kv
+    de: for kv
+    fr: for kv
+    ko: "for kv"
+  sortPostfix:
+    en: sort
+    zh-CN: sort
+    zh-TW: sort
+    ja: sort
+    es: sort
+    de: sort
+    fr: sort
+    ko: "sort"
+  sortInterface:
+    en: sort Sorting interface
+    zh-CN: sort 排序协议
+    zh-TW: sort 排序介面
+    ja: sort ソートインターフェース
+    es: sort Interfaz de ordenación
+    de: sort Sortierschnittstelle
+    fr: sort Interface de tri
+    ko: "sort 정렬 인터페이스"
+  ginGetRoute:
+    en: get gin
+    zh-CN: get gin
+    zh-TW: get gin
+    ja: get gin
+    es: get gin
+    de: get gin
+    fr: get gin
+    ko: "get gin"
+  ginPostRoute:
+    en: post gin
+    zh-CN: post gin
+    zh-TW: post gin
+    ja: post gin
+    es: post gin
+    de: post gin
+    fr: post gin
+    ko: "post gin"
+  importGin:
+    en: import gin
+    zh-CN: import gin
+    zh-TW: import gin
+    ja: import gin
+    es: import gin
+    de: import gin
+    fr: import gin
+    ko: "import gin"
+  groupGetRoute:
+    en: get Group
+    zh-CN: get 分组
+    zh-TW: get 分組
+    ja: get グループ
+    es: get Grupo
+    de: get Gruppe
+    fr: get Groupe
+    ko: "get 그룹"
+  groupPostRoute:
+    en: post Group
+    zh-CN: post 分组
+    zh-TW: post 分組
+    ja: post グループ
+    es: post Grupo
+    de: post Gruppe
+    fr: post Groupe
+    ko: "post 그룹"
+  queryParameter:
+    en: get Parameter
+    zh-CN: get 参数
+    zh-TW: get 參數
+    ja: get パラメーター
+    es: get Parámetro
+    de: get Parameter
+    fr: get Paramètre
+    ko: "get 매개변수"
+  formParameter:
+    en: post Parameter
+    zh-CN: post 参数
+    zh-TW: post 參數
+    ja: post パラメーター
+    es: post Parámetro
+    de: post Parameter
+    fr: post Paramètre
+    ko: "post 매개변수"
+  protobufResponse:
+    en: Return protobuf
+    zh-CN: 返回 protobuf
+    zh-TW: 回傳 protobuf
+    ja: 返す protobuf
+    es: Devolver protobuf
+    de: Zurückgeben protobuf
+    fr: Renvoyer protobuf
+    ko: "protobuf 반환"
+  jsonResponse:
+    en: Return json
+    zh-CN: 返回 json
+    zh-TW: 回傳 json
+    ja: 返す json
+    es: Devolver json
+    de: Zurückgeben json
+    fr: Renvoyer json
+    ko: "json 반환"
+  PushFront:
+    en: PushFront Insert at front add first
+    zh-CN: PushFront 添加到开头 add first
+    zh-TW: PushFront 新增至開頭 add first
+    ja: PushFront 先頭に追加 add first
+    es: PushFront Insertar al principio add first
+    de: PushFront Am Anfang einfügen add first
+    fr: PushFront Insérer au début add first
+    ko: "PushFront 맨 앞에 삽입 add first"
+  PushBackList:
+    en: PushBackList Append list ads first
+    zh-CN: PushBackList 追加列表 ads first
+    zh-TW: PushBackList 附加串列 ads first
+    ja: PushBackList リストを末尾に追加 ads first
+    es: PushBackList Añadir lista al final ads first
+    de: PushBackList Liste anhängen ads first
+    fr: PushBackList Ajouter la liste à la fin ads first
+    ko: "PushBackList 리스트를 뒤에 추가 ads first"
+  PushFrontList:
+    en: PushFrontList Prepend list ads first
+    zh-CN: PushFrontList 添加列表到开头 ads first
+    zh-TW: PushFrontList 新增串列至開頭 ads first
+    ja: PushFrontList リストを先頭に追加 ads first
+    es: PushFrontList Añadir lista al principio ads first
+    de: PushFrontList Liste voranstellen ads first
+    fr: PushFrontList Ajouter la liste au début ads first
+    ko: "PushFrontList 리스트를 앞에 추가 ads first"

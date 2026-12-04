@@ -1,0 +1,120 @@
+defaultLocale: zh-CN
+cmd:
+  文件:
+    zh-CN: 文件
+    en: File
+    zh-TW: 檔案
+    ja: ファイル
+    es: Archivo
+    de: Datei
+    fr: Fichier
+    ko: "파일"
+  逐行:
+    zh-CN: 逐行 读取 读文件
+    en: Read file line by line
+    zh-TW: 逐行 讀取 讀檔
+    ja: ファイルを行単位で読み込む
+    es: Leer archivo línea por línea
+    de: Datei zeilenweise lesen
+    fr: Lire le fichier ligne par ligne
+    ko: "파일을 줄 단위로 읽기"
+  后缀:
+    zh-CN: 后缀
+    en: Suffix
+    zh-TW: 後綴
+    ja: 接尾辞
+    es: Sufijo
+    de: Suffix
+    fr: Suffixe
+    ko: "접미사"
+  readPythonFile:
+    zh-CN: read 读取 读文件 - 字符串|二进制
+    en: read Read file - Text|Binary
+    zh-TW: read 讀取檔案 - 文字|二進位
+    ja: read ファイルを読み込む - テキスト|バイナリ
+    es: read Leer archivo - Texto|Binario
+    de: read Datei lesen - Text|Binär
+    fr: read Lire un fichier - Texte|Binaire
+    ko: "read 파일 읽기 - 텍스트|바이너리"
+  readline:
+    zh-CN: readline 按行 逐行 读取
+    en: readline Read line by line
+    zh-TW: readline 逐行 讀取
+    ja: readline 行単位で読み込む
+    es: readline Leer línea por línea
+    de: readline Zeilenweise lesen
+    fr: readline Lire ligne par ligne
+    ko: "readline 줄 단위로 읽기"
+  writePythonFile:
+    zh-CN: write 写入 写文件 - 字符串|二进制 追加
+    en: write Write file - Text|Binary Append
+    zh-TW: write 寫入檔案 - 文字|二進位 附加
+    ja: write ファイルを書き込む - テキスト|バイナリ 追記
+    es: write Escribir archivo - Texto|Binario Anexar
+    de: write Datei schreiben - Text|Binär Anhängen
+    fr: write Écrire un fichier - Texte|Binaire Ajouter
+    ko: "write 파일 쓰기 - 텍스트|바이너리 덧붙이기"
+  遍历目录:
+    zh-CN: 遍历目录
+    en: Traverse directory
+    zh-TW: 遍歷目錄
+    ja: ディレクトリを走査
+    es: Recorrer directorio
+    de: Verzeichnis durchlaufen
+    fr: Parcourir le répertoire
+    ko: "폴더 순회"
+  download:
+    zh-CN: download 下载
+    en: download Download
+    zh-TW: download 下載
+    ja: download ダウンロード
+    es: download Descargar
+    de: download Herunterladen
+    fr: download Télécharger
+    ko: "download 다운로드"
+  readJsFile:
+    zh-CN: read 读取 读文件
+    en: read Read file
+    zh-TW: read 讀取檔案
+    ja: read ファイルを読み込む
+    es: read Leer archivo
+    de: read Datei lesen
+    fr: read Lire un fichier
+    ko: "read 파일 읽기"
+  writeJsFile:
+    zh-CN: write 写入 写文件
+    en: write Write file
+    zh-TW: write 寫入檔案
+    ja: write ファイルを書き込む
+    es: write Escribir archivo
+    de: write Datei schreiben
+    fr: write Écrire un fichier
+    ko: "write 파일 쓰기"
+  遍历-目录:
+    zh-CN: 遍历-目录 简单1 同步1
+    en: Traverse-directory 简单1 同步1
+    zh-TW: 遍歷-目錄 简单1 同步1
+    ja: 走査-ディレクトリ 简单1 同步1
+    es: Recorrer-directorio 简单1 同步1
+    de: Verzeichnis-durchlaufen 简单1 同步1
+    fr: Parcourir-répertoire 简单1 同步1
+    ko: "폴더 순회 简单1 同步1"
+commandOptions:
+  binary:
+    zh-CN: []
+    en: Binary
+    zh-TW: [二進位, Binary]
+    ja: [バイナリ, Binary]
+    es: [Binario, Binary]
+    de: [Binär, Binary]
+    fr: [Binaire, Binary]
+    ko: "바이너리"
+  append:
+    zh-CN: []
+    en: Append
+    zh-TW: ["附加","Append"]
+    ja: ["追記","Append"]
+    es: ["Anexar","Append"]
+    de: ["Anhängen","Append"]
+    fr: ["Ajouter","Append"]
+    ko: "덧붙이기"

@@ -1,0 +1,26 @@
+defaultLocale: zh-CN
+cmd:
+  定时器:
+    en: Timer
+    zh-TW: 計時器
+    ja: タイマー
+    es: Temporizador
+    de: Timer
+    fr: Minuteur
+    ko: "타이머"
+  间隔执行:
+    en: Interval timer
+    zh-TW: 間隔執行 計時器
+    ja: 定期実行タイマー
+    es: Temporizador de intervalos
+    de: Intervalltimer
+    fr: Minuteur à intervalles
+    ko: "반복 타이머"
+  停止:
+    en: Stop timer
+    zh-TW: 停止 計時器
+    ja: タイマー停止
+    es: Detener temporizador
+    de: Timer stoppen
+    fr: Arrêter le minuteur
+    ko: "타이머 중지"

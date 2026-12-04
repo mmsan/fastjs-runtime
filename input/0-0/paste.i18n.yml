@@ -1,0 +1,18 @@
+defaultLocale: zh-CN
+cmd:
+  粘贴:
+    en: Paste
+    zh-TW: 貼上
+    ja: 貼り付け
+    es: Pegar
+    de: Einfügen
+    fr: Coller
+    ko: "붙여넣기"
+  补空格:
+    en: Pad spaces
+    zh-TW: 補空格
+    ja: 空白を補完
+    es: Rellenar espacios
+    de: Leerzeichen ergänzen
+    fr: Compléter les espaces
+    ko: "공백 채우기"

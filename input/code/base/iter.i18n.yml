@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  迭代示例:
+    en: Iteration example
+    zh-TW: 迭代範例
+    ja: 反復処理の例
+    es: Ejemplo de iteración
+    de: Iterationsbeispiel
+    fr: Exemple d’itération
+    ko: "반복 예제"

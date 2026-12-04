@@ -1,0 +1,20 @@
+defaultLocale: zh-CN
+cmd:
+  elapsedTime:
+    zh-CN: 耗时
+    en: Elapsed time
+    zh-TW: 耗時
+    ja: 経過時間
+    es: Tiempo transcurrido
+    de: Verstrichene Zeit
+    fr: Temps écoulé
+    ko: "소요 시간"
+  repeatedTiming:
+    zh-CN: 耗时 多次
+    en: Repeated timing
+    zh-TW: 多次計時
+    ja: 繰り返し計測
+    es: Medición repetida
+    de: Wiederholte Zeitmessung
+    fr: Mesure répétée
+    ko: "반복 시간 측정"

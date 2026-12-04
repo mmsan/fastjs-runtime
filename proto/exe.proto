@@ -1,0 +1,70 @@
+syntax = "proto3";
+import "base.proto";
+package fastGrpc;
+service Exe {
+  rpc IsRunning(Request) returns (Response) {}
+  rpc CloseWindow(Request) returns (Response) {}
+  rpc Play(Request) returns (Response) {}
+  rpc GetTopWindow(Request) returns (Response) {}
+  rpc GetTopWindowTitle(Request) returns (Response) {}
+  rpc GetTopWindowProcess(Request) returns (Response) {}
+  rpc GetClipboard(Request) returns (Response) {}
+  rpc SetTopWindow(Request) returns (Response) {}
+  rpc SetJsPid(Request) returns (Response) {}
+  rpc FindImage(Request) returns (Response) {}
+  rpc FindImages(Request) returns (Response) {}
+  rpc FindLikeImages(Request) returns (Response) {}
+  rpc PartitionImage(Request) returns (Response) {}
+  rpc SetStateInfo(Request) returns (Response) {}
+  rpc RestartFastJs(Request) returns (Response) {}
+  rpc OnJsCmdChanged(Request) returns (Response) {}
+  rpc ctrlC(Request) returns (Response) {}
+  rpc scriptSync(Request) returns (Response) {}
+  rpc GetPinyin(Request) returns (Response) {}
+  rpc GetPinyinFull(Request) returns (Response) {}
+  rpc FindChildName(Request) returns (Response) {}
+  rpc FindFunName(Request) returns (Response) {}
+  rpc ShowOk(Request) returns (Response) {}
+  rpc SetCurrentUrl(Request) returns (Response) {}
+  rpc ScreenShot(Request) returns (Response) {}
+  rpc winRun(Request) returns (Response) {}
+  rpc responseCommon(Request) returns (Response) {}
+  rpc isRunningProcess(Request) returns (Response) {}
+  rpc isRunningF13(Request) returns (Response) {}
+  rpc hasAuto(Request) returns (Response) {}
+  rpc ctrlF(Request) returns (Response) {}
+  rpc GetIdeaState(Request) returns (Response) {}
+  rpc editWithVscode(Request) returns (Response) {}
+  rpc ctrlAForTerminal(Request) returns (Response) {}
+  rpc getCmdForTerminal(Request) returns (Response) {}
+  rpc willCtrlShiftW(Request) returns (Response) {}
+  rpc emit(RequestCommon) returns (Response) {}
+  rpc Ocr(OcrRequest) returns (OcrReply) {}
+
+
+}
+
+message OcrRequest {
+  string img = 1;
+  bool is_show = 2;
+  bool capture = 3;
+  string range = 4;
+  bytes image_bytes = 5;
+}
+
+message OcrItem {
+  int32 center_x = 1;
+  int32 center_y = 2;
+  int32 width = 3;
+  int32 height = 4;
+  string text = 5;
+  float score = 6;
+}
+
+message OcrReply {
+  bool ok = 1;
+  string error = 2;
+  repeated OcrItem items = 3;
+  int32 x = 4;
+  int32 y = 5;
+}

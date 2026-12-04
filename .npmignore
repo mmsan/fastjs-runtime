@@ -1,0 +1,11 @@
+
+# Tests and development UI are maintained in the private test workspace.
+test/
+tests/
+**/tests/
+**/__tests__/
+**/*.test.*
+**/*.spec.*
+**/*.check.*
+vitest.config.*
+config-web-ui/

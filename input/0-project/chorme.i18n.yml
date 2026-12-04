@@ -1,0 +1,18 @@
+defaultLocale: zh-CN
+cmd:
+  编辑:
+    en: Edit
+    zh-TW: 編輯
+    ja: 編集
+    es: Editar
+    de: Bearbeiten
+    fr: Modifier
+    ko: "편집"
+  上一次结果:
+    en: Previous result
+    zh-TW: 上一次結果
+    ja: 前回の結果
+    es: Resultado anterior
+    de: Vorheriges Ergebnis
+    fr: Résultat précédent
+    ko: "이전 결과"

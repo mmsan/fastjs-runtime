@@ -1,0 +1,68 @@
+defaultLocale: en
+text:
+  clickImage target unavailable:
+    zh-CN: clickImage 目标不可用
+    zh-TW: clickImage 目標無法使用
+    es: El objetivo de clickImage no está disponible
+    ja: clickImage の対象を利用できません
+    de: Das clickImage-Ziel ist nicht verfügbar
+    fr: La cible de clickImage n’est pas disponible
+    ko: "clickImage 대상을 사용할 수 없습니다"
+  "clickImage not found:":
+    zh-CN: "clickImage 未找到:"
+    zh-TW: "找不到 clickImage:"
+    es: "No se encontró clickImage:"
+    ja: "clickImage が見つかりません:"
+    de: "clickImage nicht gefunden:"
+    fr: "clickImage introuvable :"
+    ko: "clickImage를 찾을 수 없습니다:"
+  clickImage target changed or point is outside the target:
+    zh-CN: clickImage 目标已更改或点击位置不在目标范围内
+    zh-TW: clickImage 目標已變更，或座標位於目標範圍外
+    es: El objetivo de clickImage cambió o el punto está fuera del objetivo
+    ja: clickImage の対象が変更されたか、座標が対象の範囲外です
+    de: Das clickImage-Ziel hat sich geändert oder der Punkt liegt außerhalb des
+      Ziels
+    fr: La cible de clickImage a changé ou le point se trouve en dehors de la cible
+    ko: "clickImage 대상이 변경되었거나 좌표가 대상 밖에 있습니다"
+  clickText target unavailable:
+    zh-CN: clickText 目标不可用
+    zh-TW: clickText 目標無法使用
+    es: El objetivo de clickText no está disponible
+    ja: clickText の対象を利用できません
+    de: Das clickText-Ziel ist nicht verfügbar
+    fr: La cible de clickText n’est pas disponible
+    ko: "clickText 대상을 사용할 수 없습니다"
+  "clickText not found:":
+    zh-CN: "clickText 未找到:"
+    zh-TW: "找不到 clickText:"
+    es: "No se encontró clickText:"
+    ja: "clickText が見つかりません:"
+    de: "clickText nicht gefunden:"
+    fr: "clickText introuvable :"
+    ko: "clickText를 찾을 수 없습니다:"
+  "jrpc:findImage returned an empty response":
+    zh-CN: "jrpc:findImage 返回空响应"
+    zh-TW: jrpc:findImage 傳回空白回應
+    es: jrpc:findImage devolvió una respuesta vacía
+    ja: jrpc:findImage が空の応答を返しました
+    de: jrpc:findImage hat eine leere Antwort zurückgegeben
+    fr: jrpc:findImage a renvoyé une réponse vide
+    ko: "jrpc:findImage가 빈 응답을 반환했습니다"
+  clickText target changed or point is outside the target:
+    zh-CN: clickText 目标已更改或点击位置不在目标范围内
+    zh-TW: clickText 目標已變更，或座標位於目標範圍外
+    es: El objetivo de clickText cambió o el punto está fuera del objetivo
+    ja: clickText の対象が変更されたか、座標が対象の範囲外です
+    de: Das clickText-Ziel hat sich geändert oder der Punkt liegt außerhalb des
+      Ziels
+    fr: La cible de clickText a changé ou le point se trouve en dehors de la cible
+    ko: "clickText 대상이 변경되었거나 좌표가 대상 밖에 있습니다"
+  "waitText not found:":
+    zh-CN: "waitText 未找到:"
+    zh-TW: "找不到 waitText:"
+    es: "No se encontró waitText:"
+    ja: "waitText が見つかりません:"
+    de: "waitText nicht gefunden:"
+    fr: "waitText introuvable :"
+    ko: "waitText를 찾을 수 없습니다:"

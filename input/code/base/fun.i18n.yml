@@ -1,0 +1,75 @@
+defaultLocale: zh-CN
+cmd:
+  "-":
+    zh-CN: "- 默认参数29"
+    en: "- 默认参数29"
+    zh-TW: "- 默认参数29"
+    ja: "- 默认参数29"
+    es: "- 默认参数29"
+    de: "- 默认参数29"
+    fr: "- 默认参数29"
+    ko: "- 默认参数29"
+  javascriptFunction:
+    zh-CN: fun .fn - export async
+    en: fun .fn - export async
+    zh-TW: fun .fn - export async
+    ja: fun .fn - export async
+    es: fun .fn - export async
+    de: fun .fn - export async
+    fr: fun .fn - export async
+    ko: "fun .fn - export async"
+  typedFunction:
+    zh-CN: fun .fn - public1 static2 ps3 ${f.types}
+    en: fun .fn - public1 static2 ps3 ${f.types}
+    zh-TW: fun .fn - public1 static2 ps3 ${f.types}
+    ja: fun .fn - public1 static2 ps3 ${f.types}
+    es: fun .fn - public1 static2 ps3 ${f.types}
+    de: fun .fn - public1 static2 ps3 ${f.types}
+    fr: fun .fn - public1 static2 ps3 ${f.types}
+    ko: "fun .fn - public1 static2 ps3 ${f.types}"
+  pythonTestFunction:
+    zh-CN: fun - 测试|test
+    en: fun - Test|test
+    zh-TW: fun - 測試|test
+    ja: fun - テスト|test
+    es: fun - Prueba|test
+    de: fun - Test|test
+    fr: fun - Test|test
+    ko: "fun - 테스트|test"
+  生成器:
+    zh-CN: 生成器
+    en: Generator
+    zh-TW: 產生器
+    ja: ジェネレーター
+    es: Generador
+    de: Generator
+    fr: Générateur
+    ko: "제너레이터"
+  通用:
+    zh-CN: 通用
+    en: General
+    zh-TW: 通用
+    ja: 汎用
+    es: General
+    de: Allgemein
+    fr: Général
+    ko: "일반"
+  方法:
+    zh-CN: 方法 通用
+    en: General method
+    zh-TW: 方法 通用
+    ja: 汎用メソッド
+    es: Método general
+    de: Allgemeine Methode
+    fr: Méthode générale
+    ko: "일반 메서드"
+commandOptions:
+  generator:
+    zh-CN: []
+    en: Generator
+    zh-TW: [產生器, Generator]
+    ja: [ジェネレーター, Generator]
+    es: [Generador, Generator]
+    de: Generator
+    fr: [Générateur, Generator]
+    ko: "제너레이터"

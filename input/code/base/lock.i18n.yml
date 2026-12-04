@@ -1,0 +1,26 @@
+defaultLocale: zh-CN
+cmd:
+  锁:
+    en: Lock
+    zh-TW: 鎖定
+    ja: ロック
+    es: Bloquear
+    de: Sperren
+    fr: Verrouiller
+    ko: "잠금"
+  新建:
+    en: Create new
+    zh-TW: 新增 建立 new
+    ja: 新規作成 new
+    es: Crear new
+    de: Erstellen new
+    fr: Créer new
+    ko: "새로 만들기"
+  解锁:
+    en: Unlock
+    zh-TW: 解鎖
+    ja: ロック解除
+    es: Desbloquear
+    de: Entsperren
+    fr: Déverrouiller
+    ko: "잠금 해제"

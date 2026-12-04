@@ -1,0 +1,50 @@
+defaultLocale: zh-CN
+cmd:
+  空格:
+    en: Space
+    zh-TW: 空格
+    ja: 空白
+    es: Espacio
+    de: Leerzeichen
+    fr: Espace
+    ko: "공백"
+  小于号:
+    en: Less-than sign
+    zh-TW: 小於符號
+    ja: 小なり記号
+    es: Signo menor que
+    de: Kleiner-als-Zeichen
+    fr: Signe inférieur à
+    ko: "작음 기호"
+  大于号:
+    en: Greater-than sign
+    zh-TW: 大於符號
+    ja: 大なり記号
+    es: Signo mayor que
+    de: Größer-als-Zeichen
+    fr: Signe supérieur à
+    ko: "큼 기호"
+  placeholder:
+    en: placeholder Placeholder
+    zh-TW: placeholder 預留位置
+    ja: placeholder プレースホルダー
+    es: placeholder Marcador de posición
+    de: placeholder Platzhalter
+    fr: placeholder Espace réservé
+    ko: "placeholder 자리 표시자"
+  autofocus:
+    en: autofocus Focus
+    zh-TW: autofocus 焦點
+    ja: autofocus フォーカス
+    es: autofocus Foco
+    de: autofocus Fokus
+    fr: autofocus Focus
+    ko: "autofocus 포커스"
+  刷新网页:
+    en: Refresh page
+    zh-TW: 重新整理網頁
+    ja: ページを更新
+    es: Actualizar página
+    de: Seite aktualisieren
+    fr: Actualiser la page
+    ko: "페이지 새로 고침"

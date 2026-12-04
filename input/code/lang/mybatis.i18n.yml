@@ -1,0 +1,18 @@
+defaultLocale: zh-CN
+cmd:
+  查询:
+    en: Query
+    zh-TW: 查詢
+    ja: クエリ
+    es: Consulta
+    de: Abfrage
+    fr: Requête
+    ko: "조회"
+  查询条件:
+    en: Query conditions wrapper
+    zh-TW: 查詢條件 包裝
+    ja: クエリ条件 ラッパー
+    es: Condiciones de consulta envoltorio
+    de: Abfragebedingungen Wrapper
+    fr: Conditions de requête enveloppe
+    ko: "조회 조건 래퍼"

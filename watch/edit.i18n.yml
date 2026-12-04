@@ -1,0 +1,58 @@
+defaultLocale: en
+text:
+  "Manual cleanup required for key:":
+    zh-CN: "此键需要手动清理:"
+    zh-TW: 此索引鍵需要手動清理：
+    es: "Se requiere una limpieza manual para la clave:"
+    ja: "次のキーは手動でクリーンアップする必要があります:"
+    de: "Für diesen Schlüssel ist eine manuelle Bereinigung erforderlich:"
+    fr: "Un nettoyage manuel est requis pour la clé :"
+    ko: "수동 정리가 필요한 키:"
+  "Missing subkey in file:":
+    zh-CN: "文件缺少子键:"
+    zh-TW: 檔案中缺少子索引鍵：
+    es: "Falta la subclave en el archivo:"
+    ja: "ファイルにサブキーがありません:"
+    de: "Unterschlüssel in Datei fehlt:"
+    fr: "Sous-clé manquante dans le fichier :"
+    ko: "파일에 하위 키가 없습니다:"
+  "Missing index in file:":
+    zh-CN: "文件缺少索引:"
+    zh-TW: 檔案中缺少索引：
+    es: "Falta el índice en el archivo:"
+    ja: "ファイルにインデックスがありません:"
+    de: "Index in Datei fehlt:"
+    fr: "Index manquant dans le fichier :"
+    ko: "파일에 인덱스가 없습니다:"
+  "Missing key in file:":
+    zh-CN: "文件缺少键:"
+    zh-TW: 檔案中缺少索引鍵：
+    es: "Falta la clave en el archivo:"
+    ja: "ファイルにキーがありません:"
+    de: "Schlüssel in Datei fehlt:"
+    fr: "Clé manquante dans le fichier :"
+    ko: "파일에 키가 없습니다:"
+  "Unsupported data type:":
+    zh-CN: "不支持的数据类型:"
+    zh-TW: 不支援的資料類型：
+    es: "Tipo de datos no compatible:"
+    ja: "サポートされていないデータ型:"
+    de: "Nicht unterstützter Datentyp:"
+    fr: "Type de données non pris en charge :"
+    ko: "지원하지 않는 데이터 형식:"
+  "Edit":
+    zh-CN: "编辑"
+    zh-TW: 編輯
+    es: Editar
+    ja: 編集
+    de: Bearbeiten
+    fr: Modifier
+    ko: "편집"
+  "Edit clipboard":
+    zh-CN: "编辑剪贴板"
+    zh-TW: 編輯剪貼簿
+    es: Editar el portapapeles
+    ja: クリップボードを編集
+    de: Zwischenablage bearbeiten
+    fr: Modifier le presse-papiers
+    ko: "클립보드 편집"

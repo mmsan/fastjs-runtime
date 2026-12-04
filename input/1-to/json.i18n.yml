@@ -1,0 +1,56 @@
+defaultLocale: zh-CN
+cmd:
+  parseJson:
+    zh-CN: parse 解析
+    en: parse Parse JSON .解析
+    zh-TW: parse 解析 JSON .解析
+    ja: parse JSON の解析 .解析
+    es: parse Analizar JSON .解析
+    de: parse JSON analysieren .解析
+    fr: parse Analyser JSON .解析
+    ko: "parse JSON 파싱 .解析"
+  parseJsonArray:
+    zh-CN: parse 解析 arr
+    en: parse arr Parse JSON array .解析
+    zh-TW: parse arr 解析 JSON 陣列 .解析
+    ja: parse arr JSON 配列の解析 .解析
+    es: parse arr Analizar arreglo JSON .解析
+    de: parse arr JSON-Array analysieren .解析
+    fr: parse arr Analyser un tableau JSON .解析
+    ko: "parse arr JSON 배열 파싱 .解析"
+  formatJson:
+    zh-CN: to string 格式化 美化
+    en: to string Format JSON .格式化 .美化
+    zh-TW: to string 格式化美化 JSON .格式化 .美化
+    ja: to string JSON の整形 .格式化 .美化
+    es: to string Formatear JSON .格式化 .美化
+    de: to string JSON formatieren .格式化 .美化
+    fr: to string Formater JSON .格式化 .美化
+    ko: "to string JSON 서식 지정 .格式化 .美化"
+  stringifyJsonJs:
+    en: Convert to JSON string to string jsons
+    zh-CN: 转换为 JSON 字符串 to string jsons
+    zh-TW: 轉換為 JSON 字串 to string jsons
+    ja: JSON 文字列に変換 to string jsons
+    es: Convertir a cadena JSON to string jsons
+    de: In JSON-Zeichenfolge umwandeln to string jsons
+    fr: Convertir en chaîne JSON to string jsons
+    ko: "JSON 문자열로 변환 to string jsons"
+  stringifyJsonPython:
+    en: Convert to JSON string to string .jsons
+    zh-CN: 转换为 JSON 字符串 to string .jsons
+    zh-TW: 轉換為 JSON 字串 to string .jsons
+    ja: JSON 文字列に変換 to string .jsons
+    es: Convertir a cadena JSON to string .jsons
+    de: In JSON-Zeichenfolge umwandeln to string .jsons
+    fr: Convertir en chaîne JSON to string .jsons
+    ko: "JSON 문자열로 변환 to string .jsons"
+  stringifyJsonTyped:
+    en: Convert to JSON string to str string jsons
+    zh-CN: 转换为 JSON 字符串 to str string jsons
+    zh-TW: 轉換為 JSON 字串 to str string jsons
+    ja: JSON 文字列に変換 to str string jsons
+    es: Convertir a cadena JSON to str string jsons
+    de: In JSON-Zeichenfolge umwandeln to str string jsons
+    fr: Convertir en chaîne JSON to str string jsons
+    ko: "JSON 문자열로 변환 to str string jsons"

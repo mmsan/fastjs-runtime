@@ -1,0 +1,19 @@
+defaultLocale: zh-CN
+config:
+  allowedIPs:
+    label:
+      en: Allowed source IPs
+      zh-TW: 允許存取的 IP
+      ja: アクセスを許可する IP
+      ko: 접근을 허용할 IP
+      es: IP de origen permitidas
+      de: Erlaubte Quell-IP-Adressen
+      fr: Adresses IP sources autorisées
+    desc:
+      en: "Empty: this PC only. Accepts full IPs and 192.168.*.*; * alone allows all sources, including public IPs."
+      zh-TW: "留空僅本機；支援完整 IP、192.168.*.*；單獨 * 允許所有來源（含公網）。"
+      ja: "空欄はこの PC のみ。完全な IP と 192.168.*.* に対応。単独の * はパブリック IP を含むすべての接続元を許可します。"
+      ko: "비워 두면 이 PC만 허용됩니다. 전체 IP와 192.168.*.*를 지원하며, *만 쓰면 공인 IP를 포함한 모든 출처를 허용합니다."
+      es: "Vacío: solo este PC. Admite IP completas y 192.168.*.*; * solo permite todos los orígenes, incluidas las IP públicas."
+      de: "Leer: nur dieser PC. Erlaubt vollständige IPs und 192.168.*.*; ein einzelnes * erlaubt alle Quellen, auch öffentliche IPs."
+      fr: "Vide : ce PC uniquement. Accepte les IP complètes et 192.168.*.* ; * seul autorise toutes les sources, y compris les IP publiques."

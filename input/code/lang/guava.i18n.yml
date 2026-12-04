@@ -1,0 +1,188 @@
+defaultLocale: zh-CN
+cmd:
+  Bimap:
+    en: Bimap Bidirectional map - ${f.types}
+    zh-TW: Bimap 雙向 map - ${f.types}
+    ja: Bimap 双方向 map - ${f.types}
+    es: Bimap Bidireccional map - ${f.types}
+    de: Bimap Bidirektional map - ${f.types}
+    fr: Bimap Bidirectionnel map - ${f.types}
+    ko: "Bimap 양방향 맵 - ${f.types}"
+  Multimap:
+    en: Multimap Multivalue|Multiple map - ${f.types}
+    zh-TW: Multimap 多值|多個 map - ${f.types}
+    ja: Multimap 複数値|複数 map - ${f.types}
+    es: Multimap Multivalor|Múltiple map - ${f.types}
+    de: Multimap Mehrwertig|Mehrere map - ${f.types}
+    fr: Multimap Multivaleur|Multiple map - ${f.types}
+    ko: "Multimap 다중 값|다중 맵 - ${f.types}"
+  MultiSet:
+    en: MultiSet Multivalue set
+    zh-TW: MultiSet 多值 set
+    ja: MultiSet 複数値 set
+    es: MultiSet Multivalor set
+    de: MultiSet Mehrwertig set
+    fr: MultiSet Multivaleur set
+    ko: "MultiSet 다중 값 집합"
+  ImmutableList:
+    en: ImmutableList Immutable list
+    zh-TW: ImmutableList 不可變 list
+    ja: ImmutableList 不変 list
+    es: ImmutableList Inmutable list
+    de: ImmutableList Unveränderlich list
+    fr: ImmutableList Immuable list
+    ko: "ImmutableList 불변 리스트"
+  ImmutableSet:
+    en: ImmutableSet Immutable set
+    zh-TW: ImmutableSet 不可變 set
+    ja: ImmutableSet 不変 set
+    es: ImmutableSet Inmutable set
+    de: ImmutableSet Unveränderlich set
+    fr: ImmutableSet Immuable set
+    ko: "ImmutableSet 불변 집합"
+  ImmutableMap:
+    en: ImmutableMap Immutable map
+    zh-TW: ImmutableMap 不可變 map
+    ja: ImmutableMap 不変 map
+    es: ImmutableMap Inmutable map
+    de: ImmutableMap Unveränderlich map
+    fr: ImmutableMap Immuable map
+    ko: "ImmutableMap 불변 맵"
+  交集:
+    en: Intersection map
+    zh-TW: 交集 map
+    ja: 積集合 map
+    es: Intersección map
+    de: Schnittmenge map
+    fr: Intersection map
+    ko: "맵 교집합"
+  差集:
+    en: Difference map
+    zh-TW: 差集 map
+    ja: 差集合 map
+    es: Diferencia map
+    de: Differenzmenge map
+    fr: Différence map
+    ko: "맵 차집합"
+  子级:
+    en: Child
+    zh-TW: 子層
+    ja: 子要素
+    es: Elemento hijo
+    de: Unterelement
+    fr: Élément enfant
+    ko: "자식"
+  笛卡尔积:
+    en: Cartesian product collection combinations
+    zh-TW: 笛卡兒積 集合組合
+    ja: 直積 集合の組み合わせ
+    es: Producto cartesiano combinaciones de conjuntos
+    de: Kartesisches Produkt Mengenkombinationen
+    fr: Produit cartésien combinaisons d’ensembles
+    ko: "데카르트 곱 컬렉션 조합"
+  正则分割:
+    en: Regex split
+    zh-TW: 正規表示式分割
+    ja: 正規表現で分割
+    es: Dividir con regex
+    de: Mit Regex teilen
+    fr: Découper par regex
+    ko: "정규식 분할"
+  EventBus:
+    en: EventBus Event
+    zh-TW: EventBus 事件
+    ja: EventBus イベント
+    es: EventBus Evento
+    de: EventBus Ereignis
+    fr: EventBus Événement
+    ko: "EventBus 이벤트"
+  copyFile:
+    en: copyFile Copy file duplicate file
+    zh-TW: copyFile 複製檔案 拷貝檔案
+    ja: copyFile ファイルをコピー 複製
+    es: copyFile Copiar archivo duplicar archivo
+    de: copyFile Datei kopieren Datei duplizieren
+    fr: copyFile Copier le fichier dupliquer le fichier
+
+    ko: "copyFile 파일 복사 duplicate file"
+text:
+  "一个键 可以存多个值":
+    en: "One key can hold multiple values"
+    zh-TW: "一個鍵可儲存多個值"
+    ja: "1つのキーに複数の値を格納できる"
+    es: "Una clave puede contener varios valores"
+    de: "Ein Schlüssel kann mehrere Werte enthalten"
+    fr: "Une clé peut contenir plusieurs valeurs"
+    ko: "하나의 키에 여러 값을 저장할 수 있습니다"
+  "key 和 value 都相同":
+    en: "Both key and value match"
+    zh-TW: "key 與 value 都相同"
+    ja: "key と value の両方が同じ"
+    es: "Coinciden key y value"
+    de: "key und value stimmen überein"
+    fr: "key et value sont identiques"
+    ko: "키와 값이 모두 일치"
+  "key 相同的, value 不同的":
+    en: "Same key, different value"
+    zh-TW: "key 相同，value 不同"
+    ja: "key は同じで value が異なる"
+    es: "Misma key, distinto value"
+    de: "Gleicher key, unterschiedlicher value"
+    fr: "Même key, value différent"
+    ko: "키는 같고 값은 다름"
+  "只存在 第一个 map 中":
+    en: "Only present in the first map"
+    zh-TW: "僅存在於第一個 map"
+    ja: "最初の map にのみ存在"
+    es: "Solo está en el primer map"
+    de: "Nur in der ersten map vorhanden"
+    fr: "Présent uniquement dans le premier map"
+    ko: "첫 번째 맵에만 존재"
+  "只存在 第二个 map 中":
+    en: "Only present in the second map"
+    zh-TW: "僅存在於第二個 map"
+    ja: "2つ目の map にのみ存在"
+    es: "Solo está en el segundo map"
+    de: "Nur in der zweiten map vorhanden"
+    fr: "Présent uniquement dans le second map"
+    ko: "두 번째 맵에만 존재"
+  "使用 @Subscribe 注解,表明使用dealWithEvent 方法处理 OrderMessage类型对应的消息":
+    en: "Use @Subscribe to handle OrderMessage messages with dealWithEvent"
+    zh-TW: "使用 @Subscribe 註解，讓 dealWithEvent 處理 OrderMessage 類型的訊息"
+    ja: "@Subscribe を付けて dealWithEvent で OrderMessage を処理する"
+    es: "Usar @Subscribe para procesar mensajes OrderMessage con dealWithEvent"
+    de: "Mit @Subscribe verarbeitet dealWithEvent Nachrichten vom Typ OrderMessage"
+    fr: "Utiliser @Subscribe pour traiter les messages OrderMessage avec dealWithEvent"
+    ko: "@Subscribe를 사용하여 dealWithEvent로 OrderMessage 메시지를 처리합니다"
+  "可以注解多个方法,不同的方法 处理不同的对象消息":
+    en: "Multiple methods can be annotated to handle different message object types"
+    zh-TW: "可註解多個方法，分別處理不同物件類型的訊息"
+    ja: "複数のメソッドに注釈を付け、異なる型のメッセージを処理できる"
+    es: "Se pueden anotar varios métodos para procesar distintos tipos de mensajes"
+    de: "Mehrere Methoden können annotiert werden, um unterschiedliche Nachrichtentypen zu verarbeiten"
+    fr: "Plusieurs méthodes peuvent être annotées pour traiter différents types de messages"
+    ko: "여러 메서드에 주석을 지정해 서로 다른 메시지 객체 형식을 처리할 수 있습니다"
+  "注册":
+    en: "Register"
+    zh-TW: "註冊"
+    ja: "登録"
+    es: "Registrar"
+    de: "Registrieren"
+    fr: "Enregistrer"
+    ko: "등록"
+  "发布消息":
+    en: "Publish message"
+    zh-TW: "發布訊息"
+    ja: "メッセージを発行"
+    es: "Publicar mensaje"
+    de: "Nachricht veröffentlichen"
+    fr: "Publier le message"
+    ko: "메시지 발행"
+  "内容：":
+    en: "Content: "
+    zh-TW: "內容："
+    ja: "内容："
+    es: "Contenido: "
+    de: "Inhalt: "
+    fr: "Contenu : "
+    ko: "내용: "

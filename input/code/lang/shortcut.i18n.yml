@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  name:
+    en: name Command name
+    zh-TW: name 命令名稱
+    ja: name コマンド名
+    es: name Nombre de comando
+    de: name Befehlsname
+    fr: name Nom de commande
+    ko: "name 명령 이름"

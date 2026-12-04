@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  进程:
+    en: Process
+    zh-TW: 處理程序
+    ja: プロセス
+    es: Proceso
+    de: Prozess
+    fr: Processus
+    ko: "프로세스"

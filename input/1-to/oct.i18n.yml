@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  八进制:
+    en: Octal
+    zh-TW: 八進位
+    ja: 八進数
+    es: Octal
+    de: Oktal
+    fr: Octal
+    ko: "8진수"

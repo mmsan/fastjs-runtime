@@ -1,0 +1,14 @@
+[
+  {
+    "path": "jpegtran-bin/vendor/jpegtran.exe",
+    "sha256": "c38d0ffc66d1c35d82fa554b87ed22d3a3a6bf8d9eb06a5d9112ff81cd0efed4"
+  },
+  {
+    "path": "jpegtran-bin/vendor/libjpeg-62.dll",
+    "sha256": "3e65fc9397fa03daf845da1558c46a2096c98ac91abf2a6c8ad2959b65024b9d"
+  },
+  {
+    "path": "pngquant-bin/vendor/pngquant.exe",
+    "sha256": "af7598aa09ba519ad15305a56011949db19c5b2176187662640bc0ebc4ddd19a"
+  }
+]

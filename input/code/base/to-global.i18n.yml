@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  g:
+    en: g global Make global - if1 for2 while3 fun4 var5 switch6 try7 ↓↓↓
+    zh-TW: g global 全域化 - if1 for2 while3 fun4 var5 switch6 try7 ↓↓↓
+    ja: g global グローバル化 - if1 for2 while3 fun4 var5 switch6 try7 ↓↓↓
+    es: g global Convertir en global - if1 for2 while3 fun4 var5 switch6 try7 ↓↓↓
+    de: g global Global machen - if1 for2 while3 fun4 var5 switch6 try7 ↓↓↓
+    fr: g global Rendre global - if1 for2 while3 fun4 var5 switch6 try7 ↓↓↓
+    ko: "g global 전역으로 만들기 - if1 for2 while3 fun4 var5 switch6 try7 ↓↓↓"

@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  向下取整:
+    en: Truncate toward zero
+    zh-TW: 向零截斷
+    ja: ゼロ方向に切り捨て
+    es: Truncar hacia cero
+    de: Zur Null hin abschneiden
+    fr: Tronquer vers zéro
+    ko: "0 방향으로 소수 부분 버리기"

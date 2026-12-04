@@ -1,0 +1,18 @@
+defaultLocale: zh-CN
+cmd:
+  突变:
+    en: Mutation change
+    zh-TW: 突變 變化
+    ja: 変更 変化
+    es: Mutación cambio
+    de: Mutation Änderung
+    fr: Mutation changement
+    ko: "변경"
+  "-":
+    en: "- null28 自锁29 ↑↑↑"
+    zh-TW: "- null28 自锁29 ↑↑↑"
+    ja: "- null28 自锁29 ↑↑↑"
+    es: "- null28 自锁29 ↑↑↑"
+    de: "- null28 自锁29 ↑↑↑"
+    fr: "- null28 自锁29 ↑↑↑"
+    ko: "- null28 自锁29 ↑↑↑"

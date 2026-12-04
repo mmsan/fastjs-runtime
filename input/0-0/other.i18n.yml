@@ -1,0 +1,19 @@
+defaultLocale: zh-CN
+cmd:
+  z:
+    en: z Point to
+    zh-TW: z 指向
+    ja: z 参照先
+    es: z Apuntar a
+    de: z Verweisen auf
+    fr: z Pointer vers
+    ko: "z 가리키기"
+  parenthesize:
+    zh-CN: k - 括号
+    en: k - Parentheses .括号
+    zh-TW: k - 括號 .括号
+    ja: k - 丸括弧 .括号
+    es: k - Paréntesis .括号
+    de: k - Klammern .括号
+    fr: k - Parenthèses .括号
+    ko: "k - 괄호 .括号"

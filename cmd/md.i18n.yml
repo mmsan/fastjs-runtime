@@ -1,0 +1,74 @@
+defaultLocale: zh-CN
+cmd:
+  代码块:
+    en: Code-block Empty
+    zh-TW: 程式碼區塊 空白
+    ja: コードブロック 空
+    es: Bloque-de-código Vacío
+    de: Codeblock Leer
+    fr: Bloc-de-code Vide
+    ko: "코드 블록 비어 있음"
+  黑体:
+    en: Bold Strong
+    zh-TW: 黑體 粗體
+    ja: 太字 強調
+    es: Negrita Resaltado
+    de: Fett Hervorhebung
+    fr: Gras Renforcé
+    ko: "굵게 강조"
+  链接:
+    en: Link
+    zh-TW: 連結
+    ja: リンク
+    es: Enlace
+    de: Link
+    fr: Lien
+    ko: "링크"
+  math:
+    en: math Formula
+    zh-TW: math 公式
+    ja: math 数式
+    es: math Fórmula
+    de: math Formel
+    fr: math Formule
+    ko: "math 수식"
+  标题1:
+    en: Heading1
+    zh-TW: 標題1
+    ja: 見出し1
+    es: Encabezado1
+    de: Überschrift1
+    fr: Titre1
+    ko: "제목1"
+  标题2:
+    en: Heading2
+    zh-TW: 標題2
+    ja: 見出し2
+    es: Encabezado2
+    de: Überschrift2
+    fr: Titre2
+    ko: "제목2"
+  图片:
+    en: Image md
+    zh-TW: 圖片 md
+    ja: 画像 md
+    es: Imagen md
+    de: Bild md
+    fr: Image md
+    ko: "이미지 md"
+  orderedList:
+    en: Numbered list .列表 .序号
+    zh-TW: 編號清單 .列表 .序号
+    ja: 番号付きリスト .列表 .序号
+    es: Lista numerada .列表 .序号
+    de: Nummerierte Liste .列表 .序号
+    fr: Liste numérotée .列表 .序号
+    ko: "번호 목록 .列表 .序号"
+  unorderedList:
+    en: Bulleted list .列表 .无序
+    zh-TW: 項目符號清單 .列表 .无序
+    ja: 箇条書きリスト .列表 .无序
+    es: Lista con viñetas .列表 .无序
+    de: Aufzählungsliste .列表 .无序
+    fr: Liste à puces .列表 .无序
+    ko: "글머리 기호 목록 .列表 .无序"

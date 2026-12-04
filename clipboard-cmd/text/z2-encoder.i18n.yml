@@ -1,0 +1,43 @@
+defaultLocale: zh-CN
+text:
+  解密并复制:
+    en: Decrypt and copy
+    zh-TW: 解密並複製
+    ja: 復号してコピー
+    es: Descifrar y copiar
+    de: Entschlüsseln und kopieren
+    fr: Déchiffrer et copier
+    ko: "복호화 후 복사"
+  解密:
+    en: Decrypt
+    zh-TW: 解密
+    ja: 復号
+    es: Descifrar
+    de: Entschlüsseln
+    fr: Déchiffrer
+    ko: "복호화"
+  复制:
+    en: Copy
+    zh-TW: 複製
+    ja: コピー
+    es: Copiar
+    de: Kopieren
+    fr: Copier
+    ko: "복사"
+  加密:
+    en: Encrypt
+    zh-TW: 加密
+    ja: 暗号化
+    es: Cifrar
+    de: Verschlüsseln
+    fr: Chiffrer
+
+    ko: "암호화"
+  "密文无法解密":
+    en: "Ciphertext could not be decrypted"
+    zh-TW: "密文無法解密"
+    ja: "暗号文を復号できません"
+    es: "No se pudo descifrar el texto"
+    de: "Geheimtext konnte nicht entschlüsselt werden"
+    fr: "Impossible de déchiffrer le texte"
+    ko: "암호문을 복호화할 수 없습니다"

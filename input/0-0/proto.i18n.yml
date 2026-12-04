@@ -1,0 +1,363 @@
+defaultLocale: zh-CN
+cmd:
+  timestamp:
+    en: timestamp Timestamp
+    zh-TW: timestamp 時間戳記
+    ja: timestamp タイムスタンプ
+    es: timestamp Marca de tiempo
+    de: timestamp Zeitstempel
+    fr: timestamp Horodatage
+    ko: "timestamp 타임스탬프"
+  service:
+    en: service Service
+    zh-TW: service 服務
+    ja: service サービス
+    es: service Servicio
+    de: service Dienst
+    fr: service Service
+    ko: "service 서비스"
+  fromProto:
+    en: fromProto Parse proto
+    zh-TW: fromProto 解析 proto
+    ja: fromProto proto を解析
+    es: fromProto Analizar proto
+    de: fromProto proto analysieren
+    fr: fromProto Analyser proto
+    ko: "fromProto proto 파싱"
+  实现服务端流:
+    en: Implement server streaming service
+    zh-TW: 實作伺服器串流 service
+    ja: サーバーストリーミングを実装 service
+    es: Implementar streaming del servidor service
+    de: Serverstreaming implementieren service
+    fr: Implémenter le streaming serveur service
+    ko: "서버 스트리밍 서비스 구현"
+  实现客户端流:
+    en: Implement client streaming service
+    zh-TW: 實作用戶端串流 service
+    ja: クライアントストリーミングを実装 service
+    es: Implementar streaming del cliente service
+    de: Clientstreaming implementieren service
+    fr: Implémenter le streaming client service
+    ko: "클라이언트 스트리밍 서비스 구현"
+  实现双向流:
+    en: Implement bidirectional streaming service
+    zh-TW: 實作雙向串流 service
+    ja: 双方向ストリーミングを実装 service
+    es: Implementar streaming bidireccional service
+    de: Bidirektionales Streaming implementieren service
+    fr: Implémenter le streaming bidirectionnel service
+    ko: "양방향 스트리밍 서비스 구현"
+  调用服务端流:
+    en: Call server streaming
+    zh-TW: 呼叫伺服器串流
+    ja: サーバーストリーミングを呼び出す
+    es: Invocar streaming del servidor
+    de: Serverstreaming aufrufen
+    fr: Appeler le streaming serveur
+    ko: "서버 스트리밍 호출"
+  调用客户端流:
+    en: Call client streaming
+    zh-TW: 呼叫用戶端串流
+    ja: クライアントストリーミングを呼び出す
+    es: Invocar streaming del cliente
+    de: Clientstreaming aufrufen
+    fr: Appeler le streaming client
+    ko: "클라이언트 스트리밍 호출"
+  调用双向流:
+    en: Call bidirectional streaming
+    zh-TW: 呼叫雙向串流
+    ja: 双方向ストリーミングを呼び出す
+    es: Invocar streaming bidireccional
+    de: Bidirektionales Streaming aufrufen
+    fr: Appeler le streaming bidirectionnel
+    ko: "양방향 스트리밍 호출"
+  新建:
+    en: Create Send metadata
+    zh-TW: 新增 傳送 metadata
+    ja: 作成 送信 metadata
+    es: Crear Enviar metadata
+    de: Erstellen Senden metadata
+    fr: Créer Envoyer metadata
+    ko: "메타데이터 생성 및 전송"
+  timeout:
+    en: timeout Timeout
+    zh-TW: timeout 逾時
+    ja: timeout タイムアウト
+    es: timeout Tiempo de espera
+    de: timeout Zeitüberschreitung
+    fr: timeout Délai expiré
+    ko: "timeout 제한 시간"
+  超时:
+    en: Timeout
+    zh-TW: 逾時
+    ja: タイムアウト
+    es: Tiempo de espera
+    de: Zeitüberschreitung
+    fr: Délai expiré
+    ko: "제한 시간"
+  注册健康检察:
+    en: Register health check
+    zh-TW: 註冊健康檢查
+    ja: ヘルスチェックを登録
+    es: Registrar comprobación de estado
+    de: Zustandsprüfung registrieren
+    fr: Enregistrer le contrôle de santé
+    ko: "상태 검사 등록"
+  streamDemo:
+    zh-CN: demo stream 流
+    en: demo stream Streaming example .流
+    zh-TW: demo stream 串流範例 .流
+    ja: demo stream ストリーミング例 .流
+    es: demo stream Ejemplo de flujo .流
+    de: demo stream Streaming-Beispiel .流
+    fr: demo stream Exemple de flux .流
+    ko: "demo stream 스트리밍 예제 .流"
+  implementService:
+    zh-CN: 实现服务 service
+    en: Implement service .实现服务
+    zh-TW: 實作服務 service .实现服务
+    ja: サービスの実装 service .实现服务
+    es: Implementar servicio service .实现服务
+    de: Dienst implementieren service .实现服务
+    fr: Implémenter le service service .实现服务
+    ko: "서비스 구현 .实现服务"
+  implementAsyncService:
+    zh-CN: 实现服务 service 异步
+    en: Implement asynchronous service .实现服务 .异步
+    zh-TW: 非同步實作服務 service .实现服务 .异步
+    ja: 非同期サービスの実装 service .实现服务 .异步
+    es: Implementar servicio asíncrono service .实现服务 .异步
+    de: Asynchronen Dienst implementieren service .实现服务 .异步
+    fr: Implémenter le service asynchrone service .实现服务 .异步
+    ko: "비동기 서비스 구현 .实现服务 .异步"
+  startService:
+    zh-CN: 启动服务
+    en: Start service .启动服务
+    zh-TW: 啟動服務 .启动服务
+    ja: サービスの起動 .启动服务
+    es: Iniciar servicio .启动服务
+    de: Dienst starten .启动服务
+    fr: Démarrer le service .启动服务
+    ko: "서비스 시작 .启动服务"
+  startAsyncService:
+    zh-CN: 启动服务 异步
+    en: Start asynchronous service .启动服务 .异步
+    zh-TW: 非同步啟動服務 .启动服务 .异步
+    ja: 非同期サービスの起動 .启动服务 .异步
+    es: Iniciar servicio asíncrono .启动服务 .异步
+    de: Asynchronen Dienst starten .启动服务 .异步
+    fr: Démarrer le service asynchrone .启动服务 .异步
+    ko: "비동기 서비스 시작 .启动服务 .异步"
+  callService:
+    zh-CN: 调用服务
+    en: Call service .调用服务
+    zh-TW: 呼叫服務 .调用服务
+    ja: サービスの呼び出し .调用服务
+    es: Llamar al servicio .调用服务
+    de: Dienst aufrufen .调用服务
+    fr: Appeler le service .调用服务
+    ko: "서비스 호출 .调用服务"
+  callAsyncService:
+    zh-CN: 调用服务 异步
+    en: Call asynchronous service .调用服务 .异步
+    zh-TW: 非同步呼叫服務 .调用服务 .异步
+    ja: 非同期サービスの呼び出し .调用服务 .异步
+    es: Llamar al servicio asíncrono .调用服务 .异步
+    de: Asynchronen Dienst aufrufen .调用服务 .异步
+    fr: Appeler le service asynchrone .调用服务 .异步
+    ko: "비동기 서비스 호출 .调用服务 .异步"
+  sendMetadata:
+    zh-CN: 发送 metadata
+    en: Send metadata .发送
+    zh-TW: 傳送 metadata .发送
+    ja: metadata の送信 .发送
+    es: Enviar metadata .发送
+    de: metadata senden .发送
+    fr: Envoyer metadata .发送
+    ko: "메타데이터 전송 .发送"
+  receiveMetadata:
+    zh-CN: 接收 获取 metadata
+    en: Receive metadata .接收 .获取
+    zh-TW: 接收取得 metadata .接收 .获取
+    ja: metadata の受信と取得 .接收 .获取
+    es: Recibir metadata .接收 .获取
+    de: metadata empfangen .接收 .获取
+    fr: Recevoir metadata .接收 .获取
+    ko: "메타데이터 수신 .接收 .获取"
+  serverInterceptor:
+    zh-CN: 拦截器
+    en: Server interceptor .拦截器
+    zh-TW: 伺服器攔截器 .拦截器
+    ja: サーバーインターセプター .拦截器
+    es: Interceptor del servidor .拦截器
+    de: Server-Interceptor .拦截器
+    fr: Intercepteur du serveur .拦截器
+    ko: "서버 인터셉터 .拦截器"
+  serverStreamInterceptor:
+    zh-CN: 拦截器 流
+    en: Server stream interceptor .拦截器 .流
+    zh-TW: 伺服器串流攔截器 .拦截器 .流
+    ja: サーバーストリームインターセプター .拦截器 .流
+    es: Interceptor de flujo del servidor .拦截器 .流
+    de: Server-Stream-Interceptor .拦截器 .流
+    fr: Intercepteur de flux du serveur .拦截器 .流
+    ko: "서버 스트림 인터셉터 .拦截器 .流"
+  clientInterceptor:
+    zh-CN: 拦截器 客户端
+    en: Client interceptor .拦截器 .客户端
+    zh-TW: 用戶端攔截器 .拦截器 .客户端
+    ja: クライアントインターセプター .拦截器 .客户端
+    es: Interceptor del cliente .拦截器 .客户端
+    de: Client-Interceptor .拦截器 .客户端
+    fr: Intercepteur du client .拦截器 .客户端
+    ko: "클라이언트 인터셉터 .拦截器 .客户端"
+  clientStreamInterceptor:
+    zh-CN: 拦截器 流 客户端
+    en: Client stream interceptor .拦截器 .流 .客户端
+    zh-TW: 用戶端串流攔截器 .拦截器 .流 .客户端
+    ja: クライアントストリームインターセプター .拦截器 .流 .客户端
+    es: Interceptor de flujo del cliente .拦截器 .流 .客户端
+    de: Client-Stream-Interceptor .拦截器 .流 .客户端
+    fr: Intercepteur de flux du client .拦截器 .流 .客户端
+    ko: "클라이언트 스트림 인터셉터 .拦截器 .流 .客户端"
+  sendError:
+    zh-CN: 发送 错误
+    en: Send error .发送 .错误
+    zh-TW: 傳送錯誤 .发送 .错误
+    ja: エラーの送信 .发送 .错误
+    es: Enviar error .发送 .错误
+    de: Fehler senden .发送 .错误
+    fr: Envoyer une erreur .发送 .错误
+    ko: "오류 전송 .发送 .错误"
+  receiveError:
+    zh-CN: 接收 获取 错误
+    en: Receive error .接收 .获取 .错误
+    zh-TW: 接收取得錯誤 .接收 .获取 .错误
+    ja: エラーの受信と取得 .接收 .获取 .错误
+    es: Recibir error .接收 .获取 .错误
+    de: Fehler empfangen .接收 .获取 .错误
+    fr: Recevoir une erreur .接收 .获取 .错误
+    ko: "오류 수신 .接收 .获取 .错误"
+  demo:
+    en: demo Protocol Buffers example
+    zh-CN: demo Protocol Buffers 示例
+    zh-TW: demo Protocol Buffers 範例
+    ja: demo Protocol Buffers の例
+    es: demo Ejemplo de Protocol Buffers
+    de: demo Protocol-Buffers-Beispiel
+    fr: demo Exemple de Protocol Buffers
+    ko: "demo Protocol Buffers 예제"
+text:
+  服务端流:
+    en: Server stream
+    zh-TW: 伺服器串流
+    es: Flujo del servidor
+    ja: サーバーストリーム
+    de: Serverstream
+    fr: Flux du serveur
+    ko: "서버 스트림"
+  双向流:
+    en: Bidirectional stream
+    zh-TW: 雙向串流
+    es: Flujo bidireccional
+    ja: 双方向ストリーム
+    de: Bidirektionaler Stream
+    fr: Flux bidirectionnel
+    ko: "양방향 스트림"
+  你好:
+    en: Hello
+    zh-TW: 你好
+    es: Hola
+    ja: こんにちは
+    de: Hallo
+    fr: Bonjour
+    ko: "안녕하세요"
+  收到客户端消息:
+    en: Received client message
+    zh-TW: 收到用戶端訊息
+    es: Mensaje del cliente recibido
+    ja: クライアントからのメッセージを受信
+    de: Clientnachricht empfangen
+    fr: Message du client reçu
+    ko: "클라이언트 메시지를 받았습니다"
+  收到服务端消息:
+    en: Received server message
+    zh-TW: 收到伺服器訊息
+    es: Mensaje del servidor recibido
+    ja: サーバーからのメッセージを受信
+    de: Servernachricht empfangen
+    fr: Message du serveur reçu
+    ko: "서버 메시지를 받았습니다"
+  我是客户器:
+    en: I am the client
+    zh-TW: 我是用戶端
+    es: Soy el cliente
+    ja: 私はクライアントです
+    de: Ich bin der Client
+    fr: Je suis le client
+    ko: "클라이언트입니다"
+  接收到了一个新请求:
+    en: Received a new request
+    zh-TW: 收到一個新請求
+    es: Nueva solicitud recibida
+    ja: 新しいリクエストを受信
+    de: Neue Anfrage empfangen
+    fr: Nouvelle requête reçue
+    ko: "새 요청을 받았습니다"
+  请求完成:
+    en: Request completed
+    zh-TW: 請求完成
+    es: Solicitud completada
+    ja: リクエスト完了
+    de: Anfrage abgeschlossen
+    fr: Requête terminée
+    ko: "요청이 완료되었습니다"
+  请求开始:
+    en: Request started
+    zh-TW: 請求開始
+    es: Solicitud iniciada
+    ja: リクエスト開始
+    de: Anfrage gestartet
+    fr: Requête commencée
+    ko: "요청이 시작되었습니다"
+  请求结束:
+    en: Request ended
+    zh-TW: 請求結束
+    es: Solicitud finalizada
+    ja: リクエスト終了
+    de: Anfrage beendet
+    fr: Requête terminée
+    ko: "요청이 종료되었습니다"
+  开始:
+    en: Start
+    zh-TW: 開始
+    es: Inicio
+    ja: 開始
+    de: Start
+    fr: Début
+    ko: "시작"
+  结束:
+    en: End
+    zh-TW: 結束
+    es: Fin
+    ja: 終了
+    de: Ende
+    fr: Fin
+    ko: "종료"
+  记录不存在:
+    en: Record does not exist
+    zh-TW: 記錄不存在
+    es: El registro no existe
+    ja: レコードが存在しません
+    de: Datensatz existiert nicht
+    fr: Enregistrement inexistant
+    ko: "레코드가 존재하지 않습니다"
+  记录未找到:
+    en: Record not found
+    zh-TW: 找不到記錄
+    es: Registro no encontrado
+    ja: レコードが見つかりません
+    de: Datensatz nicht gefunden
+    fr: Enregistrement introuvable
+    ko: "레코드를 찾을 수 없습니다"

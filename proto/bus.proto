@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package fastGrpc;
+
+service MessageBus {
+  rpc Publish(BusMessage) returns (BusReply) {}
+  rpc Subscribe(SubscribeRequest) returns (stream BusMessage) {}
+}
+
+message BusMessage {
+  string topic = 1;
+  string data = 2;
+  string source = 3;
+  string message_id = 4;
+}
+
+message SubscribeRequest {
+  string client_id = 1;
+  repeated string topics = 2;
+}
+
+message BusReply {
+  bool ok = 1;
+  string error = 2;
+}

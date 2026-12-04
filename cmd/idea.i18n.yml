@@ -1,0 +1,73 @@
+defaultLocale: zh-CN
+cmd:
+  打开idea项目:
+    en: Open IDEA project .idea .i
+    zh-TW: 開啟 IDEA 專案 .idea .i
+    ja: IDEA プロジェクトを開く .idea .i
+    es: Abrir proyecto de IDEA .idea .i
+    de: IDEA-Projekt öffnen .idea .i
+    fr: Ouvrir un projet IDEA .idea .i
+    "@tip":
+      en: Project keyword
+      zh-TW: 專案關鍵字
+      ja: プロジェクトのキーワード
+      es: Palabra clave del proyecto
+      de: Projektstichwort
+      fr: Mot-clé du projet
+      ko: "프로젝트 키워드"
+    ko: "IDEA 프로젝트 열기 .idea .i"
+  打开当前目录:
+    en: Open current directory
+    zh-TW: 開啟目前目錄
+    ja: 現在のディレクトリを開く
+    es: Abrir el directorio actual
+    de: Aktuelles Verzeichnis öffnen
+    fr: Ouvrir le répertoire courant
+
+    ko: "현재 디렉터리 열기"
+config:
+  objectPaths:
+    label:
+      zh-CN: "项目目录"
+      en: "Project folders"
+      zh-TW: "專案目錄"
+      ja: "プロジェクトフォルダー"
+      es: "Carpetas de proyectos"
+      de: "Projektordner"
+      fr: "Dossiers des projets"
+      ko: "프로젝트 폴더"
+    desc:
+      zh-CN: "用于搜索项目的根目录。"
+      en: "Root folders searched for projects."
+      zh-TW: "用於搜尋專案的根目錄。"
+      ja: "プロジェクトを検索するルートフォルダー。"
+      es: "Carpetas raíz en las que buscar proyectos."
+      de: "Stammordner für die Projektsuche."
+      fr: "Dossiers racines où rechercher les projets."
+      ko: "프로젝트를 검색할 루트 폴더입니다."
+  clionExePath:
+    label:
+      zh-CN: "CLion 可执行文件"
+      en: "CLion executable"
+      zh-TW: "CLion 執行檔"
+      ja: "CLion 実行ファイル"
+      es: "Ejecutable de CLion"
+      de: "CLion-Programmdatei"
+      fr: "Exécutable CLion"
+      ko: "CLion 실행 파일"
+    desc:
+      zh-CN: "可选的可执行文件覆盖路径；否则自动查找已安装版本。"
+      en: "Optional executable override; otherwise discover the installed version."
+      zh-TW: "可選的執行檔覆寫路徑；否則自動尋找已安裝版本。"
+      ja: "実行ファイルの指定は任意です。省略時はインストール済みバージョンを検索します。"
+      es: "Ruta opcional al ejecutable; de lo contrario se detecta la versión instalada."
+      de: "Optionaler Programmpfad; andernfalls wird die installierte Version gesucht."
+      fr: "Chemin facultatif de l’exécutable ; sinon, la version installée est recherchée."
+      ko: "실행 파일을 지정할 수 있습니다. 지정하지 않으면 설치된 버전을 자동으로 찾습니다."
+  ideaExePath:
+    label:
+      zh-CN: "IDEA 可执行文件"
+      ko: "IDEA 실행 파일"
+    desc:
+      zh-CN: "优先使用指定文件；留空或文件不存在时自动查找已安装的 IDEA。"
+      ko: "지정한 파일을 우선 사용합니다. 비어 있거나 파일이 없으면 설치된 IDEA를 자동으로 찾습니다."

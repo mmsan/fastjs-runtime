@@ -1,0 +1,66 @@
+{
+  "name": "fastjs-runtime",
+  "version": "1.0.0",
+  "description": "js for fast",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./*"
+  },
+  "engines": {
+    "node": ">=24.19.0"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.4",
+    "@grpc/proto-loader": "^0.8.1",
+    "axios": "^1.7.3",
+    "bluebird": "^3.5.1",
+    "compressing": "^1.10.1",
+    "diff": "^8.0.2",
+    "express": "^4.17.3",
+    "fs-extra": "^10.0.0",
+    "google-protobuf": "^3.20.1",
+    "http": "0.0.0",
+    "iconv-lite": "^0.4.24",
+    "imagemin-jpegtran": "^7.0.0",
+    "imagemin-pngquant": "^9.0.2",
+    "imap": "^0.8.19",
+    "koa": "^2.15.0",
+    "koa-bodyparser": "^4.4.1",
+    "koa-router": "^12.0.1",
+    "lodash": "^4.17.15",
+    "mailparser": "^3.6.5",
+    "mathjax-node": "^2.1.1",
+    "md5": "^2.3.0",
+    "memory-cache": "^0.2.0",
+    "mime": "^3.0.0",
+    "mkdirp": "^3.0.1",
+    "moment": "^2.22.2",
+    "node-fetch": "^2.0.0",
+    "nodemailer": "^6.7.3",
+    "pack": "^2.2.0",
+    "pluralize": "^8.0.0",
+    "redis": "3.1.2",
+    "sharp": "^0.34.3",
+    "simple-statistics": "^6.1.1",
+    "string-similarity": "^4.0.4",
+    "uuid": "^10.0.0",
+    "ws": "^7.1.2",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "jscodeshift": "17.1.1"
+  },
+  "scripts": {
+    "start": "node fast.js -dev"
+  },
+  "eslintConfig": {
+    "globals": {
+      "f": true
+    }
+  },
+  "author": "snowman",
+  "fastgoto": {
+    "libraryId": "2f5a00f6-c59c-46ca-8ce7-79a477df520b"
+  }
+}

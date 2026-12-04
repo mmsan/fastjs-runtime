@@ -1,0 +1,18 @@
+defaultLocale: en
+cmd:
+  Package:
+    zh-CN: 打包当前脚本
+    zh-TW: 封裝目前腳本
+    ja: 現在のスクリプトをパッケージ化
+    es: Empaquetar el script actual
+    de: Aktuelles Skript paketieren
+    fr: Créer un paquet du script courant
+    "@desc":
+      zh-CN: 在主程序预览并打包当前脚本的磁盘已保存内容。不会自动保存编辑器的未保存修改。
+      zh-TW: 在主程式的封裝選擇器中預覽目前腳本已儲存的內容。編輯器中尚未儲存的修改不會自動儲存。
+      ja: ホストのパッケージ選択画面で、保存済みの現在のスクリプトをプレビューします。エディター内の未保存の変更は自動保存されません。
+      es: Previsualiza el script actual guardado en el selector de paquetes de la aplicación principal. Los cambios sin guardar del editor nunca se guardan automáticamente.
+      de: Zeigt das gespeicherte aktuelle Skript in der Paketauswahl der Hostanwendung als Vorschau an. Ungespeicherte Änderungen im Editor werden niemals automatisch gespeichert.
+      fr: Affiche un aperçu du script courant enregistré dans le sélecteur de paquets de l’application hôte. Les modifications non enregistrées dans l’éditeur ne sont jamais enregistrées automatiquement.
+      ko: "주 프로그램에서 현재 스크립트의 디스크에 저장된 내용을 미리 보고 패키지로 만듭니다. 편집기의 저장되지 않은 변경 사항은 자동으로 저장하지 않습니다."
+    ko: "패키지 만들기"

@@ -1,0 +1,646 @@
+defaultLocale: zh-CN
+cmd:
+  random:
+    en: random Random number
+    zh-CN: random 随机数
+    zh-TW: random 隨機數
+    ja: random 乱数
+    es: random Número aleatorio
+    de: random Zufallszahl
+    fr: random Nombre aléatoire
+    ko: "random 난수"
+  let:
+    en: let Variable
+    zh-CN: let 变量
+    zh-TW: let 變數
+    ja: let 変数
+    es: let Variable
+    de: let Variable
+    fr: let Variable
+    ko: "let 변수"
+  nn:
+    en: nn Not null
+    zh-CN: nn 不为空
+    zh-TW: nn 不為空
+    ja: nn null ではない
+    es: nn No nulo
+    de: nn Nicht null
+    fr: nn Non nul
+    ko: "nn null 아님"
+  thread:
+    en: thread Thread
+    zh-CN: thread 线程
+    zh-TW: thread 執行緒
+    ja: thread スレッド
+    es: thread Hilo
+    de: thread Thread
+    fr: thread Fil d’exécution
+    ko: "thread 스레드"
+  run-time:
+    en: run-time Execution duration
+    zh-CN: run-time 运行 执行 时长
+    zh-TW: run-time 執行時間
+    ja: run-time 実行時間
+    es: run-time Duración de ejecución
+    de: run-time Ausführungsdauer
+    fr: run-time Durée d’exécution
+    ko: "run-time 실행 시간"
+  rename:
+    en: rename Rename
+    zh-CN: rename 重命名 改名
+    zh-TW: rename 重新命名
+    ja: rename 名前を変更
+    es: rename Renombrar
+    de: rename Umbenennen
+    fr: rename Renommer
+    ko: "rename 이름 바꾸기"
+  小数:
+    en: Decimal precision number formatting
+    zh-CN: 小数 有效位数 数字格式化
+    zh-TW: 小數有效位數與數字格式化
+    ja: 小数の有効桁数と数値書式
+    es: Precisión decimal y formato numérico
+    de: Dezimalgenauigkeit und Zahlenformatierung
+    fr: Précision décimale et formatage des nombres
+    ko: "소수 정밀도 숫자 서식 지정"
+  静态:
+    en: Static constructor function method
+    zh-CN: 静态 构造 函数 方法
+    zh-TW: 靜態 建構 函式 方法
+    ja: 静的 コンストラクター 関数 メソッド
+    es: Estático constructor función método
+    de: Statisch Konstruktor Funktion Methode
+    fr: Statique constructeur fonction méthode
+    ko: "정적 생성자 함수 메서드"
+  contains:
+    en: contains Contains
+    zh-CN: contains 包含
+    zh-TW: contains 包含
+    ja: contains 含む
+    es: contains Contiene
+    de: contains Enthält
+    fr: contains Contient
+    ko: "contains 포함"
+  is:
+    en: is Is of type - string1 .isString1
+    zh-CN: is 属于 - string1 .isString1
+    zh-TW: is 屬於型別 - string1 .isString1
+    ja: is 型の判定 - string1 .isString1
+    es: is Es del tipo - string1 .isString1
+    de: is Ist vom Typ - string1 .isString1
+    fr: is Est de type - string1 .isString1
+    ko: "is 형식 확인 - string1 .isString1"
+  遍历:
+    en: Iterate directory files
+    zh-CN: 遍历 目录 文件
+    zh-TW: 走訪目錄與檔案
+    ja: ディレクトリとファイルを走査
+    es: Recorrer directorios y archivos
+    de: Verzeichnisse und Dateien durchlaufen
+    fr: Parcourir les répertoires et fichiers
+    ko: "디렉터리 파일 순회"
+  数组:
+    en: Array String
+    zh-CN: 数组 String
+    zh-TW: 陣列 String
+    ja: 配列 String
+    es: Array String
+    de: Array String
+    fr: Tableau String
+    ko: "배열 문자열"
+  exists:
+    en: exists Exists
+    zh-CN: exists 存在
+    zh-TW: exists 存在
+    ja: exists 存在
+    es: exists Existe
+    de: exists Vorhanden
+    fr: exists Existe
+    ko: "exists 존재 여부"
+  数组流:
+    en: Array stream
+    zh-CN: 数组流
+    zh-TW: 陣列串流
+    ja: 配列ストリーム
+    es: Flujo de un array
+    de: Arraystream
+    fr: Flux de tableau
+    ko: "배열 스트림"
+  文件流:
+    en: File stream
+    zh-CN: 文件流
+    zh-TW: 檔案串流
+    ja: ファイルストリーム
+    es: Flujo de archivo
+    de: Dateistream
+    fr: Flux de fichier
+    ko: "파일 스트림"
+  无限流:
+    en: Infinite stream
+    zh-CN: 无限流
+    zh-TW: 無限串流
+    ja: 無限ストリーム
+    es: Flujo infinito
+    de: Unendlicher Stream
+    fr: Flux infini
+    ko: "무한 스트림"
+  kv:
+    en: kv Stream
+    zh-CN: kv 流
+    zh-TW: kv 串流
+    ja: kv ストリーム
+    es: kv Flujo
+    de: kv Stream
+    fr: kv Flux
+    ko: "kv 스트림"
+  forEach:
+    en: forEach Stream
+    zh-CN: forEach 流
+    zh-TW: forEach 串流
+    ja: forEach ストリーム
+    es: forEach Flujo
+    de: forEach Stream
+    fr: forEach Flux
+    ko: "forEach 스트림"
+  collect:
+    en: collect Stream
+    zh-CN: collect 流
+    zh-TW: collect 串流
+    ja: collect ストリーム
+    es: collect Flujo
+    de: collect Stream
+    fr: collect Flux
+    ko: "collect 스트림"
+  reduce:
+    en: reduce Stream
+    zh-CN: reduce 流
+    zh-TW: reduce 串流
+    ja: reduce ストリーム
+    es: reduce Flujo
+    de: reduce Stream
+    fr: reduce Flux
+    ko: "reduce 스트림"
+  filter:
+    en: filter Stream
+    zh-CN: filter 流
+    zh-TW: filter 串流
+    ja: filter ストリーム
+    es: filter Flujo
+    de: filter Stream
+    fr: filter Flux
+    ko: "filter 스트림"
+  peek:
+    en: peek Stream
+    zh-CN: peek 流
+    zh-TW: peek 串流
+    ja: peek ストリーム
+    es: peek Flujo
+    de: peek Stream
+    fr: peek Flux
+    ko: "peek 스트림"
+  allMatch:
+    en: allMatch Stream
+    zh-CN: allMatch 流
+    zh-TW: allMatch 串流
+    ja: allMatch ストリーム
+    es: allMatch Flujo
+    de: allMatch Stream
+    fr: allMatch Flux
+    ko: "allMatch 스트림"
+  anyMatch:
+    en: anyMatch some find Stream
+    zh-CN: anyMatch some find 流
+    zh-TW: anyMatch some find 串流
+    ja: anyMatch some find ストリーム
+    es: anyMatch some find Flujo
+    de: anyMatch some find Stream
+    fr: anyMatch some find Flux
+    ko: "anyMatch some find 스트림"
+  noneMatch:
+    en: noneMatch Stream
+    zh-CN: noneMatch 流
+    zh-TW: noneMatch 串流
+    ja: noneMatch ストリーム
+    es: noneMatch Flujo
+    de: noneMatch Stream
+    fr: noneMatch Flux
+    ko: "noneMatch 스트림"
+  flatMap:
+    en: flatMap Stream
+    zh-CN: flatMap 流
+    zh-TW: flatMap 串流
+    ja: flatMap ストリーム
+    es: flatMap Flujo
+    de: flatMap Stream
+    fr: flatMap Flux
+    ko: "flatMap 스트림"
+  sorted:
+    en: sorted Stream
+    zh-CN: sorted 流
+    zh-TW: sorted 串流
+    ja: sorted ストリーム
+    es: sorted Flujo
+    de: sorted Stream
+    fr: sorted Flux
+    ko: "sorted 스트림"
+  ifPresent:
+    en: ifPresent If present
+    zh-CN: ifPresent 如果存在
+    zh-TW: ifPresent 若存在
+    ja: ifPresent 存在する場合
+    es: ifPresent Si existe
+    de: ifPresent Falls vorhanden
+    fr: ifPresent Si présent
+    ko: "ifPresent 존재할 때"
+  max:
+    en: max Stream
+    zh-CN: max 流
+    zh-TW: max 串流
+    ja: max ストリーム
+    es: max Flujo
+    de: max Stream
+    fr: max Flux
+    ko: "max 스트림"
+  min:
+    en: min Stream
+    zh-CN: min 流
+    zh-TW: min 串流
+    ja: min ストリーム
+    es: min Flujo
+    de: min Stream
+    fr: min Flux
+    ko: "min 스트림"
+  findFirst:
+    en: findFirst Stream
+    zh-CN: findFirst 流
+    zh-TW: findFirst 串流
+    ja: findFirst ストリーム
+    es: findFirst Flujo
+    de: findFirst Stream
+    fr: findFirst Flux
+    ko: "findFirst 스트림"
+  findAny:
+    en: findAny Stream
+    zh-CN: findAny 流
+    zh-TW: findAny 串流
+    ja: findAny ストリーム
+    es: findAny Flujo
+    de: findAny Stream
+    fr: findAny Flux
+    ko: "findAny 스트림"
+  distinct:
+    en: distinct Deduplicate stream
+    zh-CN: distinct 去重 流
+    zh-TW: distinct 串流去重
+    ja: distinct ストリームの重複を除去
+    es: distinct Eliminar duplicados del flujo
+    de: distinct Stream deduplizieren
+    fr: distinct Dédupliquer le flux
+    ko: "distinct 스트림 중복 제거"
+  count:
+    en: count Stream
+    zh-CN: count 流
+    zh-TW: count 串流
+    ja: count ストリーム
+    es: count Flujo
+    de: count Stream
+    fr: count Flux
+    ko: "count 스트림"
+  skip:
+    en: skip Stream
+    zh-CN: skip 流
+    zh-TW: skip 串流
+    ja: skip ストリーム
+    es: skip Flujo
+    de: skip Stream
+    fr: skip Flux
+    ko: "skip 스트림"
+  limit:
+    en: limit Stream
+    zh-CN: limit 流
+    zh-TW: limit 串流
+    ja: limit ストリーム
+    es: limit Flujo
+    de: limit Stream
+    fr: limit Flux
+    ko: "limit 스트림"
+  真假分类:
+    en: Boolean classification partitioning
+    zh-CN: 真假分类 分区
+    zh-TW: 依真假分類分區
+    ja: 真偽値による分類と分割
+    es: Clasificación y partición por valor booleano
+    de: Boolesche Klassifizierung und Partitionierung
+    fr: Classification et partitionnement booléens
+    ko: "불리언 분류 분할"
+  求和:
+    en: Sum
+    zh-CN: 求和
+    zh-TW: 總和
+    ja: 合計
+    es: Suma
+    de: Summe
+    fr: Somme
+    ko: "합계"
+  平均值/均值:
+    en: Average/mean
+    zh-CN: 平均值/均值
+    zh-TW: 平均值/均值
+    ja: 平均値/平均
+    es: Promedio/media
+    de: Durchschnitt/Mittelwert
+    fr: Moyenne/valeur moyenne
+    ko: "평균"
+  累加:
+    en: Accumulate
+    zh-CN: 累加
+    zh-TW: 累加
+    ja: 累積
+    es: Acumular
+    de: Akkumulieren
+    fr: Accumuler
+    ko: "누적"
+  groupBy:
+    en: groupBy Classify and group
+    zh-CN: groupBy 分类 分组
+    zh-TW: groupBy 分類與分組
+    ja: groupBy 分類とグループ化
+    es: groupBy Clasificar y agrupar
+    de: groupBy Klassifizieren und gruppieren
+    fr: groupBy Classer et regrouper
+    ko: "groupBy 분류 및 그룹화"
+  multiset:
+    en: multiset Count occurrences
+    zh-CN: multiset 统计数量
+    zh-TW: multiset 統計數量
+    ja: multiset 出現回数を数える
+    es: multiset Contar ocurrencias
+    de: multiset Vorkommen zählen
+    fr: multiset Compter les occurrences
+    ko: "multiset 등장 횟수"
+  AtomicReference:
+    en: AtomicReference Atomic
+    zh-CN: AtomicReference 原子
+    zh-TW: AtomicReference 原子
+    ja: AtomicReference アトミック
+    es: AtomicReference Atómico
+    de: AtomicReference Atomar
+    fr: AtomicReference Atomique
+    ko: "AtomicReference 원자적"
+  toLowerCase:
+    en: toLowerCase Lowercase
+    zh-CN: toLowerCase 小写
+    zh-TW: toLowerCase 小寫
+    ja: toLowerCase 小文字
+    es: toLowerCase Minúsculas
+    de: toLowerCase Kleinschreibung
+    fr: toLowerCase Minuscules
+    ko: "toLowerCase 소문자"
+  十秒:
+    en: Schedule every ten seconds
+    zh-CN: 十秒 定时
+    zh-TW: 每十秒排程
+    ja: 十秒ごとに実行
+    es: Programar cada diez segundos
+    de: Alle zehn Sekunden ausführen
+    fr: Exécuter toutes les dix secondes
+    ko: "10초마다 실행"
+  "*格式化":
+    en: "*Format time"
+    zh-CN: "*格式化 时间"
+    zh-TW: "*格式化時間"
+    ja: "*時刻を書式設定"
+    es: "*Dar formato a la hora"
+    de: "*Zeit formatieren"
+    fr: "*Formater l’heure"
+    ko: "*시간 서식 지정"
+  getenv:
+    en: getenv Environment variable
+    zh-CN: getenv 环境变量
+    zh-TW: getenv 環境變數
+    ja: getenv 環境変数
+    es: getenv Variable de entorno
+    de: getenv Umgebungsvariable
+    fr: getenv Variable d’environnement
+    ko: "getenv 환경 변수"
+  class:
+    en: class cls - Inheritance abstract implementation
+    zh-CN: class cls - 继承 抽象 实现
+    zh-TW: class cls - 繼承 抽象 實作
+    ja: class cls - 継承 抽象 実装
+    es: class cls - Herencia abstracción implementación
+    de: class cls - Vererbung abstrakt Implementierung
+    fr: class cls - Héritage abstraction implémentation
+    ko: "class cls - 상속 추상 구현"
+  longDeclaration:
+    en: long
+    zh-CN: long
+    zh-TW: long
+    ja: long
+    es: long
+    de: long
+    fr: long
+    ko: "long"
+  longJsonString:
+    en: long to json
+    zh-CN: long to json
+    zh-TW: long 轉為 json
+    ja: long を json に変換
+    es: long a json
+    de: long in json umwandeln
+    fr: long vers json
+    ko: "long to json"
+  mapStream:
+    en: map Stream ↑↑↑
+    zh-CN: map 流 ↑↑↑
+    zh-TW: map 串流 ↑↑↑
+    ja: map ストリーム ↑↑↑
+    es: map Flujo ↑↑↑
+    de: map Stream ↑↑↑
+    fr: map Flux ↑↑↑
+    ko: "map 스트림 ↑↑↑"
+  arrayAsList:
+    en: arr
+    zh-CN: arr
+    zh-TW: arr
+    ja: arr
+    es: arr
+    de: arr
+    fr: arr
+    ko: "arr"
+  arrayDeclaration:
+    en: arr ${f.types}
+    zh-CN: arr ${f.types}
+    zh-TW: arr ${f.types}
+    ja: arr ${f.types}
+    es: arr ${f.types}
+    de: arr ${f.types}
+    fr: arr ${f.types}
+    ko: "arr ${f.types}"
+  mapDeclaration:
+    en: map ${f.types}
+    zh-CN: map ${f.types}
+    zh-TW: map ${f.types}
+    ja: map ${f.types}
+    es: map ${f.types}
+    de: map ${f.types}
+    fr: map ${f.types}
+    ko: "map ${f.types}"
+commandOptions:
+  abstract:
+    en: abstract
+    zh-CN: 抽象
+    zh-TW: ["抽象","abstract"]
+    ja: ["抽象","abstract"]
+    es: ["abstracción","abstract"]
+    de: ["abstrakt","abstract"]
+    fr: ["abstraction","abstract"]
+    ko: "추상"
+  inheritance:
+    en: Inheritance
+    zh-CN: 继承
+    zh-TW: ["繼承","Inheritance"]
+    ja: ["継承","Inheritance"]
+    es: ["Herencia","Inheritance"]
+    de: ["Vererbung","Inheritance"]
+    fr: ["Héritage","Inheritance"]
+    ko: "상속"
+  implementation:
+    en: implementation
+    zh-CN: 实现
+    zh-TW: ["實作","implementation"]
+    ja: ["実装","implementation"]
+    es: ["implementación","implementation"]
+    de: ["Implementierung","implementation"]
+    fr: ["implémentation","implementation"]
+
+    ko: "구현"
+text:
+  "数字格式化":
+    en: "Number formatting"
+    zh-TW: "數字格式化"
+    ja: "数値の書式設定"
+    es: "Formato de números"
+    de: "Zahlenformatierung"
+    fr: "Formatage des nombres"
+    ko: "숫자 서식 지정"
+  "百分比":
+    en: "Percentage"
+    zh-TW: "百分比"
+    ja: "パーセント"
+    es: "Porcentaje"
+    de: "Prozent"
+    fr: "Pourcentage"
+    ko: "백분율"
+  "千分位":
+    en: "Thousands separator"
+    zh-TW: "千分位"
+    ja: "桁区切り"
+    es: "Separador de miles"
+    de: "Tausendertrennzeichen"
+    fr: "Séparateur de milliers"
+    ko: "천 단위 구분자"
+  "科学计数":
+    en: "Scientific notation"
+    zh-TW: "科學記號"
+    ja: "指数表記"
+    es: "Notación científica"
+    de: "Wissenschaftliche Schreibweise"
+    fr: "Notation scientifique"
+    ko: "과학적 표기법"
+  "偶数":
+    en: "Even numbers"
+    zh-TW: "偶數"
+    ja: "偶数"
+    es: "Números pares"
+    de: "Gerade Zahlen"
+    fr: "Nombres pairs"
+    ko: "짝수"
+  "对象 ➞ 流":
+    en: "Object ➞ stream"
+    zh-TW: "物件 ➞ 串流"
+    ja: "オブジェクト ➞ ストリーム"
+    es: "Objeto ➞ flujo"
+    de: "Objekt ➞ Stream"
+    fr: "Objet ➞ flux"
+    ko: "객체 ➞ 스트림"
+  "自然升序":
+    en: "Natural ascending order"
+    zh-TW: "自然遞增順序"
+    ja: "自然順序の昇順"
+    es: "Orden natural ascendente"
+    de: "Natürliche aufsteigende Reihenfolge"
+    fr: "Ordre naturel croissant"
+    ko: "자연 오름차순"
+  "自然降序":
+    en: "Natural descending order"
+    zh-TW: "自然遞減順序"
+    ja: "自然順序の降順"
+    es: "Orden natural descendente"
+    de: "Natürliche absteigende Reihenfolge"
+    fr: "Ordre naturel décroissant"
+    ko: "자연 내림차순"
+  "自定义升序":
+    en: "Custom ascending order"
+    zh-TW: "自訂遞增順序"
+    ja: "カスタム昇順"
+    es: "Orden ascendente personalizado"
+    de: "Benutzerdefinierte aufsteigende Reihenfolge"
+    fr: "Ordre croissant personnalisé"
+    ko: "사용자 지정 오름차순"
+  "自定义降序":
+    en: "Custom descending order"
+    zh-TW: "自訂遞減順序"
+    ja: "カスタム降順"
+    es: "Orden descendente personalizado"
+    de: "Benutzerdefinierte absteigende Reihenfolge"
+    fr: "Ordre décroissant personnalisé"
+    ko: "사용자 지정 내림차순"
+  "统计数量":
+    en: "Count occurrences"
+    zh-TW: "統計數量"
+    ja: "出現回数を数える"
+    es: "Contar apariciones"
+    de: "Vorkommen zählen"
+    fr: "Compter les occurrences"
+    ko: "등장 횟수"
+  "获取值":
+    en: "Get value"
+    zh-TW: "取得值"
+    ja: "値を取得"
+    es: "Obtener valor"
+    de: "Wert abrufen"
+    fr: "Obtenir la valeur"
+    ko: "값 가져오기"
+  "测试代码":
+    en: "Test code"
+    zh-TW: "測試程式碼"
+    ja: "テストコード"
+    es: "Código de prueba"
+    de: "Testcode"
+    fr: "Code de test"
+    ko: "테스트 코드"
+  "运行时间：":
+    en: "Execution time: "
+    zh-TW: "執行時間："
+    ja: "実行時間："
+    es: "Tiempo de ejecución: "
+    de: "Ausführungszeit: "
+    fr: "Temps d’exécution : "
+    ko: "실행 시간: "
+  "原 文件/目录绝对路径":
+    en: "Original file/directory absolute path"
+    zh-TW: "原檔案/目錄的絕對路徑"
+    ja: "元のファイル/ディレクトリの絶対パス"
+    es: "Ruta absoluta del archivo/directorio original"
+    de: "Absoluter Pfad der ursprünglichen Datei/des ursprünglichen Verzeichnisses"
+    fr: "Chemin absolu du fichier/répertoire d’origine"
+    ko: "원본 파일/디렉터리 절대 경로"
+  "新 绝对路径":
+    en: "New absolute path"
+    zh-TW: "新的絕對路徑"
+    ja: "新しい絶対パス"
+    es: "Nueva ruta absoluta"
+    de: "Neuer absoluter Pfad"
+    fr: "Nouveau chemin absolu"
+    ko: "새 절대 경로"

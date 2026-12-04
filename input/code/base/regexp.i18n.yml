@@ -1,0 +1,1253 @@
+defaultLocale: zh-CN
+cmd:
+  正则:
+    zh-CN: 正则
+    en: Regular expression .正则
+    zh-TW: 正規表示式 .正则
+    ja: 正規表現 .正则
+    es: Expresión regular .正则
+    de: Regulärer Ausdruck .正则
+    fr: Expression régulière .正则
+    ko: "정규식 .正则"
+  小写字母:
+    zh-CN: 小写字母
+    en: Lowercase letters .小写字母
+    zh-TW: 小寫字母 .小写字母
+    ja: 小文字 .小写字母
+    es: Letras minúsculas .小写字母
+    de: Kleinbuchstaben .小写字母
+    fr: Lettres minuscules .小写字母
+    ko: "소문자 .小写字母"
+  大写字母:
+    zh-CN: 大写字母
+    en: Uppercase letters .大写字母
+    zh-TW: 大寫字母 .大写字母
+    ja: 大文字 .大写字母
+    es: Letras mayúsculas .大写字母
+    de: Großbuchstaben .大写字母
+    fr: Lettres majuscules .大写字母
+    ko: "대문자 .大写字母"
+  字母:
+    zh-CN: 字母
+    en: Letters .字母
+    zh-TW: 字母 .字母
+    ja: 文字 .字母
+    es: Letras .字母
+    de: Buchstaben .字母
+    fr: Lettres .字母
+    ko: "문자 .字母"
+  任意-字符:
+    zh-CN: 任意-字符
+    en: Any-character .任意-字符
+    zh-TW: 任意-字元 .任意-字符
+    ja: 任意の-文字 .任意-字符
+    es: Cualquier-carácter .任意-字符
+    de: Beliebiges-Zeichen .任意-字符
+    fr: Tout-caractère .任意-字符
+    ko: "모든 문자 .任意-字符"
+  通用-字母:
+    zh-CN: 通用-字母 .任意-字母 - 所有语言字母
+    en: Unicode-letters-and-digits .任意-字母 - Letters from all languages .通用-字母 .所有语言字母
+    zh-TW: Unicode-字母與數字 .任意-字母 - 所有語言的字母 .通用-字母 .所有语言字母
+    ja: Unicode-文字と数字 .任意-字母 - すべての言語の文字 .通用-字母 .所有语言字母
+    es: Letras-y-dígitos-Unicode .任意-字母 - Letras de todos los idiomas .通用-字母 .所有语言字母
+    de: Unicode-Buchstaben-und-Ziffern .任意-字母 - Buchstaben aller Sprachen .通用-字母 .所有语言字母
+    fr: Lettres-et-chiffres-Unicode .任意-字母 - Lettres de toutes les langues .通用-字母 .所有语言字母
+    ko: "유니코드 문자와 숫자 .任意-字母 - 모든 언어의 문자 .通用-字母 .所有语言字母"
+  latinLettersDigits:
+    zh-CN: 英文 字母数字
+    en: English Letters and digits .英文 .字母数字
+    zh-TW: 英文 字母與數字 .英文 .字母数字
+    ja: 英語 英数字 .英文 .字母数字
+    es: Inglés Letras y dígitos .英文 .字母数字
+    de: Englisch Buchstaben und Ziffern .英文 .字母数字
+    fr: Anglais Lettres et chiffres .英文 .字母数字
+    ko: "영문자와 숫자 .英文 .字母数字"
+  斜杠:
+    zh-CN: 斜杠
+    en: Slash .斜杠
+    zh-TW: 斜線 .斜杠
+    ja: スラッシュ .斜杠
+    es: Barra diagonal .斜杠
+    de: Schrägstrich .斜杠
+    fr: Barre oblique .斜杠
+    ko: "슬래시 .斜杠"
+  chineseCharacters:
+    zh-CN: 中文 汉字
+    en: Chinese Chinese characters .中文 .汉字
+    zh-TW: 中文 漢字 .中文 .汉字
+    ja: 中国語 漢字 .中文 .汉字
+    es: Chino Caracteres chinos .中文 .汉字
+    de: Chinesisch Chinesische Schriftzeichen .中文 .汉字
+    fr: Chinois Caractères chinois .中文 .汉字
+    ko: "중국어 한자 .中文 .汉字"
+  引号:
+    zh-CN: 引号
+    en: Quotes .引号
+    zh-TW: 引號 .引号
+    ja: 引用符 .引号
+    es: Comillas .引号
+    de: Anführungszeichen .引号
+    fr: Guillemets .引号
+    ko: "따옴표 .引号"
+  希腊:
+    zh-CN: 希腊
+    en: Greek .希腊
+    zh-TW: 希臘文字 .希腊
+    ja: ギリシャ文字 .希腊
+    es: Griego .希腊
+    de: Griechisch .希腊
+    fr: Grec .希腊
+    ko: "그리스 문자 .希腊"
+  通用-标点:
+    zh-CN: 通用-标点
+    en: Unicode-punctuation .通用-标点
+    zh-TW: Unicode-標點 .通用-标点
+    ja: Unicode-句読点 .通用-标点
+    es: Puntuación-Unicode .通用-标点
+    de: Unicode-Satzzeichen .通用-标点
+    fr: Ponctuation-Unicode .通用-标点
+    ko: "유니코드 문장 부호 .通用-标点"
+  通用-空白:
+    zh-CN: 通用-空白
+    en: Unicode-space-separators .通用-空白
+    zh-TW: Unicode-空格分隔符 .通用-空白
+    ja: Unicode-空白区切り文字 .通用-空白
+    es: Separadores-de-espacio-Unicode .通用-空白
+    de: Unicode-Leerraumtrennzeichen .通用-空白
+    fr: Séparateurs-d’espace-Unicode .通用-空白
+    ko: "유니코드 공백 구분자 .通用-空白"
+  通用-货币:
+    zh-CN: 通用-货币
+    en: Unicode-symbols .通用-货币
+    zh-TW: Unicode-符號 .通用-货币
+    ja: Unicode-記号 .通用-货币
+    es: Símbolos-Unicode .通用-货币
+    de: Unicode-Symbole .通用-货币
+    fr: Symboles-Unicode .通用-货币
+    ko: "유니코드 기호 .通用-货币"
+  数字:
+    zh-CN: 数字 数值
+    en: Number Numeric value .数字 .数值
+    zh-TW: 數字 數值 .数字 .数值
+    ja: 数字 数値 .数字 .数值
+    es: Número Valor numérico .数字 .数值
+    de: Zahl Zahlenwert .数字 .数值
+    fr: Nombre Valeur numérique .数字 .数值
+    ko: "숫자 값 .数字 .数值"
+  小数:
+    zh-CN: 小数
+    en: Decimal .小数
+    zh-TW: 小數 .小数
+    ja: 小数 .小数
+    es: Decimal .小数
+    de: Dezimalzahl .小数
+    fr: Nombre décimal .小数
+    ko: "소수 .小数"
+  整数:
+    zh-CN: 整数
+    en: Integer .整数
+    zh-TW: 整數 .整数
+    ja: 整数 .整数
+    es: Entero .整数
+    de: Ganzzahl .整数
+    fr: Entier .整数
+    ko: "정수 .整数"
+  通用-数字:
+    zh-CN: 通用-数字
+    en: Unicode-numbers .通用-数字
+    zh-TW: Unicode-數字 .通用-数字
+    ja: Unicode-数字 .通用-数字
+    es: Números-Unicode .通用-数字
+    de: Unicode-Zahlen .通用-数字
+    fr: Nombres-Unicode .通用-数字
+    ko: "유니코드 숫자 .通用-数字"
+  通用-不可见:
+    zh-CN: 通用-不可见
+    en: Unicode-separators .通用-不可见
+    zh-TW: Unicode-分隔符 .通用-不可见
+    ja: Unicode-区切り文字 .通用-不可见
+    es: Separadores-Unicode .通用-不可见
+    de: Unicode-Trennzeichen .通用-不可见
+    fr: Séparateurs-Unicode .通用-不可见
+    ko: "유니코드 구분자 .通用-不可见"
+  chinesePunctuation:
+    zh-CN: 中文 标点
+    en: Chinese Punctuation .中文 .标点
+    zh-TW: 中文 標點 .中文 .标点
+    ja: 中国語 句読点 .中文 .标点
+    es: Chino Puntuación .中文 .标点
+    de: Chinesisch Satzzeichen .中文 .标点
+    fr: Chinois Ponctuation .中文 .标点
+    ko: "중국어 문장 부호 .中文 .标点"
+  englishPunctuation:
+    zh-CN: 英文 标点
+    en: English Punctuation .英文 .标点
+    zh-TW: 英文 標點 .英文 .标点
+    ja: 英語 句読点 .英文 .标点
+    es: Inglés Puntuación .英文 .标点
+    de: Englisch Satzzeichen .英文 .标点
+    fr: Anglais Ponctuation .英文 .标点
+    ko: "영어 문장 부호 .英文 .标点"
+  中英:
+    zh-CN: 中英
+    en: Chinese and English .中英
+    zh-TW: 中文與英文 .中英
+    ja: 中国語と英語 .中英
+    es: Chino e inglés .中英
+    de: Chinesisch und Englisch .中英
+    fr: Chinois et anglais .中英
+    ko: "중국어와 영어 .中英"
+  双字节:
+    zh-CN: 双字节
+    en: Characters beyond the single-byte range .双字节
+    zh-TW: 超出單位元組範圍的字元 .双字节
+    ja: 単一バイト範囲外の文字 .双字节
+    es: Caracteres fuera del rango de un byte .双字节
+    de: Zeichen außerhalb des Einzelbyte-Bereichs .双字节
+    fr: Caractères hors de la plage d’un octet .双字节
+    ko: "단일 바이트 범위를 벗어난 문자 .双字节"
+  emoji:
+    zh-CN: emoji
+    en: emoji
+    zh-TW: emoji
+    ja: emoji
+    es: emoji
+    de: emoji
+    fr: emoji
+    ko: "emoji"
+  正向预测:
+    zh-CN: 正向预测
+    en: Positive lookahead .正向预测
+    zh-TW: 正向先行斷言 .正向预测
+    ja: 肯定先読み .正向预测
+    es: Anticipación positiva .正向预测
+    de: Positiver Lookahead .正向预测
+    fr: Anticipation positive .正向预测
+    ko: "긍정 전방 탐색 .正向预测"
+  反向预测:
+    zh-CN: 反向预测
+    en: Positive lookbehind .反向预测
+    zh-TW: 正向後行斷言 .反向预测
+    ja: 肯定後読み .反向预测
+    es: Retrospección positiva .反向预测
+    de: Positiver Lookbehind .反向预测
+    fr: Rétrospection positive .反向预测
+    ko: "긍정 후방 탐색 .反向预测"
+  正向否定预测:
+    zh-CN: 正向否定预测
+    en: Negative lookahead .正向否定预测
+    zh-TW: 負向先行斷言 .正向否定预测
+    ja: 否定先読み .正向否定预测
+    es: Anticipación negativa .正向否定预测
+    de: Negativer Lookahead .正向否定预测
+    fr: Anticipation négative .正向否定预测
+    ko: "부정 전방 탐색 .正向否定预测"
+  反向否定预测:
+    zh-CN: 反向否定预测
+    en: Negative lookbehind .反向否定预测
+    zh-TW: 負向後行斷言 .反向否定预测
+    ja: 否定後読み .反向否定预测
+    es: Retrospección negativa .反向否定预测
+    de: Negativer Lookbehind .反向否定预测
+    fr: Rétrospection négative .反向否定预测
+    ko: "부정 후방 탐색 .反向否定预测"
+  首尾:
+    zh-CN: 首尾
+    en: Start and end .首尾
+    zh-TW: 開頭與結尾 .首尾
+    ja: 先頭と末尾 .首尾
+    es: Inicio y fin .首尾
+    de: Anfang und Ende .首尾
+    fr: Début et fin .首尾
+    ko: "시작과 끝 .首尾"
+  多行:
+    zh-CN: 多行
+    en: Multiple lines .多行
+    zh-TW: 多行 .多行
+    ja: 複数行 .多行
+    es: Varias líneas .多行
+    de: Mehrere Zeilen .多行
+    fr: Plusieurs lignes .多行
+    ko: "여러 줄 .多行"
+  逗号:
+    zh-CN: 逗号
+    en: Comma .逗号
+    zh-TW: 逗號 .逗号
+    ja: コンマ .逗号
+    es: Coma .逗号
+    de: Komma .逗号
+    fr: Virgule .逗号
+    ko: "쉼표 .逗号"
+  等号:
+    zh-CN: 等号
+    en: Equals sign .等号
+    zh-TW: 等號 .等号
+    ja: 等号 .等号
+    es: Signo igual .等号
+    de: Gleichheitszeichen .等号
+    fr: Signe égal .等号
+    ko: "등호 .等号"
+  后缀:
+    zh-CN: 后缀
+    en: Suffix .后缀
+    zh-TW: 後綴 .后缀
+    ja: 接尾辞 .后缀
+    es: Sufijo .后缀
+    de: Suffix .后缀
+    fr: Suffixe .后缀
+    ko: "접미사 .后缀"
+  分号:
+    zh-CN: 分号
+    en: Semicolon .分号
+    zh-TW: 分號 .分号
+    ja: セミコロン .分号
+    es: Punto y coma .分号
+    de: Semikolon .分号
+    fr: Point-virgule .分号
+    ko: "세미콜론 .分号"
+  空格:
+    zh-CN: 空格
+    en: Space .空格
+    zh-TW: 空格 .空格
+    ja: スペース .空格
+    es: Espacio .空格
+    de: Leerzeichen .空格
+    fr: Espace .空格
+    ko: "공백 .空格"
+  日期1:
+    zh-CN: 日期1 时间2 .日期时间1 .日期时间2 .正则
+    en: Date and time 日期1 时间2 .日期时间1 .日期时间2 .正则
+    zh-TW: 日期與時間 日期1 时间2 .日期时间1 .日期时间2 .正则
+    ja: 日付と時刻 日期1 时间2 .日期时间1 .日期时间2 .正则
+    es: Fecha y hora 日期1 时间2 .日期时间1 .日期时间2 .正则
+    de: Datum und Uhrzeit 日期1 时间2 .日期时间1 .日期时间2 .正则
+    fr: Date et heure 日期1 时间2 .日期时间1 .日期时间2 .正则
+    ko: "날짜와 시간 日期1 时间2 .日期时间1 .日期时间2 .正则"
+  域名:
+    zh-CN: 域名
+    en: Domain name .域名
+    zh-TW: 網域名稱 .域名
+    ja: ドメイン名 .域名
+    es: Nombre de dominio .域名
+    de: Domainname .域名
+    fr: Nom de domaine .域名
+    ko: "도메인 이름 .域名"
+  email:
+    zh-CN: email
+    en: email Email address
+    zh-TW: email 電子郵件位址
+    ja: email メールアドレス
+    es: email Dirección de correo electrónico
+    de: email E-Mail-Adresse
+    fr: email Adresse e-mail
+    ko: "email 이메일 주소"
+  身份证:
+    zh-CN: 身份证
+    en: Chinese identity card number .身份证
+    zh-TW: 中國身分證號碼 .身份证
+    ja: 中国の身分証番号 .身份证
+    es: Número de identidad chino .身份证
+    de: Chinesische Ausweisnummer .身份证
+    fr: Numéro de carte d’identité chinoise .身份证
+    ko: "중국 신분증 번호 .身份证"
+  ip:
+    zh-CN: ip ↓↓↓
+    en: ip ↓↓↓
+    zh-TW: ip ↓↓↓
+    ja: ip ↓↓↓
+    es: ip ↓↓↓
+    de: ip ↓↓↓
+    fr: ip ↓↓↓
+    ko: "ip ↓↓↓"
+  钱:
+    zh-CN: 钱
+    en: Money .钱
+    zh-TW: 金額 .钱
+    ja: 金額 .钱
+    es: Dinero .钱
+    de: Geldbetrag .钱
+    fr: Montant .钱
+    ko: "금액 .钱"
+  手机号:
+    zh-CN: 手机号
+    en: Mobile phone number .手机号
+    zh-TW: 手機號碼 .手机号
+    ja: 携帯電話番号 .手机号
+    es: Número de móvil .手机号
+    de: Mobiltelefonnummer .手机号
+    fr: Numéro de téléphone mobile .手机号
+    ko: "휴대폰 번호 .手机号"
+  电话号码:
+    zh-CN: 电话号码 座机
+    en: Phone number Landline .电话号码 .座机
+    zh-TW: 電話號碼 市話 .电话号码 .座机
+    ja: 電話番号 固定電話 .电话号码 .座机
+    es: Número de teléfono Teléfono fijo .电话号码 .座机
+    de: Telefonnummer Festnetz .电话号码 .座机
+    fr: Numéro de téléphone Téléphone fixe .电话号码 .座机
+    ko: "전화번호 유선전화 .电话号码 .座机"
+  十六进制:
+    zh-CN: 十六进制 ↓
+    en: Hexadecimal ↓ .十六进制
+    zh-TW: 十六進位 ↓ .十六进制
+    ja: 16進数 ↓ .十六进制
+    es: Hexadecimal ↓ .十六进制
+    de: Hexadezimal ↓ .十六进制
+    fr: Hexadécimal ↓ .十六进制
+    ko: "16진수 ↓ .十六进制"
+  url:
+    zh-CN: url ↓↓↓
+    en: url ↓↓↓
+    zh-TW: url ↓↓↓
+    ja: url ↓↓↓
+    es: url ↓↓↓
+    de: url ↓↓↓
+    fr: url ↓↓↓
+    ko: "url ↓↓↓"
+  url细节:
+    zh-CN: url细节 ↓↓↓
+    en: url Details ↓↓↓ .url细节
+    zh-TW: url 細節 ↓↓↓ .url细节
+    ja: url 詳細 ↓↓↓ .url细节
+    es: url Detalles ↓↓↓ .url细节
+    de: url Details ↓↓↓ .url细节
+    fr: url Détails ↓↓↓ .url细节
+    ko: "url 세부 정보 ↓↓↓ .url细节"
+  变量:
+    zh-CN: 变量
+    en: Variable .变量
+    zh-TW: 變數 .变量
+    ja: 変数 .变量
+    es: Variable .变量
+    de: Variable .变量
+    fr: Variable .变量
+    ko: "변수 .变量"
+  颜色:
+    zh-CN: 颜色
+    en: Color .颜色
+    zh-TW: 顏色 .颜色
+    ja: 色 .颜色
+    es: Color .颜色
+    de: Farbe .颜色
+    fr: Couleur .颜色
+    ko: "색상 .颜色"
+  路径:
+    zh-CN: 路径 - window
+    en: Path - window .路径
+    zh-TW: 路徑 - window .路径
+    ja: パス - window .路径
+    es: Ruta - window .路径
+    de: Pfad - window .路径
+    fr: Chemin - window .路径
+    ko: "경로 - window .路径"
+  注释:
+    zh-CN: 注释
+    en: Comment .注释
+    zh-TW: 註解 .注释
+    ja: コメント .注释
+    es: Comentario .注释
+    de: Kommentar .注释
+    fr: Commentaire .注释
+    ko: "주석 .注释"
+  换行:
+    zh-CN: 换行 回车
+    en: Line feed Carriage return .换行 .回车
+    zh-TW: 換行 歸位 .换行 .回车
+    ja: 改行 復帰 .换行 .回车
+    es: Salto de línea Retorno de carro .换行 .回车
+    de: Zeilenvorschub Wagenrücklauf .换行 .回车
+    fr: Saut de ligne Retour chariot .换行 .回车
+    ko: "줄 바꿈 캐리지 리턴 .换行 .回车"
+  多行模式:
+    zh-CN: 多行模式
+    en: Multiline mode .多行模式
+    zh-TW: 多行模式 .多行模式
+    ja: 複数行モード .多行模式
+    es: Modo multilínea .多行模式
+    de: Mehrzeilenmodus .多行模式
+    fr: Mode multiligne .多行模式
+    ko: "여러 줄 모드 .多行模式"
+  单行模式:
+    zh-CN: 单行模式
+    en: Single-line mode .单行模式
+    zh-TW: 單行模式 .单行模式
+    ja: 単一行モード .单行模式
+    es: Modo de línea única .单行模式
+    de: Einzeilenmodus .单行模式
+    fr: Mode monoligne .单行模式
+    ko: "한 줄 모드 .单行模式"
+  不区分大小写模式:
+    zh-CN: 不区分大小写模式
+    en: Case-insensitive mode .不区分大小写模式
+    zh-TW: 不區分大小寫模式 .不区分大小写模式
+    ja: 大文字小文字を区別しないモード .不区分大小写模式
+    es: Modo sin distinción de mayúsculas y minúsculas .不区分大小写模式
+    de: Modus ohne Unterscheidung von Groß- und Kleinschreibung .不区分大小写模式
+    fr: Mode insensible à la casse .不区分大小写模式
+    ko: "대소문자 구분 없는 모드 .不区分大小写模式"
+  pyCompileRegex:
+    zh-CN: new 定义 不区分大小写
+    en: new Define Case-insensitive .定义 .不区分大小写
+    zh-TW: new 定義 不區分大小寫 .定义 .不区分大小写
+    ja: new 定義 大文字小文字を区別しない .定义 .不区分大小写
+    es: new Definir Sin distinción de mayúsculas y minúsculas .定义 .不区分大小写
+    de: new Definieren Ohne Unterscheidung von Groß- und Kleinschreibung .定义 .不区分大小写
+    fr: new Définir Insensible à la casse .定义 .不区分大小写
+    ko: "new 정의 대소문자 구분 없음 .定义 .不区分大小写"
+  pyContainsText:
+    zh-CN: 包含 includes
+    en: Contains includes .包含
+    zh-TW: 包含 includes .包含
+    ja: 含む includes .包含
+    es: Contiene includes .包含
+    de: Enthält includes .包含
+    fr: Contient includes .包含
+    ko: "포함 includes .包含"
+  pyTestRegex:
+    zh-CN: match 匹配
+    en: match Match .匹配
+    zh-TW: match 匹配 .匹配
+    ja: match 一致 .匹配
+    es: match Coincidir .匹配
+    de: match Abgleichen .匹配
+    fr: match Correspondance .匹配
+    ko: "match 일치 .匹配"
+  pyIfRegexMatches:
+    zh-CN: match 匹配 if
+    en: match Match if .匹配
+    zh-TW: match 匹配 if .匹配
+    ja: match 一致 if .匹配
+    es: match Coincidir if .匹配
+    de: match Abgleichen if .匹配
+    fr: match Correspondance if .匹配
+    ko: "match 일치 if .匹配"
+  pyIfRegexDoesNotMatch:
+    zh-CN: match 匹配 else
+    en: match Match else .匹配
+    zh-TW: match 匹配 else .匹配
+    ja: match 一致 else .匹配
+    es: match Coincidir else .匹配
+    de: match Abgleichen else .匹配
+    fr: match Correspondance else .匹配
+    ko: "match 일치 else .匹配"
+  pyIfElseRegexMatches:
+    zh-CN: match 匹配 ifelse
+    en: match Match ifelse .匹配
+    zh-TW: match 匹配 ifelse .匹配
+    ja: match 一致 ifelse .匹配
+    es: match Coincidir ifelse .匹配
+    de: match Abgleichen ifelse .匹配
+    fr: match Correspondance ifelse .匹配
+    ko: "match 일치 ifelse .匹配"
+  findall:
+    zh-CN: findall 提取 查找 - 一个1 .第一个1
+    en: findall Extract Find - 一个1 .第一个1 .提取 .查找
+    zh-TW: findall 擷取 尋找 - 一个1 .第一个1 .提取 .查找
+    ja: findall 抽出 検索 - 一个1 .第一个1 .提取 .查找
+    es: findall Extraer Buscar - 一个1 .第一个1 .提取 .查找
+    de: findall Extrahieren Suchen - 一个1 .第一个1 .提取 .查找
+    fr: findall Extraire Rechercher - 一个1 .第一个1 .提取 .查找
+    ko: "findall 추출 찾기 - 一个1 .第一个1 .提取 .查找"
+  finditer:
+    zh-CN: finditer 迭代 提取 查找
+    en: finditer Iterate Extract Find .迭代 .提取 .查找
+    zh-TW: finditer 迭代 擷取 尋找 .迭代 .提取 .查找
+    ja: finditer 反復 抽出 検索 .迭代 .提取 .查找
+    es: finditer Iterar Extraer Buscar .迭代 .提取 .查找
+    de: finditer Iterieren Extrahieren Suchen .迭代 .提取 .查找
+    fr: finditer Itérer Extraire Rechercher .迭代 .提取 .查找
+    ko: "finditer 반복 추출 찾기 .迭代 .提取 .查找"
+  pyReplaceRegexMatches:
+    zh-CN: replace 替换
+    en: replace Replace .替换
+    zh-TW: replace 替換 .替换
+    ja: replace 置換 .替换
+    es: replace Reemplazar .替换
+    de: replace Ersetzen .替换
+    fr: replace Remplacer .替换
+    ko: "replace 바꾸기 .替换"
+  pySplitByRegex:
+    zh-CN: split 分割 切分
+    en: split Split Separate .分割 .切分
+    zh-TW: split 分割 切分 .分割 .切分
+    ja: split 分割 区切る .分割 .切分
+    es: split Dividir Separar .分割 .切分
+    de: split Aufteilen Trennen .分割 .切分
+    fr: split Diviser Séparer .分割 .切分
+    ko: "split 분할 나누기 .分割 .切分"
+  pySplitWhitespace:
+    zh-CN: split 空格 space
+    en: split Space space .空格
+    zh-TW: split 空格 space .空格
+    ja: split スペース space .空格
+    es: split Espacio space .空格
+    de: split Leerzeichen space .空格
+    fr: split Espace space .空格
+    ko: "split 공백 space .空格"
+  pyGroupReference:
+    zh-CN: 分组 引用
+    en: Group Reference .分组 .引用
+    zh-TW: 群組 引用 .分组 .引用
+    ja: グループ 参照 .分组 .引用
+    es: Grupo Referencia .分组 .引用
+    de: Gruppe Referenz .分组 .引用
+    fr: Groupe Référence .分组 .引用
+    ko: "그룹 참조 .分组 .引用"
+  pyGroupReplacement:
+    zh-CN: 分组 替换
+    en: Group Replace .分组 .替换
+    zh-TW: 群組 替換 .分组 .替换
+    ja: グループ 置換 .分组 .替换
+    es: Grupo Reemplazar .分组 .替换
+    de: Gruppe Ersetzen .分组 .替换
+    fr: Groupe Remplacer .分组 .替换
+    ko: "그룹 바꾸기 .分组 .替换"
+  pyNamedGroupDefinition:
+    zh-CN: 分组 *命名 定义
+    en: Group *Named Define .分组 .命名 .定义
+    zh-TW: 群組 *命名 定義 .分组 .命名 .定义
+    ja: グループ *名前付き 定義 .分组 .命名 .定义
+    es: Grupo *Con nombre Definir .分组 .命名 .定义
+    de: Gruppe *Benannt Definieren .分组 .命名 .定义
+    fr: Groupe *Nommé Définir .分组 .命名 .定义
+    ko: "그룹 *이름 지정 정의 .分组 .命名 .定义"
+  pyNamedGroupReference:
+    zh-CN: 分组 *命名 引用
+    en: Group *Named Reference .分组 .命名 .引用
+    zh-TW: 群組 *命名 引用 .分组 .命名 .引用
+    ja: グループ *名前付き 参照 .分组 .命名 .引用
+    es: Grupo *Con nombre Referencia .分组 .命名 .引用
+    de: Gruppe *Benannt Referenz .分组 .命名 .引用
+    fr: Groupe *Nommé Référence .分组 .命名 .引用
+    ko: "그룹 *이름 지정 참조 .分组 .命名 .引用"
+  pyNamedGroupReplacement:
+    zh-CN: 分组 *命名 替换
+    en: Group *Named Replace .分组 .命名 .替换
+    zh-TW: 群組 *命名 替換 .分组 .命名 .替换
+    ja: グループ *名前付き 置換 .分组 .命名 .替换
+    es: Grupo *Con nombre Reemplazar .分组 .命名 .替换
+    de: Gruppe *Benannt Ersetzen .分组 .命名 .替换
+    fr: Groupe *Nommé Remplacer .分组 .命名 .替换
+    ko: "그룹 *이름 지정 바꾸기 .分组 .命名 .替换"
+  整个字符串开始:
+    zh-CN: 整个字符串开始
+    en: Start of entire string .整个字符串开始
+    zh-TW: 整個字串開頭 .整个字符串开始
+    ja: 文字列全体の先頭 .整个字符串开始
+    es: Inicio de toda la cadena .整个字符串开始
+    de: Anfang der gesamten Zeichenfolge .整个字符串开始
+    fr: Début de la chaîne entière .整个字符串开始
+    ko: "전체 문자열의 시작 .整个字符串开始"
+  整个字符串结尾:
+    zh-CN: 整个字符串结尾
+    en: End of entire string .整个字符串结尾
+    zh-TW: 整個字串結尾 .整个字符串结尾
+    ja: 文字列全体の末尾 .整个字符串结尾
+    es: Fin de toda la cadena .整个字符串结尾
+    de: Ende der gesamten Zeichenfolge .整个字符串结尾
+    fr: Fin de la chaîne entière .整个字符串结尾
+    ko: "전체 문자열의 끝 .整个字符串结尾"
+  jsNewRegex:
+    zh-CN: new 定义
+    en: new Define .定义
+    zh-TW: new 定義 .定义
+    ja: new 定義 .定义
+    es: new Definir .定义
+    de: new Definieren .定义
+    fr: new Définir .定义
+    ko: "new 정의 .定义"
+  zz:
+    zh-CN: zz
+    en: zz
+    zh-TW: zz
+    ja: zz
+    es: zz
+    de: zz
+    fr: zz
+    ko: "zz"
+  重置:
+    zh-CN: 重置
+    en: Reset .重置
+    zh-TW: 重設 .重置
+    ja: リセット .重置
+    es: Restablecer .重置
+    de: Zurücksetzen .重置
+    fr: Réinitialiser .重置
+    ko: "초기화 .重置"
+  p:
+    zh-CN: p
+    en: p
+    zh-TW: p
+    ja: p
+    es: p
+    de: p
+    fr: p
+    ko: "p"
+  jsTestRegex:
+    zh-CN: match 匹配 ddd - 数值 变量
+    en: match Match ddd - Numeric value Variable .匹配 .数值 .变量
+    zh-TW: match 匹配 ddd - 數值 變數 .匹配 .数值 .变量
+    ja: match 一致 ddd - 数値 変数 .匹配 .数值 .变量
+    es: match Coincidir ddd - Valor numérico Variable .匹配 .数值 .变量
+    de: match Abgleichen ddd - Zahlenwert Variable .匹配 .数值 .变量
+    fr: match Correspondance ddd - Valeur numérique Variable .匹配 .数值 .变量
+    ko: "match 일치 ddd - 숫자 값 변수 .匹配 .数值 .变量"
+  jsIfRegexMatches:
+    zh-CN: match 匹配 if - 数值
+    en: match Match if - Numeric value .匹配 .数值
+    zh-TW: match 匹配 if - 數值 .匹配 .数值
+    ja: match 一致 if - 数値 .匹配 .数值
+    es: match Coincidir if - Valor numérico .匹配 .数值
+    de: match Abgleichen if - Zahlenwert .匹配 .数值
+    fr: match Correspondance if - Valeur numérique .匹配 .数值
+    ko: "match 일치 if - 숫자 값 .匹配 .数值"
+  jsIfRegexDoesNotMatch:
+    zh-CN: match 匹配 else - 数值
+    en: match Match else - Numeric value .匹配 .数值
+    zh-TW: match 匹配 else - 數值 .匹配 .数值
+    ja: match 一致 else - 数値 .匹配 .数值
+    es: match Coincidir else - Valor numérico .匹配 .数值
+    de: match Abgleichen else - Zahlenwert .匹配 .数值
+    fr: match Correspondance else - Valeur numérique .匹配 .数值
+    ko: "match 일치 else - 숫자 값 .匹配 .数值"
+  jsIfElseRegexMatches:
+    zh-CN: match 匹配 ifelse - 数值
+    en: match Match ifelse - Numeric value .匹配 .数值
+    zh-TW: match 匹配 ifelse - 數值 .匹配 .数值
+    ja: match 一致 ifelse - 数値 .匹配 .数值
+    es: match Coincidir ifelse - Valor numérico .匹配 .数值
+    de: match Abgleichen ifelse - Zahlenwert .匹配 .数值
+    fr: match Correspondance ifelse - Valeur numérique .匹配 .数值
+    ko: "match 일치 ifelse - 숫자 값 .匹配 .数值"
+  jsExtractRegexMatches:
+    zh-CN: match 提取 查找 - 一个 分组1 全部2
+    en: match Extract Find - One 分组1 全部2 .提取 .查找 .一个
+    zh-TW: match 擷取 尋找 - 一個 分组1 全部2 .提取 .查找 .一个
+    ja: match 抽出 検索 - 1つ 分组1 全部2 .提取 .查找 .一个
+    es: match Extraer Buscar - Uno 分组1 全部2 .提取 .查找 .一个
+    de: match Extrahieren Suchen - Eins 分组1 全部2 .提取 .查找 .一个
+    fr: match Extraire Rechercher - Un 分组1 全部2 .提取 .查找 .一个
+    ko: "match 추출 찾기 - 하나 分组1 全部2 .提取 .查找 .一个"
+  exec:
+    zh-CN: exec 逐步 迭代 提取 查找
+    en: exec Stepwise Iterate Extract Find .逐步 .迭代 .提取 .查找
+    zh-TW: exec 逐步 迭代 擷取 尋找 .逐步 .迭代 .提取 .查找
+    ja: exec 段階的 反復 抽出 検索 .逐步 .迭代 .提取 .查找
+    es: exec Paso a paso Iterar Extraer Buscar .逐步 .迭代 .提取 .查找
+    de: exec Schrittweise Iterieren Extrahieren Suchen .逐步 .迭代 .提取 .查找
+    fr: exec Pas à pas Itérer Extraire Rechercher .逐步 .迭代 .提取 .查找
+    ko: "exec 단계별 반복 추출 찾기 .逐步 .迭代 .提取 .查找"
+  jsExtractNamedGroup:
+    zh-CN: 分组
+    en: Group .分组
+    zh-TW: 群組 .分组
+    ja: グループ .分组
+    es: Grupo .分组
+    de: Gruppe .分组
+    fr: Groupe .分组
+    ko: "그룹 .分组"
+  jsReplaceRegexMatches:
+    zh-CN: replace 替换
+    en: replace Replace .替换
+    zh-TW: replace 替換 .替换
+    ja: replace 置換 .替换
+    es: replace Reemplazar .替换
+    de: replace Ersetzen .替换
+    fr: replace Remplacer .替换
+    ko: "replace 바꾸기 .替换"
+  jsSplitByRegex:
+    zh-CN: split 分割 切分
+    en: split Split Separate .分割 .切分
+    zh-TW: split 分割 切分 .分割 .切分
+    ja: split 分割 区切る .分割 .切分
+    es: split Dividir Separar .分割 .切分
+    de: split Aufteilen Trennen .分割 .切分
+    fr: split Diviser Séparer .分割 .切分
+    ko: "split 분할 나누기 .分割 .切分"
+  jsGroupReference:
+    zh-CN: 分组 引用
+    en: Group Reference .分组 .引用
+    zh-TW: 群組 引用 .分组 .引用
+    ja: グループ 参照 .分组 .引用
+    es: Grupo Referencia .分组 .引用
+    de: Gruppe Referenz .分组 .引用
+    fr: Groupe Référence .分组 .引用
+    ko: "그룹 참조 .分组 .引用"
+  jsGroupReplacement:
+    zh-CN: 分组 - 替换
+    en: Group - Replace .分组 .替换
+    zh-TW: 群組 - 替換 .分组 .替换
+    ja: グループ - 置換 .分组 .替换
+    es: Grupo - Reemplazar .分组 .替换
+    de: Gruppe - Ersetzen .分组 .替换
+    fr: Groupe - Remplacer .分组 .替换
+    ko: "그룹 - 바꾸기 .分组 .替换"
+  jsNamedGroupDefinition:
+    zh-CN: 分组 *命名 定义
+    en: Group *Named Define .分组 .命名 .定义
+    zh-TW: 群組 *命名 定義 .分组 .命名 .定义
+    ja: グループ *名前付き 定義 .分组 .命名 .定义
+    es: Grupo *Con nombre Definir .分组 .命名 .定义
+    de: Gruppe *Benannt Definieren .分组 .命名 .定义
+    fr: Groupe *Nommé Définir .分组 .命名 .定义
+    ko: "그룹 *이름 지정 정의 .分组 .命名 .定义"
+  jsNamedGroupReference:
+    zh-CN: 分组 *命名 引用
+    en: Group *Named Reference .分组 .命名 .引用
+    zh-TW: 群組 *命名 引用 .分组 .命名 .引用
+    ja: グループ *名前付き 参照 .分组 .命名 .引用
+    es: Grupo *Con nombre Referencia .分组 .命名 .引用
+    de: Gruppe *Benannt Referenz .分组 .命名 .引用
+    fr: Groupe *Nommé Référence .分组 .命名 .引用
+    ko: "그룹 *이름 지정 참조 .分组 .命名 .引用"
+  jsNamedGroupReplacement:
+    zh-CN: 分组 *命名 替换
+    en: Group *Named Replace .分组 .命名 .替换
+    zh-TW: 群組 *命名 替換 .分组 .命名 .替换
+    ja: グループ *名前付き 置換 .分组 .命名 .替换
+    es: Grupo *Con nombre Reemplazar .分组 .命名 .替换
+    de: Gruppe *Benannt Ersetzen .分组 .命名 .替换
+    fr: Groupe *Nommé Remplacer .分组 .命名 .替换
+    ko: "그룹 *이름 지정 바꾸기 .分组 .命名 .替换"
+  clone:
+    zh-CN: clone 复制-正则
+    en: clone Copy-regex .复制-正则
+    zh-TW: clone 複製-正規表示式 .复制-正则
+    ja: clone 正規表現を-コピー .复制-正则
+    es: clone Copiar-expresión-regular .复制-正则
+    de: clone Regex-kopieren .复制-正则
+    fr: clone Copier-expression-régulière .复制-正则
+    ko: "clone 정규식 복사 .复制-正则"
+  jsContainsText:
+    zh-CN: 包含 includes - 空格1 换行2 .回车2
+    en: Contains includes - 空格1 换行2 .回车2 .包含
+    zh-TW: 包含 includes - 空格1 换行2 .回车2 .包含
+    ja: 含む includes - 空格1 换行2 .回车2 .包含
+    es: Contiene includes - 空格1 换行2 .回车2 .包含
+    de: Enthält includes - 空格1 换行2 .回车2 .包含
+    fr: Contient includes - 空格1 换行2 .回车2 .包含
+    ko: "포함 includes - 空格1 换行2 .回车2 .包含"
+  csNewRegex:
+    zh-CN: new 定义
+    en: new Define .定义
+    zh-TW: new 定義 .定义
+    ja: new 定義 .定义
+    es: new Definir .定义
+    de: new Definieren .定义
+    fr: new Définir .定义
+    ko: "new 정의 .定义"
+  csContainsText:
+    zh-CN: 包含 includes - 空格1 换行2
+    en: Contains includes - 空格1 换行2 .包含
+    zh-TW: 包含 includes - 空格1 换行2 .包含
+    ja: 含む includes - 空格1 换行2 .包含
+    es: Contiene includes - 空格1 换行2 .包含
+    de: Enthält includes - 空格1 换行2 .包含
+    fr: Contient includes - 空格1 换行2 .包含
+    ko: "포함 includes - 空格1 换行2 .包含"
+  csTestRegex:
+    zh-CN: 是否 匹配
+    en: Test match .是否 .匹配
+    zh-TW: 是否匹配 .是否 .匹配
+    ja: 一致するか確認 .是否 .匹配
+    es: Comprobar coincidencia .是否 .匹配
+    de: Übereinstimmung prüfen .是否 .匹配
+    fr: Tester la correspondance .是否 .匹配
+    ko: "일치 여부 .是否 .匹配"
+  csIfRegexMatches:
+    zh-CN: 是否 匹配 if
+    en: Test match if .是否 .匹配
+    zh-TW: 是否匹配 if .是否 .匹配
+    ja: 一致するか確認 if .是否 .匹配
+    es: Comprobar coincidencia if .是否 .匹配
+    de: Übereinstimmung prüfen if .是否 .匹配
+    fr: Tester la correspondance if .是否 .匹配
+    ko: "일치 여부 if .是否 .匹配"
+  csIfRegexDoesNotMatch:
+    zh-CN: 是否 匹配 else
+    en: Test match else .是否 .匹配
+    zh-TW: 是否匹配 else .是否 .匹配
+    ja: 一致するか確認 else .是否 .匹配
+    es: Comprobar coincidencia else .是否 .匹配
+    de: Übereinstimmung prüfen else .是否 .匹配
+    fr: Tester la correspondance else .是否 .匹配
+    ko: "일치 여부 else .是否 .匹配"
+  csIfElseRegexMatches:
+    zh-CN: 是否 匹配 ifelse
+    en: Test match ifelse .是否 .匹配
+    zh-TW: 是否匹配 ifelse .是否 .匹配
+    ja: 一致するか確認 ifelse .是否 .匹配
+    es: Comprobar coincidencia ifelse .是否 .匹配
+    de: Übereinstimmung prüfen ifelse .是否 .匹配
+    fr: Tester la correspondance ifelse .是否 .匹配
+    ko: "일치 여부 ifelse .是否 .匹配"
+  csExtractRegexMatches:
+    zh-CN: 提取 查找 - 一个1 .首个1
+    en: Extract Find - 一个1 .首个1 .提取 .查找
+    zh-TW: 擷取 尋找 - 一个1 .首个1 .提取 .查找
+    ja: 抽出 検索 - 一个1 .首个1 .提取 .查找
+    es: Extraer Buscar - 一个1 .首个1 .提取 .查找
+    de: Extrahieren Suchen - 一个1 .首个1 .提取 .查找
+    fr: Extraire Rechercher - 一个1 .首个1 .提取 .查找
+    ko: "추출 찾기 - 一个1 .首个1 .提取 .查找"
+  逐步:
+    zh-CN: 逐步 迭代 提取 查找 - 替换1
+    en: Stepwise Iterate Extract Find - 替换1 .逐步 .迭代 .提取 .查找
+    zh-TW: 逐步 迭代 擷取 尋找 - 替换1 .逐步 .迭代 .提取 .查找
+    ja: 段階的 反復 抽出 検索 - 替换1 .逐步 .迭代 .提取 .查找
+    es: Paso a paso Iterar Extraer Buscar - 替换1 .逐步 .迭代 .提取 .查找
+    de: Schrittweise Iterieren Extrahieren Suchen - 替换1 .逐步 .迭代 .提取 .查找
+    fr: Pas à pas Itérer Extraire Rechercher - 替换1 .逐步 .迭代 .提取 .查找
+    ko: "단계별 반복 추출 찾기 - 替换1 .逐步 .迭代 .提取 .查找"
+  csReplaceRegexMatches:
+    zh-CN: replace 替换 - 一次1 .单个1 .一个1
+    en: replace Replace - 一次1 .单个1 .一个1 .替换
+    zh-TW: replace 替換 - 一次1 .单个1 .一个1 .替换
+    ja: replace 置換 - 一次1 .单个1 .一个1 .替换
+    es: replace Reemplazar - 一次1 .单个1 .一个1 .替换
+    de: replace Ersetzen - 一次1 .单个1 .一个1 .替换
+    fr: replace Remplacer - 一次1 .单个1 .一个1 .替换
+    ko: "replace 바꾸기 - 一次1 .单个1 .一个1 .替换"
+  csSplitByRegex:
+    zh-CN: split 分割 切分 - 逗号1 空格2 换行3
+    en: split Split Separate - 逗号1 空格2 换行3 .分割 .切分
+    zh-TW: split 分割 切分 - 逗号1 空格2 换行3 .分割 .切分
+    ja: split 分割 区切る - 逗号1 空格2 换行3 .分割 .切分
+    es: split Dividir Separar - 逗号1 空格2 换行3 .分割 .切分
+    de: split Aufteilen Trennen - 逗号1 空格2 换行3 .分割 .切分
+    fr: split Diviser Séparer - 逗号1 空格2 换行3 .分割 .切分
+    ko: "split 분할 나누기 - 逗号1 空格2 换行3 .分割 .切分"
+  csGroupReference:
+    zh-CN: 分组 引用
+    en: Group Reference .分组 .引用
+    zh-TW: 群組 引用 .分组 .引用
+    ja: グループ 参照 .分组 .引用
+    es: Grupo Referencia .分组 .引用
+    de: Gruppe Referenz .分组 .引用
+    fr: Groupe Référence .分组 .引用
+    ko: "그룹 참조 .分组 .引用"
+  csGroupReplacement:
+    zh-CN: 分组 替换
+    en: Group Replace .分组 .替换
+    zh-TW: 群組 替換 .分组 .替换
+    ja: グループ 置換 .分组 .替换
+    es: Grupo Reemplazar .分组 .替换
+    de: Gruppe Ersetzen .分组 .替换
+    fr: Groupe Remplacer .分组 .替换
+    ko: "그룹 바꾸기 .分组 .替换"
+  csNamedGroupDefinition:
+    zh-CN: 分组 *命名 定义
+    en: Group *Named Define .分组 .命名 .定义
+    zh-TW: 群組 *命名 定義 .分组 .命名 .定义
+    ja: グループ *名前付き 定義 .分组 .命名 .定义
+    es: Grupo *Con nombre Definir .分组 .命名 .定义
+    de: Gruppe *Benannt Definieren .分组 .命名 .定义
+    fr: Groupe *Nommé Définir .分组 .命名 .定义
+    ko: "그룹 *이름 지정 정의 .分组 .命名 .定义"
+  csNamedGroupReference:
+    zh-CN: 分组 *命名 引用
+    en: Group *Named Reference .分组 .命名 .引用
+    zh-TW: 群組 *命名 引用 .分组 .命名 .引用
+    ja: グループ *名前付き 参照 .分组 .命名 .引用
+    es: Grupo *Con nombre Referencia .分组 .命名 .引用
+    de: Gruppe *Benannt Referenz .分组 .命名 .引用
+    fr: Groupe *Nommé Référence .分组 .命名 .引用
+    ko: "그룹 *이름 지정 참조 .分组 .命名 .引用"
+  csNamedGroupReplacement:
+    zh-CN: 分组 *命名 替换
+    en: Group *Named Replace .分组 .命名 .替换
+    zh-TW: 群組 *命名 替換 .分组 .命名 .替换
+    ja: グループ *名前付き 置換 .分组 .命名 .替换
+    es: Grupo *Con nombre Reemplazar .分组 .命名 .替换
+    de: Gruppe *Benannt Ersetzen .分组 .命名 .替换
+    fr: Groupe *Nommé Remplacer .分组 .命名 .替换
+    ko: "그룹 *이름 지정 바꾸기 .分组 .命名 .替换"
+  双引号:
+    zh-CN: 双引号
+    en: Double quotes .双引号
+    zh-TW: 雙引號 .双引号
+    ja: 二重引用符 .双引号
+    es: Comillas dobles .双引号
+    de: Doppelte Anführungszeichen .双引号
+    fr: Guillemets doubles .双引号
+    ko: "큰따옴표 .双引号"
+  javaNewRegex:
+    zh-CN: new 定义
+    en: new Define .定义
+    zh-TW: new 定義 .定义
+    ja: new 定義 .定义
+    es: new Definir .定义
+    de: new Definieren .定义
+    fr: new Définir .定义
+    ko: "new 정의 .定义"
+  开始:
+    zh-CN: 开始
+    en: Start .开始
+    zh-TW: 開始 .开始
+    ja: 開始 .开始
+    es: Inicio .开始
+    de: Anfang .开始
+    fr: Début .开始
+    ko: "시작 .开始"
+  结束:
+    zh-CN: 结束
+    en: End .结束
+    zh-TW: 結束 .结束
+    ja: 終了 .结束
+    es: Fin .结束
+    de: Ende .结束
+    fr: Fin .结束
+    ko: "끝 .结束"
+  javaTestRegex:
+    zh-CN: 是否 匹配
+    en: Test match .是否 .匹配
+    zh-TW: 是否匹配 .是否 .匹配
+    ja: 一致するか確認 .是否 .匹配
+    es: Comprobar coincidencia .是否 .匹配
+    de: Übereinstimmung prüfen .是否 .匹配
+    fr: Tester la correspondance .是否 .匹配
+    ko: "일치 여부 .是否 .匹配"
+  javaIfRegexMatches:
+    zh-CN: 是否 匹配 if
+    en: Test match if .是否 .匹配
+    zh-TW: 是否匹配 if .是否 .匹配
+    ja: 一致するか確認 if .是否 .匹配
+    es: Comprobar coincidencia if .是否 .匹配
+    de: Übereinstimmung prüfen if .是否 .匹配
+    fr: Tester la correspondance if .是否 .匹配
+    ko: "일치 여부 if .是否 .匹配"
+  javaIfRegexDoesNotMatch:
+    zh-CN: 是否 匹配 else
+    en: Test match else .是否 .匹配
+    zh-TW: 是否匹配 else .是否 .匹配
+    ja: 一致するか確認 else .是否 .匹配
+    es: Comprobar coincidencia else .是否 .匹配
+    de: Übereinstimmung prüfen else .是否 .匹配
+    fr: Tester la correspondance else .是否 .匹配
+    ko: "일치 여부 else .是否 .匹配"
+  javaIfElseRegexMatches:
+    zh-CN: 是否 匹配 ifelse
+    en: Test match ifelse .是否 .匹配
+    zh-TW: 是否匹配 ifelse .是否 .匹配
+    ja: 一致するか確認 ifelse .是否 .匹配
+    es: Comprobar coincidencia ifelse .是否 .匹配
+    de: Übereinstimmung prüfen ifelse .是否 .匹配
+    fr: Tester la correspondance ifelse .是否 .匹配
+    ko: "일치 여부 ifelse .是否 .匹配"
+  不区分大小写:
+    zh-CN: 不区分大小写
+    en: Case-insensitive .不区分大小写
+    zh-TW: 不區分大小寫 .不区分大小写
+    ja: 大文字小文字を区別しない .不区分大小写
+    es: Sin distinción de mayúsculas y minúsculas .不区分大小写
+    de: Ohne Unterscheidung von Groß- und Kleinschreibung .不区分大小写
+    fr: Insensible à la casse .不区分大小写
+    ko: "대소문자 구분 없음 .不区分大小写"
+  替换:
+    zh-CN: 替换 - 字符串1 .str1
+    en: Replace - 字符串1 .str1 .替换
+    zh-TW: 替換 - 字符串1 .str1 .替换
+    ja: 置換 - 字符串1 .str1 .替换
+    es: Reemplazar - 字符串1 .str1 .替换
+    de: Ersetzen - 字符串1 .str1 .替换
+    fr: Remplacer - 字符串1 .str1 .替换
+    ko: "바꾸기 - 字符串1 .str1 .替换"
+  javaExtractRegexMatches:
+    zh-CN: 提取 查找
+    en: Extract Find .提取 .查找
+    zh-TW: 擷取 尋找 .提取 .查找
+    ja: 抽出 検索 .提取 .查找
+    es: Extraer Buscar .提取 .查找
+    de: Extrahieren Suchen .提取 .查找
+    fr: Extraire Rechercher .提取 .查找
+    ko: "추출 찾기 .提取 .查找"
+  shellGroupReplacement:
+    zh-CN: 分组 替换
+    en: Group Replace .分组 .替换
+    zh-TW: 群組 替換 .分组 .替换
+    ja: グループ 置換 .分组 .替换
+    es: Grupo Reemplazar .分组 .替换
+    de: Gruppe Ersetzen .分组 .替换
+    fr: Groupe Remplacer .分组 .替换
+    ko: "그룹 바꾸기 .分组 .替换"
+commandOptions:
+  variable:
+    zh-CN: []
+    en:
+      - Variable
+    zh-TW: ["變數","Variable"]
+    ja: ["変数","Variable"]
+    es:
+      - Variable
+    de:
+      - Variable
+    fr:
+      - Variable
+    ko: ["변수"]
+  numeric:
+    zh-CN: []
+    en:
+      - Numeric value
+    zh-TW:
+      - 數值
+      - Numeric value
+    ja:
+      - 数値
+      - Numeric value
+    es:
+      - Valor numérico
+      - Numeric value
+    de:
+      - Zahlenwert
+      - Numeric value
+    fr:
+      - Valeur numérique
+      - Numeric value
+    ko: ["숫자 값"]
+  ignoreCase:
+    zh-CN: []
+    en:
+      - Case-insensitive
+    zh-TW: ["不區分大小寫","Case-insensitive"]
+    ja: ["大文字小文字を区別しない","Case-insensitive"]
+    es: ["Sin distinción de mayúsculas y minúsculas","Case-insensitive"]
+    de: ["Ohne Unterscheidung von Groß- und Kleinschreibung","Case-insensitive"]
+    fr: ["Insensible à la casse","Case-insensitive"]
+    ko: ["대소문자 구분 없음"]
+text:
+  "需要捕获分组(2选一):":
+    en: "To capture groups, choose one of these two methods:"
+    zh-CN: "需要捕获分组(2选一):"
+    zh-TW: "需要擷取群組時，二選一："
+    ja: "グループをキャプチャする場合は次のどちらかを使用:"
+    es: "Para capturar grupos, elige uno de estos dos métodos:"
+    de: "Zum Erfassen von Gruppen eine dieser beiden Methoden wählen:"
+    fr: "Pour capturer des groupes, choisir l’une des deux méthodes :"
+    ko: "캡처 그룹을 가져오려면 다음 두 방법 중 하나를 선택하세요:"
+  "2. 逐步提取":
+    en: "2. Extract iteratively"
+    zh-CN: "2. 逐步提取"
+    zh-TW: "2. 逐步擷取"
+    ja: "2. 反復して抽出"
+    es: "2. Extraer de forma iterativa"
+    de: "2. Iterativ extrahieren"
+    fr: "2. Extraire de manière itérative"
+    ko: "2. 반복하며 추출"
+  "匹配内容":
+    en: "Matched content"
+    zh-CN: "匹配内容"
+    zh-TW: "符合內容"
+    ja: "マッチした内容"
+    es: "Contenido coincidente"
+    de: "Gefundener Inhalt"
+    fr: "Contenu correspondant"
+    ko: "일치한 내용"
+  "分组[1]":
+    en: "Group [1]"
+    zh-CN: "分组[1]"
+    zh-TW: "群組[1]"
+    ja: "グループ[1]"
+    es: "Grupo [1]"
+    de: "Gruppe [1]"
+    fr: "Groupe [1]"
+    ko: "그룹 [1]"
+  "分组[2]":
+    en: "Group [2]"
+    zh-CN: "分组[2]"
+    zh-TW: "群組[2]"
+    ja: "グループ[2]"
+    es: "Grupo [2]"
+    de: "Gruppe [2]"
+    fr: "Groupe [2]"
+    ko: "그룹 [2]"
+  "分组 命名":
+    en: "Named groups"
+    zh-CN: "分组 命名"
+    zh-TW: "具名群組"
+    ja: "名前付きグループ"
+    es: "Grupos con nombre"
+    de: "Benannte Gruppen"
+    fr: "Groupes nommés"
+    ko: "이름 있는 그룹"
+  "分组 编号:":
+    en: "Group number:"
+    zh-CN: "分组 编号:"
+    zh-TW: "群組編號："
+    ja: "グループ番号:"
+    es: "Número de grupo:"
+    de: "Gruppennummer:"
+    fr: "Numéro de groupe :"
+    ko: "그룹 번호:"
+  "获取结果":
+    en: "Get result"
+    zh-CN: "获取结果"
+    zh-TW: "取得結果"
+    ja: "結果を取得"
+    es: "Obtener resultado"
+    de: "Ergebnis abrufen"
+    fr: "Obtenir le résultat"
+    ko: "결과 가져오기"
+  "数字编号":
+    en: "Numeric index"
+    zh-CN: "数字编号"
+    zh-TW: "數字編號"
+    ja: "数値インデックス"
+    es: "Índice numérico"
+    de: "Numerischer Index"
+    fr: "Indice numérique"
+    ko: "숫자 인덱스"
+  "第一个分组":
+    en: "First group"
+    zh-CN: "第一个分组"
+    zh-TW: "第一個群組"
+    ja: "最初のグループ"
+    es: "Primer grupo"
+    de: "Erste Gruppe"
+    fr: "Premier groupe"
+    ko: "첫 번째 그룹"
+  "分组命名":
+    en: "Named group"
+    zh-CN: "分组命名"
+    zh-TW: "具名群組"
+    ja: "名前付きグループ"
+    es: "Grupo con nombre"
+    de: "Benannte Gruppe"
+    fr: "Groupe nommé"
+    ko: "이름 있는 그룹"
+  "命名为 name 的分组":
+    en: "Group named name"
+    zh-CN: "命名为 name 的分组"
+    zh-TW: "名稱為 name 的群組"
+    ja: "name という名前のグループ"
+    es: "Grupo llamado name"
+    de: "Gruppe mit dem Namen name"
+    fr: "Groupe nommé name"
+    ko: "이름이 name인 그룹"
+  "整个匹配内容":
+    en: "Entire match"
+    zh-CN: "整个匹配内容"
+    zh-TW: "完整符合內容"
+    ja: "マッチ全体"
+    es: "Coincidencia completa"
+    de: "Gesamter Treffer"
+    fr: "Correspondance complète"
+    ko: "전체 일치 항목"
+  "整个":
+    en: "Entire match"
+    zh-CN: "整个"
+    zh-TW: "整個"
+    ja: "マッチ全体"
+    es: "Coincidencia completa"
+    de: "Gesamter Treffer"
+    fr: "Correspondance complète"
+    ko: "전체 일치 항목"
+  "停用模式":
+    en: "Disable the mode"
+    zh-CN: "停用模式"
+    zh-TW: "停用模式"
+    ja: "モードを無効化"
+    es: "Desactivar el modo"
+    de: "Modus deaktivieren"
+    fr: "Désactiver le mode"
+    ko: "모드 끄기"

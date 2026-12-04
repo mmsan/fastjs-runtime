@@ -1,0 +1,830 @@
+defaultLocale: zh-CN
+cmd:
+  include:
+    en: include Import include - math1
+    zh-TW: include 引入 包含 - math1
+    ja: include 導入 インクルード - math1
+    es: include Importar incluir - math1
+    de: include Importieren einbinden - math1
+    fr: include Importer inclure - math1
+    ko: "include 가져오기 include - math1"
+  define:
+    en: define Define-macro - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    zh-TW: define 定義-巨集 - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    ja: define マクロ-定義 - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    es: define Definir-macro - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    de: define Makro-definieren - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    fr: define Définir-macro - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    ko: "define 매크로 정의 - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8"
+  h:
+    en: h - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    zh-TW: h - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    ja: h - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    es: h - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    de: h - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    fr: h - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8
+    ko: "h - 默认1 当前文件2 行号3 编译-日期4 编译-时间5 符合标准6 调用函数名7 省略号对应参数8"
+  undef:
+    en: undef Undefine macro
+    zh-TW: undef 取消巨集
+    ja: undef マクロ定義を解除
+    es: undef Anular macro
+    de: undef Makro aufheben
+    fr: undef Annuler la macro
+    ko: "undef 매크로 정의 해제"
+  byte:
+    en: byte - Byte macro
+    zh-TW: byte - 位元組巨集
+    ja: byte - バイトマクロ
+    es: byte - Macro de byte
+    de: byte - Byte-Makro
+    fr: byte - Macro d’octet
+    ko: "byte - 바이트 매크로"
+  once:
+    en: once Protect header file Once - Avoid repeated inclusion
+    zh-TW: once 保護標頭檔 一次 - 避免重複引入
+    ja: once ヘッダーファイルを保護 一度 - 重複インクルードを防止
+    es: once Proteger archivo de cabecera Una vez - Evitar inclusiones repetidas
+    de: once Headerdatei schützen Einmal - Mehrfache Einbindung vermeiden
+    fr: once Protéger le fichier d’en-tête Une fois - Éviter les inclusions répétées
+    ko: "once 헤더 파일 보호 한 번 - 중복 포함 방지"
+  条件编译:
+    en: Conditional compilation - else1
+    zh-TW: 條件編譯 - else1
+    ja: 条件付きコンパイル - else1
+    es: Compilación condicional - else1
+    de: Bedingte Kompilierung - else1
+    fr: Compilation conditionnelle - else1
+    ko: "조건부 컴파일 - else1"
+  ifndef:
+    en: ifndef Not defined
+    zh-TW: ifndef 未定義
+    ja: ifndef 未定義
+    es: ifndef No definido
+    de: ifndef Nicht definiert
+    fr: ifndef Non défini
+    ko: "ifndef 정의되지 않음"
+  ifdef:
+    en: ifdef Defined
+    zh-TW: ifdef 已定義
+    ja: ifdef 定義済み
+    es: ifdef Definido
+    de: ifdef Definiert
+    fr: ifdef Défini
+    ko: "ifdef 정의됨"
+  pragma:
+    en: pragma Specific options
+    zh-TW: pragma 特定選項
+    ja: pragma 固有オプション
+    es: pragma Opciones específicas
+    de: pragma Spezifische Optionen
+    fr: pragma Options spécifiques
+    ko: "pragma 특정 옵션"
+  指令:
+    en: Directive - elif1 else2
+    zh-TW: 指令 - elif1 else2
+    ja: ディレクティブ - elif1 else2
+    es: Directiva - elif1 else2
+    de: Direktive - elif1 else2
+    fr: Directive - elif1 else2
+    ko: "지시문 - elif1 else2"
+  fun:
+    en: fun - 原型1 抽象1 接口1 数组2 ${f.types}
+    zh-TW: fun - 原型1 抽象1 接口1 数组2 ${f.types}
+    ja: fun - 原型1 抽象1 接口1 数组2 ${f.types}
+    es: fun - 原型1 抽象1 接口1 数组2 ${f.types}
+    de: fun - 原型1 抽象1 接口1 数组2 ${f.types}
+    fr: fun - 原型1 抽象1 接口1 数组2 ${f.types}
+    ko: "fun - 原型1 抽象1 接口1 数组2 ${f.types}"
+  scanf:
+    en: scanf Input - str1 .字符串1 float2 .小数2 int
+    zh-TW: scanf 輸入 - str1 .字符串1 float2 .小数2 int
+    ja: scanf 入力 - str1 .字符串1 float2 .小数2 int
+    es: scanf Entrada - str1 .字符串1 float2 .小数2 int
+    de: scanf Eingabe - str1 .字符串1 float2 .小数2 int
+    fr: scanf Entrée - str1 .字符串1 float2 .小数2 int
+    ko: "scanf 입력 - str1 .字符串1 float2 .小数2 int"
+  gets:
+    en: gets Input - All characters
+    zh-TW: gets 輸入 - 所有字元
+    ja: gets 入力 - すべての文字
+    es: gets Entrada - Todos los caracteres
+    de: gets Eingabe - Alle Zeichen
+    fr: gets Entrée - Tous les caractères
+    ko: "gets 입력 - 모든 문자"
+  bool:
+    en: bool - 初始化1 .init1 指针2
+    zh-TW: bool - 初始化1 .init1 指针2
+    ja: bool - 初始化1 .init1 指针2
+    es: bool - 初始化1 .init1 指针2
+    de: bool - 初始化1 .init1 指针2
+    fr: bool - 初始化1 .init1 指针2
+    ko: "bool - 初始化1 .init1 指针2"
+  int:
+    en: int - 初始化1 .init1 指针2
+    zh-TW: int - 初始化1 .init1 指针2
+    ja: int - 初始化1 .init1 指针2
+    es: int - 初始化1 .init1 指针2
+    de: int - 初始化1 .init1 指针2
+    fr: int - 初始化1 .init1 指针2
+    ko: "int - 初始化1 .init1 指针2"
+  short:
+    en: short - 初始化1 .init1 指针2
+    zh-TW: short - 初始化1 .init1 指针2
+    ja: short - 初始化1 .init1 指针2
+    es: short - 初始化1 .init1 指针2
+    de: short - 初始化1 .init1 指针2
+    fr: short - 初始化1 .init1 指针2
+    ko: "short - 初始化1 .init1 指针2"
+  float:
+    en: float .fl - 初始化1 .init1 指针2
+    zh-TW: float .fl - 初始化1 .init1 指针2
+    ja: float .fl - 初始化1 .init1 指针2
+    es: float .fl - 初始化1 .init1 指针2
+    de: float .fl - 初始化1 .init1 指针2
+    fr: float .fl - 初始化1 .init1 指针2
+    ko: "float .fl - 初始化1 .init1 指针2"
+  double:
+    en: double .db - 初始化1 .init1 指针2
+    zh-TW: double .db - 初始化1 .init1 指针2
+    ja: double .db - 初始化1 .init1 指针2
+    es: double .db - 初始化1 .init1 指针2
+    de: double .db - 初始化1 .init1 指针2
+    fr: double .db - 初始化1 .init1 指针2
+    ko: "double .db - 初始化1 .init1 指针2"
+  long:
+    en: long - 初始化1 .init1 指针2
+    zh-TW: long - 初始化1 .init1 指针2
+    ja: long - 初始化1 .init1 指针2
+    es: long - 初始化1 .init1 指针2
+    de: long - 初始化1 .init1 指针2
+    fr: long - 初始化1 .init1 指针2
+    ko: "long - 初始化1 .init1 指针2"
+  uint:
+    en: uint - 初始化1 .init1 指针2
+    zh-TW: uint - 初始化1 .init1 指针2
+    ja: uint - 初始化1 .init1 指针2
+    es: uint - 初始化1 .init1 指针2
+    de: uint - 初始化1 .init1 指针2
+    fr: uint - 初始化1 .init1 指针2
+    ko: "uint - 初始化1 .init1 指针2"
+  ushort:
+    en: ushort - 初始化1 .init1 指针2
+    zh-TW: ushort - 初始化1 .init1 指针2
+    ja: ushort - 初始化1 .init1 指针2
+    es: ushort - 初始化1 .init1 指针2
+    de: ushort - 初始化1 .init1 指针2
+    fr: ushort - 初始化1 .init1 指针2
+    ko: "ushort - 初始化1 .init1 指针2"
+  ufloat:
+    en: ufloat .fl - 初始化1 .init1 指针2
+    zh-TW: ufloat .fl - 初始化1 .init1 指针2
+    ja: ufloat .fl - 初始化1 .init1 指针2
+    es: ufloat .fl - 初始化1 .init1 指针2
+    de: ufloat .fl - 初始化1 .init1 指针2
+    fr: ufloat .fl - 初始化1 .init1 指针2
+    ko: "ufloat .fl - 初始化1 .init1 指针2"
+  udouble:
+    en: udouble .db - 初始化1 .init1 指针2
+    zh-TW: udouble .db - 初始化1 .init1 指针2
+    ja: udouble .db - 初始化1 .init1 指针2
+    es: udouble .db - 初始化1 .init1 指针2
+    de: udouble .db - 初始化1 .init1 指针2
+    fr: udouble .db - 初始化1 .init1 指针2
+    ko: "udouble .db - 初始化1 .init1 指针2"
+  ulong:
+    en: ulong - 初始化1 .init1 指针2
+    zh-TW: ulong - 初始化1 .init1 指针2
+    ja: ulong - 初始化1 .init1 指针2
+    es: ulong - 初始化1 .init1 指针2
+    de: ulong - 初始化1 .init1 指针2
+    fr: ulong - 初始化1 .init1 指针2
+    ko: "ulong - 初始化1 .init1 指针2"
+  uchar:
+    en: uchar - 初始化1 .init1 指针2
+    zh-TW: uchar - 初始化1 .init1 指针2
+    ja: uchar - 初始化1 .init1 指针2
+    es: uchar - 初始化1 .init1 指针2
+    de: uchar - 初始化1 .init1 指针2
+    fr: uchar - 初始化1 .init1 指针2
+    ko: "uchar - 初始化1 .init1 指针2"
+  char:
+    en: char - 初始化1 .init1 指针2
+    zh-TW: char - 初始化1 .init1 指针2
+    ja: char - 初始化1 .init1 指针2
+    es: char - 初始化1 .init1 指针2
+    de: char - 初始化1 .init1 指针2
+    fr: char - 初始化1 .init1 指针2
+    ko: "char - 初始化1 .init1 指针2"
+  str:
+    en: str - 初始化1 .init1 指针2
+    zh-TW: str - 初始化1 .init1 指针2
+    ja: str - 初始化1 .init1 指针2
+    es: str - 初始化1 .init1 指针2
+    de: str - 初始化1 .init1 指针2
+    fr: str - 初始化1 .init1 指针2
+    ko: "str - 初始化1 .init1 指针2"
+  ints:
+    en: ints - 初始化1 .init1
+    zh-TW: ints - 初始化1 .init1
+    ja: ints - 初始化1 .init1
+    es: ints - 初始化1 .init1
+    de: ints - 初始化1 .init1
+    fr: ints - 初始化1 .init1
+    ko: "ints - 初始化1 .init1"
+  longs:
+    en: longs - 初始化1 .init1
+    zh-TW: longs - 初始化1 .init1
+    ja: longs - 初始化1 .init1
+    es: longs - 初始化1 .init1
+    de: longs - 初始化1 .init1
+    fr: longs - 初始化1 .init1
+    ko: "longs - 初始化1 .init1"
+  floats:
+    en: floats .fls - 初始化1 .init1
+    zh-TW: floats .fls - 初始化1 .init1
+    ja: floats .fls - 初始化1 .init1
+    es: floats .fls - 初始化1 .init1
+    de: floats .fls - 初始化1 .init1
+    fr: floats .fls - 初始化1 .init1
+    ko: "floats .fls - 初始化1 .init1"
+  doubles:
+    en: doubles .dbs - 初始化1 .init1
+    zh-TW: doubles .dbs - 初始化1 .init1
+    ja: doubles .dbs - 初始化1 .init1
+    es: doubles .dbs - 初始化1 .init1
+    de: doubles .dbs - 初始化1 .init1
+    fr: doubles .dbs - 初始化1 .init1
+    ko: "doubles .dbs - 初始化1 .init1"
+  z:
+    en: z Pointer
+    zh-TW: z 指標
+    ja: z ポインター
+    es: z Puntero
+    de: z Zeiger
+    fr: z Pointeur
+    ko: "z 포인터"
+  通用指针:
+    en: Generic pointer
+    zh-TW: 通用指標
+    ja: 汎用ポインター
+    es: Puntero genérico
+    de: Generischer Zeiger
+    fr: Pointeur générique
+    ko: "범용 포인터"
+  函数指针:
+    en: Function pointer
+    zh-TW: 函式指標
+    ja: 関数ポインター
+    es: Puntero de función
+    de: Funktionszeiger
+    fr: Pointeur de fonction
+    ko: "함수 포인터"
+  malloc:
+    en: malloc Allocate memory .分配
+    zh-TW: malloc 配置記憶體 .分配
+    ja: malloc メモリを確保 .分配
+    es: malloc Asignar memoria .分配
+    de: malloc Speicher reservieren .分配
+    fr: malloc Allouer la mémoire .分配
+    ko: "malloc 메모리 할당 .分配"
+  calloc:
+    en: calloc Allocate memory .分配 - Zero initialize .清空
+    zh-TW: calloc 配置記憶體 .分配 - 清零 .清空
+    ja: calloc メモリを確保 .分配 - ゼロ初期化 .清空
+    es: calloc Asignar memoria .分配 - Inicializar a cero .清空
+    de: calloc Speicher reservieren .分配 - Mit Null initialisieren .清空
+    fr: calloc Allouer la mémoire .分配 - Initialiser à zéro .清空
+    ko: "calloc 메모리 할당 .分配 - 0으로 초기화 .清空"
+  memset:
+    en: memset Initialize
+    zh-TW: memset 初始化
+    ja: memset 初期化
+    es: memset Inicializar
+    de: memset Initialisieren
+    fr: memset Initialiser
+    ko: "memset 초기화"
+  free:
+    en: free Free memory .释放
+    zh-TW: free 釋放記憶體 .释放
+    ja: free メモリを解放 .释放
+    es: free Liberar memoria .释放
+    de: free Speicher freigeben .释放
+    fr: free Libérer la mémoire .释放
+    ko: "free 메모리 해제 .释放"
+  restrict:
+    en: restrict Restricted pointer unshared memory
+    zh-TW: restrict 受限指標 不共用記憶體
+    ja: restrict 制限付きポインター メモリ非共有
+    es: restrict Puntero restringido memoria no compartida
+    de: restrict Eingeschränkter Zeiger nicht geteilter Speicher
+    fr: restrict Pointeur restreint mémoire non partagée
+    ko: "restrict 제한 포인터 공유되지 않는 메모리"
+  static:
+    en: static .st Static storage duration - private
+    zh-TW: static .st 靜態儲存期 - private
+    ja: static .st 静的記憶域期間 - private
+    es: static .st Duración de almacenamiento estático - private
+    de: static .st Statische Speicherdauer - private
+    fr: static .st Durée de stockage statique - private
+    ko: "static .st 정적 저장 기간 - private"
+  inline:
+    en: inline Inline function
+    zh-TW: inline 行內函式
+    ja: inline インライン関数
+    es: inline Función en línea
+    de: inline Inline-Funktion
+    fr: inline Fonction en ligne
+    ko: "inline 인라인 함수"
+  register:
+    en: register Store in register
+    zh-TW: register 存入暫存器
+    ja: register レジスターに格納
+    es: register Guardar en registro
+    de: register Im Register speichern
+    fr: register Stocker dans un registre
+    ko: "register 레지스터에 저장"
+  volatile:
+    en: volatile Volatile - Do not optimize variable
+    zh-TW: volatile 易變 - 不最佳化變數
+    ja: volatile 揮発性 - 変数を最適化しない
+    es: volatile Volátil - No optimizar variable
+    de: volatile Flüchtig - Variable nicht optimieren
+    fr: volatile Volatil - Ne pas optimiser la variable
+    ko: "volatile 휘발성 - 변수 최적화 금지"
+  typedef:
+    en: typedef Define-type
+    zh-TW: typedef 定義-型別
+    ja: typedef 型-定義
+    es: typedef Definir-tipo
+    de: typedef Typ-definieren
+    fr: typedef Définir-type
+    ko: "typedef 형식 정의"
+  extern:
+    en: extern - External variable no allocation here
+    zh-TW: extern - 外部變數 此處不配置
+    ja: extern - 外部変数 ここでは確保しない
+    es: extern - Variable externa sin asignación aquí
+    de: extern - Externe Variable hier keine Reservierung
+    fr: extern - Variable externe sans allocation ici
+    ko: "extern - 외부 변수 여기서는 할당하지 않음"
+  assert:
+    en: assert Assert
+    zh-TW: assert 斷言
+    ja: assert アサート
+    es: assert Afirmar
+    de: assert Zusichern
+    fr: assert Vérifier
+    ko: "assert 검증"
+  _Static_assert:
+    en: _Static_assert Static assertion
+    zh-TW: _Static_assert 靜態斷言
+    ja: _Static_assert 静的アサーション
+    es: _Static_assert Aserción estática
+    de: _Static_assert Statische Zusicherung
+    fr: _Static_assert Assertion statique
+    ko: "_Static_assert 정적 검증"
+  const:
+    en: const Read only
+    zh-TW: const 唯讀
+    ja: const 読み取り専用
+    es: const Solo lectura
+    de: const Schreibgeschützt
+    fr: const Lecture seule
+    ko: "const 읽기 전용"
+  struct:
+    en: struct Structure - 类型1 .结构体类型1 初始化2 标记3 声明3
+    zh-TW: struct 結構體 - 类型1 .结构体类型1 初始化2 标记3 声明3
+    ja: struct 構造体 - 类型1 .结构体类型1 初始化2 标记3 声明3
+    es: struct Estructura - 类型1 .结构体类型1 初始化2 标记3 声明3
+    de: struct Struktur - 类型1 .结构体类型1 初始化2 标记3 声明3
+    fr: struct Structure - 类型1 .结构体类型1 初始化2 标记3 声明3
+    ko: "struct 구조체 - 类型1 .结构体类型1 初始化2 标记3 声明3"
+  union:
+    en: union Union - 类型1 初始化2 标记3 声明3
+    zh-TW: union 聯合 - 类型1 初始化2 标记3 声明3
+    ja: union 共用体 - 类型1 初始化2 标记3 声明3
+    es: union Unión - 类型1 初始化2 标记3 声明3
+    de: union Union - 类型1 初始化2 标记3 声明3
+    fr: union Union - 类型1 初始化2 标记3 声明3
+    ko: "union 공용체 - 类型1 初始化2 标记3 声明3"
+  enum:
+    en: enum Enumeration - 类型1 标记3 声明3
+    zh-TW: enum 列舉 - 类型1 标记3 声明3
+    ja: enum 列挙 - 类型1 标记3 声明3
+    es: enum Enumeración - 类型1 标记3 声明3
+    de: enum Aufzählung - 类型1 标记3 声明3
+    fr: enum Énumération - 类型1 标记3 声明3
+    ko: "enum 열거형 - 类型1 标记3 声明3"
+  结尾:
+    en: End
+    zh-TW: 結尾
+    ja: 末尾
+    es: Final
+    de: Ende
+    fr: Fin
+    ko: "끝"
+  sizeof:
+    en: sizeof Size in bytes .字节数
+    zh-TW: sizeof 位元組大小 .字节数
+    ja: sizeof バイトサイズ .字节数
+    es: sizeof Tamaño en bytes .字节数
+    de: sizeof Größe in Bytes .字节数
+    fr: sizeof Taille en octets .字节数
+    ko: "sizeof 바이트 크기 .字节数"
+  strlen:
+    en: strlen - String length .len .str
+    zh-TW: strlen - 字串長度 .len .str
+    ja: strlen - 文字列長 .len .str
+    es: strlen - Longitud de cadena .len .str
+    de: strlen - Zeichenfolgenlänge .len .str
+    fr: strlen - Longueur de chaîne .len .str
+    ko: "strlen - 문자열 길이 .len .str"
+  strcat:
+    en: strcat Concatenate Append
+    zh-TW: strcat 串接 附加
+    ja: strcat 連結 追加
+    es: strcat Concatenar Añadir
+    de: strcat Verketten Anhängen
+    fr: strcat Concaténer Ajouter
+    ko: "strcat 연결 덧붙이기"
+  strncat:
+    en: strncat Concatenate Append Specified length
+    zh-TW: strncat 串接 附加 指定長度
+    ja: strncat 連結 追加 指定長
+    es: strncat Concatenar Añadir Longitud especificada
+    de: strncat Verketten Anhängen Angegebene Länge
+    fr: strncat Concaténer Ajouter Longueur spécifiée
+    ko: "strncat 연결 덧붙이기 지정한 길이"
+  strncpy:
+    en: strncpy Copy string
+    zh-TW: strncpy 複製字串
+    ja: strncpy 文字列をコピー
+    es: strncpy Copiar cadena
+    de: strncpy Zeichenfolge kopieren
+    fr: strncpy Copier la chaîne
+    ko: "strncpy 문자열 복사"
+  memchr:
+    en: memchr String after
+    zh-TW: memchr 後方的字串
+    ja: memchr 後続の文字列
+    es: memchr Cadena posterior
+    de: memchr Nachfolgende Zeichenfolge
+    fr: memchr Chaîne suivante
+    ko: "memchr 뒤쪽 문자열"
+  拼接1:
+    en: 拼接1 Format
+    zh-TW: 拼接1 格式化
+    ja: 拼接1 書式設定
+    es: 拼接1 Formatear
+    de: 拼接1 Formatieren
+    fr: 拼接1 Formater
+    ko: "拼接1 서식 지정"
+  截取:
+    en: Substring
+    zh-TW: 擷取
+    ja: 部分文字列
+    es: Subcadena
+    de: Teilzeichenfolge
+    fr: Sous-chaîne
+    ko: "부분 문자열"
+  jsons:
+    en: jsons toJsonString - 格式化1
+    zh-TW: jsons toJsonString - 格式化1
+    ja: jsons toJsonString - 格式化1
+    es: jsons toJsonString - 格式化1
+    de: jsons toJsonString - 格式化1
+    fr: jsons toJsonString - 格式化1
+    ko: "jsons toJsonString - 格式化1"
+  sqrt:
+    en: sqrt - Square root
+    zh-TW: sqrt - 開平方根
+    ja: sqrt - 平方根
+    es: sqrt - Raíz cuadrada
+    de: sqrt - Quadratwurzel
+    fr: sqrt - Racine carrée
+    ko: "sqrt - 제곱근"
+  abs:
+    en: abs - Absolute value
+    zh-TW: abs - 絕對值
+    ja: abs - 絶対値
+    es: abs - Valor absoluto
+    de: abs - Absolutwert
+    fr: abs - Valeur absolue
+    ko: "abs - 절댓값"
+text:
+  "当前宏所在行号":
+    en: "Current macro line number"
+    zh-CN: "当前宏所在行号"
+    zh-TW: "目前巨集所在行號"
+    ja: "現在のマクロの行番号"
+    es: "Número de línea de la macro actual"
+    de: "Zeilennummer des aktuellen Makros"
+    fr: "Numéro de ligne de la macro actuelle"
+    ko: "현재 매크로 줄 번호"
+  "当前文件名":
+    en: "Current file name"
+    zh-CN: "当前文件名"
+    zh-TW: "目前檔案名稱"
+    ja: "現在のファイル名"
+    es: "Nombre del archivo actual"
+    de: "Aktueller Dateiname"
+    fr: "Nom du fichier actuel"
+    ko: "현재 파일 이름"
+  "编译日期":
+    en: "Compilation date"
+    zh-CN: "编译日期"
+    zh-TW: "編譯日期"
+    ja: "コンパイル日"
+    es: "Fecha de compilación"
+    de: "Kompilierungsdatum"
+    fr: "Date de compilation"
+    ko: "컴파일 날짜"
+  "编译时间":
+    en: "Compilation time"
+    zh-CN: "编译时间"
+    zh-TW: "編譯時間"
+    ja: "コンパイル時刻"
+    es: "Hora de compilación"
+    de: "Kompilierungszeit"
+    fr: "Heure de compilation"
+    ko: "컴파일 시간"
+  "编译器是否符合C标准":
+    en: "Whether the compiler conforms to the C standard"
+    zh-CN: "编译器是否符合C标准"
+    zh-TW: "編譯器是否符合C標準"
+    ja: "コンパイラがC標準に準拠するか"
+    es: "Si el compilador cumple el estándar C"
+    de: "Ob der Compiler dem C-Standard entspricht"
+    fr: "Indique si le compilateur respecte la norme C"
+    ko: "컴파일러의 C 표준 준수 여부"
+  "标准版本":
+    en: "Standard version"
+    zh-CN: "标准版本"
+    zh-TW: "標準版本"
+    ja: "標準のバージョン"
+    es: "Versión del estándar"
+    de: "Standardversion"
+    fr: "Version de la norme"
+    ko: "표준 버전"
+  "调用函数名":
+    en: "Calling function name"
+    zh-CN: "调用函数名"
+    zh-TW: "呼叫函式名稱"
+    ja: "呼び出し元の関数名"
+    es: "Nombre de la función que llama"
+    de: "Name der aufrufenden Funktion"
+    fr: "Nom de la fonction appelante"
+    ko: "호출하는 함수 이름"
+  "省略号对应参数":
+    en: "Arguments represented by the ellipsis"
+    zh-CN: "省略号对应参数"
+    zh-TW: "省略號對應參數"
+    ja: "省略記号に対応する引数"
+    es: "Argumentos representados por los puntos suspensivos"
+    de: "Durch Auslassungspunkte dargestellte Argumente"
+    fr: "Arguments représentés par les points de suspension"
+    ko: "줄임표에 해당하는 인수"
+  "串化":
+    en: "Stringification"
+    zh-CN: "串化"
+    zh-TW: "字串化"
+    ja: "文字列化"
+    es: "Conversión a cadena"
+    de: "Stringifizierung"
+    fr: "Conversion en chaîne"
+    ko: "문자열화"
+  "粘合":
+    en: "Token pasting"
+    zh-CN: "粘合"
+    zh-TW: "Token 串接"
+    ja: "トークンの連結"
+    es: "Concatenación de tokens"
+    de: "Token-Verkettung"
+    fr: "Concaténation de jetons"
+    ko: "토큰 결합"
+  "每个元素的字节数":
+    en: "Bytes per element"
+    zh-CN: "每个元素的字节数"
+    zh-TW: "每個元素的位元組數"
+    ja: "要素ごとのバイト数"
+    es: "Bytes por elemento"
+    de: "Bytes pro Element"
+    fr: "Octets par élément"
+    ko: "요소당 바이트 수"
+  "字节数":
+    en: "Number of bytes"
+    zh-CN: "字节数"
+    zh-TW: "位元組數"
+    ja: "バイト数"
+    es: "Número de bytes"
+    de: "Anzahl der Bytes"
+    fr: "Nombre d’octets"
+    ko: "바이트 수"
+  "元素数量":
+    en: "Number of elements"
+    zh-CN: "元素数量"
+    zh-TW: "元素數量"
+    ja: "要素数"
+    es: "Número de elementos"
+    de: "Anzahl der Elemente"
+    fr: "Nombre d’éléments"
+    ko: "요소 수"
+  "restrict 内存单元不共享(多指针 ➞ 同一内存单元)":
+    en: "restrict: the memory is not aliased by other pointers (multiple pointers ➞ the same memory location)"
+    zh-CN: "restrict 内存单元不共享(多指针 ➞ 同一内存单元)"
+    zh-TW: "restrict 記憶體位置不與其他指標共用（多個指標 ➞ 同一記憶體位置）"
+    ja: "restrict: 他のポインタと同じメモリ位置を共有しない（複数ポインタ ➞ 同一メモリ位置）"
+    es: "restrict: la memoria no se comparte con otros punteros (varios punteros ➞ la misma ubicación)"
+    de: "restrict: Der Speicher wird nicht mit anderen Zeigern geteilt (mehrere Zeiger ➞ dieselbe Speicherstelle)"
+    fr: "restrict : la mémoire n’est pas partagée avec d’autres pointeurs (plusieurs pointeurs ➞ même emplacement mémoire)"
+    ko: "restrict: 다른 포인터가 같은 메모리를 가리키지 않습니다(여러 포인터 ➞ 같은 메모리 위치)"
+  "块外 都为 静态存储期 文件作用域":
+    en: "Outside a block: static storage duration and file scope"
+    zh-CN: "块外 都为 静态存储期 文件作用域"
+    zh-TW: "區塊外皆為靜態儲存期、檔案作用域"
+    ja: "ブロック外では静的記憶域期間とファイルスコープ"
+    es: "Fuera de un bloque: duración de almacenamiento estática y ámbito de archivo"
+    de: "Außerhalb eines Blocks: statische Speicherdauer und Dateigültigkeitsbereich"
+    fr: "Hors d’un bloc : durée de stockage statique et portée de fichier"
+    ko: "블록 밖: 정적 저장 기간 및 파일 범위"
+  "内部链接(private 仅当前文件可访问)":
+    en: "Internal linkage (private: accessible only in this file)"
+    zh-CN: "内部链接(private 仅当前文件可访问)"
+    zh-TW: "內部連結（private：僅目前檔案可存取）"
+    ja: "内部リンケージ（private: このファイル内のみアクセス可能）"
+    es: "Enlace interno (private: accesible solo en este archivo)"
+    de: "Interne Bindung (private: nur in dieser Datei zugänglich)"
+    fr: "Liaison interne (private : accessible uniquement dans ce fichier)"
+    ko: "내부 연결(private: 이 파일에서만 접근 가능)"
+  "有助于提高性能":
+    en: "Can help improve performance"
+    zh-CN: "有助于提高性能"
+    zh-TW: "有助於提高效能"
+    ja: "性能の向上に役立つ"
+    es: "Puede mejorar el rendimiento"
+    de: "Kann die Leistung verbessern"
+    fr: "Peut améliorer les performances"
+    ko: "성능 향상에 도움이 될 수 있습니다"
+  "静态存储期 块级作用域 ✦初始化只执行一次":
+    en: "Static storage duration, block scope ✦ initialized only once"
+    zh-CN: "静态存储期 块级作用域 ✦初始化只执行一次"
+    zh-TW: "靜態儲存期、區塊作用域 ✦只初始化一次"
+    ja: "静的記憶域期間、ブロックスコープ ✦初期化は一度だけ"
+    es: "Duración estática, ámbito de bloque ✦ se inicializa una sola vez"
+    de: "Statische Speicherdauer, Blockgültigkeitsbereich ✦ nur einmal initialisiert"
+    fr: "Durée de stockage statique, portée de bloc ✦ initialisation unique"
+    ko: "정적 저장 기간, 블록 범위 ✦ 한 번만 초기화"
+  "内联函数":
+    en: "Inline function"
+    zh-CN: "内联函数"
+    zh-TW: "行內函式"
+    ja: "インライン関数"
+    es: "Función en línea"
+    de: "Inline-Funktion"
+    fr: "Fonction en ligne"
+    ko: "인라인 함수"
+  "频繁调用的函数 ➞ 减少额外开销(调用函数+函数返回) ➞ 机器指令代替":
+    en: "Frequently called functions ➞ reduce call/return overhead ➞ substitute machine instructions"
+    zh-CN: "频繁调用的函数 ➞ 减少额外开销(调用函数+函数返回) ➞ 机器指令代替"
+    zh-TW: "頻繁呼叫的函式 ➞ 減少呼叫與返回的額外成本 ➞ 以機器指令取代"
+    ja: "頻繁に呼ぶ関数 ➞ 呼び出しと復帰の負荷を削減 ➞ 機械命令に置換"
+    es: "Funciones llamadas con frecuencia ➞ reducir el coste de llamada y retorno ➞ sustituir por instrucciones de máquina"
+    de: "Häufig aufgerufene Funktionen ➞ Aufruf- und Rücksprungaufwand reduzieren ➞ durch Maschinenbefehle ersetzen"
+    fr: "Fonctions fréquemment appelées ➞ réduire le coût des appels et retours ➞ remplacer par des instructions machine"
+    ko: "자주 호출되는 함수 ➞ 호출/반환 비용 감소 ➞ 기계어 명령으로 대체"
+  "外部链接":
+    en: "External linkage"
+    zh-CN: "外部链接"
+    zh-TW: "外部連結"
+    ja: "外部リンケージ"
+    es: "Enlace externo"
+    de: "Externe Bindung"
+    fr: "Liaison externe"
+    ko: "외부 연결"
+  "变量 ➞ 寄存器(更快, 一般由编译器自动优化, 视为提示)":
+    en: "Variable ➞ register (faster; usually optimized automatically by the compiler; treated as a hint)"
+    zh-CN: "变量 ➞ 寄存器(更快, 一般由编译器自动优化, 视为提示)"
+    zh-TW: "變數 ➞ 暫存器（較快，通常由編譯器自動最佳化，視為提示）"
+    ja: "変数 ➞ レジスタ（高速。通常はコンパイラが自動最適化し、指定はヒントとして扱う）"
+    es: "Variable ➞ registro (más rápido; el compilador suele optimizarlo automáticamente; es una sugerencia)"
+    de: "Variable ➞ Register (schneller; meist vom Compiler automatisch optimiert; gilt als Hinweis)"
+    fr: "Variable ➞ registre (plus rapide ; généralement optimisé automatiquement par le compilateur ; simple indication)"
+    ko: "변수 ➞ 레지스터(더 빠름; 보통 컴파일러가 자동으로 최적화하며 힌트로 처리됨)"
+  "可用于形参":
+    en: "Can be used for parameters"
+    zh-CN: "可用于形参"
+    zh-TW: "可用於參數"
+    ja: "仮引数に使用可能"
+    es: "Se puede usar en parámetros"
+    de: "Für Parameter verwendbar"
+    fr: "Utilisable pour les paramètres"
+    ko: "매개변수에 사용할 수 있습니다"
+  "!register 提示编译器不要优化变量":
+    en: "!register: tell the compiler not to optimize away variable accesses"
+    zh-CN: "!register 提示编译器不要优化变量"
+    zh-TW: "!register 提示編譯器不要最佳化掉變數存取"
+    ja: "!register: 変数へのアクセスを最適化で省略しないようコンパイラに指示"
+    es: "!register: indicar al compilador que no elimine los accesos a la variable"
+    de: "!register: Den Compiler anweisen, Variablenzugriffe nicht wegzuoptimieren"
+    fr: "!register : indiquer au compilateur de ne pas supprimer les accès à la variable"
+    ko: "!register: 컴파일러가 변수 접근을 최적화로 제거하지 않도록 지정"
+  "键盘输入的最近一个字符":
+    en: "Most recently entered keyboard character"
+    zh-CN: "键盘输入的最近一个字符"
+    zh-TW: "鍵盤輸入的最新字元"
+    ja: "キーボードから最後に入力された文字"
+    es: "Último carácter introducido por teclado"
+    de: "Zuletzt über die Tastatur eingegebenes Zeichen"
+    fr: "Dernier caractère saisi au clavier"
+    ko: "가장 최근에 입력한 키보드 문자"
+  "等待输入...":
+    en: "Wait for input..."
+    zh-CN: "等待输入..."
+    zh-TW: "等待輸入..."
+    ja: "入力を待機..."
+    es: "Esperar entrada..."
+    de: "Auf Eingabe warten..."
+    fr: "Attendre une saisie..."
+    ko: "입력 대기 중..."
+  "循环中没有改变 p":
+    en: "p is not changed within the loop"
+    zh-CN: "循环中没有改变 p"
+    zh-TW: "迴圈中沒有改變 p"
+    ja: "ループ内では p を変更しない"
+    es: "p no cambia dentro del bucle"
+    de: "p wird innerhalb der Schleife nicht geändert"
+    fr: "p n’est pas modifié dans la boucle"
+    ko: "루프 안에서 p는 변경되지 않습니다"
+  "编译器优化: p ➞ 寄存器":
+    en: "Compiler optimization: p ➞ register"
+    zh-CN: "编译器优化: p ➞ 寄存器"
+    zh-TW: "編譯器最佳化：p ➞ 暫存器"
+    ja: "コンパイラの最適化: p ➞ レジスタ"
+    es: "Optimización del compilador: p ➞ registro"
+    de: "Compileroptimierung: p ➞ Register"
+    fr: "Optimisation du compilateur : p ➞ registre"
+    ko: "컴파일러 최적화: p ➞ 레지스터"
+  "易变 不优化":
+    en: "Volatile: do not optimize away accesses"
+    zh-CN: "易变 不优化"
+    zh-TW: "易變：不最佳化掉存取"
+    ja: "volatile: アクセスを最適化で省略しない"
+    es: "Volátil: no eliminar los accesos"
+    de: "Volatil: Zugriffe nicht wegoptimieren"
+    fr: "Volatile : ne pas supprimer les accès"
+    ko: "Volatile: 접근을 최적화로 제거하지 않음"
+  "是否允许继续编译":
+    en: "Whether compilation may continue"
+    zh-CN: "是否允许继续编译"
+    zh-TW: "是否允許繼續編譯"
+    ja: "コンパイルを続行できるか"
+    es: "Si se permite continuar la compilación"
+    de: "Ob die Kompilierung fortgesetzt werden darf"
+    fr: "Indique si la compilation peut continuer"
+    ko: "컴파일을 계속할 수 있는지 여부"
+  "union 成员共用内存":
+    en: "union members share memory"
+    zh-CN: "union 成员共用内存"
+    zh-TW: "union 成員共用記憶體"
+    ja: "union のメンバーはメモリを共有"
+    es: "Los miembros de union comparten memoria"
+    de: "union-Member teilen sich den Speicher"
+    fr: "Les membres d’une union partagent la mémoire"
+    ko: "union 멤버는 메모리를 공유합니다"
+  "匿名":
+    en: "Anonymous"
+    zh-CN: "匿名"
+    zh-TW: "匿名"
+    ja: "無名"
+    es: "Anónimo"
+    de: "Anonym"
+    fr: "Anonyme"
+    ko: "익명"
+  "i d 共用一块内存":
+    en: "i and d share the same memory"
+    zh-CN: "i d 共用一块内存"
+    zh-TW: "i 與 d 共用同一塊記憶體"
+    ja: "i と d は同じメモリを共有"
+    es: "i y d comparten la misma memoria"
+    de: "i und d teilen sich denselben Speicher"
+    fr: "i et d partagent la même mémoire"
+    ko: "i와 d는 같은 메모리를 공유합니다"
+  "✦ 组合 struct 提供数据的多个视角 方便操作位域(零存整取 整存零取)":
+    en: "✦ Combine with struct to view data in multiple ways and access bit fields (write parts/read the whole, or vice versa)"
+    zh-CN: "✦ 组合 struct 提供数据的多个视角 方便操作位域(零存整取 整存零取)"
+    zh-TW: "✦ 結合 struct 提供資料的多種檢視，方便操作位元欄位（分別寫入、整體讀取，或反之）"
+    ja: "✦ struct と組み合わせてデータを複数の視点で扱い、ビットフィールドを操作（部分書き込み・全体読み出し、またはその逆）"
+    es: "✦ Combinar con struct para ver los datos de distintas formas y acceder a campos de bits (escribir partes y leer el conjunto, o viceversa)"
+    de: "✦ Mit struct kombinieren, um Daten unterschiedlich darzustellen und Bitfelder zu bearbeiten (Teile schreiben/Ganzes lesen oder umgekehrt)"
+    fr: "✦ Combiner avec struct pour représenter les données de plusieurs façons et manipuler les champs de bits (écrire les parties/lire le tout, ou inversement)"
+    ko: "✦ struct와 결합하여 데이터를 여러 방식으로 보고 비트 필드에 접근합니다(부분 쓰기/전체 읽기 또는 그 반대)"
+  "{name} 不能用于形参":
+    en: "{name} cannot be used for parameters"
+    zh-CN: "{name} 不能用于形参"
+    zh-TW: "{name} 不能用於參數"
+    ja: "{name} は仮引数に使用できません"
+    es: "{name} no se puede usar en parámetros"
+    de: "{name} kann nicht für Parameter verwendet werden"
+    fr: "{name} ne peut pas être utilisé pour les paramètres"
+    ko: "{name}은(는) 매개변수에 사용할 수 없습니다"

@@ -1,0 +1,533 @@
+defaultLocale: zh-CN
+cmd:
+  time:
+    zh-CN: time 时间
+    en: time Time
+    zh-TW: time 時間
+    ja: time 時刻
+    es: time Hora
+    de: time Zeit
+    fr: time Heure
+    ko: "time 시간"
+  currentDateTime:
+    zh-CN: now
+    en: now
+    zh-TW: now
+    ja: now
+    es: now
+    de: now
+    fr: now
+    ko: "현재"
+  timestampMilliseconds:
+    zh-CN: 时间戳 毫秒数
+    en: Timestamp milliseconds
+    zh-TW: 時間戳 毫秒數
+    ja: タイムスタンプ ミリ秒
+    es: Marca de tiempo milisegundos
+    de: Zeitstempel Millisekunden
+    fr: Horodatage millisecondes
+    ko: "밀리초 타임스탬프"
+  周几:
+    zh-CN: 周几 星期几
+    en: Day of week
+    zh-TW: 週幾 星期幾
+    ja: 曜日
+    es: Día de la semana
+    de: Wochentag
+    fr: Jour de la semaine
+    ko: "요일"
+  month:
+    zh-CN: month 月
+    en: month Month
+    zh-TW: month 月
+    ja: month 月
+    es: month Mes
+    de: month Monat
+    fr: month Mois
+    ko: "month 월"
+  year:
+    zh-CN: year 年
+    en: year Year
+    zh-TW: year 年
+    ja: year 年
+    es: year Año
+    de: year Jahr
+    fr: year Année
+    ko: "year 연도"
+  date:
+    zh-CN: date 日
+    en: date Day
+    zh-TW: date 日
+    ja: date 日
+    es: date Día
+    de: date Tag
+    fr: date Jour
+    ko: "date 일"
+  hour:
+    zh-CN: hour 小时 .时
+    en: hour Hour .时
+    zh-TW: hour 小時 .时
+    ja: hour 時 .时
+    es: hour Hora .时
+    de: hour Stunde .时
+    fr: hour Heure .时
+    ko: "hour 시 .时"
+  minute:
+    zh-CN: minute 分
+    en: minute Minute
+    zh-TW: minute 分
+    ja: minute 分
+    es: minute Minuto
+    de: minute Minute
+    fr: minute Minute
+    ko: "minute 분"
+  second:
+    zh-CN: second 秒
+    en: second Second
+    zh-TW: second 秒
+    ja: second 秒
+    es: second Segundo
+    de: second Sekunde
+    fr: second Seconde
+    ko: "second 초"
+  millisecond:
+    zh-CN: millisecond 毫秒
+    en: millisecond Millisecond
+    zh-TW: millisecond 毫秒
+    ja: millisecond ミリ秒
+    es: millisecond Milisegundo
+    de: millisecond Millisekunde
+    fr: millisecond Milliseconde
+    ko: "millisecond 밀리초"
+  format:
+    zh-CN: format 格式化 - 秒1 毫秒2 日3 天3 分4
+    en: format Format - 秒1 毫秒2 日3 天3 分4
+    zh-TW: format 格式化 - 秒1 毫秒2 日3 天3 分4
+    ja: format 書式設定 - 秒1 毫秒2 日3 天3 分4
+    es: format Formatear - 秒1 毫秒2 日3 天3 分4
+    de: format Formatieren - 秒1 毫秒2 日3 天3 分4
+    fr: format Formater - 秒1 毫秒2 日3 天3 分4
+    ko: "format 서식 - 秒1 毫秒2 日3 天3 分4"
+  specifiedDateTime:
+    zh-CN: 指定
+    en: Specified date/time
+    zh-TW: 指定日期時間
+    ja: 日時を指定
+    es: Fecha y hora específicas
+    de: Datum und Uhrzeit festlegen
+    fr: Date et heure spécifiées
+    ko: "지정한 날짜/시간"
+  闰年:
+    zh-CN: 闰年
+    en: Leap year
+    zh-TW: 閏年
+    ja: うるう年
+    es: Año bisiesto
+    de: Schaltjahr
+    fr: Année bissextile
+    ko: "윤년"
+  时差:
+    zh-CN: 时差
+    en: Time difference
+    zh-TW: 時差
+    ja: 時差
+    es: Diferencia horaria
+    de: Zeitdifferenz
+    fr: Différence de temps
+    ko: "시간 차이"
+  之前:
+    zh-CN: 之前
+    en: Before
+    zh-TW: 之前
+    ja: より前
+    es: Antes
+    de: Vorher
+    fr: Avant
+    ko: "이전"
+  相同:
+    zh-CN: 相同
+    en: Same
+    zh-TW: 相同
+    ja: 同じ
+    es: Igual
+    de: Gleich
+    fr: Identique
+    ko: "같음"
+  之间:
+    zh-CN: 之间
+    en: Between
+    zh-TW: 之間
+    ja: 範囲内
+    es: Entre
+    de: Zwischen
+    fr: Entre
+    ko: "사이"
+  之后:
+    zh-CN: 之后
+    en: After
+    zh-TW: 之後
+    ja: より後
+    es: Después
+    de: Nachher
+    fr: Après
+    ko: "이후"
+  addMoment:
+    zh-CN: add 加 .加上 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    en: add Add .加上 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    zh-TW: add 加上 .加上 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    ja: add 加算 .加上 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    es: add Añadir .加上 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    de: add Addieren .加上 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    fr: add Ajouter .加上 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    ko: "add 더하기 .加上 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8"
+  subtractMoment:
+    zh-CN: subtract sub 减 .减去 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    en: subtract sub Subtract .减去 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    zh-TW: subtract sub 減去 .减去 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    ja: subtract sub 減算 .减去 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    es: subtract sub Restar .减去 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    de: subtract sub Subtrahieren .减去 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    fr: subtract sub Soustraire .减去 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8
+    ko: "subtract sub 빼기 .减去 - 年1 years1 月2 months2 周9 weeks9 .日3 天3 days3 小时4 hours4 分钟5 .分5 minutes5 .秒6 seconds6 毫秒7 milliseconds7 季度8 quarters8"
+  startOfPeriod:
+    zh-CN: 开始 月初 年初
+    en: Start of period month year
+    zh-TW: 期間 月 年的開始
+    ja: 期間 月 年の開始
+    es: Inicio de período mes año
+    de: Beginn von Zeitraum Monat Jahr
+    fr: Début de période mois année
+    ko: "기간의 시작 month year"
+  endOfPeriod:
+    zh-CN: 结束 月末 年末
+    en: End of period month year
+    zh-TW: 期間 月 年的結束
+    ja: 期間 月 年の終了
+    es: Fin de período mes año
+    de: Ende von Zeitraum Monat Jahr
+    fr: Fin de période mois année
+    ko: "기간의 끝 month year"
+  momentToDate:
+    zh-CN: toDate
+    en: toDate
+    zh-TW: toDate
+    ja: toDate
+    es: toDate
+    de: toDate
+    fr: toDate
+    ko: "toDate"
+  humanize:
+    zh-CN: humanize 人性化 短时间
+    en: humanize Human-readable short duration
+    zh-TW: humanize 易讀 短時間
+    ja: humanize 読みやすい短い時間表現
+    es: humanize Duración breve legible
+    de: humanize Lesbare kurze Zeitdauer
+    fr: humanize Courte durée lisible
+    ko: "humanize 읽기 쉬운 짧은 기간"
+  timestampSeconds:
+    zh-CN: 时间戳
+    en: Timestamp seconds
+    zh-TW: 時間戳 秒數
+    ja: タイムスタンプ 秒
+    es: Marca de tiempo segundos
+    de: Zeitstempel Sekunden
+    fr: Horodatage secondes
+    ko: "초 타임스탬프"
+  timestampConversion:
+    zh-CN: 时间戳 转换
+    en: Convert to timestamp
+    zh-TW: 轉換為時間戳
+    ja: タイムスタンプに変換
+    es: Convertir a marca de tiempo
+    de: In Zeitstempel umwandeln
+    fr: Convertir en horodatage
+    ko: "타임스탬프로 변환"
+  年:
+    zh-CN: 年
+    en: Year
+    zh-TW: 年
+    ja: 年
+    es: Año
+    de: Jahr
+    fr: Année
+    ko: "연도"
+  月:
+    zh-CN: 月
+    en: Month
+    zh-TW: 月
+    ja: 月
+    es: Mes
+    de: Monat
+    fr: Mois
+    ko: "월"
+  日:
+    zh-CN: 日
+    en: Day
+    zh-TW: 日
+    ja: 日
+    es: Día
+    de: Tag
+    fr: Jour
+    ko: "일"
+  时:
+    zh-CN: 时 .小时
+    en: Hour .小时
+    zh-TW: 時 .小时
+    ja: 時 .小时
+    es: Hora .小时
+    de: Stunde .小时
+    fr: Heure .小时
+    ko: "시 .小时"
+  分:
+    zh-CN: 分
+    en: Minute
+    zh-TW: 分
+    ja: 分
+    es: Minuto
+    de: Minute
+    fr: Minute
+    ko: "분"
+  秒:
+    zh-CN: 秒
+    en: Second
+    zh-TW: 秒
+    ja: 秒
+    es: Segundo
+    de: Sekunde
+    fr: Seconde
+    ko: "초"
+  毫秒:
+    zh-CN: 毫秒
+    en: Millisecond
+    zh-TW: 毫秒
+    ja: ミリ秒
+    es: Milisegundo
+    de: Millisekunde
+    fr: Milliseconde
+    ko: "밀리초"
+  parseDateTime:
+    zh-CN: 指定 parse
+    en: Parse date/time parse
+    zh-TW: 解析日期時間 parse
+    ja: 日時を解析 parse
+    es: Analizar fecha y hora parse
+    de: Datum und Uhrzeit parsen parse
+    fr: Analyser la date et l’heure parse
+    ko: "날짜/시간 분석 parse"
+  addTimeDelta:
+    zh-CN: add 加
+    en: add Add
+    zh-TW: add 加上
+    ja: add 加算
+    es: add Añadir
+    de: add Addieren
+    fr: add Ajouter
+    ko: "add 더하기"
+  subtractTimeDelta:
+    zh-CN: subtract 减
+    en: subtract Subtract
+    zh-TW: subtract 減去
+    ja: subtract 減算
+    es: subtract Restar
+    de: subtract Subtrahieren
+    fr: subtract Soustraire
+    ko: "subtract 빼기"
+  startOfMonth:
+    zh-CN: 开始 月初
+    en: Start of month
+    zh-TW: 月初
+    ja: 月初
+    es: Inicio del mes
+    de: Monatsanfang
+    fr: Début du mois
+    ko: "월의 시작"
+  endOfMonth:
+    zh-CN: 结束 月末
+    en: End of month
+    zh-TW: 月末
+    ja: 月末
+    es: Fin del mes
+    de: Monatsende
+    fr: Fin du mois
+    ko: "월의 끝"
+  日历:
+    zh-CN: 日历
+    en: Calendar
+    zh-TW: 日曆
+    ja: カレンダー
+    es: Calendario
+    de: Kalender
+    fr: Calendrier
+    ko: "달력"
+  toLocalDate:
+    zh-CN: toLocalDate 日历
+    en: toLocalDate Calendar date
+    zh-TW: toLocalDate 日曆日期
+    ja: toLocalDate 日付
+    es: toLocalDate Fecha del calendario
+    de: toLocalDate Kalenderdatum
+    fr: toLocalDate Date du calendrier
+    ko: "toLocalDate 달력 날짜"
+  localDateToDate:
+    zh-CN: toDate from LocalDate
+    en: toDate from LocalDate
+    zh-TW: toDate 來源 LocalDate
+    ja: toDate 変換元 LocalDate
+    es: toDate desde LocalDate
+    de: toDate aus LocalDate
+    fr: toDate depuis LocalDate
+    ko: "LocalDate에서 toDate"
+  localTimeToDate:
+    zh-CN: toDate from LocalTime
+    en: toDate from LocalTime
+    zh-TW: toDate 來源 LocalTime
+    ja: toDate 変換元 LocalTime
+    es: toDate desde LocalTime
+    de: toDate aus LocalTime
+    fr: toDate depuis LocalTime
+    ko: "LocalTime에서 toDate"
+  localDateTimeToDate:
+    zh-CN: toDate from LocalDateTime
+    en: toDate from LocalDateTime
+    zh-TW: toDate 來源 LocalDateTime
+    ja: toDate 変換元 LocalDateTime
+    es: toDate desde LocalDateTime
+    de: toDate aus LocalDateTime
+    fr: toDate depuis LocalDateTime
+    ko: "LocalDateTime에서 toDate"
+  一小时前:
+    zh-CN: 一小时前
+    en: One hour ago
+    zh-TW: 一小時前
+    ja: 1時間前
+    es: Hace una hora
+    de: Vor einer Stunde
+    fr: Il y a une heure
+    ko: "한 시간 전"
+  一小时后:
+    zh-CN: 一小时后
+    en: One hour later
+    zh-TW: 一小時後
+    ja: 1時間後
+    es: Una hora después
+    de: Eine Stunde später
+    fr: Une heure plus tard
+    ko: "한 시간 후"
+  一周前:
+    zh-CN: 一周前
+    en: One week ago
+    zh-TW: 一週前
+    ja: 1週間前
+    es: Hace una semana
+    de: Vor einer Woche
+    fr: Il y a une semaine
+    ko: "일주일 전"
+  一个月前:
+    zh-CN: 一个月前
+    en: One month ago
+    zh-TW: 一個月前
+    ja: 1か月前
+    es: Hace un mes
+    de: Vor einem Monat
+    fr: Il y a un mois
+    ko: "한 달 전"
+  一个年前:
+    zh-CN: 一个年前
+    en: One year ago
+    zh-TW: 一年前
+    ja: 1年前
+    es: Hace un año
+    de: Vor einem Jahr
+    fr: Il y a un an
+    ko: "일 년 전"
+  一周后:
+    zh-CN: 一周后
+    en: One week later
+    zh-TW: 一週後
+    ja: 1週間後
+    es: Una semana después
+    de: Eine Woche später
+    fr: Une semaine plus tard
+    ko: "일주일 후"
+  一个月后:
+    zh-CN: 一个月后
+    en: One month later
+    zh-TW: 一個月後
+    ja: 1か月後
+    es: Un mes después
+    de: Einen Monat später
+    fr: Un mois plus tard
+    ko: "한 달 후"
+  一个年后:
+    zh-CN: 一个年后
+    en: One year later
+    zh-TW: 一年後
+    ja: 1年後
+    es: Un año después
+    de: Ein Jahr später
+    fr: Un an plus tard
+    ko: "일 년 후"
+  currentDate:
+    zh-CN: now date
+    en: now date
+    zh-TW: now date
+    ja: now date
+    es: now date
+    de: now date
+    fr: now date
+    ko: "now date"
+  currentTime:
+    zh-CN: now time
+    en: now time
+    zh-TW: now time
+    ja: now time
+    es: now time
+    de: now time
+    fr: now time
+    ko: "now time"
+  isBefore:
+    zh-CN: isBefore 之前
+    en: isBefore Before
+    zh-TW: isBefore 之前
+    ja: isBefore より前
+    es: isBefore Antes
+    de: isBefore Vorher
+    fr: isBefore Avant
+    ko: "isBefore 이전"
+  isAfter:
+    zh-CN: isAfter 之后
+    en: isAfter After
+    zh-TW: isAfter 之後
+    ja: isAfter より後
+    es: isAfter Después
+    de: isAfter Nachher
+    fr: isAfter Après
+    ko: "isAfter 이후"
+  天数:
+    zh-CN: 天数
+    en: Number of days
+    zh-TW: 天數
+    ja: 日数
+    es: Número de días
+    de: Anzahl der Tage
+    fr: Nombre de jours
+    ko: "일수"
+  月数:
+    zh-CN: 月数
+    en: Number of months
+    zh-TW: 月數
+    ja: 月数
+    es: Número de meses
+    de: Anzahl der Monate
+    fr: Nombre de mois
+    ko: "개월 수"
+  fileTimeOrMilliseconds:
+    zh-CN: 时间戳 毫秒数
+    en: File time / current milliseconds
+    zh-TW: 檔案時間 / 目前毫秒數
+    ja: ファイル時刻 / 現在のミリ秒
+    es: Hora de archivo / milisegundos actuales
+    de: Dateizeit / aktuelle Millisekunden
+    fr: Heure de fichier / millisecondes actuelles
+    ko: "파일 시간 / 현재 밀리초"

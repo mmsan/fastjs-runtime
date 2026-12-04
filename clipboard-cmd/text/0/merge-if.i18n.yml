@@ -1,0 +1,42 @@
+defaultLocale: zh-CN
+text:
+  "|| 合并 if":
+    en: "|| Merge if"
+    zh-TW: "|| 合併 if"
+    ja: "|| if を結合"
+    es: "|| Combinar if"
+    de: "|| if zusammenführen"
+    fr: "|| Fusionner les if"
+    ko: "|| if 병합"
+  "&& 合并 if":
+    en: "&& Merge if"
+    zh-TW: "&& 合併 if"
+    ja: "&& if を結合"
+    es: "&& Combinar if"
+    de: "&& if zusammenführen"
+    fr: "&& Fusionner les if"
+    ko: "&& if 병합"
+  "|| 合并 if - 保留 body":
+    en: "|| Merge if - Keep body"
+    zh-TW: "|| 合併 if - 保留 body"
+    ja: "|| if を結合 - body を保持"
+    es: "|| Combinar if - Conservar body"
+    de: "|| if zusammenführen - body beibehalten"
+    fr: "|| Fusionner les if - Conserver body"
+    ko: "|| if 병합 - 본문 유지"
+  "&& 合并 if - 保留 body":
+    en: "&& Merge if - Keep body"
+    zh-TW: "&& 合併 if - 保留 body"
+    ja: "&& if を結合 - body を保持"
+    es: "&& Combinar if - Conservar body"
+    de: "&& if zusammenführen - body beibehalten"
+    fr: "&& Fusionner les if - Conserver body"
+    ko: "&& if 병합 - 본문 유지"
+  嵌套 if ➞ && 合并 if:
+    en: Nested if ➞ && Merge if
+    zh-TW: 巢狀 if ➞ && 合併 if
+    ja: 入れ子の if ➞ && if を結合
+    es: if anidados ➞ && Combinar if
+    de: Verschachtelte if ➞ && if zusammenführen
+    fr: if imbriqués ➞ && Fusionner les if
+    ko: "중첩 if ➞ && if 병합"

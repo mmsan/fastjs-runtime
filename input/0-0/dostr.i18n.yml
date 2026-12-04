@@ -1,0 +1,50 @@
+defaultLocale: zh-CN
+cmd:
+  "-":
+    en: "- Process strings"
+    zh-TW: "- 處理字串"
+    ja: "- 文字列を処理"
+    es: "- Procesar cadenas"
+    de: "- Zeichenfolgen bearbeiten"
+    fr: "- Traiter les chaînes"
+    ko: "- 문자열 처리"
+  y:
+    en: y Quotes
+    zh-TW: y 引號
+    ja: y 引用符
+    es: y Comillas
+    de: y Anführungszeichen
+    fr: y Guillemets
+    ko: "y 따옴표"
+  双引-号:
+    en: Double-quotes
+    zh-TW: 雙引-號
+    ja: 二重-引用符
+    es: Comillas-dobles
+    de: Doppelte-Anführungszeichen
+    fr: Guillemets-doubles
+    ko: "큰따옴표"
+  交换:
+    en: Swap
+    zh-TW: 交換
+    ja: 入れ替え
+    es: Intercambiar
+    de: Vertauschen
+    fr: Permuter
+    ko: "바꾸기"
+  upperCase:
+    en: d - Uppercase .大写
+    zh-TW: d - 大寫 .大写
+    ja: d - 大文字 .大写
+    es: d - Mayúsculas .大写
+    de: d - Großbuchstaben .大写
+    fr: d - Majuscules .大写
+    ko: "d - 대문자 .大写"
+  singleQuotes:
+    en: d Single quotes .单引号
+    zh-TW: d 單引號 .单引号
+    ja: d 単一引用符 .单引号
+    es: d Comillas simples .单引号
+    de: d Einfache Anführungszeichen .单引号
+    fr: d Guillemets simples .单引号
+    ko: "d 작은따옴표 .单引号"

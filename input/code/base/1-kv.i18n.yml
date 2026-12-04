@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  键值:
+    en: Key value
+    zh-TW: 鍵值
+    ja: キーと値
+    es: Clave y valor
+    de: Schlüssel und Wert
+    fr: Clé et valeur
+    ko: "키 값"

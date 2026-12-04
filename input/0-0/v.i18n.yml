@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  修改自己:
+    en: Modify self
+    zh-TW: 修改自身
+    ja: 自身を変更
+    es: Modificar el propio valor
+    de: Eigenen Wert ändern
+    fr: Modifier sa propre valeur
+    ko: "자체 수정"

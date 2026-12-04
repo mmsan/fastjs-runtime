@@ -1,0 +1,75 @@
+defaultLocale: zh-CN
+cmd:
+  防抖:
+    en: Debounce
+    zh-TW: 防抖
+    ja: デバウンス
+    es: Antirrebote
+    de: Entprellen
+    fr: Anti-rebond
+    ko: "디바운스"
+  防抖方法:
+    en: Debounce function - Template demo
+    zh-TW: 防抖方法 - 範本 demo
+    ja: デバウンス関数 - テンプレート demo
+    es: Función antirrebote - Plantilla demo
+    de: Entprellfunktion - Vorlage demo
+    fr: Fonction anti-rebond - Modèle demo
+    ko: "디바운스 함수 - 템플릿 예제"
+  节流方法:
+    en: Throttle function - Template demo
+    zh-TW: 節流方法 - 範本 demo
+    ja: スロットリング関数 - テンプレート demo
+    es: Función de limitación - Plantilla demo
+    de: Drosselfunktion - Vorlage demo
+    fr: Fonction de limitation - Modèle demo
+    ko: "스로틀 함수 - 템플릿 예제"
+text:
+  "防抖":
+    en: "Debounce"
+    zh-TW: "防抖"
+    ja: "デバウンス"
+    es: "Antirrebote"
+    de: "Entprellen"
+    fr: "Anti-rebond"
+    ko: "디바운스"
+  "上下文 vue 的 this":
+    en: "Context, such as this in Vue"
+    zh-TW: "上下文，例如 Vue 的 this"
+    ja: "コンテキスト（Vue の this など）"
+    es: "Contexto, por ejemplo this en Vue"
+    de: "Kontext, zum Beispiel this in Vue"
+    fr: "Contexte, par exemple this dans Vue"
+    ko: "Vue의 this 같은 컨텍스트"
+  "标识 与同一 context 的其他防抖区分":
+    en: "Key distinguishing other debounce calls in the same context"
+    zh-TW: "用來區分同一 context 中其他防抖呼叫的識別碼"
+    ja: "同じ context の他のデバウンス呼び出しと区別するキー"
+    es: "Clave que distingue otras llamadas antirrebote del mismo context"
+    de: "Schlüssel zur Unterscheidung anderer Entprellaufrufe im selben context"
+    fr: "Clé distinguant les autres appels anti-rebond du même context"
+    ko: "동일한 컨텍스트의 다른 디바운스 호출과 구분하는 키"
+  "执行方法":
+    en: "Function to execute"
+    zh-TW: "要執行的方法"
+    ja: "実行する関数"
+    es: "Función que se ejecutará"
+    de: "Auszuführende Funktion"
+    fr: "Fonction à exécuter"
+    ko: "실행할 함수"
+  "延迟":
+    en: "Delay"
+    zh-TW: "延遲"
+    ja: "遅延"
+    es: "Retardo"
+    de: "Verzögerung"
+    fr: "Délai"
+    ko: "지연 시간"
+  "节流":
+    en: "Throttle"
+    zh-TW: "節流"
+    ja: "スロットリング"
+    es: "Limitación"
+    de: "Drosselung"
+    fr: "Limitation"
+    ko: "스로틀"

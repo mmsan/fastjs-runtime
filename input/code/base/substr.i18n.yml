@@ -1,0 +1,25 @@
+defaultLocale: zh-CN
+cmd:
+  substring:
+    zh-CN: substring 截取 (去除|去)首尾字符 - /d /d2
+    en: substring Extract (Remove|Trim) first and last characters - /d /d2
+    zh-TW: substring 擷取 (移除|去除)首尾字元 - /d /d2
+    ja: substring 切り出し (削除|除去)先頭末尾文字 - /d /d2
+    es: substring Extraer (Quitar|Recortar) caracteres extremos - /d /d2
+    de: substring Ausschneiden (Entfernen|Kürzen) Randzeichen - /d /d2
+    fr: substring Extraire (Retirer|Supprimer) caractères aux extrémités - /d /d2
+    ko: "substring 처음과 끝 문자 추출 (제거|잘라내기) - /d /d2"
+commandOptions:
+  trimBoundaries:
+    zh-CN: []
+    en:
+      - Remove
+      - Trim
+      - Remove first and last characters
+      - Trim first and last characters
+    zh-TW: ["移除","去除","移除首尾字元","去除首尾字元","Remove","Trim","Remove first and last characters","Trim first and last characters"]
+    ja: ["削除","除去","削除先頭末尾文字","除去先頭末尾文字","Remove","Trim","Remove first and last characters","Trim first and last characters"]
+    es: ["Quitar","Recortar","Quitar caracteres extremos","Recortar caracteres extremos","Remove","Trim","Remove first and last characters","Trim first and last characters"]
+    de: ["Entfernen","Kürzen","Entfernen Randzeichen","Kürzen Randzeichen","Remove","Trim","Remove first and last characters","Trim first and last characters"]
+    fr: ["Retirer","Supprimer","Retirer caractères aux extrémités","Supprimer caractères aux extrémités","Remove","Trim","Remove first and last characters","Trim first and last characters"]
+    ko: ["제거", "잘라내기", "처음과 끝 문자 제거", "처음과 끝 문자 잘라내기"]

@@ -1,0 +1,157 @@
+defaultLocale: en
+text:
+  Command scanning stopped because the script could not be read reliably. Check its syntax:
+    zh-CN: 无法准确解析脚本, 已停止扫描命令. 请检查脚本语法
+    zh-TW: 無法準確解析腳本, 已停止掃描命令. 請檢查腳本語法
+    es: Se detuvo la búsqueda de comandos porque no se pudo interpretar el script
+      con seguridad. Revisa su sintaxis
+    ja: スクリプトを正しく解析できなかったため、コマンドの検索を停止しました。構文を確認してください
+    de: Die Befehlssuche wurde gestoppt, weil das Skript nicht zuverlässig gelesen
+      werden konnte. Prüfe seine Syntax
+    fr: La recherche de commandes a été arrêtée car le script n’a pas pu être
+      interprété de façon fiable. Vérifiez sa syntaxe
+    ko: "스크립트를 정상적으로 읽을 수 없어 명령 검색을 중단했습니다. 구문을 확인하세요"
+  The translation file must contain named entries, not a list or a single value:
+    zh-CN: 翻译文件必须包含带名称的条目, 不能是列表或单个值
+    zh-TW: 翻譯檔案必須包含具名條目, 不能是清單或單一值
+    es: El archivo de traducción debe contener entradas con nombre, no una lista ni
+      un valor único
+    ja: 翻訳ファイルには、リストや単一の値ではなく、名前付きの項目が必要です
+    de: Die Übersetzungsdatei muss benannte Einträge enthalten, keine Liste und
+      keinen einzelnen Wert
+    fr: Le fichier de traduction doit contenir des entrées nommées, pas une liste ni
+      une valeur unique
+    ko: "번역 파일에는 목록이나 단일 값이 아닌 이름이 있는 항목이 있어야 합니다"
+  The translation file uses an unsupported default language. Check its language setting:
+    zh-CN: 翻译文件使用了不支持的默认语言. 请检查语言设置
+    zh-TW: 翻譯檔案使用了不支援的預設語言. 請檢查語言設定
+    es: El archivo de traducción usa un idioma predeterminado no compatible. Revisa
+      su configuración de idioma
+    ja: 翻訳ファイルの既定の言語はサポートされていません。言語設定を確認してください
+    de: Die Übersetzungsdatei verwendet eine nicht unterstützte Standardsprache.
+      Prüfe die Spracheinstellung
+    fr: Le fichier de traduction utilise une langue par défaut non prise en charge.
+      Vérifiez son paramètre de langue
+    ko: "번역 파일의 기본 언어가 지원되지 않습니다. 언어 설정을 확인하세요"
+  Several command titles share the same translation entry. Give them distinct @i18n IDs:
+    zh-CN: 多个命令标题共用了同一条翻译. 请为它们设置不同的 @i18n ID
+    zh-TW: 多個命令標題共用了同一條翻譯. 請為它們設定不同的 @i18n ID
+    es: Varios títulos de comandos comparten una traducción. Asigna a cada uno un ID
+      @i18n distinto
+    ja: 複数のコマンド名が同じ翻訳項目を共有しています。それぞれに異なる @i18n ID を設定してください
+    de: Mehrere Befehlstitel teilen sich einen Übersetzungseintrag. Gib ihnen
+      unterschiedliche @i18n IDs
+    fr: Plusieurs titres de commandes partagent une traduction. Attribuez-leur des
+      ID @i18n distincts
+    ko: "여러 명령 제목이 같은 번역 항목을 사용합니다. 서로 다른 @i18n ID를 지정하세요"
+  The previous script could not be read reliably, so its translations were kept. Check its syntax:
+    zh-CN: 无法准确解析之前的脚本, 已保留原有翻译. 请检查脚本语法
+    zh-TW: 無法準確解析先前的腳本, 已保留原有翻譯. 請檢查腳本語法
+    es: No se pudo interpretar el script anterior con seguridad, por lo que se
+      conservaron sus traducciones. Revisa su sintaxis
+    ja: 以前のスクリプトを正しく解析できなかったため、翻訳を保持しました。構文を確認してください
+    de: Das vorherige Skript konnte nicht zuverlässig gelesen werden, daher wurden
+      seine Übersetzungen beibehalten. Prüfe seine Syntax
+    fr: Le script précédent n’a pas pu être interprété de façon fiable. Ses
+      traductions ont donc été conservées. Vérifiez sa syntaxe
+    ko: "이전 스크립트를 정상적으로 읽을 수 없어 번역을 유지했습니다. 구문을 확인하세요"
+  Command names changed, but their translations could not be matched automatically. Check these entries:
+    zh-CN: 命令名称已更改, 但无法自动匹配对应翻译. 请检查这些条目
+    zh-TW: 命令名稱已變更, 但無法自動配對對應翻譯. 請檢查這些條目
+    es: Los nombres de los comandos cambiaron, pero no se pudieron vincular
+      automáticamente con sus traducciones. Revisa estas entradas
+    ja: コマンド名が変更されましたが、対応する翻訳を自動で特定できませんでした。次の項目を確認してください
+    de: Befehlsnamen wurden geändert, aber ihre Übersetzungen konnten nicht
+      automatisch zugeordnet werden. Prüfe diese Einträge
+    fr: Les noms des commandes ont changé, mais leurs traductions n’ont pas pu être
+      associées automatiquement. Vérifiez ces entrées
+    ko: "명령 이름이 변경되었지만 번역을 자동으로 연결하지 못했습니다. 다음 항목을 확인하세요"
+  Source text changed, but its translations could not be matched automatically. Check these entries:
+    zh-CN: 原文已更改, 但无法自动匹配对应翻译. 请检查这些条目
+    zh-TW: 原文已變更, 但無法自動配對對應翻譯. 請檢查這些條目
+    es: El texto original cambió, pero no se pudo vincular automáticamente con sus
+      traducciones. Revisa estas entradas
+    ja: 原文が変更されましたが、対応する翻訳を自動で特定できませんでした。次の項目を確認してください
+    de: Der Ausgangstext wurde geändert, aber seine Übersetzungen konnten nicht
+      automatisch zugeordnet werden. Prüfe diese Einträge
+    fr: Le texte d’origine a changé, mais ses traductions n’ont pas pu être
+      associées automatiquement. Vérifiez ces entrées
+    ko: "원문이 변경되었지만 번역을 자동으로 연결하지 못했습니다. 다음 항목을 확인하세요"
+  Removed entries:
+    zh-CN: 已移除的条目
+    zh-TW: 已移除的條目
+    es: Entradas eliminadas
+    ja: 削除された項目
+    de: Entfernte Einträge
+    fr: Entrées supprimées
+    ko: "삭제된 항목"
+  Added entries:
+    zh-CN: 新增的条目
+    zh-TW: 新增的條目
+    es: Entradas añadidas
+    ja: 追加された項目
+    de: Hinzugefügte Einträge
+    fr: Entrées ajoutées
+    ko: "추가된 항목"
+  The translation file has an entry with no matching command in the script. Check whether to update or remove this translation:
+    zh-CN: 翻译文件中有一条翻译, 但脚本中找不到对应命令, 请检查是否需要更新或删除这条翻译
+    zh-TW: 翻譯檔案中有一條翻譯, 但腳本中找不到對應命令, 請檢查是否需要更新或刪除這條翻譯
+    es: El archivo de traducción tiene una entrada sin un comando correspondiente en
+      el script. Revisa si debes actualizar o eliminar esta traducción
+    ja: 翻訳ファイルに、スクリプト内のどのコマンドにも対応しない項目があります。この翻訳を更新するか削除するか確認してください
+    de: Die Übersetzungsdatei enthält einen Eintrag ohne passenden Befehl im Skript.
+      Prüfe, ob diese Übersetzung aktualisiert oder entfernt werden sollte
+    fr: Le fichier de traduction contient une entrée sans commande correspondante
+      dans le script. Vérifiez s’il faut mettre à jour ou supprimer cette
+      traduction
+    ko: "번역 파일의 항목에 해당하는 명령이 스크립트에 없습니다. 이 번역을 수정할지 삭제할지 확인하세요"
+  The translation file has an entry with no matching source text. Check whether to update or remove this translation:
+    zh-CN: 翻译文件中有一条翻译, 但源码中找不到对应原文, 请检查是否需要更新或删除这条翻译
+    zh-TW: 翻譯檔案中有一條翻譯, 但原始碼中找不到對應原文, 請檢查是否需要更新或刪除這條翻譯
+    es: El archivo de traducción tiene una entrada sin un texto original
+      correspondiente. Revisa si debes actualizar o eliminar esta traducción
+    ja: 翻訳ファイルに、対応する原文がない項目があります。この翻訳を更新するか削除するか確認してください
+    de: Die Übersetzungsdatei enthält einen Eintrag ohne passenden Ausgangstext.
+      Prüfe, ob diese Übersetzung aktualisiert oder entfernt werden sollte
+    fr: Le fichier de traduction contient une entrée sans texte d’origine
+      correspondant. Vérifiez s’il faut mettre à jour ou supprimer cette
+      traduction
+    ko: "번역 파일의 항목에 해당하는 원문이 없습니다. 이 번역을 수정할지 삭제할지 확인하세요"
+  The translation file could not be read. Check its YAML format:
+    zh-CN: 无法读取翻译文件. 请检查其 YAML 格式
+    zh-TW: 無法讀取翻譯檔案. 請檢查其 YAML 格式
+    es: No se pudo leer el archivo de traducción. Revisa su formato YAML
+    ja: 翻訳ファイルを読み込めませんでした。YAML の形式を確認してください
+    de: Die Übersetzungsdatei konnte nicht gelesen werden. Prüfe ihr YAML-Format
+    fr: Le fichier de traduction n’a pas pu être lu. Vérifiez son format YAML
+    ko: "번역 파일을 읽을 수 없습니다. YAML 형식을 확인하세요"
+  This translation file has no matching source file. Check whether the source was moved or deleted:
+    zh-CN: 此翻译文件没有对应的源文件. 请检查源文件是否已移动或删除
+    zh-TW: 此翻譯檔案沒有對應的原始檔案. 請檢查原始檔案是否已移動或刪除
+    es: Este archivo de traducción no tiene un archivo de origen correspondiente.
+      Revisa si el archivo de origen se movió o eliminó
+    ja: この翻訳ファイルに対応するソースファイルがありません。ソースファイルが移動または削除されていないか確認してください
+    de: Diese Übersetzungsdatei hat keine passende Quelldatei. Prüfe, ob die
+      Quelldatei verschoben oder gelöscht wurde
+    fr: Ce fichier de traduction n’a pas de fichier source correspondant. Vérifiez
+      si le fichier source a été déplacé ou supprimé
+    ko: "이 번역 파일에 해당하는 원본 파일이 없습니다. 원본이 이동되거나 삭제되었는지 확인하세요"
+  Translation checking could not finish. Check the following error details:
+    zh-CN: 翻译检查未能完成. 请查看以下错误详情
+    zh-TW: 翻譯檢查未能完成. 請查看以下錯誤詳情
+    es: No se pudo completar la revisión de traducciones. Consulta los siguientes
+      detalles del error
+    ja: 翻訳の確認を完了できませんでした。次のエラーの詳細を確認してください
+    de: Die Übersetzungsprüfung konnte nicht abgeschlossen werden. Prüfe die
+      folgenden Fehlerdetails
+    fr: La vérification des traductions n’a pas pu se terminer. Consultez les
+      détails de l’erreur ci-dessous
+    ko: "번역 검사를 완료하지 못했습니다. 다음 오류 내용을 확인하세요"
+  Several source files match this translation file. Check the source and translation filenames:
+    zh-CN: 多个源文件匹配此翻译文件。请检查源文件和翻译文件的文件名
+    zh-TW: 多個原始碼檔案符合此翻譯檔案。請檢查原始碼檔案與翻譯檔案的檔名
+    es: Varios archivos de origen coinciden con este archivo de traducción. Revisa los nombres de los archivos de origen y de traducción
+    ja: この翻訳ファイルに複数のソースファイルが対応しています。ソースファイルと翻訳ファイルの名前を確認してください
+    de: Mehrere Quelldateien passen zu dieser Übersetzungsdatei. Prüfe die Namen der Quell- und Übersetzungsdateien
+    fr: Plusieurs fichiers source correspondent à ce fichier de traduction. Vérifiez les noms des fichiers source et de traduction
+    ko: 여러 원본 파일이 이 번역 파일과 일치합니다. 원본 파일과 번역 파일의 이름을 확인하세요

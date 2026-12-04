@@ -1,0 +1,122 @@
+defaultLocale: en
+text:
+  "Selected:":
+    zh-CN: "选中:"
+    zh-TW: 已選取：
+    es: "Seleccionado:"
+    ja: "選択:"
+    de: "Ausgewählt:"
+    fr: "Sélectionné :"
+    ko: "선택:"
+  "Partial condition":
+    zh-CN: 部分条件
+    zh-TW: 部分條件
+    es: Condición parcial
+    ja: 部分条件
+    de: Teilbedingung
+    fr: Condition partielle
+    ko: "부분 조건"
+  "Empty regex":
+    zh-CN: 空正则
+    zh-TW: 空正規表示式
+    es: Expresión regular vacía
+    ja: 空の正規表現
+    de: Leerer regulärer Ausdruck
+    fr: Expression régulière vide
+    ko: "빈 정규식"
+  "Regex body":
+    zh-CN: 正则 body
+    zh-TW: 正規表示式主體
+    es: Cuerpo de la expresión regular
+    ja: 正規表現の本体
+    de: Körper des regulären Ausdrucks
+    fr: Corps de l’expression régulière
+    ko: "정규식 본문"
+  "Regex":
+    zh-CN: 正则
+    zh-TW: 正規表示式
+    es: Expresión regular
+    ja: 正規表現
+    de: Regulärer Ausdruck
+    fr: Expression régulière
+    ko: "정규식"
+  "Decimal":
+    zh-CN: 小数
+    zh-TW: 小數
+    es: Decimal
+    ja: 小数
+    de: Dezimalzahl
+    fr: Décimal
+    ko: "소수"
+  "Method or property":
+    zh-CN: 方法 属性
+    zh-TW: 方法或屬性
+    es: Método o propiedad
+    ja: メソッドまたはプロパティ
+    de: Methode oder Eigenschaft
+    fr: Méthode ou propriété
+    ko: "메서드 또는 속성"
+  "Argument":
+    zh-CN: 参数
+    zh-TW: 引數
+    es: Argumento
+    ja: 引数
+    de: Argument
+    fr: Argument
+    ko: "인수"
+  "Inside quotes":
+    zh-CN: 引号内
+    zh-TW: 引號內
+    es: Dentro de comillas
+    ja: 引用符内
+    de: Innerhalb der Anführungszeichen
+    fr: À l’intérieur des guillemets
+    ko: "따옴표 안"
+  "Quote":
+    zh-CN: 引号
+    zh-TW: 引號
+    es: Comilla
+    ja: 引用符
+    de: Anführungszeichen
+    fr: Guillemet
+    ko: "따옴표"
+  "Calculation":
+    zh-CN: 计算
+    zh-TW: 計算
+    es: Cálculo
+    ja: 計算
+    de: Berechnung
+    fr: Calcul
+    ko: "계산"
+  "Single line":
+    zh-CN: 单行
+    zh-TW: 單行
+    es: Una sola línea
+    ja: 1 行
+    de: Einzelne Zeile
+    fr: Une seule ligne
+    ko: "한 줄"
+  "Expression":
+    zh-CN: 表达式
+    zh-TW: 運算式
+    es: Expresión
+    ja: 式
+    de: Ausdruck
+    fr: Expression
+    ko: "표현식"
+  "Multiline comment":
+    zh-CN: 多行注释
+    zh-TW: 多行註解
+    es: Comentario multilínea
+    ja: 複数行コメント
+    de: Mehrzeiliger Kommentar
+    fr: Commentaire multiligne
+    ko: "여러 줄 주석"
+  ".md single line":
+    zh-CN: .md 单行
+    zh-TW: .md 單行
+    es: .md de una sola línea
+    ja: .md の 1 行
+    de: .md-Einzelzeile
+    fr: .md sur une seule ligne
+    ko: ".md 한 줄"

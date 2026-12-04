@@ -1,0 +1,26 @@
+defaultLocale: zh-CN
+cmd:
+  属于:
+    en: Instance of type
+    zh-TW: 屬於 類型
+    ja: 型のインスタンス
+    es: Instancia de tipo
+    de: Instanz eines Typs
+    fr: Instance d’un type
+    ko: "형식의 인스턴스"
+  子类:
+    en: Subclass
+    zh-TW: 子類別
+    ja: サブクラス
+    es: Subclase
+    de: Unterklasse
+    fr: Sous-classe
+    ko: "하위 클래스"
+  callable:
+    en: callable Callable
+    zh-TW: callable 可呼叫
+    ja: callable 呼び出し可能
+    es: callable Invocable
+    de: callable Aufrufbar
+    fr: callable Appelable
+    ko: "callable 호출 가능"

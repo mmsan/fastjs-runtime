@@ -1,0 +1,196 @@
+defaultLocale: zh-CN
+cmd:
+  crontab:
+    en: crontab Schedule ↓↓↓
+    zh-TW: crontab 排程 ↓↓↓
+    ja: crontab スケジュール ↓↓↓
+    es: crontab Programación ↓↓↓
+    de: crontab Zeitplanung ↓↓↓
+    fr: crontab Planification ↓↓↓
+    ko: "crontab 일정 ↓↓↓"
+  分钟:
+    en: Minute
+    zh-TW: 分鐘
+    ja: 分
+    es: Minuto
+    de: Minute
+    fr: Minute
+    ko: "분"
+  小时:
+    en: Hour .Hour
+    zh-TW: 小時 .點
+    ja: 時 .時刻
+    es: Hora .Hora
+    de: Stunde .Uhrzeit
+    fr: Heure .Heure
+    ko: "시 .Hour"
+  天:
+    en: Day .Day
+    zh-TW: 天 .日
+    ja: 日 .日付
+    es: Día .Día
+    de: Tag .Tag
+    fr: Jour .Jour
+    ko: "일 .Day"
+  月:
+    en: Month
+    zh-TW: 月
+    ja: 月
+    es: Mes
+    de: Monat
+    fr: Mois
+    ko: "월"
+  周一:
+    en: Monday .Week
+    zh-TW: 週一 .週
+    ja: 月曜日 .週
+    es: Lunes .Semana
+    de: Montag .Woche
+    fr: Lundi .Semaine
+    ko: "월요일 .Week"
+  周末:
+    en: Weekend
+    zh-TW: 週末
+    ja: 週末
+    es: Fin de semana
+    de: Wochenende
+    fr: Week-end
+    ko: "주말"
+  每月:
+    en: Every month
+    zh-TW: 每月
+    ja: 毎月
+    es: Cada mes
+    de: Jeden Monat
+    fr: Chaque mois
+    ko: "매월"
+  每天:
+    en: Every day
+    zh-TW: 每天
+    ja: 毎日
+    es: Cada día
+    de: Jeden Tag
+    fr: Chaque jour
+    ko: "매일"
+  每小时:
+    en: Every hour
+    zh-TW: 每小時
+    ja: 毎時
+    es: Cada hora
+    de: Jede Stunde
+    fr: Chaque heure
+    ko: "매시간"
+  每分钟:
+    en: Every minute
+    zh-TW: 每分鐘
+    ja: 毎分
+    es: Cada minuto
+    de: Jede Minute
+    fr: Chaque minute
+
+    ko: "매분"
+text:
+  "星期几 (0 - 6) (周日=0)":
+    en: "day of week (0 - 6) (Sunday=0)"
+    zh-TW: "星期幾（0 - 6，星期日=0）"
+    ja: "曜日（0 - 6、日曜日=0）"
+    es: "día de la semana (0 - 6) (domingo=0)"
+    de: "Wochentag (0 - 6) (Sonntag=0)"
+    fr: "jour de la semaine (0 - 6) (dimanche=0)"
+    ko: "요일 (0 - 6) (일요일=0)"
+  "月份 (1 - 12)":
+    en: "month (1 - 12)"
+    zh-TW: "月份（1 - 12）"
+    ja: "月（1 - 12）"
+    es: "mes (1 - 12)"
+    de: "Monat (1 - 12)"
+    fr: "mois (1 - 12)"
+    ko: "월 (1 - 12)"
+  "日期 (1 - 31)":
+    en: "day of month (1 - 31)"
+    zh-TW: "日期（1 - 31）"
+    ja: "日（1 - 31）"
+    es: "día del mes (1 - 31)"
+    de: "Tag des Monats (1 - 31)"
+    fr: "jour du mois (1 - 31)"
+    ko: "일 (1 - 31)"
+  "小时 (0 - 23)":
+    en: "hour (0 - 23)"
+    zh-TW: "小時（0 - 23）"
+    ja: "時（0 - 23）"
+    es: "hora (0 - 23)"
+    de: "Stunde (0 - 23)"
+    fr: "heure (0 - 23)"
+    ko: "시 (0 - 23)"
+  "分钟 (0 - 59)":
+    en: "min (0 - 59)"
+    zh-TW: "分鐘（0 - 59）"
+    ja: "分（0 - 59）"
+    es: "minuto (0 - 59)"
+    de: "Minute (0 - 59)"
+    fr: "minute (0 - 59)"
+    ko: "분 (0 - 59)"
+  "任一":
+    en: "any"
+    zh-TW: "任意"
+    ja: "任意"
+    es: "cualquiera"
+    de: "beliebig"
+    fr: "tous"
+    ko: "모든 값"
+  "1和2":
+    en: "1 and 2"
+    zh-TW: "1 和 2"
+    ja: "1 と 2"
+    es: "1 y 2"
+    de: "1 und 2"
+    fr: "1 et 2"
+    ko: "1 및 2"
+  "1到3":
+    en: "1 through 3"
+    zh-TW: "1 到 3"
+    ja: "1 から 3"
+    es: "1 a 3"
+    de: "1 bis 3"
+    fr: "1 à 3"
+    ko: "1부터 3까지"
+  "每5分钟一次":
+    en: "Every 5 minutes"
+    zh-TW: "每 5 分鐘一次"
+    ja: "5分ごと"
+    es: "Cada 5 minutos"
+    de: "Alle 5 Minuten"
+    fr: "Toutes les 5 minutes"
+    ko: "5분마다"
+  "每周六, 周日":
+    en: "Every Saturday and Sunday"
+    zh-TW: "每週六、週日"
+    ja: "毎週土曜日と日曜日"
+    es: "Cada sábado y domingo"
+    de: "Jeden Samstag und Sonntag"
+    fr: "Chaque samedi et dimanche"
+    ko: "매주 토요일과 일요일"
+  "周四到周六":
+    en: "Thursday through Saturday"
+    zh-TW: "週四到週六"
+    ja: "木曜日から土曜日"
+    es: "De jueves a sábado"
+    de: "Donnerstag bis Samstag"
+    fr: "Du jeudi au samedi"
+    ko: "목요일부터 토요일까지"
+  "23点到7点之间每两个小时, 8点":
+    en: "Every two hours from 23:00 to 07:00, and at 08:00"
+    zh-TW: "23 點至 7 點之間每兩小時，以及 8 點"
+    ja: "23時から7時まで2時間ごと、および8時"
+    es: "Cada dos horas de 23:00 a 07:00, y a las 08:00"
+    de: "Alle zwei Stunden von 23:00 bis 07:00 und um 08:00"
+    fr: "Toutes les deux heures de 23 h à 7 h, ainsi qu’à 8 h"
+    ko: "23:00부터 07:00까지 두 시간마다, 그리고 08:00"
+  "周日":
+    en: "Sunday"
+    zh-TW: "週日"
+    ja: "日曜日"
+    es: "Domingo"
+    de: "Sonntag"
+    fr: "Dimanche"
+    ko: "일요일"

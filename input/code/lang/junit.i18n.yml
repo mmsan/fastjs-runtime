@@ -1,0 +1,58 @@
+defaultLocale: zh-CN
+cmd:
+  test:
+    en: test Test method
+    zh-TW: test 測試方法
+    ja: test テストメソッド
+    es: test Método de prueba
+    de: test Testmethode
+    fr: test Méthode de test
+    ko: "test 테스트 메서드"
+  equals:
+    en: equals Equal
+    zh-TW: equals 相等
+    ja: equals 等しい
+    es: equals Igual
+    de: equals Gleich
+    fr: equals Égal
+    ko: "equals 같음"
+  fail:
+    en: fail Fail not passed
+    zh-TW: fail 失敗 未通過
+    ja: fail 失敗 不合格
+    es: fail Fallar no aprobado
+    de: fail Fehlgeschlagen nicht bestanden
+    fr: fail Échec non réussi
+    ko: "fail 실패 통과하지 못함"
+  "true":
+    en: true True
+    zh-TW: true 真
+    ja: true 真
+    es: true Verdadero
+    de: true Wahr
+    fr: true Vrai
+    ko: "true 참"
+  "false":
+    en: false False
+    zh-TW: false 假
+    ja: false 偽
+    es: false Falso
+    de: false Falsch
+    fr: false Faux
+    ko: "false 거짓"
+  "null":
+    en: null Null
+    zh-TW: null 空
+    ja: null null
+    es: null Nulo
+    de: null Null
+    fr: null Nul
+    ko: "null Null"
+  notNull:
+    en: notNull Not null
+    zh-TW: notNull 非空
+    ja: notNull 非null
+    es: notNull No nulo
+    de: notNull Nicht null
+    fr: notNull Non nul
+    ko: "notNull null 아님"

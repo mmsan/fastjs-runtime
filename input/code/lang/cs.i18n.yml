@@ -1,0 +1,353 @@
+defaultLocale: zh-CN
+cmd:
+  let:
+    en: let Variable
+    zh-CN: let 变量
+    zh-TW: let 變數
+    ja: let 変数
+    es: let Variable
+    de: let Variable
+    fr: let Variable
+    ko: "let 변수"
+  nn:
+    en: nn Not null
+    zh-CN: nn 不为空
+    zh-TW: nn 不為空
+    ja: nn null ではない
+    es: nn No nulo
+    de: nn Nicht null
+    fr: nn Non nul
+    ko: "nn null 아님"
+  throw:
+    en: throw Throw-exception
+    zh-CN: throw 抛出-异常
+    zh-TW: throw 擲出-例外
+    ja: throw 例外-送出
+    es: throw Lanzar-excepción
+    de: throw Ausnahme-auslösen
+    fr: throw Lever-exception
+    ko: "throw 예외 발생"
+  调度:
+    en: Dispatch Dispatcher
+    zh-CN: 调度 Dispatcher
+    zh-TW: 排程 Dispatcher
+    ja: ディスパッチ Dispatcher
+    es: Despachar Dispatcher
+    de: Dispatchen Dispatcher
+    fr: Répartir l’exécution Dispatcher
+    ko: "Dispatch 디스패처"
+  实现接口:
+    en: Implement interface inherit
+    zh-CN: 实现接口 继承
+    zh-TW: 實作介面 繼承
+    ja: インターフェース実装 継承
+    es: Implementar interfaz heredar
+    de: Schnittstelle implementieren erben
+    fr: Implémenter une interface hériter
+    ko: "인터페이스 구현 상속"
+  十六进制字符串:
+    en: Hexadecimal string
+    zh-CN: 十六进制字符串
+    zh-TW: 十六進位字串
+    ja: 十六進文字列
+    es: Cadena hexadecimal
+    de: Hexadezimale Zeichenfolge
+    fr: Chaîne hexadécimale
+    ko: "16진수 문자열"
+  using:
+    en: using use Automatic disposal
+    zh-CN: using use 自动释放
+    zh-TW: using use 自動釋放
+    ja: using use 自動解放
+    es: using use Liberación automática
+    de: using use Automatische Freigabe
+    fr: using use Libération automatique
+    ko: "using use 자동 해제"
+  序列化:
+    en: Serialize write Binary
+    zh-CN: 序列化 write 二进制
+    zh-TW: 序列化 write 二進位
+    ja: シリアライズ write バイナリ
+    es: Serializar write Binario
+    de: Serialisieren write Binär
+    fr: Sérialiser write Binaire
+    ko: "직렬화 쓰기 바이너리"
+  反序列化:
+    en: Deserialize read Binary
+    zh-CN: 反序列化 read 二进制
+    zh-TW: 反序列化 read 二進位
+    ja: デシリアライズ read バイナリ
+    es: Deserializar read Binario
+    de: Deserialisieren read Binär
+    fr: Désérialiser read Binaire
+    ko: "역직렬화 읽기 바이너리"
+  静态初始化:
+    en: Static initialization
+    zh-CN: 静态初始化
+    zh-TW: 靜態初始化
+    ja: 静的初期化
+    es: Inicialización estática
+    de: Statische Initialisierung
+    fr: Initialisation statique
+    ko: "정적 초기화"
+  强转:
+    en: Explicit cast - ${f.types}
+    zh-CN: 强转 - ${f.types}
+    zh-TW: 強制轉型 - ${f.types}
+    ja: 明示的キャスト - ${f.types}
+    es: Conversión explícita - ${f.types}
+    de: Explizite Typumwandlung - ${f.types}
+    fr: Conversion explicite - ${f.types}
+    ko: "명시적 형 변환 - ${f.types}"
+  lock:
+    en: lock - Synchronization
+    zh-CN: lock - 同步
+    zh-TW: lock - 同步
+    ja: lock - 同期
+    es: lock - Sincronización
+    de: lock - Synchronisierung
+    fr: lock - Synchronisation
+    ko: "lock - 동기화"
+  Join:
+    en: Join - 空格1 换行2 逗号3
+    zh-CN: Join - 空格1 换行2 逗号3
+    zh-TW: Join - 空格1 换行2 逗号3
+    ja: Join - 空格1 换行2 逗号3
+    es: Join - 空格1 换行2 逗号3
+    de: Join - 空格1 换行2 逗号3
+    fr: Join - 空格1 换行2 逗号3
+    ko: "Join - 空格1 换行2 逗号3"
+  Replace:
+    en: Replace Replace *str|String
+    zh-CN: Replace 替换 *str|字符串
+    zh-TW: Replace 取代 *str|字串
+    ja: Replace 置換 *str|文字列
+    es: Replace Reemplazar *str|Cadena
+    de: Replace Ersetzen *str|Zeichenfolge
+    fr: Replace Remplacer *str|Chaîne
+    ko: "Replace 바꾸기 *str|String"
+  ReplaceFirst:
+    en: ReplaceFirst Replace *str|String First .第一个
+    zh-CN: ReplaceFirst 替换 *str|字符串 首个 .第一个
+    zh-TW: ReplaceFirst 取代 *str|字串 首個 .第一个
+    ja: ReplaceFirst 置換 *str|文字列 先頭 .第一个
+    es: ReplaceFirst Reemplazar *str|Cadena Primero .第一个
+    de: ReplaceFirst Ersetzen *str|Zeichenfolge Erstes .第一个
+    fr: ReplaceFirst Remplacer *str|Chaîne Premier .第一个
+    ko: "ReplaceFirst 바꾸기 *str|String 첫 번째 .第一个"
+  toUpper:
+    en: toUpper Uppercase
+    zh-CN: toUpper 大写
+    zh-TW: toUpper 大寫
+    ja: toUpper 大文字
+    es: toUpper Mayúsculas
+    de: toUpper Großschreibung
+    fr: toUpper Majuscules
+    ko: "toUpper 대문자"
+  toLower:
+    en: toLower Lowercase
+    zh-CN: toLower 小写
+    zh-TW: toLower 小寫
+    ja: toLower 小文字
+    es: toLower Minúsculas
+    de: toLower Kleinschreibung
+    fr: toLower Minuscules
+    ko: "toLower 소문자"
+  escape:
+    en: escape Escape regular expression
+    zh-CN: escape 正则转义
+    zh-TW: escape 正規表示式跳脫
+    ja: escape 正規表現をエスケープ
+    es: escape Escapar expresión regular
+    de: escape Regulären Ausdruck maskieren
+    fr: escape Échapper une expression régulière
+    ko: "escape 정규식 이스케이프"
+  isExiste:
+    en: isExiste Exists
+    zh-CN: isExiste 存在
+    zh-TW: isExiste 存在
+    ja: isExiste 存在
+    es: isExiste Existe
+    de: isExiste Vorhanden
+    fr: isExiste Existe
+    ko: "isExiste 존재 여부"
+  遍历目录:
+    en: Iterate directory
+    zh-CN: 遍历目录
+    zh-TW: 走訪目錄
+    ja: ディレクトリを走査
+    es: Recorrer directorio
+    de: Verzeichnis durchlaufen
+    fr: Parcourir le répertoire
+    ko: "디렉터리 순회"
+  分组:
+    en: Group
+    zh-CN: 分组
+    zh-TW: 分組
+    ja: グループ
+    es: Grupo
+    de: Gruppe
+    fr: Groupe
+    ko: "그룹"
+  Ceiling:
+    en: Ceiling Round up
+    zh-CN: Ceiling 向上取整
+    zh-TW: Ceiling 無條件進位
+    ja: Ceiling 切り上げ
+    es: Ceiling Redondear hacia arriba
+    de: Ceiling Aufrunden
+    fr: Ceiling Arrondir vers le haut
+    ko: "Ceiling 올림"
+  Floor:
+    en: Floor Round down
+    zh-CN: Floor 向下取整
+    zh-TW: Floor 無條件捨去
+    ja: Floor 切り捨て
+    es: Floor Redondear hacia abajo
+    de: Floor Abrunden
+    fr: Floor Arrondir vers le bas
+    ko: "Floor 내림"
+  Round:
+    en: Round Round to nearest
+    zh-CN: Round 四舍五入
+    zh-TW: Round 四捨五入
+    ja: Round 四捨五入
+    es: Round Redondear al más cercano
+    de: Round Auf den nächsten Wert runden
+    fr: Round Arrondir au plus proche
+    ko: "Round 반올림"
+  Abs:
+    en: Abs Absolute value
+    zh-CN: Abs 绝对值
+    zh-TW: Abs 絕對值
+    ja: Abs 絶対値
+    es: Abs Valor absoluto
+    de: Abs Absolutwert
+    fr: Abs Valeur absolue
+    ko: "Abs 절댓값"
+  十六进制:
+    en: Hexadecimal 八进制1 二进制2
+    zh-CN: 十六进制 八进制1 二进制2
+    zh-TW: 十六進位 八进制1 二进制2
+    ja: 十六進数 八进制1 二进制2
+    es: Hexadecimal 八进制1 二进制2
+    de: Hexadezimal 八进制1 二进制2
+    fr: Hexadécimal 八进制1 二进制2
+    ko: "16진수 八进制1 二进制2"
+  Intersect:
+    en: Intersect Intersection
+    zh-CN: Intersect 交集
+    zh-TW: Intersect 交集
+    ja: Intersect 積集合
+    es: Intersect Intersección
+    de: Intersect Schnittmenge
+    fr: Intersect Intersection
+    ko: "Intersect 교집합"
+  Union:
+    en: Union Union
+    zh-CN: Union 并集
+    zh-TW: Union 聯集
+    ja: Union 和集合
+    es: Union Unión
+    de: Union Vereinigungsmenge
+    fr: Union Union
+    ko: "Union 합집합"
+  Except:
+    en: Except Difference
+    zh-CN: Except 差集
+    zh-TW: Except 差集
+    ja: Except 差集合
+    es: Except Diferencia
+    de: Except Differenzmenge
+    fr: Except Différence
+    ko: "Except 차집합"
+  Debounce:
+    en: Debounce Debouncing
+    zh-CN: Debounce 防抖
+    zh-TW: Debounce 防彈跳
+    ja: Debounce デバウンス
+    es: Debounce Antirrebote
+    de: Debounce Entprellung
+    fr: Debounce Antirebond
+    ko: "Debounce 디바운스"
+  Throttle:
+    en: Throttle Throttling
+    zh-CN: Throttle 节流
+    zh-TW: Throttle 節流
+    ja: Throttle スロットリング
+    es: Throttle Limitación de frecuencia
+    de: Throttle Aufruffrequenzbegrenzung
+    fr: Throttle Limitation de fréquence
+    ko: "Throttle 스로틀링"
+  加载日志配置文件:
+    en: Load logging configuration file
+    zh-CN: 加载日志配置文件
+    zh-TW: 載入日誌設定檔
+    ja: ログ設定ファイルを読み込む
+    es: Cargar archivo de configuración del registro
+    de: Protokollkonfigurationsdatei laden
+    fr: Charger le fichier de configuration des journaux
+    ko: "로깅 설정 파일 불러오기"
+  log对象:
+    en: log Object
+    zh-CN: log对象
+    zh-TW: log 物件
+    ja: log オブジェクト
+    es: log Objeto
+    de: log Objekt
+    fr: log Objet
+    ko: "log 객체"
+  fileExists:
+    en: isExsits
+    zh-CN: isExsits
+    zh-TW: isExsits
+    ja: isExsits
+    es: isExsits
+    de: isExsits
+    fr: isExsits
+    ko: "isExsits"
+  directoryExists:
+    en: isExsits Directory
+    zh-CN: isExsits 目录
+    zh-TW: isExsits 目錄
+    ja: isExsits ディレクトリ
+    es: isExsits Directorio
+    de: isExsits Verzeichnis
+    fr: isExsits Répertoire
+    ko: "isExsits 디렉터리"
+  date:
+    en: date now
+    zh-CN: date now
+    zh-TW: date now
+    ja: date now
+    es: date now
+    de: date now
+    fr: date now
+    ko: "date now"
+  join:
+    en: join path Combine paths
+    zh-CN: join path 合并路径
+    zh-TW: join path 合併路徑
+    ja: join path パスの結合
+    es: join path Combinar rutas
+    de: join path Pfade verbinden
+    fr: join path Combiner les chemins
+    ko: "join path 경로 결합"
+  assert:
+    en: assert equal Assert equality
+    zh-CN: assert equal 断言相等
+    zh-TW: assert equal 斷言相等
+    ja: assert equal 等値を検証
+    es: assert equal Comprobar igualdad
+    de: assert equal Gleichheit prüfen
+    fr: assert equal Vérifier l’égalité
+    ko: "assert equal 동등성 검증"
+  get-set:
+    en: get-set getter setter Property accessors
+    zh-CN: get-set getter setter 属性访问器
+    zh-TW: get-set getter setter 屬性存取子
+    ja: get-set getter setter プロパティアクセサー
+    es: get-set getter setter Accesores de propiedades
+    de: get-set getter setter Eigenschaftszugriffsmethoden
+    fr: get-set getter setter Accesseurs de propriétés
+    ko: "get-set getter setter 속성 접근자"

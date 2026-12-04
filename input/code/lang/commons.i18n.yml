@@ -1,0 +1,840 @@
+defaultLocale: zh-CN
+cmd:
+  写入流:
+    en: Write str to stream
+    zh-CN: 写入流 str to stream
+    zh-TW: 寫入串流 str 轉為 stream
+    ja: ストリームへ書き込む str を stream に変換
+    es: Escribir str en stream
+    de: str in stream schreiben
+    fr: Écrire str dans stream
+    ko: "str을 스트림에 쓰기"
+  流:
+    en: Stream to file
+    zh-CN: 流 to 文件
+    zh-TW: 串流轉為檔案
+    ja: ストリームをファイルへ
+    es: Flujo a archivo
+    de: Stream in Datei
+    fr: Flux vers fichier
+    ko: "스트림을 파일로 저장"
+  读取文件:
+    en: Read file to str
+    zh-CN: 读取文件 file to str
+    zh-TW: 讀取檔案 file 轉為 str
+    ja: ファイルを読み込む file を str に変換
+    es: Leer file como str
+    de: file als str lesen
+    fr: Lire file en str
+    ko: "파일을 str로 읽기"
+  写入文件:
+    en: Write str to file
+    zh-CN: 写入文件 str to file
+    zh-TW: 寫入檔案 str 轉為 file
+    ja: ファイルへ書き込む str を file に変換
+    es: Escribir str en file
+    de: str in file schreiben
+    fr: Écrire str dans file
+    ko: "str을 파일에 쓰기"
+  readLines:
+    en: readLines Read lines
+    zh-CN: readLines 读取行
+    zh-TW: readLines 讀取行
+    ja: readLines 行を読み込む
+    es: readLines Leer líneas
+    de: readLines Zeilen lesen
+    fr: readLines Lire les lignes
+    ko: "readLines 줄 읽기"
+  writeLines:
+    en: writeLines Write lines
+    zh-CN: writeLines 写入行
+    zh-TW: writeLines 寫入行
+    ja: writeLines 行を書き込む
+    es: writeLines Escribir líneas
+    de: writeLines Zeilen schreiben
+    fr: writeLines Écrire les lignes
+    ko: "writeLines 줄 쓰기"
+  删除文件:
+    en: Delete file
+    zh-CN: 删除文件
+    zh-TW: 刪除檔案
+    ja: ファイルを削除
+    es: Eliminar archivo
+    de: Datei löschen
+    fr: Supprimer un fichier
+    ko: "파일 삭제"
+  创建目录:
+    en: Create directory
+    zh-CN: 创建目录
+    zh-TW: 建立目錄
+    ja: ディレクトリを作成
+    es: Crear directorio
+    de: Verzeichnis erstellen
+    fr: Créer un dossier
+    ko: "디렉터리 만들기"
+  删除目录:
+    en: Delete directory
+    zh-CN: 删除目录
+    zh-TW: 刪除目錄
+    ja: ディレクトリを削除
+    es: Eliminar directorio
+    de: Verzeichnis löschen
+    fr: Supprimer un dossier
+    ko: "디렉터리 삭제"
+  清空目录:
+    en: Empty directory
+    zh-CN: 清空目录
+    zh-TW: 清空目錄
+    ja: ディレクトリを空にする
+    es: Vaciar directorio
+    de: Verzeichnis leeren
+    fr: Vider un dossier
+    ko: "디렉터리 비우기"
+  移动文件:
+    en: Move file or directory
+    zh-CN: 移动文件 移动目录
+    zh-TW: 移動檔案或目錄
+    ja: ファイルまたはディレクトリを移動
+    es: Mover archivo o directorio
+    de: Datei oder Verzeichnis verschieben
+    fr: Déplacer un fichier ou un dossier
+    ko: "파일 또는 디렉터리 이동"
+  下载文件:
+    en: Download file
+    zh-CN: 下载文件
+    zh-TW: 下載檔案
+    ja: ファイルをダウンロード
+    es: Descargar archivo
+    de: Datei herunterladen
+    fr: Télécharger un fichier
+    ko: "파일 다운로드"
+  获取网页:
+    en: Fetch web page
+    zh-CN: 获取网页
+    zh-TW: 取得網頁
+    ja: ウェブページを取得
+    es: Obtener página web
+    de: Webseite abrufen
+    fr: Récupérer une page web
+    ko: "웹 페이지 가져오기"
+  文件大小:
+    en: File size
+    zh-CN: 文件大小
+    zh-TW: 檔案大小
+    ja: ファイルサイズ
+    es: Tamaño del archivo
+    de: Dateigröße
+    fr: Taille du fichier
+    ko: "파일 크기"
+  目录大小:
+    en: Directory size
+    zh-CN: 目录大小
+    zh-TW: 目錄大小
+    ja: ディレクトリサイズ
+    es: Tamaño del directorio
+    de: Verzeichnisgröße
+    fr: Taille du dossier
+    ko: "디렉터리 크기"
+  isNumeric:
+    en: isNumeric Digits
+    zh-CN: isNumeric 数字
+    zh-TW: isNumeric 數字
+    ja: isNumeric 数字
+    es: isNumeric Dígitos
+    de: isNumeric Ziffern
+    fr: isNumeric Chiffres
+    ko: "isNumeric 숫자"
+  isNumericSpace:
+    en: isNumericSpace Digits and spaces
+    zh-CN: isNumericSpace 数字 空格
+    zh-TW: isNumericSpace 數字與空格
+    ja: isNumericSpace 数字と空白
+    es: isNumericSpace Dígitos y espacios
+    de: isNumericSpace Ziffern und Leerzeichen
+    fr: isNumericSpace Chiffres et espaces
+    ko: "isNumericSpace 숫자와 공백"
+  isAllLowerCase:
+    en: isAllLowerCase All lowercase
+    zh-CN: isAllLowerCase 全小写 全部小写
+    zh-TW: isAllLowerCase 全部小寫
+    ja: isAllLowerCase すべて小文字
+    es: isAllLowerCase Todo en minúsculas
+    de: isAllLowerCase Alles kleingeschrieben
+    fr: isAllLowerCase Tout en minuscules
+    ko: "isAllLowerCase 모두 소문자"
+  isAllUpperCase:
+    en: isAllUpperCase All uppercase
+    zh-CN: isAllUpperCase 全大写 全部大写
+    zh-TW: isAllUpperCase 全部大寫
+    ja: isAllUpperCase すべて大文字
+    es: isAllUpperCase Todo en mayúsculas
+    de: isAllUpperCase Alles großgeschrieben
+    fr: isAllUpperCase Tout en majuscules
+    ko: "isAllUpperCase 모두 대문자"
+  deleteWhitespace:
+    en: deleteWhitespace Remove whitespace
+    zh-CN: deleteWhitespace 删除空格
+    zh-TW: deleteWhitespace 移除空白
+    ja: deleteWhitespace 空白を削除
+    es: deleteWhitespace Eliminar espacios en blanco
+    de: deleteWhitespace Leerraum entfernen
+    fr: deleteWhitespace Supprimer les espaces
+    ko: "deleteWhitespace 공백 제거"
+  capitalize:
+    en: capitalize Capitalize first letter
+    zh-CN: capitalize 首字母大写
+    zh-TW: capitalize 首字母大寫
+    ja: capitalize 先頭文字を大文字にする
+    es: capitalize Poner la primera letra en mayúscula
+    de: capitalize Anfangsbuchstaben großschreiben
+    fr: capitalize Mettre la première lettre en majuscule
+    ko: "capitalize 첫 글자를 대문자로"
+  uncapitalize:
+    en: uncapitalize Lowercase first letter
+    zh-CN: uncapitalize 首字母小写
+    zh-TW: uncapitalize 首字母小寫
+    ja: uncapitalize 先頭文字を小文字にする
+    es: uncapitalize Poner la primera letra en minúscula
+    de: uncapitalize Anfangsbuchstaben kleinschreiben
+    fr: uncapitalize Mettre la première lettre en minuscule
+    ko: "uncapitalize 첫 글자를 소문자로"
+  startsWith:
+    en: startsWith Starts with
+    zh-CN: startsWith 开头 开始
+    zh-TW: startsWith 以指定內容開頭
+    ja: startsWith 指定文字列で始まる
+    es: startsWith Empieza por
+    de: startsWith Beginnt mit
+    fr: startsWith Commence par
+    ko: "startsWith 시작 문자열"
+  endsWith:
+    en: endsWith End
+    zh-CN: endsWith 结尾
+    zh-TW: endsWith 結尾
+    ja: endsWith 末尾
+    es: endsWith Final
+    de: endsWith Ende
+    fr: endsWith Fin
+    ko: "endsWith 끝 문자열"
+  containsNone:
+    en: containsNone Contains none of these characters
+    zh-CN: containsNone 不包含相同字符
+    zh-TW: containsNone 不含指定的任何字元
+    ja: containsNone 指定文字をいずれも含まない
+    es: containsNone No contiene ninguno de estos caracteres
+    de: containsNone Enthält keines dieser Zeichen
+    fr: containsNone Ne contient aucun de ces caractères
+    ko: "containsNone 지정한 문자를 하나도 포함하지 않음"
+  abbreviate:
+    en: abbreviate Abbreviate end
+    zh-CN: abbreviate 省略尾部 省略结尾
+    zh-TW: abbreviate 省略結尾
+    ja: abbreviate 末尾を省略
+    es: abbreviate Abreviar el final
+    de: abbreviate Ende abkürzen
+    fr: abbreviate Abréger la fin
+    ko: "abbreviate 끝부분 생략"
+  appendIfMissingIgnoreCase:
+    en: appendIfMissingIgnoreCase Append suffix if missing
+    zh-CN: appendIfMissingIgnoreCase 加后缀
+    zh-TW: appendIfMissingIgnoreCase 缺少後綴時加上
+    ja: appendIfMissingIgnoreCase 接尾辞がなければ追加
+    es: appendIfMissingIgnoreCase Añadir sufijo si falta
+    de: appendIfMissingIgnoreCase Fehlendes Suffix anhängen
+    fr: appendIfMissingIgnoreCase Ajouter le suffixe manquant
+    ko: "appendIfMissingIgnoreCase 접미사가 없으면 덧붙이기"
+  substringBefore:
+    en: substringBefore Text before the specified string
+    zh-CN: substringBefore 截取 指定字符串 之前的字符串
+    zh-TW: substringBefore 擷取指定字串之前的字串
+    ja: substringBefore 指定文字列より前を取得
+    es: substringBefore Texto anterior a la cadena indicada
+    de: substringBefore Text vor der angegebenen Zeichenfolge
+    fr: substringBefore Texte avant la chaîne indiquée
+    ko: "substringBefore 지정한 문자열 앞의 텍스트"
+  substringBeforeLast:
+    en: substringBeforeLast Text before the last occurrence
+    zh-CN: substringBeforeLast 截取 最后一个指定字符串 之前的字符串
+    zh-TW: substringBeforeLast 擷取最後一次出現之前的字串
+    ja: substringBeforeLast 最後の出現箇所より前を取得
+    es: substringBeforeLast Texto anterior a la última coincidencia
+    de: substringBeforeLast Text vor dem letzten Vorkommen
+    fr: substringBeforeLast Texte avant la dernière occurrence
+    ko: "substringBeforeLast 마지막으로 나타난 위치 앞의 텍스트"
+  substringAfter:
+    en: substringAfter Text after the specified string
+    zh-CN: substringAfter 截取 指定字符串 之后的字符串
+    zh-TW: substringAfter 擷取指定字串之後的字串
+    ja: substringAfter 指定文字列より後を取得
+    es: substringAfter Texto posterior a la cadena indicada
+    de: substringAfter Text nach der angegebenen Zeichenfolge
+    fr: substringAfter Texte après la chaîne indiquée
+    ko: "substringAfter 지정한 문자열 뒤의 텍스트"
+  substringAfterLast:
+    en: substringAfterLast Text after the last occurrence
+    zh-CN: substringAfterLast 截取 最后一个指定字符串 之后的字符串
+    zh-TW: substringAfterLast 擷取最後一次出現之後的字串
+    ja: substringAfterLast 最後の出現箇所より後を取得
+    es: substringAfterLast Texto posterior a la última coincidencia
+    de: substringAfterLast Text nach dem letzten Vorkommen
+    fr: substringAfterLast Texte après la dernière occurrence
+    ko: "substringAfterLast 마지막으로 나타난 위치 뒤의 텍스트"
+  countMatches:
+    en: countMatches Occurrence count
+    zh-CN: countMatches 出现次数
+    zh-TW: countMatches 出現次數
+    ja: countMatches 出現回数
+    es: countMatches Número de coincidencias
+    de: countMatches Anzahl der Vorkommen
+    fr: countMatches Nombre d’occurrences
+    ko: "countMatches 등장 횟수"
+  remove:
+    en: remove Remove characters
+    zh-CN: remove 去除字符 去掉字符
+    zh-TW: remove 移除字元
+    ja: remove 文字を削除
+    es: remove Eliminar caracteres
+    de: remove Zeichen entfernen
+    fr: remove Supprimer des caractères
+    ko: "remove 문자 제거"
+  startsWithAny:
+    en: startsWithAny Starts with any
+    zh-CN: startsWithAny 开头 开始 之一
+    zh-TW: startsWithAny 以任一項開頭
+    ja: startsWithAny いずれかで始まる
+    es: startsWithAny Empieza por cualquiera
+    de: startsWithAny Beginnt mit einem der Werte
+    fr: startsWithAny Commence par un des éléments
+    ko: "startsWithAny 하나라도 일치하는 문자열로 시작"
+  endsWithAny:
+    en: endsWithAny Ends with any
+    zh-CN: endsWithAny 结尾 之一
+    zh-TW: endsWithAny 以任一項結尾
+    ja: endsWithAny いずれかで終わる
+    es: endsWithAny Termina en cualquiera
+    de: endsWithAny Endet mit einem der Werte
+    fr: endsWithAny Se termine par un des éléments
+    ko: "endsWithAny 하나라도 일치하는 문자열로 끝남"
+  getCommonPrefix:
+    en: getCommonPrefix Common prefix
+    zh-CN: getCommonPrefix 开始相同部分
+    zh-TW: getCommonPrefix 共同前綴
+    ja: getCommonPrefix 共通の接頭辞
+    es: getCommonPrefix Prefijo común
+    de: getCommonPrefix Gemeinsames Präfix
+    fr: getCommonPrefix Préfixe commun
+    ko: "getCommonPrefix 공통 접두사"
+  replace:
+    en: replace Replace all
+    zh-CN: replace 替换所有
+    zh-TW: replace 全部取代
+    ja: replace すべて置換
+    es: replace Reemplazar todo
+    de: replace Alle ersetzen
+    fr: replace Tout remplacer
+    ko: "replace 모두 바꾸기"
+  replaceOnce:
+    en: replaceOnce Replace once
+    zh-CN: replaceOnce 替换一次
+    zh-TW: replaceOnce 取代一次
+    ja: replaceOnce 一度だけ置換
+    es: replaceOnce Reemplazar una vez
+    de: replaceOnce Einmal ersetzen
+    fr: replaceOnce Remplacer une fois
+    ko: "replaceOnce 한 번 바꾸기"
+  rightPad:
+    en: rightPad Pad
+    zh-CN: rightPad 补全
+    zh-TW: rightPad 補齊
+    ja: rightPad 埋める
+    es: rightPad Rellenar
+    de: rightPad Auffüllen
+    fr: rightPad Compléter
+    ko: "rightPad 채우기"
+  abbreviateMiddle:
+    en: abbreviateMiddle Abbreviate middle
+    zh-CN: abbreviateMiddle 省略中间
+    zh-TW: abbreviateMiddle 省略中間
+    ja: abbreviateMiddle 中央を省略
+    es: abbreviateMiddle Abreviar el centro
+    de: abbreviateMiddle Mitte abkürzen
+    fr: abbreviateMiddle Abréger le milieu
+    ko: "abbreviateMiddle 중간 부분 생략"
+  replaceEach:
+    en: replaceEach Replace matching pairs
+    zh-CN: replaceEach 对应替换
+    zh-TW: replaceEach 依對應關係取代
+    ja: replaceEach 対応する文字列に置換
+    es: replaceEach Reemplazar por correspondencias
+    de: replaceEach Entsprechend den Zuordnungen ersetzen
+    fr: replaceEach Remplacer selon les correspondances
+    ko: "replaceEach 일치하는 쌍 바꾸기"
+  isBlank:
+    en: isBlank Blank or empty
+    zh-CN: isBlank 空白 为空
+    zh-TW: isBlank 空白或空值
+    ja: isBlank 空白または空
+    es: isBlank En blanco o vacío
+    de: isBlank Nur Leerraum oder leer
+    fr: isBlank Blanc ou vide
+    ko: "isBlank 공백 또는 비어 있음"
+  isNotBlank:
+    en: isNotBlank Not blank
+    zh-CN: isNotBlank 非空
+    zh-TW: isNotBlank 非空白
+    ja: isNotBlank 空白でない
+    es: isNotBlank No está en blanco
+    de: isNotBlank Nicht nur Leerraum
+    fr: isNotBlank Non blanc
+    ko: "isNotBlank 공백이 아님"
+  trim:
+    en: trim Trim surrounding whitespace
+    zh-CN: trim 去除首尾空格
+    zh-TW: trim 移除前後空白
+    ja: trim 前後の空白を除去
+    es: trim Quitar espacios de los extremos
+    de: trim Leerraum an beiden Enden entfernen
+    fr: trim Supprimer les espaces aux extrémités
+    ko: "trim 앞뒤 공백 제거"
+  concat:
+    en: concat Join path and file name
+    zh-CN: concat 合并路径和文件名
+    zh-TW: concat 合併路徑與檔名
+    ja: concat パスとファイル名を結合
+    es: concat Unir ruta y nombre de archivo
+    de: concat Pfad und Dateiname verbinden
+    fr: concat Joindre le chemin et le nom de fichier
+    ko: "concat 경로와 파일 이름 결합"
+  getName:
+    en: getName File name
+    zh-CN: getName 文件名
+    zh-TW: getName 檔名
+    ja: getName ファイル名
+    es: getName Nombre de archivo
+    de: getName Dateiname
+    fr: getName Nom de fichier
+    ko: "getName 파일 이름"
+  getBaseName:
+    en: getBaseName File name without extension
+    zh-CN: getBaseName 文件名 无后缀
+    zh-TW: getBaseName 不含副檔名的檔名
+    ja: getBaseName 拡張子を除いたファイル名
+    es: getBaseName Nombre de archivo sin extensión
+    de: getBaseName Dateiname ohne Erweiterung
+    fr: getBaseName Nom de fichier sans extension
+    ko: "getBaseName 확장자를 제외한 파일 이름"
+  getExtension:
+    en: getExtension Extension
+    zh-CN: getExtension 后缀
+    zh-TW: getExtension 副檔名
+    ja: getExtension 拡張子
+    es: getExtension Extensión
+    de: getExtension Erweiterung
+    fr: getExtension Extension
+    ko: "getExtension 확장자"
+  removeExtension:
+    en: removeExtension Remove extension
+    zh-CN: removeExtension 去除后缀
+    zh-TW: removeExtension 移除副檔名
+    ja: removeExtension 拡張子を除去
+    es: removeExtension Quitar extensión
+    de: removeExtension Erweiterung entfernen
+    fr: removeExtension Supprimer l’extension
+    ko: "removeExtension 확장자 제거"
+  getFullPath:
+    en: getFullPath Directory
+    zh-CN: getFullPath 目录
+    zh-TW: getFullPath 目錄
+    ja: getFullPath ディレクトリ
+    es: getFullPath Directorio
+    de: getFullPath Verzeichnis
+    fr: getFullPath Dossier
+    ko: "getFullPath 디렉터리"
+  normalize:
+    en: normalize Normalize system path
+    zh-CN: normalize 当前系统目录 无结尾分隔符
+    zh-TW: normalize 正規化系統路徑
+    ja: normalize システムパスを正規化
+    es: normalize Normalizar la ruta del sistema
+    de: normalize Systempfad normalisieren
+    fr: normalize Normaliser le chemin système
+    ko: "normalize 시스템 경로 정규화"
+  normalizeNoEndSeparator:
+    en: normalizeNoEndSeparator System path without trailing separator
+    zh-CN: normalizeNoEndSeparator 当前系统目录 无结尾分隔符
+    zh-TW: normalizeNoEndSeparator 目前系統路徑且不含結尾分隔符
+    ja: normalizeNoEndSeparator 現在のシステム形式のパスで末尾区切りなし
+    es: normalizeNoEndSeparator Ruta del sistema sin separador final
+    de: normalizeNoEndSeparator Systempfad ohne abschließendes Trennzeichen
+    fr: normalizeNoEndSeparator Chemin du système sans séparateur final
+    ko: "normalizeNoEndSeparator 끝 구분자 없는 시스템 경로"
+  getPathNoEndSeparator:
+    en: getPathNoEndSeparator Remove trailing separator
+    zh-CN: getPathNoEndSeparator 去除结尾分隔符
+    zh-TW: getPathNoEndSeparator 移除結尾分隔符
+    ja: getPathNoEndSeparator 末尾の区切り文字を除去
+    es: getPathNoEndSeparator Quitar separador final
+    de: getPathNoEndSeparator Abschließendes Trennzeichen entfernen
+    fr: getPathNoEndSeparator Supprimer le séparateur final
+    ko: "getPathNoEndSeparator 끝 구분자 제거"
+  separatorsToUnix:
+    en: separatorsToUnix Convert to linux separators
+    zh-CN: separatorsToUnix 转换分隔符为 linux 系统分隔符
+    zh-TW: separatorsToUnix 轉為 linux 路徑分隔符
+    ja: separatorsToUnix linux の区切り文字に変換
+    es: separatorsToUnix Convertir a separadores de linux
+    de: separatorsToUnix In linux Trennzeichen umwandeln
+    fr: separatorsToUnix Convertir en séparateurs linux
+    ko: "separatorsToUnix linux 구분자로 변환"
+  directoryContains:
+    en: directoryContains Contains the specified file or directory
+    zh-CN: directoryContains 包含指定文件或目录
+    zh-TW: directoryContains 包含指定檔案或目錄
+    ja: directoryContains 指定ファイルまたはディレクトリを含む
+    es: directoryContains Contiene el archivo o directorio indicado
+    de: directoryContains Enthält die angegebene Datei oder das Verzeichnis
+    fr: directoryContains Contient le fichier ou le dossier indiqué
+    ko: "directoryContains 지정한 파일 또는 디렉터리 포함"
+  reverseArray:
+    en: reverseArray Reverse array
+    zh-CN: reverseArray 反转数组
+    zh-TW: reverseArray 反轉陣列
+    ja: reverseArray 配列を反転
+    es: reverseArray Invertir matriz
+    de: reverseArray Array umkehren
+    fr: reverseArray Inverser le tableau
+    ko: "reverseArray 배열 뒤집기"
+  subtract:
+    en: subtract Difference
+    zh-CN: subtract 差集
+    zh-TW: subtract 差集
+    ja: subtract 差集合
+    es: subtract Diferencia
+    de: subtract Differenz
+    fr: subtract Différence
+    ko: "subtract 차집합"
+  union:
+    en: union Union
+    zh-CN: union 并集
+    zh-TW: union 聯集
+    ja: union 和集合
+    es: union Unión
+    de: union Vereinigung
+    fr: union Union
+    ko: "union 합집합"
+  intersection:
+    en: intersection Intersection
+    zh-CN: intersection 交集
+    zh-TW: intersection 交集
+    ja: intersection 積集合
+    es: intersection Intersección
+    de: intersection Schnittmenge
+    fr: intersection Intersection
+    ko: "intersection 교집합"
+  disjunction:
+    en: disjunction Symmetric difference
+    zh-CN: disjunction 交集的补集 唯一
+    zh-TW: disjunction 對稱差集
+    ja: disjunction 対称差集合
+    es: disjunction Diferencia simétrica
+    de: disjunction Symmetrische Differenz
+    fr: disjunction Différence symétrique
+    ko: "disjunction 대칭 차집합"
+  isEqualCollection:
+    en: isEqualCollection Check collection equality
+    zh-CN: isEqualCollection 集合是否相等
+    zh-TW: isEqualCollection 檢查集合是否相等
+    ja: isEqualCollection コレクションの等価性を確認
+    es: isEqualCollection Comprobar igualdad de colecciones
+    de: isEqualCollection Sammlungen auf Gleichheit prüfen
+    fr: isEqualCollection Vérifier l’égalité des collections
+    ko: "isEqualCollection 컬렉션 동등성 확인"
+  collate:
+    en: collate Merge collections
+    zh-CN: collate 集合合并
+    zh-TW: collate 合併集合
+    ja: collate コレクションを結合
+    es: collate Combinar colecciones
+    de: collate Sammlungen zusammenführen
+    fr: collate Fusionner les collections
+    ko: "collate 컬렉션 병합"
+  containsAll:
+    en: containsAll Contains all
+    zh-CN: containsAll 包含所有
+    zh-TW: containsAll 包含全部
+    ja: containsAll すべて含む
+    es: containsAll Contiene todos
+    de: containsAll Enthält alle
+    fr: containsAll Contient tous les éléments
+    ko: "containsAll 모두 포함"
+  format:
+    en: format Format date and time - 秒1 毫秒2 日3 天3 分4
+    zh-CN: format 格式化 日期 时间 - 秒1 毫秒2 日3 天3 分4
+    zh-TW: format 格式化日期與時間 - 秒1 毫秒2 日3 天3 分4
+    ja: format 日時を整形 - 秒1 毫秒2 日3 天3 分4
+    es: format Dar formato a fecha y hora - 秒1 毫秒2 日3 天3 分4
+    de: format Datum und Uhrzeit formatieren - 秒1 毫秒2 日3 天3 分4
+    fr: format Formater la date et l’heure - 秒1 毫秒2 日3 天3 分4
+    ko: "format 날짜 및 시간 서식 지정 - 秒1 毫秒2 日3 天3 分4"
+  解析日期:
+    en: Parse date parseDate
+    zh-CN: 解析日期 parseDate
+    zh-TW: 解析日期 parseDate
+    ja: 日付を解析 parseDate
+    es: Analizar fecha parseDate
+    de: Datum einlesen parseDate
+    fr: Analyser une date parseDate
+    ko: "날짜 파싱 parseDate"
+  randomNumeric:
+    en: randomNumeric Random digits
+    zh-CN: randomNumeric 随机字符 数字
+    zh-TW: randomNumeric 隨機數字
+    ja: randomNumeric ランダムな数字
+    es: randomNumeric Dígitos aleatorios
+    de: randomNumeric Zufällige Ziffern
+    fr: randomNumeric Chiffres aléatoires
+    ko: "randomNumeric 임의의 숫자"
+  randomAlphabetic:
+    en: randomAlphabetic Random uppercase and lowercase letters
+    zh-CN: randomAlphabetic 随机字符 大小写字母
+    zh-TW: randomAlphabetic 隨機大小寫字母
+    ja: randomAlphabetic ランダムな英大小文字
+    es: randomAlphabetic Letras mayúsculas y minúsculas aleatorias
+    de: randomAlphabetic Zufällige Großbuchstaben und Kleinbuchstaben
+    fr: randomAlphabetic Lettres majuscules et minuscules aléatoires
+    ko: "randomAlphabetic 임의의 대소문자"
+  randomAlphanumeric:
+    en: randomAlphanumeric Random letters and digits
+    zh-CN: randomAlphanumeric 随机字符 大小写字母 数字
+    zh-TW: randomAlphanumeric 隨機大小寫字母與數字
+    ja: randomAlphanumeric ランダムな英大小文字と数字
+    es: randomAlphanumeric Letras y dígitos aleatorios
+    de: randomAlphanumeric Zufällige Buchstaben und Ziffern
+    fr: randomAlphanumeric Lettres et chiffres aléatoires
+    ko: "randomAlphanumeric 임의의 문자와 숫자"
+  randomAscii:
+    en: randomAscii Random characters including symbols
+    zh-CN: randomAscii 随机字符 特殊字符
+    zh-TW: randomAscii 含特殊符號的隨機字元
+    ja: randomAscii 記号を含むランダムな文字
+    es: randomAscii Caracteres aleatorios con símbolos
+    de: randomAscii Zufällige Zeichen einschließlich Symbolen
+    fr: randomAscii Caractères aléatoires avec symboles
+    ko: "randomAscii 기호를 포함한 임의의 문자"
+  isNumber:
+    en: isNumber Is a valid number
+    zh-CN: isNumber 是否是有效数字
+    zh-TW: isNumber 是否為有效數字
+    ja: isNumber 有効な数値か確認
+    es: isNumber Es un número válido
+    de: isNumber Ist eine gültige Zahl
+    fr: isNumber Est un nombre valide
+    ko: "isNumber 유효한 숫자인지 확인"
+  copyDirectory:
+    en: Copy directory
+    zh-CN: 复制目录 拷贝目录
+    zh-TW: 複製目錄
+    ja: ディレクトリをコピー
+    es: Copiar directorio
+    de: Verzeichnis kopieren
+    fr: Copier un dossier
+    ko: "디렉터리 복사"
+  copyFilteredDirectory:
+    en: Copy directory with filtering
+    zh-CN: 复制目录 拷贝目录 筛选
+    zh-TW: 複製目錄並篩選
+    ja: 条件を指定してディレクトリをコピー
+    es: Copiar directorio con filtro
+    de: Verzeichnis mit Filter kopieren
+    fr: Copier un dossier avec filtrage
+    ko: "필터링하여 디렉터리 복사"
+  reverseString:
+    en: reverse Reverse string
+    zh-CN: reverse 反转 颠倒
+    zh-TW: reverse 反轉字串
+    ja: reverse 文字列を反転
+    es: reverse Invertir cadena
+    de: reverse Zeichenfolge umkehren
+    fr: reverse Inverser la chaîne
+    ko: "reverse 문자열 뒤집기"
+  stringContains:
+    en: contains Contains
+    zh-CN: contains 包含
+    zh-TW: contains 包含
+    ja: contains 含む
+    es: contains Contiene
+    de: contains Enthält
+    fr: contains Contient
+    ko: "contains 포함"
+  containsAnyCharacter:
+    en: containsAny Contains any of these characters
+    zh-CN: containsAny 包含相同字符
+    zh-TW: containsAny 包含指定的任一字元
+    ja: containsAny 指定文字のいずれかを含む
+    es: containsAny Contiene alguno de estos caracteres
+    de: containsAny Enthält eines dieser Zeichen
+    fr: containsAny Contient un de ces caractères
+    ko: "containsAny 지정한 문자 중 하나 이상 포함"
+  isEmptyString:
+    en: isEmpty Empty or blank
+    zh-CN: isEmpty 为空 空白
+    zh-TW: isEmpty 空值或空白
+    ja: isEmpty 空または空白
+    es: isEmpty Vacío o en blanco
+    de: isEmpty Leer oder nur Leerraum
+    fr: isEmpty Vide ou blanc
+    ko: "isEmpty 비어 있거나 공백"
+  isNotEmptyString:
+    en: isNotEmpty Not empty or blank
+    zh-CN: isNotEmpty 不为空 不为空白
+    zh-TW: isNotEmpty 非空或非空白
+    ja: isNotEmpty 空でも空白でもない
+    es: isNotEmpty No vacío ni en blanco
+    de: isNotEmpty Nicht leer oder nur Leerraum
+    fr: isNotEmpty Non vide ni blanc
+    ko: "isNotEmpty 비어 있지 않거나 공백이 아님"
+  hasFileExtension:
+    en: isExtension Check file extension
+    zh-CN: isExtension 是否扩展名 后缀
+    zh-TW: isExtension 檢查副檔名
+    ja: isExtension ファイル拡張子を確認
+    es: isExtension Comprobar extensión del archivo
+    de: isExtension Dateierweiterung prüfen
+    fr: isExtension Vérifier l’extension du fichier
+    ko: "isExtension 파일 확장자 확인"
+  hasAnyFileExtension:
+    en: isExtension Check extension against array
+    zh-CN: isExtension 是否扩展名 后缀 多个 数组
+    zh-TW: isExtension 檢查副檔名是否符合陣列中的任一項
+    ja: isExtension 拡張子が配列のいずれかに一致するか確認
+    es: isExtension Comprobar extensión con una matriz
+    de: isExtension Erweiterung mit einem Array abgleichen
+    fr: isExtension Vérifier l’extension dans un tableau
+    ko: "isExtension 배열의 확장자와 비교"
+  isEmptyCollection:
+    en: isEmpty Collection is empty
+    zh-CN: isEmpty 集合为空
+    zh-TW: isEmpty 集合為空
+    ja: isEmpty コレクションが空
+    es: isEmpty La colección está vacía
+    de: isEmpty Sammlung ist leer
+    fr: isEmpty La collection est vide
+    ko: "isEmpty 컬렉션이 비어 있음"
+  isNotEmptyCollection:
+    en: isNotEmpty Collection is not empty
+    zh-CN: isNotEmpty 集合不为空
+    zh-TW: isNotEmpty 集合非空
+    ja: isNotEmpty コレクションが空でない
+    es: isNotEmpty La colección no está vacía
+    de: isNotEmpty Sammlung ist nicht leer
+    fr: isNotEmpty La collection n’est pas vide
+    ko: "isNotEmpty 컬렉션이 비어 있지 않음"
+  containsAnyCollectionItem:
+    en: containsAny Contains any
+    zh-CN: containsAny 包含一个
+    zh-TW: containsAny 包含任一項
+    ja: containsAny いずれかを含む
+    es: containsAny Contiene alguno
+    de: containsAny Enthält mindestens einen Wert
+    fr: containsAny Contient au moins un élément
+    ko: "containsAny 하나 이상 포함"
+  arrayContains:
+    en: contains Array contains
+    zh-CN: contains 数组包含
+    zh-TW: contains 陣列包含
+    ja: contains 配列が含む
+    es: contains La matriz contiene
+    de: contains Array enthält
+    fr: contains Le tableau contient
+    ko: "contains 배열에 포함"
+  reverseArrayInPlace:
+    en: reverse Reverse array order
+    zh-CN: reverse 数组颠倒 反转
+    zh-TW: reverse 反轉陣列順序
+    ja: reverse 配列の順序を反転
+    es: reverse Invertir orden de la matriz
+    de: reverse Arrayreihenfolge umkehren
+    fr: reverse Inverser l’ordre du tableau
+
+    ko: "reverse 배열 순서 뒤집기"
+text:
+  "同copy，支持2GB以上数据的复制":
+    en: "Like copy, with support for copying more than 2 GB"
+    zh-TW: "同 copy，支援複製超過 2 GB 的資料"
+    ja: "copy と同様、2 GB を超えるデータのコピーに対応"
+    es: "Como copy, admite copiar más de 2 GB"
+    de: "Wie copy, unterstützt das Kopieren von mehr als 2 GB"
+    fr: "Comme copy, avec prise en charge de plus de 2 Go"
+    ko: "copy와 같지만 2 GB를 초과하는 복사도 지원합니다"
+  "年":
+    en: "Year"
+    zh-TW: "年"
+    ja: "年"
+    es: "Año"
+    de: "Jahr"
+    fr: "Année"
+    ko: "연도"
+  "月":
+    en: "Month"
+    zh-TW: "月"
+    ja: "月"
+    es: "Mes"
+    de: "Monat"
+    fr: "Mois"
+    ko: "월"
+  "日":
+    en: "Day"
+    zh-TW: "日"
+    ja: "日"
+    es: "Día"
+    de: "Tag"
+    fr: "Jour"
+    ko: "일"
+  "24进制的小时":
+    en: "Hour, 24-hour clock"
+    zh-TW: "24 小時制的小時"
+    ja: "時（24時間制）"
+    es: "Hora, formato de 24 horas"
+    de: "Stunde im 24-Stunden-Format"
+    fr: "Heure au format 24 heures"
+    ko: "시, 24시간제"
+  "12进制的小时":
+    en: "Hour, 12-hour clock"
+    zh-TW: "12 小時制的小時"
+    ja: "時（12時間制）"
+    es: "Hora, formato de 12 horas"
+    de: "Stunde im 12-Stunden-Format"
+    fr: "Heure au format 12 heures"
+    ko: "시, 12시간제"
+  "分钟":
+    en: "Minute"
+    zh-TW: "分鐘"
+    ja: "分"
+    es: "Minuto"
+    de: "Minute"
+    fr: "Minute"
+    ko: "분"
+  "秒":
+    en: "Second"
+    zh-TW: "秒"
+    ja: "秒"
+    es: "Segundo"
+    de: "Sekunde"
+    fr: "Seconde"
+    ko: "초"
+  "毫秒":
+    en: "Millisecond"
+    zh-TW: "毫秒"
+    ja: "ミリ秒"
+    es: "Milisegundo"
+    de: "Millisekunde"
+    fr: "Milliseconde"
+    ko: "밀리초"
+  "两个参数: 字符串长度范围":
+    en: "Two arguments: string length range"
+    zh-TW: "兩個參數：字串長度範圍"
+    ja: "2つの引数：文字列の長さの範囲"
+    es: "Dos argumentos: rango de longitud de la cadena"
+    de: "Zwei Argumente: Bereich der Zeichenfolgenlänge"
+    fr: "Deux arguments : plage de longueur de la chaîne"
+    ko: "인수 두 개: 문자열 길이 범위"

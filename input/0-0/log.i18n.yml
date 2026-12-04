@@ -1,0 +1,51 @@
+defaultLocale: zh-CN
+
+text:
+  "字符串":
+    en: "String"
+    zh-TW: "字串"
+    ja: "文字列"
+    es: "Cadena"
+    de: "Zeichenfolge"
+    fr: "Chaîne"
+    ko: "문자열"
+  "字符":
+    en: "Character"
+    zh-TW: "字元"
+    ja: "文字"
+    es: "Carácter"
+    de: "Zeichen"
+    fr: "Caractère"
+    ko: "문자"
+  "整数":
+    en: "Integer"
+    zh-TW: "整數"
+    ja: "整数"
+    es: "Entero"
+    de: "Ganzzahl"
+    fr: "Entier"
+    ko: "정수"
+  "小数":
+    en: "Decimal"
+    zh-TW: "小數"
+    ja: "小数"
+    es: "Decimal"
+    de: "Dezimalzahl"
+    fr: "Décimal"
+    ko: "소수"
+  "十六进制":
+    en: "Hexadecimal"
+    zh-TW: "十六進位"
+    ja: "16進数"
+    es: "Hexadecimal"
+    de: "Hexadezimal"
+    fr: "Hexadécimal"
+    ko: "16진수"
+  "指针":
+    en: "Pointer"
+    zh-TW: "指標"
+    ja: "ポインター"
+    es: "Puntero"
+    de: "Zeiger"
+    fr: "Pointeur"
+    ko: "포인터"

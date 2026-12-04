@@ -1,0 +1,26 @@
+defaultLocale: zh-CN
+cmd:
+  参数:
+    en: Arguments
+    zh-TW: 參數
+    ja: 引数
+    es: Argumentos
+    de: Argumente
+    fr: Arguments
+    ko: "인수"
+  有参数:
+    en: With arguments
+    zh-TW: 有參數
+    ja: 引数あり
+    es: Con argumentos
+    de: Mit Argumenten
+    fr: Avec arguments
+    ko: "인수 있음"
+  无参数:
+    en: Without arguments
+    zh-TW: 無參數
+    ja: 引数なし
+    es: Sin argumentos
+    de: Ohne Argumente
+    fr: Sans arguments
+    ko: "인수 없음"

@@ -1,0 +1,18 @@
+defaultLocale: zh-CN
+cmd:
+  临时剪切板:
+    en: Temporary clipboard
+    zh-TW: 暫存剪貼簿
+    ja: 一時クリップボード
+    es: Portapapeles temporal
+    de: Temporäre Zwischenablage
+    fr: Presse-papiers temporaire
+    "@tip":
+      en: ➞ Current selection
+      zh-TW: ➞ 目前選取內容
+      ja: ➞ 現在の選択範囲
+      es: ➞ Selección actual
+      de: ➞ Aktuelle Auswahl
+      fr: ➞ Sélection actuelle
+      ko: "➞ 현재 선택 영역"
+    ko: "임시 클립보드"

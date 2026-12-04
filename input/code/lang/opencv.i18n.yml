@@ -1,0 +1,59 @@
+defaultLocale: zh-CN
+cmd:
+  引入:
+    en: Import import opencv cv
+    zh-TW: 引入 import opencv cv
+    ja: インポート import opencv cv
+    es: Importar import opencv cv
+    de: Importieren import opencv cv
+    fr: Importer import opencv cv
+    ko: "가져오기 import opencv cv"
+  窗口:
+    en: Window window
+    zh-TW: 視窗 window
+    ja: ウィンドウ window
+    es: Ventana window
+    de: Fenster window
+    fr: Fenêtre window
+    ko: "창 window"
+  line:
+    en: line Draw line
+    zh-TW: line 畫線
+    ja: line 線を描画
+    es: line Dibujar línea
+    de: line Linie zeichnen
+    fr: line Tracer une ligne
+    ko: "line 선 그리기"
+  rectangle:
+    en: rectangle Draw rectangle
+    zh-TW: rectangle 畫矩形
+    ja: rectangle 矩形を描画
+    es: rectangle Dibujar rectángulo
+    de: rectangle Rechteck zeichnen
+    fr: rectangle Tracer un rectangle
+    ko: "rectangle 사각형 그리기"
+  circle:
+    en: circle Draw circle
+    zh-TW: circle 畫圓
+    ja: circle 円を描画
+    es: circle Dibujar círculo
+    de: circle Kreis zeichnen
+    fr: circle Tracer un cercle
+    ko: "circle 원 그리기"
+  putText:
+    en: putText Text
+    zh-TW: putText 文字
+    ja: putText テキスト
+    es: putText Texto
+    de: putText Text
+    fr: putText Texte
+    ko: "putText 텍스트"
+  readGrayscaleImage:
+    zh-CN: imread read 灰度
+    en: imread read Grayscale .灰度
+    zh-TW: imread read 灰階 .灰度
+    ja: imread read グレースケール .灰度
+    es: imread read Escala de grises .灰度
+    de: imread read Graustufen .灰度
+    fr: imread read Niveaux de gris .灰度
+    ko: "imread read 회색조 .灰度"

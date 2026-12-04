@@ -1,0 +1,23 @@
+syntax = "proto3";
+import "base.proto";
+package fastGrpc;
+service Js {
+  // Authenticated, fixed configuration controller operations; never a generic evaluator.
+  rpc ConfigRuntime(Request) returns (Response) {}
+  rpc IsRunning(Request) returns (Response) {}
+  rpc Play(Request) returns (Response) {}
+  // Begin returns an opaque native editor checkpoint; Undo consumes Request.data as its token.
+  rpc BeginInputUndo(Request) returns (Response) {}
+  rpc UndoInput(Request) returns (Response) {}
+  // Request.data="selectionOnly" preserves an empty selection; other callers retain the current-line fallback.
+  rpc GetSelectedText(Request) returns (Response) {}
+  rpc GetCurrentLineContent(Request) returns (Response) {}
+  rpc IsEditorFocused(Request) returns (Response) {}
+  rpc Input(Request) returns (Response) {}
+  rpc Find(Request) returns (Response) {}
+  rpc DeleteSelection(Request) returns (Response) {}
+  rpc CtrlW(Request) returns (Response) {}
+  rpc CtrlShiftW(Request) returns (Response) {}
+  rpc ShiftHome(Request) returns (Response) {}
+  rpc MoveUpIfLastLine(Request) returns (Response) {}
+}

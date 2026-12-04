@@ -1,0 +1,34 @@
+defaultLocale: zh-CN
+cmd:
+  "@Slf4j":
+    en: "@Slf4j Logging"
+    zh-TW: "@Slf4j 記錄"
+    ja: "@Slf4j ログ"
+    es: "@Slf4j Registro"
+    de: "@Slf4j Protokollierung"
+    fr: "@Slf4j Journalisation"
+    ko: "@Slf4j 로깅"
+  "@Cleanup":
+    en: "@Cleanup Release"
+    zh-TW: "@Cleanup 釋放"
+    ja: "@Cleanup 解放"
+    es: "@Cleanup Liberar"
+    de: "@Cleanup Freigeben"
+    fr: "@Cleanup Libérer"
+    ko: "@Cleanup 해제"
+  "@Synchronized":
+    en: "@Synchronized Synchronize"
+    zh-TW: "@Synchronized 同步"
+    ja: "@Synchronized 同期"
+    es: "@Synchronized Sincronizar"
+    de: "@Synchronized Synchronisieren"
+    fr: "@Synchronized Synchroniser"
+    ko: "@Synchronized 동기화"
+  "@SneakyThrows":
+    en: "@SneakyThrows Throw checked exceptions without declaring them"
+    zh-TW: "@SneakyThrows 擲出受檢例外而不宣告"
+    ja: "@SneakyThrows 検査例外を宣言せずに送出"
+    es: "@SneakyThrows Lanzar excepciones comprobadas sin declararlas"
+    de: "@SneakyThrows Geprüfte Ausnahmen ohne Deklaration werfen"
+    fr: "@SneakyThrows Lever les exceptions contrôlées sans les déclarer"
+    ko: "@SneakyThrows 선언 없이 검사 예외 발생"

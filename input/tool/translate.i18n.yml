@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  翻译:
+    en: Translate
+    zh-TW: 翻譯
+    ja: 翻訳
+    es: Traducir
+    de: Übersetzen
+    fr: Traduire
+    ko: "번역"

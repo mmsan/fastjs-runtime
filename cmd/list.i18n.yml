@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  清单:
+    en: List list
+    zh-TW: 清單 list
+    ja: 一覧 list
+    es: Lista list
+    de: Liste list
+    fr: Liste list
+    ko: "목록 list"

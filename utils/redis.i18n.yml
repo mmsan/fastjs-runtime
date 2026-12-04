@@ -1,0 +1,50 @@
+defaultLocale: zh-CN
+text:
+  key 不能为空:
+    en: key must not be empty
+    zh-TW: key 不可為空
+    es: key no puede estar vacío
+    ja: key は空にできません
+    de: key darf nicht leer sein
+    fr: key ne peut pas être vide
+    ko: "key는 비워 둘 수 없습니다"
+  hashKey 不能为空:
+    en: hashKey must not be empty
+    zh-TW: hashKey 不可為空
+    es: hashKey no puede estar vacío
+    ja: hashKey は空にできません
+    de: hashKey darf nicht leer sein
+    fr: hashKey ne peut pas être vide
+    ko: "hashKey는 비워 둘 수 없습니다"
+  subKey 不能为空:
+    en: subKey must not be empty
+    zh-TW: subKey 不可為空
+    es: subKey no puede estar vacío
+    ja: subKey は空にできません
+    de: subKey darf nicht leer sein
+    fr: subKey ne peut pas être vide
+    ko: "subKey는 비워 둘 수 없습니다"
+  第:
+    en: argument
+    zh-TW: 第
+    es: argumento
+    ja: 第
+    de: Argument
+    fr: argument
+    ko: "인수"
+  参数为空:
+    en: is empty
+    zh-TW: 參數為空
+    es: está vacío
+    ja: は空です
+    de: ist leer
+    fr: est vide
+    ko: "이(가) 비어 있습니다"
+  参数为对象:
+    en: is an object
+    zh-TW: 參數為物件
+    es: es un objeto
+    ja: はオブジェクトです
+    de: ist ein Objekt
+    fr: est un objet
+    ko: "이(가) 객체입니다"

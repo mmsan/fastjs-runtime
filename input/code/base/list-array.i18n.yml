@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  insert:
+    en: insert Insert
+    zh-TW: insert 插入
+    ja: insert 挿入
+    es: insert Insertar
+    de: insert Einfügen
+    fr: insert Insérer
+    ko: "insert 삽입"

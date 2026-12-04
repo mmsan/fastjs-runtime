@@ -1,0 +1,18 @@
+defaultLocale: zh-CN
+cmd:
+  dir:
+    en: dir Object
+    zh-TW: dir 物件
+    ja: dir オブジェクト
+    es: dir Objeto
+    de: dir Objekt
+    fr: dir Objet
+    ko: "dir 객체"
+  table:
+    en: table Table
+    zh-TW: table 表格
+    ja: table 表
+    es: table Tabla
+    de: table Tabelle
+    fr: table Tableau
+    ko: "table 표"

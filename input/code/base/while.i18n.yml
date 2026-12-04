@@ -1,0 +1,29 @@
+defaultLocale: zh-CN
+cmd:
+  cWhile:
+    zh-CN: while else2
+    en: while else2
+    zh-TW: while else2
+    ja: while else2
+    es: while else2
+    de: while else2
+    fr: while else2
+    ko: "while else2"
+  whileWithTimeout:
+    zh-CN: while else2 sleep wait - 时间1 时限1
+    en: while else2 sleep wait - 时间1 时限1
+    zh-TW: while else2 sleep wait - 时间1 时限1
+    ja: while else2 sleep wait - 时间1 时限1
+    es: while else2 sleep wait - 时间1 时限1
+    de: while else2 sleep wait - 时间1 时限1
+    fr: while else2 sleep wait - 时间1 时限1
+    ko: "while else2 sleep wait - 时间1 时限1"
+  pythonWhile:
+    zh-CN: w while else2 sleep wait - 时间1 时限1
+    en: w while else2 sleep wait - 时间1 时限1
+    zh-TW: w while else2 sleep wait - 时间1 时限1
+    ja: w while else2 sleep wait - 时间1 时限1
+    es: w while else2 sleep wait - 时间1 时限1
+    de: w while else2 sleep wait - 时间1 时限1
+    fr: w while else2 sleep wait - 时间1 时限1
+    ko: "w while else2 sleep wait - 时间1 时限1"

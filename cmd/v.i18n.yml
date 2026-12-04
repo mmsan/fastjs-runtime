@@ -1,0 +1,91 @@
+cmd:
+  v:
+    en: v Open matching project in VS Code
+    zh-CN: v vsCode 打开以参数开头的项目
+    zh-TW: v 用 VS Code 開啟符合的專案
+    ja: v 一致するプロジェクトを VS Code で開く
+    es: v Abrir proyecto coincidente en VS Code
+    de: v Passendes Projekt in VS Code öffnen
+    fr: v Ouvrir un projet correspondant dans VS Code
+    ko: "v 일치하는 프로젝트를 VS Code에서 열기"
+config:
+  editorExecutable:
+    label:
+      en: VS Code executable
+      zh-CN: VS Code 可执行文件
+      zh-TW: VS Code 執行檔
+      ja: VS Code 実行ファイル
+      es: Ejecutable de VS Code
+      de: VS Code-Programmdatei
+      fr: Exécutable VS Code
+      ko: "VS Code 실행 파일"
+    desc:
+      en: Leave empty to discover VS Code automatically.
+      zh-CN: 留空时自动查找 VS Code.
+      zh-TW: 留空時自動尋找 VS Code.
+      ja: 空欄の場合は VS Code を自動検出します.
+      es: Dejar vacío para detectar VS Code.
+      de: Leer lassen, um VS Code automatisch zu suchen.
+      fr: Laisser vide pour détecter VS Code.
+      ko: "비워 두면 VS Code를 자동으로 찾습니다."
+  previewProjectName:
+    label:
+      en: Preview project name
+      zh-CN: 预览项目名
+      zh-TW: 預覽專案名稱
+      ja: プレビュープロジェクト名
+      es: Nombre del proyecto de vista previa
+      de: Vorschauprojektname
+      fr: Nom du projet de prévisualisation
+      ko: "미리 보기 프로젝트 이름"
+    desc:
+      en: Folder name, ignoring case and hyphens. Empty disables preview. Project
+        roots use IDEA command configuration.
+      zh-CN: 按目录名匹配, 忽略大小写和连字符. 留空禁用预览. 项目根目录共用 IDEA 命令配置.
+      zh-TW: 依目錄名稱比對, 忽略大小寫和連字號. 留空停用預覽. 專案根目錄共用 IDEA 命令設定.
+      ja: 大文字小文字とハイフンを無視するフォルダー名. 空欄で無効. ルートは IDEA コマンドの設定を使用.
+      es: Nombre de carpeta sin distinguir mayúsculas ni guiones. Vacío desactiva la
+        vista previa. Raíces configuradas en el comando IDEA.
+      de: Ordnername ohne Beachtung von Großschreibung und Bindestrichen. Leer
+        deaktiviert die Vorschau. Stammordner aus der IDEA-Befehlskonfiguration.
+      fr: Nom du dossier sans tenir compte de la casse ni des tirets. Vide désactive
+        la prévisualisation. Racines définies dans la commande IDEA.
+      ko: "대소문자와 하이픈을 구분하지 않는 폴더 이름입니다. 비워 두면 미리 보기가 비활성화됩니다. 프로젝트 루트는 IDEA 명령 설정을 사용합니다."
+  previewUrl:
+    label:
+      en: Preview URL
+      zh-CN: 预览地址
+      zh-TW: 預覽網址
+      ja: プレビュー URL
+      es: URL de vista previa
+      de: Vorschau-URL
+      fr: URL de prévisualisation
+      ko: "미리 보기 URL"
+    desc:
+      en: HTTP(S) page opened when the server responds.
+      zh-CN: 服务可用时打开的 HTTP(S) 页面.
+      zh-TW: 服務可用時開啟的 HTTP(S) 頁面.
+      ja: サーバー応答時に開く HTTP(S) ページ.
+      es: Página HTTP(S) que se abre al responder el servidor.
+      de: Bei Serverantwort geöffnete HTTP(S)-Seite.
+      fr: Page HTTP(S) ouverte lorsque le serveur répond.
+      ko: "서버가 응답할 때 열 HTTP(S) 페이지입니다."
+  previewCommand:
+    label:
+      en: Preview start command
+      zh-CN: 预览启动命令
+      zh-TW: 預覽啟動命令
+      ja: プレビュー起動コマンド
+      es: Comando de inicio de vista previa
+      de: Vorschau-Startbefehl
+      fr: Commande de démarrage de la prévisualisation
+      ko: "미리 보기 시작 명령"
+    desc:
+      en: Single-line terminal command used when the server is unavailable.
+      zh-CN: 服务不可用时在终端输入并执行的单行命令.
+      zh-TW: 服務無法使用時在終端輸入並執行的單行命令.
+      ja: サーバーが利用できない場合の単一行ターミナルコマンド.
+      es: Comando de terminal de una línea si el servidor no está disponible.
+      de: Einzeiliger Terminalbefehl bei nicht verfügbarem Server.
+      fr: Commande de terminal sur une ligne si le serveur est indisponible.
+      ko: "서버를 사용할 수 없을 때 실행할 한 줄 터미널 명령입니다."

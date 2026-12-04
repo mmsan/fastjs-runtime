@@ -1,0 +1,592 @@
+defaultLocale: zh-CN
+cmd:
+  p:
+    en: p position Position
+    zh-TW: p position 位置
+    ja: p position 位置
+    es: p position Posición
+    de: p position Position
+    fr: p position Position
+    ko: "p position 위치"
+  n0:
+    en: n0 Position
+    zh-TW: n0 位置
+    ja: n0 位置
+    es: n0 Posición
+    de: n0 Position
+    fr: n0 Position
+    ko: "n0 위치"
+  n1:
+    en: n1 Position
+    zh-TW: n1 位置
+    ja: n1 位置
+    es: n1 Posición
+    de: n1 Position
+    fr: n1 Position
+    ko: "n1 위치"
+  n2:
+    en: n2 Position
+    zh-TW: n2 位置
+    ja: n2 位置
+    es: n2 Posición
+    de: n2 Position
+    fr: n2 Position
+    ko: "n2 위치"
+  n3:
+    en: n3 Position
+    zh-TW: n3 位置
+    ja: n3 位置
+    es: n3 Posición
+    de: n3 Position
+    fr: n3 Position
+    ko: "n3 위치"
+  end:
+    en: end Position
+    zh-TW: end 位置
+    ja: end 位置
+    es: end Posición
+    de: end Position
+    fr: end Position
+    ko: "end 위치"
+  input:
+    en: input Insert code block - 空参数1 全参数2 .完整参数2 .全部参数2 多个参数3 js4 java5 sql6 python7 vue8
+    zh-TW: input 輸入程式碼區塊 - 空参数1 全参数2 .完整参数2 .全部参数2 多个参数3 js4 java5 sql6 python7 vue8
+    ja: input コードブロックを挿入 - 空参数1 全参数2 .完整参数2 .全部参数2 多个参数3 js4 java5 sql6 python7 vue8
+    es: input Insertar bloque de código - 空参数1 全参数2 .完整参数2 .全部参数2 多个参数3 js4 java5 sql6 python7 vue8
+    de: input Codeblock einfügen - 空参数1 全参数2 .完整参数2 .全部参数2 多个参数3 js4 java5 sql6 python7 vue8
+    fr: input Insérer un bloc de code - 空参数1 全参数2 .完整参数2 .全部参数2 多个参数3 js4 java5 sql6 python7 vue8
+    ko: "input 코드 블록 삽입 - 空参数1 全参数2 .完整参数2 .全部参数2 多个参数3 js4 java5 sql6 python7 vue8"
+  afterPosition:
+    en: afterPosition after position Run after automatic input positioning
+    zh-TW: afterPosition after position 等待自動輸入定位後執行
+    ja: afterPosition after position 自動入力の位置決め後に実行
+    es: afterPosition after position Ejecutar tras posicionar la entrada automática
+    de: afterPosition after position Nach automatischer Eingabepositionierung ausführen
+    fr: afterPosition after position Exécuter après le positionnement de la saisie automatique
+    ko: "afterPosition after position 자동 입력 위치 지정 후 실행"
+  emit:
+    en: emit - Request ➞ fast.exe
+    zh-TW: emit - 請求 ➞ fast.exe
+    ja: emit - リクエスト ➞ fast.exe
+    es: emit - Solicitud ➞ fast.exe
+    de: emit - Anfrage ➞ fast.exe
+    fr: emit - Requête ➞ fast.exe
+    ko: "emit - 요청 ➞ fast.exe"
+  inputStr:
+    en: inputStr Insert string
+    zh-TW: inputStr 輸入字串
+    ja: inputStr 文字列を挿入
+    es: inputStr Insertar cadena
+    de: inputStr Zeichenfolge einfügen
+    fr: inputStr Insérer une chaîne
+    ko: "inputStr 문자열 삽입"
+  ">>":
+    en: ">> Terminal window .匹配终端 terminal"
+    zh-TW: ">> 終端機視窗 .匹配终端 terminal"
+    ja: ">> ターミナルウィンドウ .匹配终端 terminal"
+    es: ">> Ventana de terminal .匹配终端 terminal"
+    de: ">> Terminalfenster .匹配终端 terminal"
+    fr: ">> Fenêtre de terminal .匹配终端 terminal"
+    ko: ">> 터미널 창 .匹配终端 terminal"
+  info:
+    en: info Show information ➞ fast Window - js1 python2 yaml3
+    zh-TW: info 顯示資訊 ➞ fast 視窗 - js1 python2 yaml3
+    ja: info 情報を表示 ➞ fast ウィンドウ - js1 python2 yaml3
+    es: info Mostrar información ➞ fast Ventana - js1 python2 yaml3
+    de: info Informationen anzeigen ➞ fast Fenster - js1 python2 yaml3
+    fr: info Afficher les informations ➞ fast Fenêtre - js1 python2 yaml3
+    ko: "info 정보 표시 ➞ fast 창 - js1 python2 yaml3"
+  infoSync:
+    en: infoSync Show information ➞ fast Window - js1 python2 yaml3
+    zh-TW: infoSync 顯示資訊 ➞ fast 視窗 - js1 python2 yaml3
+    ja: infoSync 情報を表示 ➞ fast ウィンドウ - js1 python2 yaml3
+    es: infoSync Mostrar información ➞ fast Ventana - js1 python2 yaml3
+    de: infoSync Informationen anzeigen ➞ fast Fenster - js1 python2 yaml3
+    fr: infoSync Afficher les informations ➞ fast Fenêtre - js1 python2 yaml3
+    ko: "infoSync 정보 표시 ➞ fast 창 - js1 python2 yaml3"
+  show:
+    en: show Message popup
+    zh-TW: show 訊息彈出視窗
+    ja: show メッセージポップアップ
+    es: show Ventana de mensaje
+    de: show Nachrichtenfenster
+    fr: show Fenêtre de message
+    ko: "show 메시지 팝업"
+  script:
+    en: script Keystroke script
+    zh-TW: script 按鍵腳本
+    ja: script キー操作スクリプト
+    es: script Script de pulsaciones
+    de: script Tastenskript
+    fr: script Script de frappes
+    ko: "script 키 입력 스크립트"
+  clip:
+    en: clip - Clipboard
+    zh-TW: clip - 剪貼簿
+    ja: clip - クリップボード
+    es: clip - Portapapeles
+    de: clip - Zwischenablage
+    fr: clip - Presse-papiers
+    ko: "clip - 클립보드"
+  title:
+    en: title - Current window title
+    zh-TW: title - 目前視窗名稱
+    ja: title - 現在のウィンドウ名
+    es: title - Título de ventana actual
+    de: title - Aktueller Fenstertitel
+    fr: title - Titre de la fenêtre actuelle
+    ko: "title - 현재 창 제목"
+  hwnd:
+    en: hwnd - Current window handle
+    zh-TW: hwnd - 目前視窗控制代碼
+    ja: hwnd - 現在のウィンドウハンドル
+    es: hwnd - Identificador de ventana actual
+    de: hwnd - Aktuelles Fensterhandle
+    fr: hwnd - Handle de la fenêtre actuelle
+    ko: "hwnd - 현재 창 핸들"
+  process:
+    en: process - Current process name
+    zh-TW: process - 目前處理程序名稱
+    ja: process - 現在のプロセス名
+    es: process - Nombre del proceso actual
+    de: process - Aktueller Prozessname
+    fr: process - Nom du processus actuel
+    ko: "process - 현재 프로세스 이름"
+  url:
+    en: url - Current URL
+    zh-TW: url - 目前造訪的網址
+    ja: url - 現在のURL
+    es: url - URL actual
+    de: url - Aktuelle URL
+    fr: url - URL actuelle
+    ko: "url - 현재 URL"
+  重置位置:
+    en: Reset position ➞ Call site .调用者
+    zh-TW: 重設位置 ➞ 呼叫處 .调用者
+    ja: 位置をリセット ➞ 呼び出し箇所 .调用者
+    es: Restablecer posición ➞ Punto de llamada .调用者
+    de: Position zurücksetzen ➞ Aufrufstelle .调用者
+    fr: Réinitialiser la position ➞ Site d’appel .调用者
+    ko: "위치 초기화 ➞ 호출 위치 .调用者"
+  encoderString:
+    en: encoderString .encode Encode
+    zh-TW: encoderString .encode 編碼
+    ja: encoderString .encode エンコード
+    es: encoderString .encode Codificar
+    de: encoderString .encode Kodieren
+    fr: encoderString .encode Encoder
+    ko: "encoderString .encode 인코딩"
+  decoderString:
+    en: decoderString .decode .↑↑↑ Decode
+    zh-TW: decoderString .decode .↑↑↑ 解碼
+    ja: decoderString .decode .↑↑↑ デコード
+    es: decoderString .decode .↑↑↑ Decodificar
+    de: decoderString .decode .↑↑↑ Dekodieren
+    fr: decoderString .decode .↑↑↑ Décoder
+    ko: "decoderString .decode .↑↑↑ 디코딩"
+  加密:
+    en: Encrypt
+    zh-TW: 加密
+    ja: 暗号化
+    es: Cifrar
+    de: Verschlüsseln
+    fr: Chiffrer
+    ko: "암호화"
+  解密:
+    en: Decrypt
+    zh-TW: 解密
+    ja: 復号
+    es: Descifrar
+    de: Entschlüsseln
+    fr: Déchiffrer
+    ko: "복호화"
+  getTypesForIn:
+    en: getTypesForIn .type Basic types
+    zh-TW: getTypesForIn .type 基本型別
+    ja: getTypesForIn .type 基本型
+    es: getTypesForIn .type Tipos básicos
+    de: getTypesForIn .type Grundtypen
+    fr: getTypesForIn .type Types de base
+    ko: "getTypesForIn .type 기본 형식"
+  editCodeType:
+    en: editCodeType Editor language Current language - switch1
+    zh-TW: editCodeType 編輯語言 目前語言 - switch1
+    ja: editCodeType 編集言語 現在の言語 - switch1
+    es: editCodeType Lenguaje del editor Lenguaje actual - switch1
+    de: editCodeType Editorsprache Aktuelle Sprache - switch1
+    fr: editCodeType Langage de l’éditeur Langage actuel - switch1
+    ko: "editCodeType 편집기 언어 현재 언어 - switch1"
+  isEndSpace:
+    en: isEndSpace Ends with space
+    zh-TW: isEndSpace 以空格結尾
+    ja: isEndSpace 末尾が空白
+    es: isEndSpace Termina con espacio
+    de: isEndSpace Endet mit Leerzeichen
+    fr: isEndSpace Se termine par une espace
+    ko: "isEndSpace 공백으로 끝남"
+  isEndDoubleSpace:
+    en: isEndDoubleSpace Ends with two spaces
+    zh-TW: isEndDoubleSpace 以兩個空格結尾
+    ja: isEndDoubleSpace 末尾が空白2個
+    es: isEndDoubleSpace Termina con dos espacios
+    de: isEndDoubleSpace Endet mit zwei Leerzeichen
+    fr: isEndDoubleSpace Se termine par deux espaces
+    ko: "isEndDoubleSpace 공백 두 개로 끝남"
+  isStartSpace:
+    en: isStartSpace Starts with space
+    zh-TW: isStartSpace 以空格開頭
+    ja: isStartSpace 先頭が空白
+    es: isStartSpace Empieza con espacio
+    de: isStartSpace Beginnt mit Leerzeichen
+    fr: isStartSpace Commence par une espace
+    ko: "isStartSpace 공백으로 시작"
+  isStartDoubleSpace:
+    en: isStartDoubleSpace Starts with two spaces
+    zh-TW: isStartDoubleSpace 以兩個空格開頭
+    ja: isStartDoubleSpace 先頭が空白2個
+    es: isStartDoubleSpace Empieza con dos espacios
+    de: isStartDoubleSpace Beginnt mit zwei Leerzeichen
+    fr: isStartDoubleSpace Commence par deux espaces
+    ko: "isStartDoubleSpace 공백 두 개로 시작"
+  argStr:
+    en: argStr arg - Command arguments
+    zh-TW: argStr arg - 命令參數
+    ja: argStr arg - コマンド引数
+    es: argStr arg - Argumentos del comando
+    de: argStr arg - Befehlsargumente
+    fr: argStr arg - Arguments de commande
+    ko: "argStr arg - 명령 인수"
+  argStrEnd:
+    en: argStrEnd argEnd - Arguments after command
+    zh-TW: argStrEnd argEnd - 命令後的參數
+    ja: argStrEnd argEnd - コマンド後の引数
+    es: argStrEnd argEnd - Argumentos tras el comando
+    de: argStrEnd argEnd - Argumente nach dem Befehl
+    fr: argStrEnd argEnd - Arguments après la commande
+    ko: "argStrEnd argEnd - 명령 뒤의 인수"
+  funName:
+    en: funName fn - First word of subcommand name
+    zh-TW: funName fn - 子命令名稱的第一個單字
+    ja: funName fn - サブコマンド名の最初の単語
+    es: funName fn - Primera palabra del subcomando
+    de: funName fn - Erstes Wort des Unterbefehls
+    fr: funName fn - Premier mot du sous-commande
+    ko: "funName fn - 하위 명령 이름의 첫 단어"
+  searchArgStr:
+    en: searchArgStr - Search arguments
+    zh-TW: searchArgStr - 查詢參數
+    ja: searchArgStr - 検索引数
+    es: searchArgStr - Argumentos de búsqueda
+    de: searchArgStr - Suchargumente
+    fr: searchArgStr - Arguments de recherche
+    ko: "searchArgStr - 검색 인수"
+  beginSpaceStr:
+    en: beginSpaceStr - Leading spaces
+    zh-TW: beginSpaceStr - 起始空格
+    ja: beginSpaceStr - 先頭の空白
+    es: beginSpaceStr - Espacios iniciales
+    de: beginSpaceStr - Führende Leerzeichen
+    fr: beginSpaceStr - Espaces initiales
+    ko: "beginSpaceStr - 앞쪽 공백"
+  endSemicolon:
+    en: endSemicolon Semicolon
+    zh-TW: endSemicolon 分號
+    ja: endSemicolon セミコロン
+    es: endSemicolon Punto y coma
+    de: endSemicolon Semikolon
+    fr: endSemicolon Point-virgule
+    ko: "endSemicolon 세미콜론"
+  endSemicolonSure:
+    en: endSemicolonSure Semicolon - sure
+    zh-TW: endSemicolonSure 分號 - sure
+    ja: endSemicolonSure セミコロン - sure
+    es: endSemicolonSure Punto y coma - sure
+    de: endSemicolonSure Semikolon - sure
+    fr: endSemicolonSure Point-virgule - sure
+    ko: "endSemicolonSure 세미콜론 - sure"
+  dataToday:
+    en: dataToday .obj .dt .td - Today’s data
+    zh-TW: dataToday .obj .dt .td - 今天資料
+    ja: dataToday .obj .dt .td - 今日のデータ
+    es: dataToday .obj .dt .td - Datos de hoy
+    de: dataToday .obj .dt .td - Heutige Daten
+    fr: dataToday .obj .dt .td - Données du jour
+    ko: "dataToday .obj .dt .td - 오늘의 데이터"
+  dataWeek:
+    en: dataWeek .dw .week - This week’s data
+    zh-TW: dataWeek .dw .week - 本週資料
+    ja: dataWeek .dw .week - 今週のデータ
+    es: dataWeek .dw .week - Datos de esta semana
+    de: dataWeek .dw .week - Daten dieser Woche
+    fr: dataWeek .dw .week - Données de la semaine
+    ko: "dataWeek .dw .week - 이번 주의 데이터"
+  canArgOld:
+    en: canArgOld Reuse arguments(command property)
+    zh-TW: canArgOld 重用參數(命令屬性)
+    ja: canArgOld 引数を再利用(コマンド属性)
+    es: canArgOld Reutilizar argumentos(propiedad del comando)
+    de: canArgOld Argumente wiederverwenden(Befehlseigenschaft)
+    fr: canArgOld Réutiliser les arguments(propriété de commande)
+    ko: "canArgOld 인수 재사용(명령 속성)"
+  ctrlWUntil:
+    en: ctrlWUntil Select block
+    zh-TW: ctrlWUntil 選取區塊
+    ja: ctrlWUntil ブロックを選択
+    es: ctrlWUntil Seleccionar bloque
+    de: ctrlWUntil Block auswählen
+    fr: ctrlWUntil Sélectionner le bloc
+    ko: "ctrlWUntil 블록 선택"
+  clickChrome:
+    en: clickChrome Click selector
+    zh-TW: clickChrome 點擊 選擇器
+    ja: clickChrome セレクターをクリック
+    es: clickChrome Pulsar selector
+    de: clickChrome Selektor anklicken
+    fr: clickChrome Cliquer sur le sélecteur
+    ko: "clickChrome 선택자 클릭"
+  nn:
+    en: nn Keep leading and trailing spaces .保留空格
+    zh-TW: nn 保留前後空格 .保留空格
+    ja: nn 前後の空白を保持 .保留空格
+    es: nn Conservar espacios iniciales y finales .保留空格
+    de: nn Führende und abschließende Leerzeichen behalten .保留空格
+    fr: nn Conserver les espaces au début et à la fin .保留空格
+    ko: "nn 앞뒤 공백 유지 .保留空格"
+  keepSpace:
+    en: keepSpace Keep leading and trailing spaces .保留空格
+    zh-TW: keepSpace 保留前後空格 .保留空格
+    ja: keepSpace 前後の空白を保持 .保留空格
+    es: keepSpace Conservar espacios iniciales y finales .保留空格
+    de: keepSpace Führende und abschließende Leerzeichen behalten .保留空格
+    fr: keepSpace Conserver les espaces au début et à la fin .保留空格
+    ko: "keepSpace 앞뒤 공백 유지 .保留空格"
+  ctrlC:
+    en: ctrlC Copy
+    zh-TW: ctrlC 複製
+    ja: ctrlC コピー
+    es: ctrlC Copiar
+    de: ctrlC Kopieren
+    fr: ctrlC Copier
+    ko: "ctrlC 복사"
+  编号:
+    en: Number - Keyword number
+    zh-TW: 編號 - 關鍵字編號
+    ja: 番号 - キーワード番号
+    es: Número - Número de palabra clave
+    de: Nummer - Schlüsselwortnummer
+    fr: Numéro - Numéro du mot-clé
+    ko: "번호 - 키워드 번호"
+  定时任务:
+    en: Scheduled task
+    zh-TW: 排程工作
+    ja: スケジュールタスク
+    es: Tarea programada
+    de: Geplante Aufgabe
+    fr: Tâche planifiée
+    ko: "예약 작업"
+  cmd:
+    en: cmd .cmd Run system command
+    zh-TW: cmd .cmd 執行系統命令
+    ja: cmd .cmd システムコマンドを実行
+    es: cmd .cmd Ejecutar comando del sistema
+    de: cmd .cmd Systembefehl ausführen
+    fr: cmd .cmd Exécuter une commande système
+    ko: "cmd .cmd 시스템 명령 실행"
+  cmdShow:
+    en: cmdShow .cmd Run system command - Show window
+    zh-TW: cmdShow .cmd 執行系統命令 - 顯示視窗
+    ja: cmdShow .cmd システムコマンドを実行 - ウィンドウを表示
+    es: cmdShow .cmd Ejecutar comando del sistema - Mostrar ventana
+    de: cmdShow .cmd Systembefehl ausführen - Fenster anzeigen
+    fr: cmdShow .cmd Exécuter une commande système - Afficher la fenêtre
+    ko: "cmdShow .cmd 시스템 명령 실행 - 창 표시"
+  readLine:
+    en: readLine Read file line by line
+    zh-TW: readLine 逐行讀取檔案
+    ja: readLine ファイルを行単位で読み取り
+    es: readLine Leer archivo línea por línea
+    de: readLine Datei zeilenweise lesen
+    fr: readLine Lire le fichier ligne par ligne
+    ko: "readLine 파일을 한 줄씩 읽기"
+  hasCase:
+    en: hasCase Not current case executed from previous case
+    zh-TW: hasCase 非目前case 從先前case執行
+    ja: hasCase 現在のcase以外 前のcaseから実行
+    es: hasCase No es el case actual ejecución desde el case anterior
+    de: hasCase Nicht aktueller case Ausführung vom vorherigen case
+    fr: hasCase Pas le case actuel exécution depuis le case précédent
+    ko: "hasCase 이전 case에서 이어서 실행된 현재 case가 아님"
+  ifHasCase:
+    en: ifHasCase Executed from previous case
+    zh-TW: ifHasCase 從先前case執行
+    ja: ifHasCase 前のcaseから実行
+    es: ifHasCase Ejecutado desde el case anterior
+    de: ifHasCase Vom vorherigen case ausgeführt
+    fr: ifHasCase Exécuté depuis le case précédent
+    ko: "ifHasCase 이전 case에서 이어서 실행됨"
+  ifNoCase:
+    en: ifNoCase Not executed from previous case
+    zh-TW: ifNoCase 不是從先前case執行
+    ja: ifNoCase 前のcaseからの実行ではない
+    es: ifNoCase No ejecutado desde el case anterior
+    de: ifNoCase Nicht vom vorherigen case ausgeführt
+    fr: ifNoCase Non exécuté depuis le case précédent
+    ko: "ifNoCase 이전 case에서 이어서 실행되지 않음"
+  hasPerfectMatch:
+    en: hasPerfectMatch Has exact command match exact match
+    zh-TW: hasPerfectMatch 有完全命令相符 完全相符
+    ja: hasPerfectMatch 完全一致のコマンドあり 完全一致
+    es: hasPerfectMatch Hay coincidencia exacta de comando coincidencia exacta
+    de: hasPerfectMatch Exakte Befehlsübereinstimmung vorhanden exakte Übereinstimmung
+    fr: hasPerfectMatch Correspondance exacte de commande présente correspondance exacte
+    ko: "hasPerfectMatch 정확히 일치하는 명령 있음 정확히 일치"
+  isEditFast:
+    en: isEditFast Editing fast
+    zh-TW: isEditFast 正在編輯fast
+    ja: isEditFast fastを編集中
+    es: isEditFast Editando fast
+    de: isEditFast fast wird bearbeitet
+    fr: isEditFast Édition de fast
+    ko: "isEditFast fast 편집 중"
+  返回:
+    en: Return Command(clipboard) returnCmd
+    zh-TW: 傳回 命令(剪貼簿) returnCmd
+    ja: 返す コマンド(クリップボード) returnCmd
+    es: Devolver Comando(portapapeles) returnCmd
+    de: Zurückgeben Befehl(Zwischenablage) returnCmd
+    fr: Renvoyer Commande(presse-papiers) returnCmd
+    ko: "반환 명령(클립보드) returnCmd"
+  once:
+    en: once Once
+    zh-TW: once 一次
+    ja: once 1回
+    es: once Una vez
+    de: once Einmal
+    fr: once Une fois
+    ko: "once 한 번"
+  修改:
+    en: Modify File modification time
+    zh-TW: 修改 檔案修改時間
+    ja: 変更 ファイル更新時刻
+    es: Modificar Fecha de modificación del archivo
+    de: Ändern Dateiänderungszeit
+    fr: Modifier Date de modification du fichier
+    ko: "수정 파일 수정 시간"
+  代码块:
+    en: Code block yml config
+    zh-TW: 程式碼區塊 yml config
+    ja: コードブロック yml config
+    es: Bloque de código yml config
+    de: Codeblock yml config
+    fr: Bloc de code yml config
+    ko: "코드 블록 yml config"
+  position:
+    en: position Position
+    zh-TW: position 定位
+    ja: position 位置決め
+    es: position Posicionar
+    de: position Positionieren
+    fr: position Positionner
+    ko: "position 위치"
+  addRun:
+    en: addRun addCmd Add command ➞ fast.exe
+    zh-TW: addRun addCmd 新增命令 ➞ fast.exe
+    ja: addRun addCmd コマンドを追加 ➞ fast.exe
+    es: addRun addCmd Añadir comando ➞ fast.exe
+    de: addRun addCmd Befehl hinzufügen ➞ fast.exe
+    fr: addRun addCmd Ajouter une commande ➞ fast.exe
+    ko: "addRun addCmd 명령 추가 ➞ fast.exe"
+  addFocusRuns:
+    en: addFocusRuns Add focus commands ➞ fast.exe
+    zh-TW: addFocusRuns 新增焦點命令 ➞ fast.exe
+    ja: addFocusRuns フォーカスコマンドを追加 ➞ fast.exe
+    es: addFocusRuns Añadir comandos de foco ➞ fast.exe
+    de: addFocusRuns Fokusbefehle hinzufügen ➞ fast.exe
+    fr: addFocusRuns Ajouter des commandes de focus ➞ fast.exe
+    ko: "addFocusRuns 포커스 명령 추가 ➞ fast.exe"
+  stat:
+    en: stat File attributes 修改时间1
+    zh-TW: stat 檔案屬性 修改时间1
+    ja: stat ファイル属性 修改时间1
+    es: stat Atributos del archivo 修改时间1
+    de: stat Dateiattribute 修改时间1
+    fr: stat Attributs du fichier 修改时间1
+    ko: "stat 파일 속성 修改时间1"
+  文档:
+    en: Documentation Hints
+    zh-TW: 文件 提示
+    ja: ドキュメント ヒント
+    es: Documentación Sugerencias
+    de: Dokumentation Hinweise
+    fr: Documentation Indications
+    ko: "문서 안내"
+  __emptyRemove__:
+    en: __emptyRemove__ Blank-line-delete delete-blank
+    zh-TW: __emptyRemove__ 空行-刪除 空刪除
+    ja: __emptyRemove__ 空行-削除 空白削除
+    es: __emptyRemove__ Línea-vacía-eliminar eliminar-vacíos
+    de: __emptyRemove__ Leerzeile-löschen Leere-löschen
+    fr: __emptyRemove__ Ligne-vide-supprimer supprimer-vide
+    ko: "__emptyRemove__ 빈 줄 삭제 delete-blank"
+  __indent__:
+    en: __indent__ Indent
+    zh-TW: __indent__ 縮排
+    ja: __indent__ インデント
+    es: __indent__ Sangrar
+    de: __indent__ Einrücken
+    fr: __indent__ Indenter
+    ko: "__indent__ 들여쓰기"
+  trimmedCommandArguments:
+    zh-CN: argStrTrim argTrim - 命令参数
+    en: argStrTrim argTrim - Command arguments .命令参数
+    zh-TW: argStrTrim argTrim - 命令參數 .命令参数
+    ja: argStrTrim argTrim - コマンド引数 .命令参数
+    es: argStrTrim argTrim - Argumentos del comando .命令参数
+    de: argStrTrim argTrim - Befehlsargumente .命令参数
+    fr: argStrTrim argTrim - Arguments de commande .命令参数
+    ko: "argStrTrim argTrim - 명령 인수 .命令参数"
+  debounceWithId:
+    zh-CN: 防抖 节流1 - 开始
+    en: Debounce 节流1 - Leading edge .防抖 .开始
+    zh-TW: 防抖 节流1 - 開始 .防抖 .开始
+    ja: デバウンス 节流1 - 開始時 .防抖 .开始
+    es: Antirrebote 节流1 - Inicio .防抖 .开始
+    de: Entprellen 节流1 - Anfang .防抖 .开始
+    fr: Anti-rebond 节流1 - Début .防抖 .开始
+    ko: "디바운스 节流1 - 시작 시 실행 .防抖 .开始"
+  simpleDebounce:
+    zh-CN: 防抖 简单 节流1 - 开始
+    en: Simple debounce 节流1 - Leading edge .防抖 .简单 .开始
+    zh-TW: 簡單防抖 节流1 - 開始 .防抖 .简单 .开始
+    ja: 簡単なデバウンス 节流1 - 開始時 .防抖 .简单 .开始
+    es: Antirrebote simple 节流1 - Inicio .防抖 .简单 .开始
+    de: Einfaches Entprellen 节流1 - Anfang .防抖 .简单 .开始
+    fr: Anti-rebond simple 节流1 - Début .防抖 .简单 .开始
+    ko: "간단한 디바운스 节流1 - 시작 시 실행 .防抖 .简单 .开始"
+  sendToChrome:
+    en: sendToChrome - Send to Chrome send chrome
+    zh-CN: sendToChrome - 发送到 Chrome send chrome
+    zh-TW: sendToChrome - 傳送至 Chrome send chrome
+    ja: sendToChrome - Chrome に送信 send chrome
+    es: sendToChrome - Enviar a Chrome send chrome
+    de: sendToChrome - An Chrome senden send chrome
+    fr: sendToChrome - Envoyer à Chrome send chrome
+    ko: "sendToChrome - Chrome에 전송 send chrome"
+  demo:
+    en: demo
+    zh-CN: demo
+    zh-TW: demo
+    ja: demo
+    es: demo
+    de: demo
+    fr: demo
+    ko: "demo"
+commandOptions:
+  leading:
+    en: Leading edge
+    zh-TW: ["開始","Leading edge"]
+    ja: ["開始時","Leading edge"]
+    es: ["Inicio","Leading edge"]
+    de: ["Anfang","Leading edge"]
+    fr: ["Début","Leading edge"]
+    ko: "시작 시 실행"

@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  synchronized:
+    en: synchronized Synchronized
+    zh-TW: synchronized 同步
+    ja: synchronized 同期
+    es: synchronized Sincronizado
+    de: synchronized Synchronisiert
+    fr: synchronized Synchronisé
+    ko: "synchronized 동기화"

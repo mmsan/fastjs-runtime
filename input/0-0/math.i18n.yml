@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  索引:
+    en: Index
+    zh-TW: 索引
+    ja: インデックス
+    es: Índice
+    de: Index
+    fr: Indice
+    ko: "인덱스"

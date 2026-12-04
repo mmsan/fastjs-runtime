@@ -1,0 +1,2 @@
+# Preserve measured production UI bytes during checkout.
+/config-web-dist/** -text

@@ -1,0 +1,10 @@
+defaultLocale: zh-CN
+cmd:
+  注释:
+    en: Comment
+    zh-TW: 註解
+    ja: コメント
+    es: Comentario
+    de: Kommentar
+    fr: Commentaire
+    ko: "주석"
