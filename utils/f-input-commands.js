@@ -111,6 +111,55 @@ export async function clickText(text, range, {isNotExitTimeout, throwOnTimeout =
   return r
 }
 
+/**
+ * Search multiple regions with findText and click the first match in the original foreground window.
+ * @param {string|string[]} text - Text to match
+ * @param {Array} ranges - One or more ranges accepted by findText
+ * @param {object} [options] - The same options as clickText
+ * @returns {Promise<string|false>} Matched search text, or false on an allowed timeout
+ */
+export async function clickTextInRegions(text, ranges, {
+  isNotExitTimeout, throwOnTimeout = !isNotExitTimeout, timeout = 6000,
+  result = {}, isCompleteMatch = false, isFromBottom = false,
+} = {}) {
+  if(!Array.isArray(ranges) || !ranges.length) throw new TypeError('clickTextInRegions requires at least one range')
+
+  const target = await f.emit('captureClickTarget', {})
+  if(target?.ok !== true) throw new Error(f.t('clickText target unavailable'))
+
+  const deadline = Date.now() + timeout
+  const notFound = new Error(`${f.t('clickText not found:')} ${text} .`)
+  let finished = false
+  let match
+  try {
+    match = await Promise.any(Array.from(ranges, async range => {
+      while(!finished && Date.now() <= deadline) {
+        await f.sleep(188)
+        if(finished) break
+        const candidate = await f.findText(text, range, {isCompleteMatch, isFromBottom})
+        if(Number.isFinite(candidate.x) && Number.isFinite(candidate.y)) return candidate
+      }
+      throw notFound
+    }))
+  } catch (error) {
+    const failure = error.errors?.findIndex(cause => cause !== notFound) ?? -1
+    if(failure >= 0) throw error.errors[failure]
+    if(throwOnTimeout === false) return false
+    throw notFound
+  } finally {
+    // An OCR request already submitted to the Host may still finish.
+    finished = true
+  }
+
+  const {x, y, search, text: allText} = match
+  const clicked = await f.emit('guardedClick', {target: target.target, x: Math.trunc(x), y: Math.trunc(y)})
+  if(clicked?.ok !== true) throw new Error(f.t('clickText target changed or point is outside the target'))
+  result.text = allText
+  result.search = search
+  await f.sleep(200)
+  return search
+}
+
 /** Captures bounded metadata without retaining recognized text or changing click validation. */
 async function traceCodexClick(id, phase, details, capture = false) {
   try {

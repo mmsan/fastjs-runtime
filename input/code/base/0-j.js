@@ -16,7 +16,6 @@ export async function main({argStr, child}) {
       if(!f.isEndSpace &&
         !_.replace(argStr, /((?<!\\)`).*?((?<!\\)`)/g, '').includes('`') &&
         /['"]/g.test(f.argStrEncode)) {
-        f.show([' 37 :| '], true)
         f.argStrEncode = _.replace(f.argStrEncode, /(?<!\\)['"](?=[^'"]*$)/g, '`')
         argStr = f.decoderString(f.argStrEncode)
 

@@ -4,6 +4,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import {randomUUID} from 'node:crypto'
 
+export {captureWindowSnapshot, getChangedRegion} from './screen-change.js'
 
 const sharp = (await import('sharp')).default
 const imageminJpegtran = (await import('imagemin-jpegtran')).default
