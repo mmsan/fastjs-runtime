@@ -11,6 +11,10 @@ on:
         description: Publish the checked archive to npm
         type: boolean
         default: false
+      expected_commit:
+        description: Commit selected by the local release command
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -28,6 +32,7 @@ jobs:
       id-token: write
     env:
       RELEASE_VERSION: ${{ inputs.version }}
+      EXPECTED_COMMIT: ${{ inputs.expected_commit }}
       REGISTRY: https://registry.npmjs.org/
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -42,6 +47,10 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$RELEASE_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          if [[ -n "$EXPECTED_COMMIT" && "$EXPECTED_COMMIT" != "$GITHUB_SHA" ]]; then
+            echo 'The selected commit no longer matches main. Review the new commit before retrying.' >&2
+            exit 1
+          fi
           stage="$RUNNER_TEMP/npm-source"
           output="$RUNNER_TEMP/npm-release"
           mkdir "$stage" "$output"
