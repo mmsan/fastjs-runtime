@@ -1,0 +1,122 @@
+name: Publish FastJS Runtime
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable npm version to package
+        required: true
+        type: string
+      publish:
+        description: Publish the checked archive to npm
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fastjs-runtime-npm
+
+jobs:
+  release:
+    if: github.repository == 'mmsan/fastjs-runtime' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      REGISTRY: https://registry.npmjs.org/
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.19.0'
+
+      - name: Pack and check the release archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          stage="$RUNNER_TEMP/npm-source"
+          output="$RUNNER_TEMP/npm-release"
+          mkdir "$stage" "$output"
+          git archive "$GITHUB_SHA" | tar -xf - -C "$stage"
+          cd "$stage"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import fs from 'node:fs'
+          const manifest = JSON.parse(fs.readFileSync('package.json', 'utf8'))
+          assert.equal(manifest.name, 'fastjs-runtime')
+          assert.equal(manifest.private, true)
+          assert.ok(manifest.files?.length)
+          JS
+          npm pkg set "version=$RELEASE_VERSION" repository.type=git repository.url=git+https://github.com/mmsan/fastjs-runtime.git
+          npm pkg delete private
+          npm pack --ignore-scripts --json --pack-destination "$output" > "$output/pack.json"
+          tar -tzf "$output/fastjs-runtime-$RELEASE_VERSION.tgz" > "$output/entries.txt"
+          node --input-type=module - "$output" <<'JS'
+          import assert from 'node:assert/strict'
+          import fs from 'node:fs'
+          import path from 'node:path'
+
+          const output = process.argv[2]
+          const [pack] = JSON.parse(fs.readFileSync(path.join(output, 'pack.json'), 'utf8'))
+          assert.equal(pack.name, 'fastjs-runtime')
+          assert.equal(pack.version, process.env.RELEASE_VERSION)
+          const entries = fs.readFileSync(path.join(output, 'entries.txt'), 'utf8').trim().split('\n')
+          assert.deepEqual(entries.sort(), pack.files.map(file => 'package/' + file.path).sort())
+          const paths = new Set(pack.files.map(file => file.path))
+          assert.equal(paths.size, entries.length)
+          for (const file of paths) {
+            assert.doesNotMatch(file, /(?:^|\/)(?:\.[^/]+|dev|tests?|__tests__|logs?|temp|cache|backups?)(?:\/|$)|\.(?:db|sqlite3?|log|bak|pem|key)$/i)
+          }
+          for (const file of ['fast.js', 'proto/exe.proto', 'config-web-dist/THIRD-PARTY-NOTICES.txt']) assert.ok(paths.has(file), file)
+          for (const entry of ['index.html', 'api-device.html']) {
+            const file = 'config-web-dist/' + entry
+            assert.ok(paths.has(file), file)
+            const html = fs.readFileSync(file, 'utf8')
+            const assets = [...html.matchAll(/\b(?:src|href)\s*=\s*["']\/config\/(assets\/[^"']+)["']/g)].map(match => match[1])
+            assert.ok(assets.some(asset => asset.endsWith('.js')) && assets.some(asset => asset.endsWith('.css')), entry)
+            for (const asset of assets) assert.ok(paths.has('config-web-dist/' + asset), asset)
+          }
+          console.log(pack.name, pack.version, paths.size + ' files', pack.integrity)
+          JS
+          cd "$output"
+          sha256sum "fastjs-runtime-$RELEASE_VERSION.tgz" | tee SHA256SUMS
+
+      - name: Retain the checked archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fastjs-runtime-${{ inputs.version }}
+          path: ${{ runner.temp }}/npm-release/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish and verify on the public registry
+        if: inputs.publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/npm-release"
+          archive="fastjs-runtime-$RELEASE_VERSION.tgz"
+          sha256sum -c SHA256SUMS
+          export PUBLISHED_VERSIONS
+          PUBLISHED_VERSIONS="$(npm view fastjs-runtime versions --json --registry "$REGISTRY" --prefer-online)"
+          node --input-type=module -e 'import assert from "node:assert/strict"; assert.ok(!JSON.parse(process.env.PUBLISHED_VERSIONS).includes(process.env.RELEASE_VERSION), "Version already exists")'
+          npm publish "./$archive" --registry "$REGISTRY" --access public --tag latest --ignore-scripts
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            latest="$(npm view fastjs-runtime dist-tags.latest --registry "$REGISTRY" --prefer-online)"
+            if [[ "$latest" = "$RELEASE_VERSION" ]] &&
+               curl -fsS "$REGISTRY"'fastjs-runtime/-/'"$archive" -o public-download.tgz; then
+              printf '%s  public-download.tgz\n' "$(cut -d ' ' -f 1 SHA256SUMS)" | sha256sum -c -
+              exit 0
+            fi
+            sleep 3
+          done
+          echo 'Publish returned successfully, but registry verification is pending.' >&2
+          exit 1
