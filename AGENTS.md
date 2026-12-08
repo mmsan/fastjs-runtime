@@ -62,6 +62,17 @@ For plugin artifacts, resolve each placeholder to the explicitly selected checko
 
 Only run this when explicitly requested. Read the current versions, increment the patch once, write the same version to all maintained version files including `bridge-version.json`, back up those files, and publish in IDEA → Visual Studio → VS Code order with `-NoVersionBump`. Verify all artifacts and feeds; on failure restore every backup and leave no partial release. IDEA publishing uses the standalone JDK 17 and isolated `.intellijPlatform-release` directory; prefer the bundled Gradle distribution when available.
 
+## Publish fastjs-runtime to npm
+
+Publish only when explicitly requested for a specific version. Review and commit the intended runtime changes on `main` in `D:/v/fastjs-runtime`. GitHub CLI needs a one-time sign-in with write access to `mmsan/fastjs-runtime` (`gh auth login --hostname github.com`). Run from the runtime root and substitute the requested version.
+
+```powershell
+.\publish-npm.ps1 1.0.2 -Preview  # Build and check the archive
+.\publish-npm.ps1 1.0.2           # Publish the approved version to npm
+```
+
+The command pushes the selected commit and prints the GitHub Actions run URL. The workflow verifies the commit SHA and uses npm Trusted Publishing for the `fastjs-runtime` package. Wait for a successful run, then confirm the exact version and `latest` on the official npm registry. If dispatch or publication is uncertain, check the existing run and registry before retrying. The [npm release guide](D:/Obsidian/knowledge/projects/fastjs-runtime/npm-release.md) covers archive verification and manual recovery.
+
 ## Script configuration and feature identity
 
 - For startup/reconnect/admission changes, distinguish authenticated transport, current protected configuration, completed package-data recovery and actual execution. Reject stale, disabled or incomplete registrations before asynchronous recovery; capture the original grant snapshot and invocation epoch, then recheck both after every admission await. Never let an old callback borrow replacement-session authority or wait recursively for the refresh that is awaiting that callback.
