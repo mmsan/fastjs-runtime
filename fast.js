@@ -29,7 +29,7 @@ import {createPackageInstallRuntime} from './utils/package-install-runtime.js'
 import {createPackageDataRuntime} from './utils/package-data-runtime.js'
 import {createPackageUtilities, commitPersonalUtilities} from './utils/package-utilities.js'
 import {runtimeScriptDatabase} from './utils/script-storage.js'
-import {canonicalFeatureId} from './utils/feature-id.js'
+import {canonicalBase62FeatureId, canonicalFeatureId} from './utils/feature-id.js'
 import {featureDirectories, parseFeatureSource} from './utils/feature-metadata.js'
 import {requestScriptPackage} from './utils/script-package.js'
 import {createConfigurationPolicyHooks} from './utils/config-web/policy.js'
@@ -1795,8 +1795,16 @@ app.use(async (ctx, next) => {
     capability?.dispose()
   }
 })
-// Do not increase the ordinary JSON limit for authenticated or local callers.
-app.use(bodyParser({jsonLimit: '1mb', formLimit: '56kb', textLimit: '1mb'}))
+const parseApiBody = bodyParser({jsonLimit: '1mb', formLimit: '56kb', textLimit: '1mb'})
+const parseClipboardUpload = bodyParser({enableTypes: ['json'], jsonLimit: '24mb'})
+const clipboardUploadFeatureId = canonicalBase62FeatureId('3Mv0rMvi1Fb2g49MxNpOcE')
+app.use((ctx, next) => {
+  const feature = ctx.state[apiCapability]?.feature
+  // A 16 MiB clipboard attachment needs room for Base64 and the JSON envelope.
+  if(ctx.path === '/copy' && feature?.id === clipboardUploadFeatureId && ctx.is('application/json'))
+    return parseClipboardUpload(ctx, next)
+  return parseApiBody(ctx, next)
+})
 // Static inventory routing allows newly enabled API features without importing pending modules.
 app.use(async (ctx, next) => {
   const state = ctx.state[apiCapability]
