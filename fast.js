@@ -697,8 +697,9 @@ const packageInstaller = createPackageInstallRuntime({
       }
       for(const file of plan.files) if(file.endsWith('.i18n.yml')) invalidateI18n(file)
       packageUtilities.invalidate()
-      await loadPersonalUtilities(true, assertCurrent)
+      const utilities = await importPersonalUtilities(String(++utilityRevision))
       assertCurrent()
+      rememberPersonalUtilities(commitPersonalUtilities(f, utilities, personalUtilityBindings, new Set(Object.keys(runtimeUtilityDescriptors))))
       await refreshFeatures()
     } finally {suppressPackageReload=false}
   }),
