@@ -111,7 +111,10 @@ export function createUnidentifiedConfiguration({service,roots,assignIdentity,re
       invariant(entries.size<=20000,'INVENTORY_LIMIT','Too many in-memory file views.',422)
     },
     summaries:()=>[...locations.values()].filter(ref=>{const item=entry(ref);return !item.promotedId&&!service.inventory.has(item.attempt?.id)}).map(ref=>details(ref).script),
-    searchNames:ref=>entries.get(ref)?.feature.searchNames || [],
+    searchNames(ref) {
+      const feature=entries.get(ref)?.feature
+      return feature?[feature.name,...(feature.searchNames||[])]:[]
+    },
     // Only this read-only registered inventory supplies missing-ID runtime descriptors.
     executionEntries:()=>[...locations.values()].map(entry).filter(item=>!item.promotedId&&!service.inventory.has(item.attempt?.id)).map(item=>{
       current(item)

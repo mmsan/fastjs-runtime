@@ -6,6 +6,7 @@ import path from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
 import {createHash} from 'node:crypto'
 import {validateConfigValue,isConfigValuePresent,parseConfigType} from '../feature-metadata.js'
+import {simpleName} from '../f-str.js'
 import {canonicalFeatureId,canonicalBase62FeatureId,base62FeatureId,matchesFeatureIdQuery} from '../feature-id.js'
 import {validateSchedule} from './schedule.js'
 import {ConfigError, invariant} from './errors.js'
@@ -99,9 +100,15 @@ export class ConfigService extends EventEmitter {
     const adjustmentFields=feature.fields.filter(field=>fieldNeedsAdjustment(field,row)).map(field=>field.key)
     return {configurationState: adjustmentFields.length ? 'needs-adjustment' : missingRequiredFields.length ? 'needs-configuration' : 'ready', missingRequiredFields,adjustmentFields}
   }
-  summary(feature,row = this.repository.read(feature.id)) {
+  /** Resolves the full command title, including searchable words hidden in its display label. */
+  commandTitle(feature,row) {
     const bound= !feature.conflict && this.displayBindingMatches(feature,row)
-    return {revision:this.revision(feature,row),id:feature.id,rootId:feature.libraryId,sourceKind:['private','public'].includes(feature.sourceKind)?feature.sourceKind:'unknown',canExportScriptPackage:feature.sourceKind==='private'&&feature.canExportScriptPackage===true&&!feature.conflict,rootLabel:typeof feature.root==='string'&&feature.root?path.resolve(feature.root):feature.rootLabel||('库 · '+feature.libraryId.slice(0,8)),displayId:this.displayId(feature.id),idEncoding:this.displayId(feature.id)===feature.id?'uuid':'base62',name:(bound?row.aliases?.['']:null) || feature.name || path.basename(feature.relativePath),fileName:path.basename(feature.relativePath),relativePath:feature.relativePath,group:feature.group || feature.relativePath.split('/')[0],state:this.state(feature,row),...this.configuration(feature,row),description:feature.description || '',fieldCount:feature.fields.length}
+    return (bound?row.aliases?.['']:null) || feature.name || ''
+  }
+  summary(feature,row = this.repository.read(feature.id)) {
+    const title=this.commandTitle(feature,row),fileName=path.basename(feature.relativePath)
+    const name=simpleName(title,{hiddenKeywordsOnly:true}).trim() || title || fileName
+    return {revision:this.revision(feature,row),id:feature.id,rootId:feature.libraryId,sourceKind:['private','public'].includes(feature.sourceKind)?feature.sourceKind:'unknown',canExportScriptPackage:feature.sourceKind==='private'&&feature.canExportScriptPackage===true&&!feature.conflict,rootLabel:typeof feature.root==='string'&&feature.root?path.resolve(feature.root):feature.rootLabel||('库 · '+feature.libraryId.slice(0,8)),displayId:this.displayId(feature.id),idEncoding:this.displayId(feature.id)===feature.id?'uuid':'base62',name,fileName,relativePath:feature.relativePath,group:feature.group || feature.relativePath.split('/')[0],state:this.state(feature,row),...this.configuration(feature,row),description:feature.description || '',fieldCount:feature.fields.length}
   }
   locate({id,idEncoding,fieldKey}={}) {
     if(this.unidentified?.has(id))return this.unidentified.locate(id,fieldKey)
@@ -125,7 +132,11 @@ export class ConfigService extends EventEmitter {
     const term=fold(query), rows=new Map(this.repository.rows().map(row=>[row.id,row]))
     const compare=new Intl.Collator(locale,{numeric:true}).compare
     // Index presentation names only, never fields, values, credentials or subcommands.
-    const searchNames=item=>this.inventory.get(item.id)?.searchNames || this.unidentified?.searchNames?.(item.id) || []
+    const searchNames=item=>{
+      const feature=this.inventory.get(item.id)
+      if(!feature)return this.unidentified?.searchNames?.(item.id) || []
+      return [this.commandTitle(feature,rows.get(item.id)),feature.name,...(feature.searchNames||[])]
+    }
     const all=[...[...this.inventory.values()].map(feature=>this.summary(feature,rows.get(feature.id))),...(this.unidentified?.summaries()||[])]
       .filter(item=>!term || matchesFeatureIdQuery(item.id,query) || [item.name,item.fileName,...searchNames(item)].some(value=>fold(value).includes(term)))
       .sort((a,b)=>compare(a.group,b.group)||compare(a.name,b.name)||(a.id<b.id?-1:a.id>b.id?1:0))

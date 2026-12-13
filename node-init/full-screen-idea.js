@@ -9,6 +9,7 @@ export async function main() {
     controller = createFullScreenEnsurer({
       client: 'fast-idea-bridge',
       identityProperty: '__ideaFocusBridgeIdentity',
+      projectOpenings: true,
       subscribe: subscribeIdeaFocusBridge,
       sendAndWait: sendToIdeaFocusBridgeProjectAndWait,
     })

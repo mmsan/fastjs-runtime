@@ -4,6 +4,14 @@ import _ from 'lodash'
 import {_stringify, toYamlSafeValue, yml, pyCallbacks as __state_pyCallbacks, processShowEvents, phone, reactiveMap, isPlainObject, createReactive, types, createDeepProxy, exe} from './f-state.js'
 
 /**
+ * Check whether the current foreground focus accepts text input.
+ * @returns {Promise<boolean|undefined>} The Host result, if present.
+ */
+export async function isInputable() {
+  return (await f.emit('isInputable', {}))?.result
+}
+
+/**
  * Enter a postfix and trigger IDE postfix completion
  * @param {string} argStr - Argument text already entered
  * @param {string} postfix - Postfix text to trigger

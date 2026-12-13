@@ -62,8 +62,8 @@ export const getCode = (text) => {
  */
 export function getPaths(text) {
   let linkPaths = []
-  for(let match of text.matchAll(/\]\(([a-zA-Z]:[\\/])/g)) {
-    let start = match.index + 2
+  for(let match of text.matchAll(/\]\(\/?(?=[a-zA-Z]:[\\/])/g)) {
+    let start = match.index + match[0].length
     let depth = 1
     for(let i = start; i < text.length; i++) {
       if(text[i] === '(') depth++

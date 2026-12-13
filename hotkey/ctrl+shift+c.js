@@ -51,8 +51,7 @@ async function tryCopyResourcePath(context) {
 async function main_({context, isNest}, upOrDown) {
   const isIde = f.isIdea64() || f.isVisualStudio() || f.isVsCode()
   if(isIde) {
-    let {result} = await f.emit('isInputable', {})
-    if(!result) {
+    if(!await f.isInputable()) {
       if(await tryCopyResourcePath(context)) return true
       return
     }

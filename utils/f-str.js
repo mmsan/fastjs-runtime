@@ -56,13 +56,22 @@ export function getWidth(str, isPrecise) {
 }
 
 
+const hiddenInlineCommandKeyword = /\s+\.[^\s\]]+/g
+
 /**
  * Simplify a display name by removing suffixes and normalizing type markers
  * @param {*} v - Value to generate a name from
+ * @param {{hiddenKeywordsOnly?: boolean}} [options] - Apply only the desktop rules for dot-marked search words
  * @returns {string} Short display text
  */
-export function simpleName(v) {
-  v = _.replace(v, /\s+\.[^\s\]]+/g, '') // xx .yy ➞ xx
+export function simpleName(v, options) {
+  if(options?.hiddenKeywordsOnly) {
+    if(v.includes(' ')) {
+      v = v.replace(/^\.[^\s\]]+\s*/, '').replace(hiddenInlineCommandKeyword, '').replace(/\s+\]/g, ']')
+    }
+    return v.replace(/\.(?=\s|$)/g, '')
+  }
+  v = _.replace(v, hiddenInlineCommandKeyword, '') // xx .yy ➞ xx
   v = _.replace(v, f.types, '__f.types__')
   v = _.replace(v, /(?<=[\u4E00-\u9FA5]+|[A-Za-z]{3,})\d+/g, '') // xx2 ➞ xx
   v = _.replace(v, '__f.types__', '<f.types>')

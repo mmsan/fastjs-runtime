@@ -2,7 +2,8 @@
 
 const retryDelaysMs = [0, 100, 300, 700, 1_500, 3_000, 5_000]
 
-export function createFullScreenEnsurer({client, identityProperty, subscribe, sendAndWait, debug = false}) {
+/** Confirms fullscreen for supported editor startup or project-open notifications. */
+export function createFullScreenEnsurer({client, identityProperty, subscribe, sendAndWait, projectOpenings = false, debug = false}) {
   const requests = new Map()
 
   function log(message) {
@@ -48,7 +49,7 @@ export function createFullScreenEnsurer({client, identityProperty, subscribe, se
   }
 
   function stillEligible(request) {
-    return Date.now() <= request.until
+    return Date.now() <= request.until && (!request.ws || request.ws.readyState === request.ws.OPEN)
   }
 
   async function queryFullScreen(request) {
@@ -56,8 +57,8 @@ export function createFullScreenEnsurer({client, identityProperty, subscribe, se
     let result = await sendAndWait(request.target.name, {
       type: 'command.isFullScreen',
       payload: {},
-    }, {...request.target.options, includeTarget: false, timeoutMs: 1_200})
-    if (!result?.success && result.error?.code === 'UNKNOWN_COMMAND') {
+    }, {...request.target.options, includeTarget: Boolean(request.ws), timeoutMs: 1_200})
+    if (!result?.success && result?.error?.code === 'UNKNOWN_COMMAND' && !request.ws) {
       result = await sendAndWait(request.target.name, {
         type: 'command.getState',
         payload: {},
@@ -65,7 +66,8 @@ export function createFullScreenEnsurer({client, identityProperty, subscribe, se
     }
     if (!result?.success) {
       log(`全屏状态查询失败；错误=${result?.error?.code || 'unknown'}；详情=${result?.error?.message || 'unknown'}`)
-      return {value: null, unsupported: result?.error?.code === 'UNSUPPORTED'}
+      const code = result?.error?.code
+      return {value: null, unsupported: code === 'UNSUPPORTED' || (request.ws && code === 'NO_PROJECT')}
     }
     const value = result.data?.fullScreen
     log(`收到全屏状态；值=${typeof value === 'boolean' ? value : 'unknown'}`)
@@ -77,16 +79,21 @@ export function createFullScreenEnsurer({client, identityProperty, subscribe, se
     request.running = true
     try {
       const state = await queryFullScreen(request)
+      if (request.ws && (!current(request) || !stillEligible(request))) return finish(request)
       if (state.value === true) return finish(request)
       if (state.unsupported) return finish(request)
-      if (state.value !== true) {
+      if (!request.awaitingTransition && (state.value === false || !request.ws)) {
         log(`发送 command.fullScreen；项目=${request.target.name}`)
         const result = await sendAndWait(request.target.name, {
           type: 'command.fullScreen',
           payload: {},
         }, {...request.target.options, timeoutMs: 1_500})
         log(`command.fullScreen 已返回；成功=${result?.success === true}${result?.error ? `；错误=${result.error.code || 'unknown'}；详情=${result.error.message || 'unknown'}` : ''}`)
-        if (result?.success === true) return finish(request)
+        if (result?.success === true) {
+          if (!request.ws || result.data?.fullScreen !== false) return finish(request)
+          // IDEA can accept the action before the native transition has completed.
+          request.awaitingTransition = true
+        }
       }
     } catch (error) {
       log(`全屏处理异常；${error?.message || error}`)
@@ -105,6 +112,7 @@ export function createFullScreenEnsurer({client, identityProperty, subscribe, se
 
   function ensureFullScreen(message, ws, source) {
     if (!isBridgeHello(message)) return
+    if (projectOpenings && message.payload.capabilities?.includes('projectOpenedFullScreen')) return
     const until = Number(message.payload?.startupFullScreenUntil)
     log(`收到 bridge.hello；fullScreen=${message.payload?.fullScreen ?? 'unknown'}，截至=${Number.isFinite(until) ? until - Date.now() : 'unknown'}ms`)
     if (!Number.isFinite(until) || until <= Date.now()) return log('不执行全屏：首次连接窗口已结束或不存在')
@@ -117,10 +125,27 @@ export function createFullScreenEnsurer({client, identityProperty, subscribe, se
     run(request).catch(() => finish(request))
   }
 
+  /** Targets exactly the project and socket that reported a new IDEA window. */
+  function ensureOpenedProjectFullScreen(message, ws, source) {
+    const {project, startupFullScreenUntil: until} = message.payload ?? {}
+    if (identity(ws).client !== client || !source?.instanceId || !project?.name || !project.projectId || !project.basePath ||
+        !Number.isFinite(until) || until <= Date.now()) return
+    const key = `${requestKey(ws, source)}:${project.projectId}`
+    const previous = requests.get(key)
+    if (previous?.until >= until) return
+    if (previous) finish(previous)
+    const target = {name: project.name, options: {client: {ws, source}, project, responseSocket: ws}}
+    const request = {key, ws, until, target, attempt: 0, timer: null, running: false}
+    requests.set(key, request)
+    run(request).catch(() => finish(request))
+  }
+
   const unsubscribe = subscribe('bridge.hello', ensureFullScreen)
+  const unsubscribeProjectOpenings = projectOpenings ? subscribe('project.opened', ensureOpenedProjectFullScreen) : null
   return {
     dispose() {
       unsubscribe()
+      unsubscribeProjectOpenings?.()
       for (const request of requests.values()) if (request.timer) clearTimeout(request.timer)
       requests.clear()
     },

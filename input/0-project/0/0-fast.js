@@ -619,7 +619,7 @@ export async function main({child, argStr}) {
       // <<< ^\s*$
       // language=text
       await f.inputSync(f.surplusNoLastExpression + `
-        if(_.get(await f.emit('isInputable', {}), 'result')) {
+        if(await f.isInputable()) {
           ${f.end}
         }
       `)

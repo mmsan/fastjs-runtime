@@ -142,10 +142,24 @@ export function getCurrentConfigurationFile(sourceWindow) {
     String(window.process || '').toLowerCase() !== sourceWindow.process)) return null
   const bridge = getBridge(entry), states = f[entry.stateName]
   if (!(bridge?.clients instanceof Map) || !(states instanceof Map)) return null
-  const client = packageClient(bridge.clients, states, window, entry.platform !== 'vscode', 'state')
+  const hwnd = String(window.hwnd)
+  let client
+  if (entry.platform === 'idea') {
+    // The editor's window may have opened after the connection's initial window inventory.
+    const matches = [...bridge.clients.values()].filter(candidate => {
+      const state = states.get(candidate.source?.instanceId)
+      return candidate.ws?.readyState === 1 && candidate.identity?.capabilities?.includes('state') &&
+        state?.ws === candidate.ws && state.message?.payload?.activeEditor?.windowHandle === hwnd
+    })
+    if (matches.length > 1) return null
+    client = matches[0]
+  }
+  client ??= packageClient(bridge.clients, states, window, entry.platform !== 'vscode', 'state')
   const state = client && states.get(client.source.instanceId)
   if (!state || state.ws !== client.ws) return null
-  const file = packageFile({success:true,data:{file:state.message?.payload?.activeEditor?.file}})
+  const editor = state.message?.payload?.activeEditor
+  if (entry.platform === 'idea' && editor?.windowHandle !== undefined && editor.windowHandle !== hwnd) return null
+  const file = packageFile({success:true,data:{file:editor?.file}})
   const recorded = window.filePath
   return file && typeof recorded === 'string' && path.win32.normalize(file).toLowerCase() === path.win32.normalize(recorded).toLowerCase() ? recorded : null
 }

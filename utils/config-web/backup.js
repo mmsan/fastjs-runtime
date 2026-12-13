@@ -8,6 +8,7 @@ const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value)
 const keys=(value,allowed)=>object(value)&&Object.keys(value).every(key=>allowed.includes(key))
 const states=new Set(['ready','setup-required','unlock-required','recovery-required','unavailable'])
 const statusErrors={BACKUP_RESTORE_RECOVERY_REQUIRED:'BACKUP_RESTORE_RECOVERY_REQUIRED',BACKUP_RESTORE_PENDING:'BACKUP_RESTORE_PENDING',BACKUP_DATA_INVALID:'BACKUP_INVALID',BACKUP_CUSTODY_INVALID:'BACKUP_INVALID',BACKUP_STORAGE_UNAVAILABLE:'BACKUP_WRITE_FAILED',BACKUP_PUBLISH_FAILED:'BACKUP_WRITE_FAILED',BACKUP_STATE_CHANGED:'BACKUP_WRITE_FAILED',BACKUP_NOT_CONFIGURED:'BACKUP_SETUP_REQUIRED',IDENTITY_SCAN_INCOMPLETE:'BACKUP_INVALID',TRUST_REVIEW_PENDING:'BACKUP_INVALID',COMMIT_OUTCOME_UNKNOWN:'COMMIT_OUTCOME_UNKNOWN',BACKUP_WRITE_FAILED:'BACKUP_WRITE_FAILED',BACKUP_INVALID:'BACKUP_INVALID',BACKUP_RECONCILE_FAILED:'BACKUP_RECONCILE_FAILED',BACKUP_UNLOCK_REQUIRED:'BACKUP_UNLOCK_REQUIRED',BACKUP_SETUP_REQUIRED:'BACKUP_SETUP_REQUIRED',REVISION_CONFLICT:'BACKUP_RECONCILE_FAILED'}
+const retryableBackupReads=new Set(['BACKUP_STATUS_READ_FAILED','CONFIGURATION_NOT_READY','PRODUCTION_BRIDGE_UNAVAILABLE','REVISION_CONFLICT'])
 const failure=error=>['BACKUP_UNLOCK_REQUIRED','BACKUP_SETUP_REQUIRED','BACKUP_INVALID','REVISION_CONFLICT','HOST_SESSION_EXPIRED','COMMIT_OUTCOME_UNKNOWN','BACKUP_RESTORE_RECOVERY_REQUIRED','BACKUP_RESTORE_PENDING'].includes(error?.code)?error.code:'BACKUP_WRITE_FAILED'
 const unavailable=()=>({format:1,state:'unavailable',directorySelected:false,pending:false,defaultRetention:10})
 export class BackupCoordinator {
@@ -72,12 +73,33 @@ export class BackupCoordinator {
   records.sort((a,b)=>identityKey(a).localeCompare(identityKey(b)))
   return validateBackupDocument({format:1,records})
  }
- schedule(){if(!this.available()||this.hasRestoreBarrier()||this.lastStatus.state!=='ready'||!this.lastStatus.directorySelected)return;this.lastStatus={...this.lastStatus,pending:true};this.service.emit('change',{type:'backup-status',status:clone(this.lastStatus)});clearTimeout(this.timer);this.timer=setTimeout(()=>{this.timer=null;void this.flush().catch(()=>{})},this.coalesceMs);this.timer.unref?.()}
+ /** Queues a fresh automatic attempt for the current Host generation. */
+ queueFlush(delay,generation){
+  clearTimeout(this.timer)
+  this.timer=setTimeout(()=>{
+   this.timer=null
+   if(this.host.generation===generation)void this.flush().catch(()=>{})
+  },delay)
+  this.timer.unref?.()
+ }
+ /** Retries with backoff unless fresh work is already scheduled or the Host session changed. */
+ retryFlush(generation){
+  if(this.timer||!this.available()||this.hasRestoreBarrier()||this.host.generation!==generation)return
+  this.queueFlush(this.retryDelay,generation)
+  this.retryDelay=Math.min(this.retryDelay*2,300000)
+ }
+ schedule(){
+  if(!this.available()||this.hasRestoreBarrier()||this.lastStatus.state!=='ready'||!this.lastStatus.directorySelected)return
+  this.lastStatus={...this.lastStatus,pending:true}
+  this.service.emit('change',{type:'backup-status',status:clone(this.lastStatus)})
+  this.queueFlush(this.coalesceMs,this.host.generation)
+ }
  async resume(){if(!this.available())return;try{const status=await this.status();if(status.pending)this.schedule()}catch{}}
  async flush(context){
   if(context)this.checkContext(context)
   invariant(!this.hasRestoreBarrier(),'BACKUP_RESTORE_PENDING','Resolve the pending restoration first.',409)
   invariant(this.available(),'BACKUP_UNAVAILABLE','The fixed backup bridge is unavailable.',503)
+  const generation=this.host.generation
   if(this.running){await this.running;const state=await this.status();if(!state.pending)return state}
   clearTimeout(this.timer);this.timer=null
   this.running=(async()=>{
@@ -86,12 +108,16 @@ export class BackupCoordinator {
     const state=await this.status()
     if(!state.pending&&!context){
      // Host publication can finish before this timer; converge the previously emitted pending state.
+     this.retryDelay=1000
      this.service.emit('change',{type:'backup-status',status:state})
      return {...state,saved:false}
     }
     invariant(state.state==='ready'&&state.directorySelected,!state.directorySelected||state.state==='setup-required'?'BACKUP_SETUP_REQUIRED':state.state==='unlock-required'?'BACKUP_UNLOCK_REQUIRED':state.state==='recovery-required'?'BACKUP_RESTORE_RECOVERY_REQUIRED':'BACKUP_UNAVAILABLE','Select a directory and unlock through the native recovery window.',503)
     // Refresh reads current committed state; never replays a failed/unknown configuration save.
-    await this.refresh?.();if(context)this.checkContext(context)
+    await this.refresh?.()
+    invariant(this.available()&&this.host.generation===generation,'HOST_SESSION_EXPIRED','The Host session changed.',401)
+    invariant(!this.hasRestoreBarrier(),'BACKUP_RESTORE_PENDING','Resolve the pending restoration first.',409)
+    if(context)this.checkContext(context)
     const snapshot=this.repository.snapshot,document=this.document()
     attempted=true
     const result=await this.call('sealBackupSnapshot',{expectedSnapshot:snapshot,document,keepCount:DEFAULT_BACKUP_RETENTION,...(context&&this.host.capabilities?.backupDirectoryDraft===true?{force:true,authorizationExpiresAt:context.authorizationExpiresAt}:{})})
@@ -99,7 +125,17 @@ export class BackupCoordinator {
     this.lastError=null;this.retryDelay=1000;this.rotationWarning=result.rotationWarning===true
     const status=await this.status();this.service.emit('change',{type:'backup-status',status});if(status.pending)this.schedule()
     return {...status,saved:result.saved}
-   }catch(error){if(!attempted)throw error;this.lastError=failure(error);this.service.emit('change',{type:'backup-status',status:{...this.lastStatus,pending:true,lastError:this.lastError}});if(this.available()&&['BACKUP_WRITE_FAILED','REVISION_CONFLICT'].includes(this.lastError)){clearTimeout(this.timer);this.timer=setTimeout(()=>{this.timer=null;void this.flush().catch(()=>{})},this.retryDelay);this.timer.unref?.();this.retryDelay=Math.min(this.retryDelay*2,300000)};if(this.lastError==='BACKUP_WRITE_FAILED'&&error?.code!=='BACKUP_WRITE_FAILED')throw new ConfigError('BACKUP_WRITE_FAILED','Could not write the encrypted backup. Check the selected directory.',503);throw error}
+   }catch(error){
+    if(!attempted){
+     if(!context&&retryableBackupReads.has(error?.code))this.retryFlush(generation)
+     throw error
+    }
+    this.lastError=failure(error)
+    this.service.emit('change',{type:'backup-status',status:{...this.lastStatus,pending:true,lastError:this.lastError}})
+    if(['BACKUP_WRITE_FAILED','REVISION_CONFLICT'].includes(this.lastError))this.retryFlush(generation)
+    if(this.lastError==='BACKUP_WRITE_FAILED'&&error?.code!=='BACKUP_WRITE_FAILED')throw new ConfigError('BACKUP_WRITE_FAILED','Could not write the encrypted backup. Check the selected directory.',503)
+    throw error
+   }
   })().finally(()=>{this.running=null})
   return this.running
  }

@@ -227,7 +227,7 @@ async function createClipboardCmd_(clipBoardContent) {
   }
   
   let mPaths = projectPaths(path.join('clipboard-cmd', clipBoardContent.type))
-  const isSearch = clipBoardContent.isSearch && !_.get(await f.emit('isInputable', {}), 'result')
+  const isSearch = clipBoardContent.isSearch && !await f.isInputable()
   
   function addRun(cmd, run, filePath, featureSnapshot, sourceHash) {
 

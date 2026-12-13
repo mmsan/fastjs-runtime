@@ -15,6 +15,7 @@ import {isEditorFocusedState} from './editor-bridge-focus.js'
 
 const ideaFocusBridgePluginDirectory = 'fast-idea-bridge'
 const ideaFocusBridgeStartupGraceMs = 30_000
+const maxPendingProjectOpenings = 64
 
 const ideaFocusBridgeSubscriptions = f.__ideaFocusBridgeSubscriptions ||
   (f.__ideaFocusBridgeSubscriptions = new Map())
@@ -56,6 +57,7 @@ export function subscribeIdeaFocusBridge(type, handler, options = {}) {
     ideaFocusBridgeSubscriptions.set(type, new Set())
   }
   ideaFocusBridgeSubscriptions.get(type).add(subscription)
+  if (type === 'project.opened') replayProjectOpenings(subscription)
 
   return () => unsubscribeIdeaFocusBridge(type, subscription)
 }
@@ -135,20 +137,69 @@ function notifyIdeaFocusBridgeSubscribers(msg, ws) {
   cacheIdeaFocusBridgeInputState(msg, ws)
 
   const client = ws.__ideaFocusBridgeSource || {}
+  const specificSubscriptions = ideaFocusBridgeSubscriptions.get(msg.type) || []
+  if (msg.type === 'project.opened' && ![...specificSubscriptions].some(subscription =>
+    matchesProjectOpening(subscription, msg, client))) {
+    retainProjectOpening(msg, ws, client)
+  }
   const subscriptions = new Set([
     ...(ideaFocusBridgeSubscriptions.get('*') || []),
-    ...(ideaFocusBridgeSubscriptions.get(msg.type) || []),
+    ...specificSubscriptions,
   ])
 
   for (const subscription of subscriptions) {
     if (subscription.instanceId && subscription.instanceId !== client.instanceId) continue
-    if (subscription.projectId && subscription.projectId !== client.projectId) continue
+    const projectId = msg.type === 'project.opened' ? msg.payload?.project?.projectId : client.projectId
+    if (subscription.projectId && subscription.projectId !== projectId) continue
 
     Promise.resolve()
       .then(() => subscription.handler(msg, ws, client))
       .catch(err => f.error(err))
   }
   return true
+}
+
+/** Matches filters against the opened project, which may not own editor focus. */
+function matchesProjectOpening(subscription, message, client) {
+  return (!subscription.instanceId || subscription.instanceId === client.instanceId) &&
+    (!subscription.projectId || subscription.projectId === message.payload?.project?.projectId)
+}
+
+/** Holds fresh openings that arrive before the startup feature has subscribed. */
+function retainProjectOpening(message, ws, client) {
+  const projectId = message.payload?.project?.projectId
+  const until = message.payload?.startupFullScreenUntil
+  const now = Date.now()
+  if (typeof projectId !== 'string' || !projectId || !Number.isFinite(until) || until <= now) return
+  const pending = ws.__ideaPendingProjectOpenings ||= new Map()
+  for (const [id, opening] of pending) {
+    if (opening.message.payload.startupFullScreenUntil <= now) pending.delete(id)
+  }
+  if (pending.get(projectId)?.message.payload.startupFullScreenUntil >= until) return
+  pending.delete(projectId)
+  if (pending.size === maxPendingProjectOpenings) pending.delete(pending.keys().next().value)
+  pending.set(projectId, {message, client})
+}
+
+/** Delivers each buffered opening once, only while its original connection is current. */
+function replayProjectOpenings(subscription) {
+  const now = Date.now()
+  for (const {ws} of ideaFocusBridgeClients.values()) {
+    if (ws?.readyState !== WebSocket.OPEN || !ws.__ideaPendingProjectOpenings) continue
+    for (const [id, {message, client}] of ws.__ideaPendingProjectOpenings) {
+      if (message.payload.startupFullScreenUntil <= now) {
+        ws.__ideaPendingProjectOpenings.delete(id)
+      } else if (matchesProjectOpening(subscription, message, client)) {
+        ws.__ideaPendingProjectOpenings.delete(id)
+        Promise.resolve().then(() => {
+          if (ideaFocusBridgeSubscriptions.get('project.opened')?.has(subscription) &&
+            ideaFocusBridgeClients.get(client.instanceId)?.ws === ws && ws.readyState === WebSocket.OPEN) {
+            return subscription.handler(message, ws, client)
+          }
+        }).catch(err => f.error(err))
+      }
+    }
+  }
 }
 
 function cacheIdeaFocusBridgeState(msg, ws) {
