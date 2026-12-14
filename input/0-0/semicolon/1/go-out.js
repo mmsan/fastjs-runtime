@@ -145,7 +145,7 @@ export async function main({argStr, search, argStrEnd}) {
     let ls = []
     while ((matchArr = regex.exec(curentLine)) != null) {
       let all = matchArr[0]
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         ls.push(all.substring(1, _.size(all) - 1))
       } else {
         ls.push(all)
@@ -163,7 +163,7 @@ export async function main({argStr, search, argStrEnd}) {
     let ls = []
     while ((matchArr = regex.exec(curentLine)) != null) {
       let all = matchArr[0]
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         ls.push(all.substring(1, _.size(all) - 1))
       } else {
         ls.push(all)
@@ -185,7 +185,7 @@ export async function main({argStr, search, argStrEnd}) {
     }
     
     // 短语
-    if(f.isEndSpace) {
+    if(f.endsWithSpace) {
       let spaces = _.first(search.match(/\s*$/) || [])
       let n = _.size(spaces)
       // language=Regexp
@@ -219,7 +219,7 @@ export async function main({argStr, search, argStrEnd}) {
     _.delay(async () => {
       await f.pasteWithoutPosition(argStr)
       
-      await toOut(f.isEndSpace)
+      await toOut(f.endsWithSpace)
     })
     
     return true

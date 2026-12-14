@@ -4,13 +4,13 @@ export async function main({argStr, child, search = ''}) {
     case 'java':
     case 'cs':
     case 'js':
-      if (f.argStrTrim=='t') {
-        f.argStrTrim='true'
+      if (f.trimmedArgText=='t') {
+        f.trimmedArgText='true'
       }
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         do{
           ${f.end}
-        } while (${f.argStrTrim || f.n1})${['js'].includes(f.editCodeType) ? '' : ';'}
+        } while (${f.trimmedArgText || f.n1})${['js'].includes(f.editCodeType) ? '' : ';'}
       `)
       break
   }

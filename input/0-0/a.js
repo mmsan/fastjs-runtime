@@ -7,27 +7,27 @@
 
 async function fromEnd(argStrTrim, child) {
   if(/\)\s*\{\s*$/g.test(argStrTrim)) {
-    f.argStrEnd = _.first(f.argStr.match(/\)\s*\{\s*$/) || [])
-    f.argStr = _.replace(f.argStr, /\)\s*\{\s*$/g, '')
+    f.argStrEnd = _.first(f.argText.match(/\)\s*\{\s*$/) || [])
+    f.argText = _.replace(f.argText, /\)\s*\{\s*$/g, '')
     
-    await f.paste(f.argStr)
+    await f.paste(f.argText)
     await f.shiftHome()
     f.initArgStr()
     this.isOutIf = true
-    await main.call(this, {argStr: f.argStr, child})
+    await main.call(this, {argStr: f.argText, child})
     return true
   }
 }
 
 export async function main({argStr, child}) {
-  let {argStrTrim} = f.getArg(argStr)
+  let {argStrTrim} = f.parseArgs(argStr)
   getExpressionBefore.call(this)
   
   switch(child) {
     case 'js':
       // <<< ^\s*$
       // .a ➞ arguments
-      f.input.inputString(f.argStrTrimEnd + `arguments`)
+      f.input.inputString(f.endTrimmedArgText + `arguments`)
       break
     case 'py':
       f.input.inputString(_.trimEnd(argStr) + ` and ` + this.last)
@@ -40,20 +40,20 @@ export async function main({argStr, child}) {
       // <<< ^\s*[a-zA-Z$_][a-zA-Z$0-9_.\[\]]*\s*$
       
       this.addition = _.trim(f.searchArgStr)
-      if(!_.isEmpty(this.addition) || f.isEndDoubleSpace) {
+      if(!_.isEmpty(this.addition) || f.endsWithDoubleSpace) {
         // x.a1 ➞ x++
         // x.a1 ] ➞ x--
         if(this.addition === '1' && !(f.isRs() || f.isPy())) {
           // language=text
           await f.inputSync(`
-            ${f.lastExpression}${f.isEndSpace ? '--' :'++'}
+            ${f.lastExpression}${f.endsWithSpace ? '--' :'++'}
           `)
           break
         }
         
         // x.a   ] ➞ x = //end// **+** x //(字符串)//
         // x.a y ] ➞ x = y **+** x //(字符串)//
-        if(_.endsWith(f.search, '   ') || (this.addition && f.isEndSpace)) {
+        if(_.endsWith(f.search, '   ') || (this.addition && f.endsWithSpace)) {
           // language=text
           await f.inputSync(`
             ${f.lastExpression} = ${this.addition}${f.end} + ${f.lastExpression}${f.endSemicolon}
@@ -72,9 +72,9 @@ export async function main({argStr, child}) {
       // << \)\s*\{\s*$
       // xx) {.a ➞ xx ++&& end++){
       
-      if(f.isJs() && /\(\s*(\.\.\.)?\s*$/g.test(f.argStrTrim) && _.startsWith(_.trimStart(f.argStrEnd), ')')) {
+      if(f.isJs() && /\(\s*(\.\.\.)?\s*$/g.test(f.trimmedArgText) && _.startsWith(_.trimStart(f.argStrEnd), ')')) {
         // language=text
-        await f.inputSync(f.argStrTrimEnd + `
+        await f.inputSync(f.endTrimmedArgText + `
           arguments
         `)
         break
@@ -83,14 +83,14 @@ export async function main({argStr, child}) {
       
       if(!f.lastExpression) {
         // language=text
-        await f.inputSync(f.argStrTrimEnd + `
+        await f.inputSync(f.endTrimmedArgText + `
           ${f.end} && ${f.keepSpace}
         `)
         break
       }
       
       if(await fromEnd.call(this, argStrTrim, child)) break
-      f.input.inputString(f.argStrTrimEnd + `${_.endsWith(f.argStrTrimEnd, '(') ? f.end : ''} && ` + this.last_)
+      f.input.inputString(f.endTrimmedArgText + `${_.endsWith(f.endTrimmedArgText, '(') ? f.end : ''} && ` + this.last_)
       break
   }
 }
@@ -106,7 +106,7 @@ export async function main({argStr, child}) {
 
 export function getExpressionBefore() {
   this.last = ''
-  if(f.isEndSpace) {
+  if(f.endsWithSpace) {
     
     this.last = _.last(f.argStrEncode.match(/[a-zA-Z$_][a-zA-Z$0-9_. =<>!]*/g) || [])
     
@@ -122,19 +122,19 @@ export function getExpressionBefore() {
       this.last = _.trim(f.argStrEncode)
     }
     if(this.last) {
-      this.last = _.trim(f.decoderString(this.last))
+      this.last = _.trim(f.decodeString(this.last))
     }
   }
   
   if(/(\|\||&&)\s*$/g.test(f.argStrEnd) ||
     (f.isInParenthesis &&
-      /^\s*(if|while|}\s*else\s+if)\b/g.test(f.argStr) &&
-      _.size(f.argStr) > 65)) {
-    f.argStrEncode = _.replace(f.argStrEncode, /(?<=(&&|\|\|)) */g, '\n' + f.beginSpaceStr)
-    f.argStr = f.decoderString(f.argStrEncode)
-    f.argStrTrim = _.trim(f.argStr)
-    f.argStrTrimEnd = _.trimEnd(f.argStr)
-    this.n = '\n' + f.beginSpaceStr
+      /^\s*(if|while|}\s*else\s+if)\b/g.test(f.argText) &&
+      _.size(f.argText) > 65)) {
+    f.argStrEncode = _.replace(f.argStrEncode, /(?<=(&&|\|\|)) */g, '\n' + f.leadingWhitespace)
+    f.argText = f.decodeString(f.argStrEncode)
+    f.trimmedArgText = _.trim(f.argText)
+    f.endTrimmedArgText = _.trimEnd(f.argText)
+    this.n = '\n' + f.leadingWhitespace
     
     
   }
@@ -145,7 +145,7 @@ export function getExpressionBefore() {
     }
   }
   if(this.isOutIf && this.n && !_.isEmpty(_.trim(f.argStrEnd))) {
-    this.last_ += f.beginSpaceStr + f.argStrEnd
+    this.last_ += f.leadingWhitespace + f.argStrEnd
   }
   
   // let a = b

@@ -2,7 +2,7 @@
 // @id 1u8qpPd91VCfPrQR7S9bzk
 
 export function main({argStr, child, search}) {
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   switch(child) {
     case '-1':
     case '-2':
@@ -58,7 +58,7 @@ export function main({argStr, child, search}) {
         arg = argStr.substring(lastIndex3Start = 3, lastIndex3End)
         arg = _.replace(arg, /_❄[12]/g, '(')
         arg = _.replace(arg, /[12]❄_/g, ')')
-        arg = f.encoderString(arg)
+        arg = f.encodeString(arg)
         end = argStr.substring(lastIndex3End)
       } else if(lastIndex2 > lastIndex3 && lastIndex2 > lastIndex1) {
         let lastIndex2Start = argStr.lastIndexOf('_❄3')
@@ -67,7 +67,7 @@ export function main({argStr, child, search}) {
         arg = argStr.substring(lastIndex2Start + 3, lastIndex2End)
         arg = _.replace(arg, /_❄1/g, '(')
         arg = _.replace(arg, /1❄_/g, ')')
-        arg = f.encoderString(arg)
+        arg = f.encodeString(arg)
         end = argStr.substring(lastIndex2End)
       } else if(lastIndex1 > lastIndex2 && lastIndex1 > lastIndex3) {
         let lastIndex1Start = argStr.lastIndexOf('_❄1')
@@ -110,7 +110,7 @@ export function main({argStr, child, search}) {
         ss[index] = re
         ss = _.map(ss, (v, k) => _.trim(v))
         arg = _.join(ss, ', ')
-        arg = f.decoderString(arg)
+        arg = f.decodeString(arg)
         argStr = start + arg + end
 
         argStr = _.replace(argStr, /_❄[123]/g, '(')

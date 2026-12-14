@@ -176,7 +176,7 @@ async function runJsCmdTimed(msg, isForCopy) {
     f.hass = _.map(hass, 'name')
     
     // endregion
-    f.argStr = argStr
+    f.argText = argStr
     inputTimingPhase = inputTimingPoint('node-command-context-ready', inputTimingPhase)
     if(!isForCopy) f.initArgStr?.()
     inputTimingPhase = inputTimingPoint('node-arguments-ready', inputTimingPhase)

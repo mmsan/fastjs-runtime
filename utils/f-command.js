@@ -1,3 +1,4 @@
+import {withAliases} from './argument-names.js'
 import * as regexp from './regexp.js'
 import * as cmder from './cmder.js'
 import _ from 'lodash'
@@ -194,7 +195,7 @@ export async function scriptSync(script, {isMiniScript, notRebackPoint, stepDela
     script = _.join(lines, `\uffff`)
   }
   if(has) {
-    script = f.decoderString(script)
+    script = f.decodeString(script)
   }
   notRebackPoint = notRebackPoint || new Date() - f.timeNotRebackPoint < 2000
   if(notRebackPoint) {
@@ -499,13 +500,13 @@ export function getInType(lang, text) {
 /**
  * Parse command arguments, whitespace, the trailing expression, and remaining text
  * @param {string} argStr - Command argument string
- * @returns {{args: Array<*>, argsAll: *, argStrTrim: *, lastArg: string, surplusNoLastExpression: *, surplusNoLastArg: *, surplusNoArgs: *, beginSpaceStr: string, lastExpression: string}} Complete argument parsing result
+ * @returns {{args: Array<*>, allArgs: *, leadingWhitespace: string, trimmedArgText: string, beforeArgs: string, beforeLastArg: string, beforeLastExpression: string, argsAll: *, argStrTrim: *, lastArg: string, surplusNoLastExpression: *, surplusNoLastArg: *, surplusNoArgs: *, beginSpaceStr: string, lastExpression: string}} Complete argument parsing result
  */
 export function getArg(argStr) {
   if(lastArgStr === argStr &&
     f.__resultGetArg &&
-    f.isStartSpace === lastIsStartSpace &&
-    f.isStartDoubleSpace === lastIsStartDoubleSpace
+    f.startsWithSpace === lastIsStartSpace &&
+    f.startsWithDoubleSpace === lastIsStartDoubleSpace
   ) {
     return f.__resultGetArg;
   }
@@ -513,8 +514,8 @@ export function getArg(argStr) {
   argStr = argStr || ''
   
   lastArgStr = argStr
-  lastIsStartSpace = f.isStartSpace
-  lastIsStartDoubleSpace = f.isStartDoubleSpace
+  lastIsStartSpace = f.startsWithSpace
+  lastIsStartDoubleSpace = f.startsWithDoubleSpace
   
   // All arguments within the line
   let argsAll = argStr.split(/\s+/).filter((e) => {
@@ -524,7 +525,7 @@ export function getArg(argStr) {
   let {beginSpaceStr, argStrTrim} = getArgStr(argStr)
   let {args, surplusNoArgs} = getArgs(argStr)
   let {lastArg, surplusNoLastArg} = getLastArg(argStr)
-  let {lastExpression, surplusNoLastExpression} = f.getLastExpression(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseLastExpression(argStr)
   lastExpression = lastExpression || ''
   surplusNoLastExpression = surplusNoLastExpression || ''
   
@@ -550,7 +551,14 @@ export function getArg(argStr) {
     surplusNoLastExpression,
   }
   
-  return r
+  return withAliases(r, {
+    allArgs: 'argsAll',
+    leadingWhitespace: 'beginSpaceStr',
+    trimmedArgText: 'argStrTrim',
+    beforeArgs: 'surplusNoArgs',
+    beforeLastArg: 'surplusNoLastArg',
+    beforeLastExpression: 'surplusNoLastExpression'
+  })
 }
 
 /**
@@ -596,16 +604,16 @@ function splitArgs(argStr) {
  * @returns {object} Argument list and remaining text
  */
 export function getArgs(argStr) {
-  let re = {args: [], surplusNoArgs: argStr}
+  let re = withAliases({args: [], surplusNoArgs: argStr}, {beforeArgs: 'surplusNoArgs'})
   if(!argStr) {
     return re
   }
   
   if(f.isJsCmd) {
-    return {
+    return withAliases({
       surplusNoArgs: '',
-      args: _.map(_.split(f.encoderString(argStr), /\s+/g), (v, k) => f.decoderString(v))
-    };
+      args: _.map(_.split(f.encodeString(argStr), /\s+/g), (v, k) => f.decodeString(v))
+    }, {beforeArgs: 'surplusNoArgs'})
   }
   
   
@@ -646,7 +654,7 @@ export function getArgs(argStr) {
   }
   
   
-  argStr = f.encoderString(argStr)
+  argStr = f.encodeString(argStr)
   
   // The argument sequence may start after the beginning of the line
   let regx = /(?=[^"'`\u4e00-\u9fa5$a-zA-Z0-9_ ,\.]?)["'`\u4e00-\u9fa5$a-zA-Z0-9_ ,\.]*$/
@@ -676,9 +684,9 @@ export function getArgs(argStr) {
   
   // Decode backtick-delimited content
   _.forEach(re.args, (arg, i) => {
-    re.args[i] = f.decoderString(arg)
+    re.args[i] = f.decodeString(arg)
   })
-  re.surplusNoArgs = f.decoderString(re.surplusNoArgs)
+  re.surplusNoArgs = f.decodeString(re.surplusNoArgs)
   
   return re
 }
@@ -689,10 +697,7 @@ export function getArgs(argStr) {
  * @returns {object} Last argument and remaining text
  */
 export function getLastArg(argStr) {
-  let re = {
-    lastArg: '',
-    surplusNoLastArg: argStr,
-  }
+  let re = withAliases({lastArg: '', surplusNoLastArg: argStr}, {beforeLastArg: 'surplusNoLastArg'})
   
   
   if(!argStr) {

@@ -26,7 +26,7 @@ export const getCmds = ({isForCode, text, lines}) => {
   let all_ = []
   while ((matchArr = regex.exec(text)) != null) {
     let condition = matchArr.groups.condition
-    let condition_ = f.encoderString(condition)
+    let condition_ = f.encodeString(condition)
     conditions.push(condition_)
     bodies.push(matchArr.groups.body)
     all.push(matchArr[0])
@@ -99,7 +99,7 @@ export const run = async ({_name, ors, all_, cond, text, ands, startSpaces, cond
 function splitOrs({ors, all_, cond, text,startSpaces}) {
   let orCodes = []
   _.forEach(ors, (or, i) => {
-    or = f.decoderString(or)
+    or = f.decodeString(or)
     if (/^\(.+\)$/g.test(or)) {
       or = or.substring(1, _.size(or)-1)
     }
@@ -112,7 +112,7 @@ function splitOrs({ors, all_, cond, text,startSpaces}) {
   })
 
   text = _.replace(text, all_[0], _.join(orCodes, `\n${startSpaces}} else `))
-  text = f.decoderString(text)
+  text = f.decodeString(text)
   text = _.replace(text, /(?<=[^\s\n]\s*)}(?=\r?\n?$)/g, `\n${startSpaces}}`)
   f.input.inputString(text)
 }
@@ -132,6 +132,6 @@ function splitAnds({ands, text, cond, startSpaces, conditions, bodies, _name}) {
   textIn = `\n${startSpaces}  ` + _.replace(textIn, /\n/g, '\n  ')
   text = _.replace(text, conditions[0], _.join(andsPre, ' && '))
   text = _.replace(text, bodies[0], textIn)
-  text = f.decoderString(text)
+  text = f.decodeString(text)
   f.input.inputString(text)
 }

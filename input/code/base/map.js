@@ -1,7 +1,7 @@
 // @id 08nbrvWT8J1EoVKxUEDAro
 export function main({argStr, child}) {
 
-  let {argStrTrim, args, surplusNoArgs, lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {argStrTrim, args, surplusNoArgs, lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   let varName = f.to.humpName(argStrTrim) + 'Map'
 

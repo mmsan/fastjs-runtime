@@ -21,7 +21,7 @@ export const run = ({result,name}) => {
 function getCmdToOne(text) {
   let isXml = _.startsWith(_.trimStart(text), '<')
   if (!isXml) return
-  if (/[\u4e00-\u9fa5]/g.test(f.encoderString(text))) return
+  if (/[\u4e00-\u9fa5]/g.test(f.encodeString(text))) return
 
   let lines = text.split(/\n/g).filter(e => e !== '')
   lines.sort()

@@ -1,7 +1,7 @@
 /// 修改自己
 // @id 4zba9wVOJ8KmsX4HRuZ3TA
 export async function main({argStr, child, search}) {
-  let {argStrTrim} = f.getArg(argStr)
+  let {argStrTrim} = f.parseArgs(argStr)
   
   if(f.isPy()) {
     if(_.includes(_.trim(search), ' this ')) {
@@ -13,8 +13,8 @@ export async function main({argStr, child, search}) {
     }
   } else {
     if(_.includes(_.trim(search), ' this ')) {
-      f.argStr = _.replace(f.argStr, /(?<=^\s*)[a-zA-Z][a-zA-Z$\d]*\s+[a-zA-Z$_][a-zA-Z$\d_]*\s*=\s/g, '')
-      argStr = f.argStr
+      f.argText = _.replace(f.argText, /(?<=^\s*)[a-zA-Z][a-zA-Z$\d]*\s+[a-zA-Z$_][a-zA-Z$\d_]*\s*=\s/g, '')
+      argStr = f.argText
       argStrTrim = _.trim(argStr)
       
       search = _.replace(search, ' this ', ' this.')
@@ -35,8 +35,8 @@ export async function main({argStr, child, search}) {
       // xx.v t name ➞ this.name = xx
       if(/^t\s+[a-zA-Z$_][a-zA-Z$0-9_]*\s*$/g.test(f.searchArgStr)) {
         // language=HTML
-        f.inputCode(f.beginSpaceStr + `
-          ${f.isPy() ? 'self' : 'this'}.${_.trim(_.replace(f.searchArgStr, /^t\s+/g, ''))} = ${f.argStrTrim}
+        f.inputCode(f.leadingWhitespace + `
+          ${f.isPy() ? 'self' : 'this'}.${_.trim(_.replace(f.searchArgStr, /^t\s+/g, ''))} = ${f.trimmedArgText}
         `)
         return
       }
@@ -50,13 +50,13 @@ export async function main({argStr, child, search}) {
           if(f.isJs()) {
             _.remove(vars, (v, i) => v === '_')
             
-            if(f.isEndSpace) {
-              f.inputCode(f.beginSpaceStr + `
-              let [${_.join(vars, ', ')}] = ${f.argStrTrim}
+            if(f.endsWithSpace) {
+              f.inputCode(f.leadingWhitespace + `
+              let [${_.join(vars, ', ')}] = ${f.trimmedArgText}
             `)
             } else {
-              f.inputCode(f.beginSpaceStr + `
-              let {${_.join(vars, ', ')}} = ${f.argStrTrim}
+              f.inputCode(f.leadingWhitespace + `
+              let {${_.join(vars, ', ')}} = ${f.trimmedArgText}
             `)
             }
             
@@ -93,7 +93,7 @@ export async function main({argStr, child, search}) {
       }
       
       // v name a ➞ let name='a'
-      if(_.isEmpty(_.trim(f.argStr)) && !_.isEmpty(_.trim(search))) {
+      if(_.isEmpty(_.trim(f.argText)) && !_.isEmpty(_.trim(search))) {
         let regex = /(?<name>[a-zA-Z$_][a-zA-Z$\d_]*)\s+(?<value>.*)/g
         let matchArr
         while ((matchArr = regex.exec(search)) != null) {
@@ -115,7 +115,7 @@ export async function main({argStr, child, search}) {
         let regExp = /^\s*([a-zA-Z$_][a-zA-Z$0-9\._]*\s+)?[a-zA-Z$_][a-zA-Z$0-9\._\[\]]*\s*=\s*/g
         if(regExp.test(argStr)) {
           argStr = _.replace(argStr, regExp, '')
-          f.inputCode(f.beginSpaceStr + `
+          f.inputCode(f.leadingWhitespace + `
             ${argStr}
           `)
           return
@@ -132,7 +132,7 @@ export async function main({argStr, child, search}) {
         if(type) type += ' '
         
         if(_.isEmpty(_.trim(search))) type = ''
-        if(f.isEndSpace) {
+        if(f.endsWithSpace) {
           type = 'let '
           if(f.isCs()) type = 'var '
         }
@@ -149,7 +149,7 @@ export async function main({argStr, child, search}) {
           type = ''
         }
         
-        if(!f.searchArgStr && f.isEndSpace) {
+        if(!f.searchArgStr && f.endsWithSpace) {
           type = ''
           self = f.end
         }
@@ -214,7 +214,7 @@ export async function main({argStr, child, search}) {
           if(_.includes(self, ' ')) self = _.replace(self, /\s+/g, ', ')
           
           // + global | nonlocal
-          if(!f.isEndSpace && !f.isEndDoubleSpace && _.startsWith(argStr, f.beginSpaceStr)) {
+          if(!f.endsWithSpace && !f.endsWithDoubleSpace && _.startsWith(argStr, f.leadingWhitespace)) {
             await addGlobal(self)
             return
           }
@@ -284,7 +284,7 @@ export async function main({argStr, child, search}) {
         return
       }
       
-      if((f.isC() || f.isJava()) && f.isEndSpace) search = `[[(int)]] ` + search
+      if((f.isC() || f.isJava()) && f.endsWithSpace) search = `[[(int)]] ` + search
       if(f.isRs()) search = `let ` + search
       argStrTrim = _.replace(argStrTrim, /(?<=^\s*)[a-zA-Z$_][a-zA-Z$0-9_]*\s*=\s*(?![=>])/, '')
       
@@ -292,7 +292,7 @@ export async function main({argStr, child, search}) {
         search = type + getVarName(argStrTrim) + search
       }
       // b.v a  ] ➞ let {a} = b
-      if(f.isJs() && f.isEndDoubleSpace) {
+      if(f.isJs() && f.endsWithDoubleSpace) {
         let ss = _.split(_.trim(f.searchArgStr), /\s+/g)
         if(!_.some(ss, (v, k) => _.includes(f.keywords(), v))) search = `let {${_.join(ss, ', ')}}`
       }
@@ -378,8 +378,8 @@ function getType() {
 
 async function addGlobal(name) {
   // language=HTML
-  await f.inputSync(f.surplusNoLastExpression + `
-    ${name}${f.n1}${f.end} = ${f.argStrTrim}
+  await f.inputSync(f.beforeLastExpression + `
+    ${name}${f.n1}${f.end} = ${f.trimmedArgText}
   `)
   
   

@@ -20,7 +20,7 @@ export const getCmds = ({isForCode, text, textTrimEnd, lines}) => {
   content = text.substring(index + 1, indexEnd)
 
   let isOneLine = !_.includes(textTrimEnd, '\n')
-  let t = f.encoderString(content)
+  let t = f.encodeString(content)
   let ss = _.split(_.trimEnd(t, ', '), /(?<=,)/g)
 
   if(isOneLine) {
@@ -33,7 +33,7 @@ export const getCmds = ({isForCode, text, textTrimEnd, lines}) => {
 
         ss[_.size(ss) - 1] += ',' + f.end
         let sep = '\n' + startSpace + f.indentSpace
-        t = f.decoderString(_.join([start, ...ss, end], sep))
+        t = f.decodeString(_.join([start, ...ss, end], sep))
         await f.paste(t)
 
       }

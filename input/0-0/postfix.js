@@ -2,7 +2,7 @@
 // @id 3dqMLWnvXY5S16hiBvQbmL
 
 export function main({argStr, child}) {
-  let {lastExpression, argStrTrim} = f.getArg(argStr)
+  let {lastExpression, argStrTrim} = f.parseArgs(argStr)
   let funName = _.first(_.split(child, /\s+/))
   switch (child) {
     case 'var':

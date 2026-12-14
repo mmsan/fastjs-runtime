@@ -1,7 +1,7 @@
 // >>> java
 // @id 3LTBFVPyLmCc4dhDV9PRlW
 export function main({child, argStr}) {
-  let {args,surplusNoArgs,lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {args,surplusNoArgs,lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   this.types = f.getTypesForIn()
 
   this.type1 = this.types[0] || '[[(String)]]'

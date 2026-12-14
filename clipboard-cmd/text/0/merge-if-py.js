@@ -16,11 +16,11 @@ function mergeFromNesting(startSpaces, bodies, conditions) {
   }
   body = bodies[0]
   _.forEach(conditions_, (cond, i) => {
-    cond = f.encoderString(cond)
+    cond = f.encodeString(cond)
     body = _.replace(body, conditions_[0], `${conditions[0]} && ${_.includes(cond, `||`) ? ('(' + cond + ')') : cond}`)
   })
   f.fast.hasPerfectMatch = true
-  f.input.inputString(f.decoderString(body))
+  f.input.inputString(f.decodeString(body))
 }
 
 export const getCmds = ({isForCode, text,lines}) => {
@@ -96,19 +96,19 @@ export const run = async ({name, conditions, bodies, text, regex, startSpaces, n
 
   let conditions_ = []
   _.forEach(conditions, (condition, i) => {
-    condition = f.encoderString(condition)
+    condition = f.encodeString(condition)
     if (/(\|\||&&)/g.test(condition)) {
       let ss = _.split(condition, new RegExp(`\\s*${_.escapeRegExp(isOr ? '||' : '&&')}\\s*`, 'g'))
       if (_.size(ss) === 1) {
-        conditions_.push(`(${f.decoderString(condition)})`)
+        conditions_.push(`(${f.decodeString(condition)})`)
       } else {
         _.forEach(ss, (v, i) => {
-          conditions_.push(f.decoderString(v))
+          conditions_.push(f.decodeString(v))
         })
       }
 
     } else {
-      conditions_.push(f.decoderString(condition))
+      conditions_.push(f.decodeString(condition))
     }
   })
 

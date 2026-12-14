@@ -9,7 +9,7 @@ export function main({argStr, child, search}) {
       // >>> .*(\.md).*
       // 下标
       // language=HTML
-      f.inputCode(f.argStrTrimEnd+`
+      f.inputCode(f.endTrimmedArgText+`
         _${search}
       `)
       break;

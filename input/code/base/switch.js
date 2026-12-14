@@ -2,9 +2,9 @@
 // @id 5i73AJ7CPIFZsGbDCazeCy
 export function main({child, argStr}) {
 
-  let {lastExpression, surplusNoLastExpressionargs, args} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpressionargs, args} = f.parseArgs(argStr)
 
-  args = _.split(f.argStrTrim, /\s+/g)
+  args = _.split(f.trimmedArgText, /\s+/g)
 
   switch (child) {
     case 'switch swi ':
@@ -108,7 +108,7 @@ export function main({child, argStr}) {
     case 'c ': // + 空格 ➞ 不被识别成针对c语音
     // <<< [^})\s:]\s*$
     case 'case':
-      lastExpression=f.argStrTrim
+      lastExpression=f.trimmedArgText
       if (!lastExpression) {
         lastExpression = f.n1
       }

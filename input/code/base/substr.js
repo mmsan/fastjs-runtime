@@ -57,7 +57,7 @@ export async function main({child, argStr}) {
         
         if(isNumA1 && isNumA2) {
           this.start = a1
-          if(f.isEndSpace && this.a2_ > 0) {
+          if(f.endsWithSpace && this.a2_ > 0) {
             this.end = this.a1_ + this.a2_
           } else {
             if(this.a2_ > 0) {
@@ -71,7 +71,7 @@ export async function main({child, argStr}) {
           if(this.a1_ < 0) {
             this.start = `_.size(${f.lastExpression})${this.a1_}`
             this.end = ''
-          } else if(f.isEndSpace) {
+          } else if(f.endsWithSpace) {
             this.start = '0'
             this.end = a2 || this.a1_
             if(a2) {
@@ -84,7 +84,7 @@ export async function main({child, argStr}) {
           }
         } else {
           if(a2) {
-            if(f.isEndSpace) {
+            if(f.endsWithSpace) {
               this.start = a1
               this.end = a1 + `+${a2}`
             } else {
@@ -92,7 +92,7 @@ export async function main({child, argStr}) {
               this.end = a2
             }
           } else {
-            if(f.isEndSpace) {
+            if(f.endsWithSpace) {
               this.start = '0'
               this.end = a1
             } else {
@@ -128,7 +128,7 @@ export async function main({child, argStr}) {
           break
         case 'py':
           // language=HTML
-          await f.inputSync(f.surplusNoLastExpression + `
+          await f.inputSync(f.beforeLastExpression + `
             ${f.lastExpression}[${_.join(this.arr, ':')}]
           `)
           return
@@ -139,7 +139,7 @@ export async function main({child, argStr}) {
       
       // input
       // language=HTML
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         .${this.fun}(${_.join(this.arr, ', ')})
       `)
       

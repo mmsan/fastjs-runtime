@@ -3,7 +3,7 @@
 export function main ({child, argStr}) {
 
 
-  let {args,surplusNoArgs,lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {args,surplusNoArgs,lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   let {0: arg1, 1: arg2, 2: arg3} = args
   let funName = f.getFunName(child)
 

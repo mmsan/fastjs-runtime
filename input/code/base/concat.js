@@ -2,7 +2,7 @@
 // @id 2lCW4ildCuktnKfkHlHK7p
 export function main ({argStr, child}) {
 
-  let {argStrTrim} = f.getArg(argStr)
+  let {argStrTrim} = f.parseArgs(argStr)
 
   switch (child) {
     case '合并':

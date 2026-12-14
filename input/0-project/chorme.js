@@ -2,7 +2,7 @@
 // @id 6XPG2HszMMcP0Loq1ipkqs
 export function main ({child, argStr}) {
 
-  let {argStrTrim} = f.getArg(argStr)
+  let {argStrTrim} = f.parseArgs(argStr)
   switch (child) {
     case '编辑':
       // language=HTML

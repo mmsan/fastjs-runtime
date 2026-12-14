@@ -3,7 +3,7 @@
 
 
 export function main({argStr, child, search}) {
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   switch (child) {
     case '+':

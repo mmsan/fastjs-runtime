@@ -7,11 +7,11 @@ import * as path from "path";
 
 
 export async function main({argStr, child, search}) {
-  let {argStrTrim, lastExpression, surplusNoLastExpression} = f.getArg(
+  let {argStrTrim, lastExpression, surplusNoLastExpression} = f.parseArgs(
     argStr)
   // ;a ➞ 字母跳转
   if (/^[A-Za-z]$/g.test(_.trim(search))) {
-    if (f.isEndSpace) {
+    if (f.endsWithSpace) {
       search=_.trim(search)
     } else {
       return

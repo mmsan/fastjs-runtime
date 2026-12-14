@@ -5,7 +5,7 @@ export async function main ({argStr, child}) {
 
   let re
 
-  let {beginSpaceStr,lastExpression, surplusNoLastExpression,argStrTrim} = f.getArg(argStr)
+  let {beginSpaceStr,lastExpression, surplusNoLastExpression,argStrTrim} = f.parseArgs(argStr)
   switch (child) {
 
 
@@ -20,13 +20,13 @@ export async function main ({argStr, child}) {
       break
     case 'count 数量':
       // << (select|SELECT)
-      if(_.startsWith(f.argStrTrim, 'select ') || _.startsWith(f.argStrTrim, 'SELECT ')) {
-        f.argStrTrim = _.replace(f.argStrTrim, /(?<=(select|SELECT) )\*/g, 'count(*)')
+      if(_.startsWith(f.trimmedArgText, 'select ') || _.startsWith(f.trimmedArgText, 'SELECT ')) {
+        f.trimmedArgText = _.replace(f.trimmedArgText, /(?<=(select|SELECT) )\*/g, 'count(*)')
       }
 
       // language=text
       await f.inputSync(`
-        ${f.argStrTrim}
+        ${f.trimmedArgText}
       `)
       break
     case '修改 update 改':

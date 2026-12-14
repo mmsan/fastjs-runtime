@@ -3,23 +3,23 @@
 
 // @id 4iVXtvBw473SMqynnu9f1Z
 function addAndOr() {
-  if (!_.isEmpty(_.trim(f.argStr))) {
-    let isAnd = /&&\s*$/g.test(f.argStr)
+  if (!_.isEmpty(_.trim(f.argText))) {
+    let isAnd = /&&\s*$/g.test(f.argText)
     if (isAnd) {
-      f.argStr = _.trimEnd(f.argStr, '& ') + ' && '
+      f.argText = _.trimEnd(f.argText, '& ') + ' && '
     } else {
-      let isOr = /\|\|\s*$/g.test(f.argStr)
+      let isOr = /\|\|\s*$/g.test(f.argText)
       if (isOr) {
-        f.argStr = _.trimEnd(f.argStr, '| ') + ' || '
+        f.argText = _.trimEnd(f.argText, '| ') + ' || '
       } else {
-        f.argStr = _.trimEnd(f.argStr) + ' && '
+        f.argText = _.trimEnd(f.argText) + ' && '
       }
     }
   }
 }
 
 export async function main({argStr, child}) {
-  let arg = _.trim(f.argStr) || f.n1
+  let arg = _.trim(f.argText) || f.n1
   let surplus = _.replace(arg, /(?<=(&&|\||^)\s*)[^&|]*$/g, v => {
     arg = _.trim(v)
     return ''
@@ -29,7 +29,7 @@ export async function main({argStr, child}) {
 
   switch(child) {
     case 'i if':
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         f.inputCode(surplus + `
           if "%${arg}%"=="${f.n2}" (
             ${f.n3}
@@ -45,7 +45,7 @@ export async function main({argStr, child}) {
       `)
       break
     case 'yes no goto':
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         [[(tasklist)]]|findstr /i [[xxx]] && goto yes || goto no
 
         goto out
@@ -64,11 +64,11 @@ export async function main({argStr, child}) {
     case '文件目录 当前目录':
       f.inputCode(surplus + `
         set currentDir="%~dp0"
-        ${_.trimStart(f.argStr)}%currentDir%
+        ${_.trimStart(f.argText)}%currentDir%
       `)
       break
     case 'exist 存在 - not1':
-      if(f.isEndDoubleSpace) {
+      if(f.endsWithDoubleSpace) {
         f.inputCode(surplus + `
           if exist "${arg}" (
             :: yes
@@ -81,7 +81,7 @@ export async function main({argStr, child}) {
         return
       }
 
-      if(f.isEndSpace || f.has1) {
+      if(f.endsWithSpace || f.has1) {
         this.not = ' not'
       }
       f.inputCode(surplus + `
@@ -126,19 +126,19 @@ export async function main({argStr, child}) {
       `)
       break
     case 'findStr 查找':
-      f.argStr = _.trim(f.argStr, ' |') + ' | '
-      f.inputCode(f.argStr + `
+      f.argText = _.trim(f.argText, ' |') + ' | '
+      f.inputCode(f.argText + `
         ${f.funName} /i ${f.n1} && [[has]] || [[no]]
       `)
       break
     case 'pause 暂停':
       addAndOr()
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         ${f.funName}
       `)
       break
     case 'mklink link 链接':
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         mklink /d [[link]] [[target]]
       `)
       // language=HTML
@@ -147,13 +147,13 @@ export async function main({argStr, child}) {
       `)
       break
     case 'UserProfile 用户目录 user':
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         %${f.funName}%
       `)
       break
     case 'sleep 延迟':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         choice /C yn /T ${f.lastExpression||'[[10 s]]'} /D y >nul
       `)
       break

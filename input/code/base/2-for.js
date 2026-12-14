@@ -1,7 +1,7 @@
 // @id 7AubZdhdaawYmKgfICOXx5
 export function main({argStr, child}) {
 
-  let {argStrTrim, beginSpaceStr} = f.getArg(argStr)
+  let {argStrTrim, beginSpaceStr} = f.parseArgs(argStr)
 
 
   let singular
@@ -16,7 +16,7 @@ export function main({argStr, child}) {
       if (/^\d+$/g.test(argStrTrim)) {
         let lastExpression=f.lastExpression
         let len = parseInt(lastExpression) ? parseInt(lastExpression) : (lastExpression ? `${lastExpression}.Count` : '')
-        f.input.inputString(`${f.surplusNoLastExpression}for (var i = 0; i < ${len}; i++) {}`)
+        f.input.inputString(`${f.beforeLastExpression}for (var i = 0; i < ${len}; i++) {}`)
         if (!len) {
           for (let i = 0; i < 10; i++) {
             f.input.script('Left')
@@ -36,10 +36,10 @@ export function main({argStr, child}) {
     case 'java':
       if (f.fast.currentWindow.process === 'idea64') {
         if(/^\d+$/g.test(f.lastExpression)) {
-          f.inputPostfix(f.argStr, '.fori')
+          f.inputPostfix(f.argText, '.fori')
           return
         }
-        f.inputPostfix(f.argStr, '.for')
+        f.inputPostfix(f.argText, '.for')
       } else {
         // language=HTML
         f.inputCode(beginSpaceStr + `
@@ -52,11 +52,11 @@ export function main({argStr, child}) {
       break
     case 'kv forkv  ':
       // >>> java
-      f.inputPostfix(f.argStrTrimEnd+'.entrySet()', '.for')
+      f.inputPostfix(f.endTrimmedArgText+'.entrySet()', '.for')
       break
     case 'k key fork ':
       // >>> java
-      f.inputPostfix(f.argStrTrimEnd+'.keySet()', '.for')
+      f.inputPostfix(f.endTrimmedArgText+'.keySet()', '.for')
       break
 
 

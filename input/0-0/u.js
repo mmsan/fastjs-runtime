@@ -6,7 +6,7 @@ export function main({argStr, child}) {
   switch(child) {
     case 'js':
       if(/[a-zA-Z$_][a-zA-Z$\d_]*\s*$/g.test(argStr)) {
-        f.inputCode(f.argStrTrimEnd + ' ' + `
+        f.inputCode(f.endTrimmedArgText + ' ' + `
           = undefined
         `)
         return
@@ -18,7 +18,7 @@ export function main({argStr, child}) {
   }
   
   
-  re && f.input.inputString(f.argStrTrimEnd + (_.endsWith(f.argStrTrim, '=') ? ' ' : '') + re)
+  re && f.input.inputString(f.endTrimmedArgText + (_.endsWith(f.trimmedArgText, '=') ? ' ' : '') + re)
 }
 
 

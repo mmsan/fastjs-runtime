@@ -6,7 +6,7 @@ export function main({argStr, child}) {
   let varName = _.first(argStr.match(/[a-zA-Z$_][a-zA-Z$\d_]*\s*$/g))
   varName = _.trim(varName)
   if (varName && !_.includes(f.keywords(), varName)) {
-    f.inputCode(f.argStrTrimEnd + ' ' + `
+    f.inputCode(f.endTrimmedArgText + ' ' + `
       = ${f.isPy() ? 'None' : 'null'}${f.endSemicolonSure}
     `)
     return
@@ -26,12 +26,12 @@ export function main({argStr, child}) {
       break
   }
   let isStartWithSpace = !f.isSetPropPy && (
-    _.endsWith(f.argStrTrim, '=') ||
+    _.endsWith(f.trimmedArgText, '=') ||
     _.endsWith(argStr, ' '))
-  if (f.argStrTrim && !/([=[9\[\{\(])$/g.test(f.argStrTrim)) {
+  if (f.trimmedArgText && !/([=[9\[\{\(])$/g.test(f.trimmedArgText)) {
     re =  '= '+re
   }
-  re && f.input.inputString(f.argStrTrimEnd + (isStartWithSpace ? ' ' : '') + re)
+  re && f.input.inputString(f.endTrimmedArgText + (isStartWithSpace ? ' ' : '') + re)
 }
 
 

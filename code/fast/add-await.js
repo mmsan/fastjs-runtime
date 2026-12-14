@@ -30,7 +30,7 @@ export async function addAwait(text) {
   let funs = text.match(/(?<!\bawait\s+)f\.[a-zA-Z$_][a-zA-Z$0-9_]*\b/g)
   if (_.size(funs) > 0) {
     await f.ctrlW()
-    let t = await f.ctrlCUntilNotEmpty()
+    let t = await f.copyUntilNotEmpty()
     await f.ctrlShiftW()
     if (/^\s*await /g.test(t)) return
     

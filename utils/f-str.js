@@ -117,7 +117,7 @@ export function getAddDoubleCount(d, isPrecise) {
  * @returns {boolean} Whether the text matches the multiple-variable heuristic
  */
 export function isMultipleVar(str) {
-  return /\p{P}/gu.test(str || f.argStrTrim) && !/^[A-Za-z0-9.]+$/g.test(str || f.argStrTrim);
+  return /\p{P}/gu.test(str || f.trimmedArgText) && !/^[A-Za-z0-9.]+$/g.test(str || f.trimmedArgText);
 }
 
 /**
@@ -419,7 +419,7 @@ export function clearString(str) {
 /** Normalizes date input using the original synchronous argument and current-date rules. */
 export function inputDate(argStr) {
   argStr = _.replace(argStr, /\//g, ' ')
-  let {args, surplusNoArgs, lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {args, surplusNoArgs, lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   let arr
   let isMultable = false
   if (_.includes(lastExpression, '-') || _.includes(lastExpression, '/')) {
@@ -473,7 +473,7 @@ export function inputDate(argStr) {
 
 export function inputMonth(argStr) {
   argStr = _.replace(argStr, /\//g, ' ')
-  let {args, surplusNoArgs, lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {args, surplusNoArgs, lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   let arr
   let isMultable = false
   if (_.includes(lastExpression, '-') || _.includes(lastExpression, '/')) {
@@ -520,7 +520,7 @@ export function inputMonth(argStr) {
 }
 
 export function inputYear(argStr) {
-  let {args, surplusNoArgs, lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {args, surplusNoArgs, lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   let arr
   let isMultable = false

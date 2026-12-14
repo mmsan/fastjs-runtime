@@ -4,7 +4,7 @@
 export async function main({argStr, child}) {
 
 
-  var {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  var {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   let re
   let argStr_ = argStr
   let searchArgStr = _.trimEnd(f.searchArgStr)
@@ -13,11 +13,11 @@ export async function main({argStr, child}) {
     case 'js':
       // '.j name]' ➞ !!`!!${name}`
       // '.j name ]' ➞ '${name}' //引号不变//
-      if(!f.isEndSpace &&
+      if(!f.endsWithSpace &&
         !_.replace(argStr, /((?<!\\)`).*?((?<!\\)`)/g, '').includes('`') &&
         /['"]/g.test(f.argStrEncode)) {
         f.argStrEncode = _.replace(f.argStrEncode, /(?<!\\)['"](?=[^'"]*$)/g, '`')
-        argStr = f.decoderString(f.argStrEncode)
+        argStr = f.decodeString(f.argStrEncode)
 
         this.end = (searchArgStr ? f.end : '' ) + _.replace(f.argStrEnd, /(?<!\\)['"]/, '`')
         await f.shiftHomeFromEnd()
@@ -49,7 +49,7 @@ export async function main({argStr, child}) {
         }
       }
 
-      if(!f.isEndSpace && /new RegExp\(/g.test(f.encoderString(argStr))) {
+      if(!f.endsWithSpace && /new RegExp\(/g.test(f.encodeString(argStr))) {
         re = `${argStr}\${_.escapeRegExp(${searchArgStr || f.end})}${this.end}`
       } else {
         re = `${argStr}\${${searchArgStr || f.end}}${this.end}`
@@ -58,7 +58,7 @@ export async function main({argStr, child}) {
       await f.inputSync(re)
       break
     case 'cs': {
-      argStr = f.encoderString(argStr)
+      argStr = f.encodeString(argStr)
       let ref = _.first(argStr.match(/\$?@?(?<!\\)"/)||[])
       // ➞ $""
       if(!ref?.includes('$')) {
@@ -66,7 +66,7 @@ export async function main({argStr, child}) {
       }
     }
 
-      re = `${f.decoderString(argStr_)}{${searchArgStr||f.end}}`
+      re = `${f.decodeString(argStr_)}{${searchArgStr||f.end}}`
 
       f.input.inputString(re)
 
@@ -82,18 +82,18 @@ export async function main({argStr, child}) {
       } else if(f.has3 || f.has4){
         this.suffix = `:${f.has4&&'#'}?`
       }
-      re = `${f.argStr}{${searchArgStr||f.end}${this.suffix}}`
+      re = `${f.argText}{${searchArgStr||f.end}${this.suffix}}`
       f.input.inputString(re)
       break
     case 'py': {
       // ➞ f''
-      argStr = f.encoderString(argStr)
+      argStr = f.encodeString(argStr)
       let ms = argStr.match(/(?<![\\f])['"]/g)
       if(ms && ms.length && ms.length === 1) {
         argStr_ = argStr.replace(/(?<![\\f])['"](?=[^'"]*$)/, (s) => 'f' + s)
       }
     }
-      re = `${f.decoderString(argStr_)}{${f.searchArgStr || f.end}}`
+      re = `${f.decodeString(argStr_)}{${f.searchArgStr || f.end}}`
 
       f.input.inputString(re)
       break

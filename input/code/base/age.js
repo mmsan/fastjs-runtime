@@ -3,7 +3,7 @@
 // time.age 8 min ➞ new Date() - time < 8*60_000
 // time.age 8 min ] ➞ new Date() - time **>** 8*60_000
 export async function main({child, argStr}) {
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   let lSuffix = `${['cs', 'java'].includes(f.editCodeType) ? 'L' : ''}`
 
   if(f.has25) {
@@ -25,13 +25,13 @@ export async function main({child, argStr}) {
     }
   }
   if(this.ms) {
-    this.ms = (f.isEndSpace ? ' > ' : ' < ') + this.ms
+    this.ms = (f.endsWithSpace ? ' > ' : ' < ') + this.ms
   }
   let old = lastExpression || '[[old]]'
 
   if(!f.has1 || f.has2){
     // language=text
-    await f.inputSync(f.argStr + `
+    await f.inputSync(f.argText + `
       ${this.ms.substring(3)}
     `)
     return

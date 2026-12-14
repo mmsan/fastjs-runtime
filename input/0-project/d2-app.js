@@ -1,7 +1,7 @@
 // >>> .*\.(vue|js|scss)
 // @id 5ZL6mu0ffFBVVyQJp9k8lQ
 export function main ({child, argStr}) {
-  let {argStrTrim} = f.getArg(argStr)
+  let {argStrTrim} = f.parseArgs(argStr)
 
   let funName = f.getFunName(child)
   switch (child) {

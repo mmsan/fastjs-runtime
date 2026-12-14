@@ -1,7 +1,7 @@
 // k value
 // @id 7Nj3C0GsPYnVJCF91q4sYS
 export function main({argStr, child, search}) {
-  let {argStrTrim, lastExpression, surplusNoLastExpression, args, surplusNoArgs} = f.getArg(argStr)
+  let {argStrTrim, lastExpression, surplusNoLastExpression, args, surplusNoArgs} = f.parseArgs(argStr)
 
   let re
   if (search == 'k') {

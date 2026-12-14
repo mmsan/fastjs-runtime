@@ -5,7 +5,7 @@ import * as logJsModule from "../../0-0/log.js";
 const {infoFormat} = logJsModule
 
 function getVarName() {
-  return _.first(f.surplusNoLastExpression.match(/(?<=^\s*)[a-zA-Z$_][a-zA-Z$0-9_]*(?=\s*=)/) || []);
+  return _.first(f.beforeLastExpression.match(/(?<=^\s*)[a-zA-Z$_][a-zA-Z$0-9_]*(?=\s*=)/) || []);
 }
 
 
@@ -70,7 +70,7 @@ export async function main({child, argStr}) {
       for(let [k, v] of Object.entries(this.names || {})) {
         if(v) {
           // language=HTML
-          await f.inputSync(f.argStr + `
+          await f.inputSync(f.argText + `
             ${_.split(k, /\s+/g)[0]}
           `)
           return
@@ -79,12 +79,12 @@ export async function main({child, argStr}) {
     
     
     case 'undef 取消宏':
-      this.name = _.first(f.argStr.match(/^\s*(?<name>[a-zA-Z$_][a-zA-Z$0-9_]*)\b/) || [])
+      this.name = _.first(f.argText.match(/^\s*(?<name>[a-zA-Z$_][a-zA-Z$0-9_]*)\b/) || [])
       
       if(this.name) {
         this.nameUpper = _.toUpper(_.snakeCase(this.name))
-        f.argStr = _.replace(f.argStr, new RegExp(`${_.escapeRegExp(this.name)}`, ''), this.nameUpper)
-        f.argStrTrim = _.trim(f.argStr)
+        f.argText = _.replace(f.argText, new RegExp(`${_.escapeRegExp(this.name)}`, ''), this.nameUpper)
+        f.trimmedArgText = _.trim(f.argText)
       }
       
       
@@ -92,17 +92,17 @@ export async function main({child, argStr}) {
         // language=c
         await f.inputSync(`
           #ifndef ${this.nameUpper}
-          #define ${f.argStrTrim}
+          #define ${f.trimmedArgText}
           #endif
         `)
         return
       }
       
       // xx(a) a+2 ➞ xx(a) ((a)+2)
-      if(!f.isEndSpace && /[+\-*\/]/g.test(f.argStr)) {
+      if(!f.endsWithSpace && /[+\-*\/]/g.test(f.argText)) {
         let regex = /^(?<pre>\s*[a-zA-Z$_][a-zA-Z$0-9_]*\((?<vars>.*?)\)\s*)(?<other>.*)$/g
         let matchArr
-        while ((matchArr = regex.exec(f.argStr)) != null) {
+        while ((matchArr = regex.exec(f.argText)) != null) {
           let pre = matchArr.groups.pre
           let vars = matchArr.groups.vars
           let other = matchArr.groups.other
@@ -115,15 +115,15 @@ export async function main({child, argStr}) {
             if(!/^\(.*?\)$/g.test(other)) {
               other = `(${other})`
             }
-            f.argStr = pre + other
-            f.argStrTrim = _.trim(f.argStr)
+            f.argText = pre + other
+            f.trimmedArgText = _.trim(f.argText)
           }
         }
       }
       
       // language=c
       await f.inputSync(`
-        #${f.funName} ${_.trim(f.argStr)}
+        #${f.funName} ${_.trim(f.argText)}
       `)
       break
     
@@ -136,14 +136,14 @@ export async function main({child, argStr}) {
       break
     case 'once 保护头文件 一次 - 避免多次包含':
       // language=c
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         #pragma once
       `)
       break
     
     case '条件编译 - else1':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         #if ${lastExpressionUpper}
         ${f.n1}
         ${f.has1 && '#else'}__emptyRemove__
@@ -153,7 +153,7 @@ export async function main({child, argStr}) {
     case 'ifndef 未定义':
     case 'ifdef 定义了':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         #${f.funName} ${lastExpressionUpper}
         ${f.n1}
         #endif
@@ -162,7 +162,7 @@ export async function main({child, argStr}) {
     case 'pragma 特定选项':
       // language=HTML
       await f.inputSync(`
-        #${f.funName} ${f.argStrTrim}
+        #${f.funName} ${f.trimmedArgText}
         ${f.n1}
         #endif
       `)
@@ -175,7 +175,7 @@ export async function main({child, argStr}) {
         f.funName = 'else'
       }
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         #${f.funName}${this.expression}
         ${f.n1}
         #endif
@@ -204,13 +204,13 @@ export async function main({child, argStr}) {
       })
       
       if(f.has1) {
-        await f.inputSync(f.surplusNoArgs + `
+        await f.inputSync(f.beforeArgs + `
           ${this.typeR} ${nameFn}(${_.join(this.arr, ', ')});
         `)
         break
       }
       
-      await f.inputSync(f.surplusNoArgs + `
+      await f.inputSync(f.beforeArgs + `
         ${this.typeR} ${nameFn}(${_.join(this.arr, ', ')}){
           ${f.end}
         }
@@ -251,7 +251,7 @@ export async function main({child, argStr}) {
       this.arr.push(`${this.varName}`)
       
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${this.def}
         printf("input ${_.trimStart(this.varName, '&')}: ");
         fflush(stdout);
@@ -284,13 +284,13 @@ export async function main({child, argStr}) {
       if(!this.hasCase) {
         this.size = f.dStr
       }
-      let isArg = /^\s*[a-zA-Z$_][a-zA-Z$0-9_]*\(/g.test(f.argStr)
+      let isArg = /^\s*[a-zA-Z$_][a-zA-Z$0-9_]*\(/g.test(f.argText)
       
-      f.has1 = f.has1 || f.isEndSpace
+      f.has1 = f.has1 || f.endsWithSpace
       this.isArr = false
       
       let pattern = /(?<=^(const )?)(?<type>\s*[a-zA-Z$_][a-zA-Z$0-9_]*)\*?\s+\*?(?<name>[a-zA-Z$_][a-zA-Z$0-9_]*)/g
-      let isChangeType = pattern.test(f.argStr)
+      let isChangeType = pattern.test(f.argText)
       switch(f.funName) {
         case 'ints':
         case 'longs':
@@ -337,10 +337,10 @@ export async function main({child, argStr}) {
         case 'udouble':
           f.funName = _.replace(f.funName, /^u/g, 'unsigned ')
           if(isChangeType) {
-            f.argStr = _.replace(f.argStr, pattern, '$<type> $<name>')
+            f.argText = _.replace(f.argText, pattern, '$<type> $<name>')
             f.funName += ' '
             f.funName = _.replace(f.funName, / \* /g, ' *')
-            await f.inputSync(_.replace(f.argStr, /(?<=(const )?)(unsigned )?[a-zA-Z$_][a-zA-Z$0-9_]*\s+/, f.funName + (f.has2 && '*')))
+            await f.inputSync(_.replace(f.argText, /(?<=(const )?)(unsigned )?[a-zA-Z$_][a-zA-Z$0-9_]*\s+/, f.funName + (f.has2 && '*')))
             return
           }
           this.def = `${f.funName} ${f.lastExpression}`
@@ -376,43 +376,43 @@ export async function main({child, argStr}) {
       // language=HTML
       await f.inputSync(`
         ${this.defBefore}__emptyRemove__
-        ${f.surplusNoLastExpression}${this.def}${this.init}
+        ${f.beforeLastExpression}${this.def}${this.init}
       `)
       break
     case `to - ${f.types}`:
       let type = _.first(f.getTypesForIn())
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         (${type})${f.lastExpression}
       `)
       break
     case 'z 指针':
       if(f.searchArgStr) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${f.lastExpression} = &${f.searchArgStr}${f.endSemicolon}
         `)
         return
       }
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         &${f.lastExpression}
       `)
       break
     case '通用指针':
-      if(_.endsWith(f.surplusNoLastExpression, ';')) {
-        f.argStr = _.trimEnd(f.argStr, ';')
+      if(_.endsWith(f.beforeLastExpression, ';')) {
+        f.argText = _.trimEnd(f.argText, ';')
         f.initArgStr()
-        f.surplusNoLastExpression = _.replace(f.surplusNoLastExpression, /^\s*[a-zA-Z$_][a-zA-Z$0-9_]*\b\s*\*$/g, '')
+        f.beforeLastExpression = _.replace(f.beforeLastExpression, /^\s*[a-zA-Z$_][a-zA-Z$0-9_]*\b\s*\*$/g, '')
       }
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
-        void *${f.lastExpression}${_.isEmpty(_.trim(f.surplusNoLastExpression)) ? f.endSemicolon : ''}
+      await f.inputSync(f.beforeLastExpression + `
+        void *${f.lastExpression}${_.isEmpty(_.trim(f.beforeLastExpression)) ? f.endSemicolon : ''}
       `)
       break
     case '函数指针':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         void (*${f.lastExpression})(${f.end})${f.endSemicolon}
       `)
       break
@@ -442,7 +442,7 @@ export async function main({child, argStr}) {
       }
       
       if(this.hasCase) {
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${f.funName}(sizeof(${f.lastExpression || '[[sizeBytes]]'}))${f.end}${f.endSemicolon}
           ${ifNull}
         `)
@@ -451,7 +451,7 @@ export async function main({child, argStr}) {
       
       this.hasCase = true
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.funName}([[(1)]], sizeof(${f.lastExpression || '[[sizeBytesOfItem]]'}))${f.end}${f.endSemicolon}
         ${ifNull}
       `)
@@ -459,13 +459,13 @@ export async function main({child, argStr}) {
       break
     case 'memset 初始化':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.funName}(${f.lastExpression}, 0, sizeof(${f.lastExpression}));
       `)
       break
     case 'free 释放内存 .释放':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.funName}(${f.lastExpression})${f.endSemicolon}
       `)
       break
@@ -482,9 +482,9 @@ export async function main({child, argStr}) {
       return regExp
     }
       
-      this.arg = _.replace(f.argStr, getRegExp(true), `$<type>* ${f.funName} `)
-      if(this.arg == f.argStr) {
-        this.arg = _.replace(f.argStr, getRegExp(), `$<type>* ${f.funName} `)
+      this.arg = _.replace(f.argText, getRegExp(true), `$<type>* ${f.funName} `)
+      if(this.arg == f.argText) {
+        this.arg = _.replace(f.argText, getRegExp(), `$<type>* ${f.funName} `)
       }
       
       this.arg = _.replace(this.arg, new RegExp(`(?<=${f.funName})\\s{2,}`, 'g'), ' ')
@@ -541,9 +541,9 @@ export async function main({child, argStr}) {
         `)
         this.hasCase = true
         if(f.isInParenthesis) {
-          f.argStr = _.replace(f.argStr, /([,(]\s*)(?=[^,(]*$)/g, `$1${f.funName} `)
+          f.argText = _.replace(f.argText, /([,(]\s*)(?=[^,(]*$)/g, `$1${f.funName} `)
           
-          await f.pasteWithoutPosition(f.argStr)
+          await f.pasteWithoutPosition(f.argText)
           return
         }
         f.delOppositionFromArgstr('volatile')
@@ -572,7 +572,7 @@ export async function main({child, argStr}) {
       }
     
     case 'typedef 定义-类型':
-      f.argStr = _.replace(f.argStr, new RegExp(`([a-zA-Z$_][a-zA-Z$0-9_]*\\b\\s*)*${_.escapeRegExp(f.funName)}\\b`, 'g'), v => {
+      f.argText = _.replace(f.argText, new RegExp(`([a-zA-Z$_][a-zA-Z$0-9_]*\\b\\s*)*${_.escapeRegExp(f.funName)}\\b`, 'g'), v => {
         this.has = true
         return ''
       })
@@ -583,23 +583,23 @@ export async function main({child, argStr}) {
       }
       
       if(this.has) {
-        await f.inputSync(f.argStr)
+        await f.inputSync(f.argText)
         return
       }
-      if(_.endsWith(f.argStrTrim, '{')) {
+      if(_.endsWith(f.trimmedArgText, '{')) {
         f.endSemicolonSure = ''
       }
       // language=HTML
       await f.inputSync(`
-        ${f.funName} ${_.trimEnd(f.argStrTrim, ';')}${f.endSemicolonSure}
+        ${f.funName} ${_.trimEnd(f.trimmedArgText, ';')}${f.endSemicolonSure}
       `)
       break
     case 'extern - 外部变量 当前不分配':
-      this.names = f.argStr.match(/\b[a-zA-Z$_][a-zA-Z$0-9_]*\b/g) || []
+      this.names = f.argText.match(/\b[a-zA-Z$_][a-zA-Z$0-9_]*\b/g) || []
       
       if(_.first(this.names) === 'extern') {
         // language=HTML
-        await f.inputSync(_.replace(f.argStr, new RegExp(`^extern\\s+`, 'g'), ''))
+        await f.inputSync(_.replace(f.argText, new RegExp(`^extern\\s+`, 'g'), ''))
         return
       }
       if(!_.size(this.names)) {
@@ -610,7 +610,7 @@ export async function main({child, argStr}) {
         return
       }
       
-      this.body = f.argStrTrim
+      this.body = f.trimmedArgText
       
       if(_.includes(this.body, '=')) {
         this.body = `this.names[0]} ${this.names[1]}`
@@ -629,7 +629,7 @@ export async function main({child, argStr}) {
     case '_Static_assert 静态断言':
       // language=HTML
       await f.inputSync(`
-        _Static_assert(${f.argStrTrim || '[[condiction]]'}, "[[errorMsg]]");
+        _Static_assert(${f.trimmedArgText || '[[condiction]]'}, "[[errorMsg]]");
       `)
       
       // language=HTML
@@ -640,7 +640,7 @@ export async function main({child, argStr}) {
       break
     
     case 'const 只读':
-      let s = f.encoderString(f.argStr)
+      let s = f.encodeString(f.argText)
       if(/\(.*,/g.test(s)) {
         s = _.replace(s, /,\s*(?=[^,]*$)/g, ', const ')
       } else if(_.includes(s, '(')) {
@@ -648,7 +648,7 @@ export async function main({child, argStr}) {
       } else {
         s = _.replace(s, /^(\s*)/g, '$1const ')
       }
-      s = f.decoderString(s)
+      s = f.decodeString(s)
       await f.inputSync(s)
       break
     
@@ -683,7 +683,7 @@ export async function main({child, argStr}) {
           '
         `)
       }
-      if(f.has2 || f.isEndSpace) {
+      if(f.has2 || f.endsWithSpace) {
         this.end = ` = {${f.end}}`
       }
     case 'enum 枚举 - 类型1 标记3 声明3':
@@ -691,12 +691,12 @@ export async function main({child, argStr}) {
       if(!this.hasCase) {
         this.hasCase = true
         f.lastExpression = f.args.shift()
-        f.surplusNoLastExpression = f.surplusNoArgs
+        f.beforeLastExpression = f.beforeArgs
         f.args = _.map(f.args, (arg, k) => {
           arg = _.toUpper(_.snakeCase(arg))
           return arg
         })
-        if(!_.size(f.beginSpaceStr)) {
+        if(!_.size(f.leadingWhitespace)) {
           f.has3 = true
         }
         this.els = _.join(f.args, ', ') || f.n1
@@ -709,7 +709,7 @@ export async function main({child, argStr}) {
       if(f.has1) f.has3 = false
       if(this.name) this.name = ` ${this.name} `
       if(f.has3) {
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${f.has1 && 'typedef '}${f.funName}${this.name}{
             ${this.els}
           };
@@ -717,7 +717,7 @@ export async function main({child, argStr}) {
         return
       }
       
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.has1 && 'typedef '}${f.funName} {
           ${this.els}
         }${_.trimEnd(this.name)}${this.end};
@@ -733,26 +733,26 @@ export async function main({child, argStr}) {
         f.lastExpression += `[[[i]]]`
       }
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression} = '\\0';
       `)
       break
     case 'len .size':
-        if(_.isEmpty(_.trim(f.surplusNoLastExpression))) {
+        if(_.isEmpty(_.trim(f.beforeLastExpression))) {
           // language=HTML
-          await f.inputSync(f.surplusNoLastExpression + `
+          await f.inputSync(f.beforeLastExpression + `
             int len = sizeof(${f.lastExpression}) / sizeof(${f.lastExpression}[0]);
           `)
           return
         }
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           sizeof(${f.lastExpression}) / sizeof(${f.lastExpression}[0])
         `)
         break
     case 'sizeof 字节大小 .字节数':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         sizeof(${f.lastExpression})
       `)
       break
@@ -760,7 +760,7 @@ export async function main({child, argStr}) {
     // region str
     case 'strlen - 字符串长度 .len .str':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.funName}(${f.lastExpression})
       `)
       break
@@ -773,7 +773,7 @@ export async function main({child, argStr}) {
         this.arr.push(`[[addMaxSize]]`)
       }
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.funName}(${_.join(this.arr, ', ')});
       `)
       break
@@ -782,7 +782,7 @@ export async function main({child, argStr}) {
       this.arr.push(`"${f.end}"`)
       if(f.funName === 'strncpy') this.arr.push(`sizeof(${this.arr[0]}) - 1`)
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.funName}(${_.join(this.arr, ', ')});
         ${this.arr[0]}[sizeof(${this.arr[0]}) - 1]='\\0';
       `)
@@ -791,11 +791,11 @@ export async function main({child, argStr}) {
       this.arr.push(f.lastExpression || '[[str]]')
       this.arr.push(`'${f.n1}'`)
       this.arr.push(`strlen(${f.lastExpression})`)
-      if(_.isEmpty(_.trim(f.surplusNoLastExpression))) {
+      if(_.isEmpty(_.trim(f.beforeLastExpression))) {
         this.prefix=`char* [[(s)]] = `
       }
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${this.prefix}${f.funName}(${_.join(this.arr, ', ')});
       `)
       f.info(`
@@ -814,7 +814,7 @@ export async function main({child, argStr}) {
       infoFormat()
       if(f.has1) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           char s[${this.size}];
           snprintf(s, sizeof(s), "[[format %d%s%%]]", ${f.lastExpression}, ${f.end});
         `)
@@ -822,7 +822,7 @@ export async function main({child, argStr}) {
       }
       
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         char s[${this.size}];
         snprintf(s, sizeof(s), "%d${f.n1}", ${f.lastExpression || f.n2});
       `)
@@ -833,22 +833,22 @@ export async function main({child, argStr}) {
         f.dStr=f.d+1+''
       }
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         char s[${f.dStr || '[[size]] + 1'}];
         snprintf(s, sizeof(s), "%s", ${f.lastExpression});
       `)
       break
     case 'strcmp .eq equal':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
-        strcmp(${f.lastExpression}, "${f.end}") ${f.isEndSpace ? '!' : '='}= 0
+      await f.inputSync(f.beforeLastExpression + `
+        strcmp(${f.lastExpression}, "${f.end}") ${f.endsWithSpace ? '!' : '='}= 0
       `)
       break
     
     case 'json parse new1 .newJson1 newJsonArray2 - arr2':
       if(f.has1){
         // language=HTML
-        await f.inputSync(f.surplusNoArgs + `
+        await f.inputSync(f.beforeArgs + `
           cJSON* ${f.lastExpression || 'json'} = ${f.has2 ? 'cJSON_CreateArray' : 'cJSON_CreateObject'}();
           ${f.end}
           cJSON_Delete(${f.lastExpression || 'json'});
@@ -863,7 +863,7 @@ export async function main({child, argStr}) {
       }
       // parse
       // language=HTML
-      await f.inputSync(f.surplusNoArgs + `
+      await f.inputSync(f.beforeArgs + `
         cJSON* ${this.name} = cJSON_Parse(${f.lastExpression});
         ${f.end}
         cJSON_Delete(${this.name});
@@ -885,7 +885,7 @@ export async function main({child, argStr}) {
       }
       
       if(f.has4){
-        await f.inputSync(f.surplusNoArgs + `
+        await f.inputSync(f.beforeArgs + `
           cJSON* arrJson = cJSON_GetObjectItem(${f.lastExpression||'[[json]]'},"${this.name === 'v' ? f.n1 : this.name}");
           cJSON* ${this.name}Json = arrJson->child;
           while(${this.name}Json){
@@ -898,7 +898,7 @@ export async function main({child, argStr}) {
       }
   
       // language=HTML
-      await f.inputSync(f.surplusNoArgs + `
+      await f.inputSync(f.beforeArgs + `
         cJSON* ${this.name}Json = cJSON_GetObjectItem(${f.lastExpression||'[[json]]'},"${this.name === 'v' ? f.n1 : this.name}");
         ${this.v}
       `)
@@ -912,7 +912,7 @@ export async function main({child, argStr}) {
       }
       
       if(f.has4){
-        await f.inputSync(f.surplusNoArgs + `
+        await f.inputSync(f.beforeArgs + `
           cJSON* arrJson = cJSON_CreateArray();
           cJSON_AddItemToObject(${f.lastExpression || '[[json]]'}, "[[key]]", arrJson);
           cJSON_AddItemToArray(arrJson, cJSON_Create${f.has2 ? `Number(${f.end})` : `String("${f.end}")`});
@@ -921,13 +921,13 @@ export async function main({child, argStr}) {
       }
       
       // language=HTML
-      await f.inputSync(f.surplusNoArgs + `
+      await f.inputSync(f.beforeArgs + `
         ${this.v}
       `)
       break
     case 'jsons toJsonString - 格式化1':
       // language=HTML
-      await f.inputSync(f.surplusNoArgs + `
+      await f.inputSync(f.beforeArgs + `
         char* ${f.lastExpression}Str = cJSON_Print${f.has1 ? '' : 'Unformatted'}(${f.lastExpression});
         ${f.end}
         cJSON_free(${f.lastExpression}Str);
@@ -940,7 +940,7 @@ export async function main({child, argStr}) {
     case 'sqrt - 开方':
     case 'abs - 绝对值':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.funName}(${f.lastExpression})
       `)
       break

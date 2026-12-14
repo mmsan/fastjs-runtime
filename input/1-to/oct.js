@@ -1,7 +1,7 @@
 /// 八进制
 // @id 2ouWinOEBsBHFBho6wWRFl
 export function main ({child, argStr}) {
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   let arg = lastExpression || '[[1]]'
 

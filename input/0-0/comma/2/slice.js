@@ -16,27 +16,27 @@ export async function main({argStr, child, search}) {
     
     if(f.d2Str) {
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         &${_.replace(f.lastExpression, /^&/g, '')}[${f.dStr}..${f.d2Str}]
       `)
-    } else if(f.dStr && f.isEndDoubleSpace){
+    } else if(f.dStr && f.endsWithDoubleSpace){
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         &${_.replace(f.lastExpression, /^&/g, '')}[..${f.dStr}]
       `)
-    } else if(f.dStr && f.isStartSpace){
+    } else if(f.dStr && f.startsWithSpace){
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         &${_.replace(f.lastExpression, /^&/g, '')}[${f.dStr}..]
       `)
     } else if(f.dStr){
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         &${_.replace(f.lastExpression, /^&/g, '')}[${f.dStr}]
       `)
     } else if(f.lastExpression && !f.isInBracket && !search.includes(' ')){
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}["${search}"]
       `)
       
@@ -46,7 +46,7 @@ export async function main({argStr, child, search}) {
   
   
   let argStrTimeEnd = _.trimEnd(argStr)
-  if(f.isC() && f.isEndSpace) {
+  if(f.isC() && f.endsWithSpace) {
     d`c: [struct,name ] ➞ struct->name`
     if(/^[a-zA-Z$_][a-zA-Z$0-9_]*\s*$/g.test(search)) {
       // language=HTML
@@ -73,7 +73,7 @@ export async function main({argStr, child, search}) {
   // (...dict,key ➞ ✖
   // (...dict,key ] ➞ dict[key]
   let isEndSpace = _.endsWith(search, ' ')
-  if(/[(\[{]/g.test(f.encoderString(argStr)) &&
+  if(/[(\[{]/g.test(f.encodeString(argStr)) &&
     !isEndSpace &&
     !/^(\s*-?(0|[1-9]\d*)\s*)+$/g.test(search)) {
     return
@@ -140,9 +140,9 @@ export async function main({argStr, child, search}) {
   
   if(f.isJs()) {
     d`xx,[-1] ➞ _.last(xxx)`
-    if(key === '-1' && !_.isEmpty(_.trim(f.surplusNoLastExpression))) {
+    if(key === '-1' && !_.isEmpty(_.trim(f.beforeLastExpression))) {
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
       _.${'last'}(${f.lastExpression})
     `)
       return
@@ -192,14 +192,14 @@ function getDate(g3) {
 function getSlice(key, search) {
   key = _.trim(key)
   d`[a,1 ] ➞ a[1:]`
-  if(f.isEndSpace && /^\d+$/g.test(key)) {
+  if(f.endsWithSpace && /^\d+$/g.test(key)) {
     return `[${key}:]`
   }
   let isNumpy = _.endsWith(key, ' np') || _.endsWith(key, ' ')
   if(isNumpy) {
     key = _.replace(key, /\s+np$/g, '')
   }
-  let isDataFrame = f.isPy() && _.includes(f.argStr, 'df')
+  let isDataFrame = f.isPy() && _.includes(f.argText, 'df')
   if(_.endsWith(key, ' df')) {
     isDataFrame = true
     key = key.substring(0, _.size(key) - 3)

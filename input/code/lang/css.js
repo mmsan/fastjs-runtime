@@ -1,7 +1,7 @@
 // >>> \.(js|ts|css|less|sass|scss|vue|wpy|html|styl)(\.vm)?
 // @id 6fsrmW3fbY6uTUqKJnDoCq
 export async function main({argStr, child}) {
-  let {argStrTrim} = f.getArg(argStr)
+  let {argStrTrim} = f.parseArgs(argStr)
 
   f.endSemicolon=_.includes(f.argStrEnd, ';') ? '' : ';'
 
@@ -206,8 +206,8 @@ export async function main({argStr, child}) {
 
     case 'important .im 优先':
       if(/!important\s*(?=(;\s+)?$)/g.test(argStr)) {
-        f.argStr = _.replace(f.argStr, /!important\s*(?=(;\s+)?$)/g, '')
-        await f.inputSync(f.argStr)
+        f.argText = _.replace(f.argText, /!important\s*(?=(;\s+)?$)/g, '')
+        await f.inputSync(f.argText)
         return
       }
       f.input.inputString(_.replace(argStr, /\s*;\s*$/g, '') + `!important`+f.endSemicolon)
@@ -242,7 +242,7 @@ export async function main({argStr, child}) {
       break
     case '隐藏':
       // language=css
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         display: none${f.endSemicolon}
       `)
       break

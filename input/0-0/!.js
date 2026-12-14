@@ -7,17 +7,17 @@ import {negate} from "../code/base/if.js";
 export function main({argStr, child}) {
   
   
-  let {argStrTrim, lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {argStrTrim, lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   
   
   let prefix = ''
   if(f.has29 ||
-    (f.isEndSpace && /^([a-zA-Z$_][a-zA-Z$\d_]*\.?)+$/g.test(_.trim(argStr)))) {
+    (f.endsWithSpace && /^([a-zA-Z$_][a-zA-Z$\d_]*\.?)+$/g.test(_.trim(argStr)))) {
     prefix = lastExpression + ' = '
   }
   
   
-  let isLastExp = f.isInParenthesis || !f.isEndSpace
+  let isLastExp = f.isInParenthesis || !f.endsWithSpace
   
   surplusNoLastExpression = _.trimEnd(surplusNoLastExpression)
   

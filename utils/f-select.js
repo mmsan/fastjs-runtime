@@ -50,8 +50,8 @@ let lastClearCmdstrTiem = new Date()
  * @param {string} argStr - Command argument string
  */
 export async function clearCmdstr(argStr) {
-  if(f.isClearCmdStr) return
-  f.isClearCmdStr = true
+  if(f.commandCleared) return
+  f.commandCleared = true
   if(new Date() - lastClearCmdstrTiem < 1000) return
   lastClearCmdstrTiem = new Date()
   await f.paste((_.isEmpty(_.trim(argStr)) && _.size(argStr) < 2) ? '                        ' : argStr)
@@ -144,7 +144,7 @@ async function selectLinesOrWord(type, option) {
     option.isLong = new Date() - lastUpDownTimeForLong > 3000
     
     // Increment or decrement
-    let t = await f.ctrlCUntilNotEmpty()
+    let t = await f.copyUntilNotEmpty()
     if(!_.includes(t, '\n')) {
       if(await handleNum(t, ...arguments)) return
       if(await hancleChar(t, ...arguments)) return
@@ -196,7 +196,7 @@ async function selectLinesOrWord_(type, option) {
   if(['up', 'down'].includes(type)) {
     isStartUpDown = new Date() - timeNotStartUpDown > 1000
     if(isStartUpDown) {
-      let t = await f.ctrlCUntilNotEmpty()
+      let t = await f.copyUntilNotEmpty()
       isStartUpDown = !_.includes(_.replace(t, /\r?\n$/g, ''), '\n')
     }
     
@@ -235,7 +235,7 @@ async function selectLinesOrWord_(type, option) {
       const isLeft = type === 'left'
       await f[type](undefined, true)
       await f[isLeft ? 'ctrlShiftLeft' : 'ctrlShiftRight'](true)
-      let temp = await f.ctrlCUntilNotEmpty()
+      let temp = await f.copyUntilNotEmpty()
       if(_.includes(_.trim(temp), '\n') || !/[a-zA-Z$\u4E00-\u9FA5\d]/.test(temp)) {
         await selectLinesOrWord_(type)
         return
@@ -484,7 +484,7 @@ async function positionFromLeft(shiftPlus, startsText, isOverRight, isStartLeft)
   
   let rightCount = 0
   for(let i = 0; i < 6; i++) {
-    let temp = _.replace(await f.ctrlCUntilNotEmpty(), /\r/g, '')
+    let temp = _.replace(await f.copyUntilNotEmpty(), /\r/g, '')
     if(_.endsWith(startsText, temp)) {
       rightCount = 0
       break
@@ -528,7 +528,7 @@ async function positionFromRight(shiftPlus, endsText, isOverLeft, isStartRight) 
   endsText = _.trimEnd(endsText)
   let leftCount = 0
   for(let i = 0; i < 6; i++) {
-    let temp = _.replace(await f.ctrlCUntilNotEmpty(), /\r/g, '')
+    let temp = _.replace(await f.copyUntilNotEmpty(), /\r/g, '')
     temp = _.trimEnd(temp)
     if(_.startsWith(endsText, temp)) {
       leftCount = 0
@@ -866,7 +866,7 @@ export async function ctrlWUntil(cb) {
   while (true) {
     await ctrlW()
     n++
-    let t_ = await f.ctrlCUntilNotEmpty()
+    let t_ = await f.copyUntilNotEmpty()
     
     if(t === t_ && nSame > 0) break
     if(t === t_) nSame++
@@ -1009,7 +1009,7 @@ export async function selectTextInSelection(destText, all, canCtrlW) {
       if(new Date() - t_ > 6000) break
       await f.ctrlShiftW(1)
       n++
-      let t = await f.ctrlCUntilNotEmpty()
+      let t = await f.copyUntilNotEmpty()
       if(_.size(t) > _.size(all)) break
       if(t == destText) return
       if(last && !_.includes(last, '\n') && _.includes(t, '\n')) {
@@ -1128,7 +1128,7 @@ async function selectT(t) {
   if(_.size(lines) > 3) {
     await f.shiftEnd()
     await f.shiftDown(_.size(lines) - 2)
-    let temp = await f.ctrlCUntilNotEmpty()
+    let temp = await f.copyUntilNotEmpty()
     temp = _.replace(temp, /\r/g, '')
     await f.shiftRight(_.size(t) - _.size(temp))
   } else {
@@ -1139,7 +1139,7 @@ async function selectT(t) {
   let tt = new Date()
   while (true) {
     if(new Date() - tt > 2000) break
-    let temp = await f.ctrlCUntilNotEmpty()
+    let temp = await f.copyUntilNotEmpty()
     
     temp = _.replace(temp, /\r/g, '')
     if(!_.startsWith(t, temp)) break
@@ -1161,7 +1161,7 @@ async function selectTFromRight(t) {
   if(_.size(lines) > 5) {
     await f.shiftHome()
     await f.shiftUp(_.size(lines) - 2)
-    let temp = await f.ctrlCUntilNotEmpty()
+    let temp = await f.copyUntilNotEmpty()
     temp = _.replace(temp, /\r/g, '')
     await f.shiftLeft(_.size(t) - _.size(temp))
   } else {

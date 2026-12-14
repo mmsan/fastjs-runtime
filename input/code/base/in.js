@@ -21,7 +21,7 @@ export async function main({argStr, child, search = ''}) {
         this.gt = '<='
         this.lt = '<'
         this.and = '&&'
-        if(f.isEndSpace) {
+        if(f.endsWithSpace) {
           this.gt = f.n1 + '<='
           this.lt = '<=' + f.n2
         }
@@ -29,7 +29,7 @@ export async function main({argStr, child, search = ''}) {
           this.and = 'and'
         }
         // language=HTML
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           ${f.d} ${this.gt} ${f.lastExpression} ${this.and} ${f.lastExpression} ${this.lt} ${f.d2}
         `)
       }
@@ -38,20 +38,20 @@ export async function main({argStr, child, search = ''}) {
         switch(f.editCodeType) {
           case 'js':
             // language=HTML
-            f.inputCode(f.surplusNoLastExpression + `
+            f.inputCode(f.beforeLastExpression + `
               _.includes(${f.end}, ${f.lastExpression})
             `)
             break
           case 'java':
           case 'cs':
             // language=HTML
-            f.inputCode(f.surplusNoLastExpression + `
+            f.inputCode(f.beforeLastExpression + `
               ${f.end}.${f.isCs() ? 'C' : 'c'}ontains(${f.lastExpression})
             `)
             break
           case 'py':
             // language=HTML
-            f.inputCode(f.argStr + ' in ')
+            f.inputCode(f.argText + ' in ')
             break
           default:
             break

@@ -2,7 +2,7 @@
 // @id 4yqDblHWR0fEyCRfVGDpGI
 export function main ({argStr,child}) {
 
-  let {beginSpaceStr, argStrTrim} = f.getArg(argStr)
+  let {beginSpaceStr, argStrTrim} = f.parseArgs(argStr)
 
   let cmdStr = f.util.unQuotes(argStrTrim)
   let hasQuotes=cmdStr!==argStrTrim

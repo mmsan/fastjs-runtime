@@ -26,7 +26,7 @@ export async function main({context, child, argStr, clip}) {
     case '补空格':
       text = f.trimStartLines(text)
       let lines = _.split(text, /\r?\n/g)
-      lines = _.map(lines, (line, k) => f.beginSpaceStr + line)
+      lines = _.map(lines, (line, k) => f.leadingWhitespace + line)
       await f.pasteWithoutPosition(_.join(lines, `\n`))
       break
     default:
@@ -70,8 +70,8 @@ export async function main({context, child, argStr, clip}) {
           }
         }
 
-        if(this.has && !_.isEmpty(_.trim(f.argStr))) {
-          text = f.argStr + '\n' + text
+        if(this.has && !_.isEmpty(_.trim(f.argText))) {
+          text = f.argText + '\n' + text
         }
         f.dataToday.clipText = text
         await f.pasteWithoutPosition(text)

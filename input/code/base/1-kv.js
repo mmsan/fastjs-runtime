@@ -2,7 +2,7 @@
 // @id 6oxhrgHVXBmVXCLhgkEb9d
 export function main ({argStr, child}) {
 
-  let {argsAll,beginSpaceStr} = f.getArg(argStr)
+  let {argsAll,beginSpaceStr} = f.parseArgs(argStr)
 
 
 

@@ -1,7 +1,7 @@
 // @id 3kHGB0LPZuwErcxEkojUA5
 export async function main({argStr, child}) {
 
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   lastExpression = lastExpression || f.end
   switch(child) {
     case 'parse 解析':
@@ -58,7 +58,7 @@ export async function main({argStr, child}) {
       // @i18n parseJson
       // >>> java
       // str.json ] ➞ JSONArray.**parseArray**(str)
-      if(!f.isEndSpace) {
+      if(!f.endsWithSpace) {
         f.inputCode(surplusNoLastExpression + `
           JSONObject.parseObject(${lastExpression})
         `)
@@ -83,7 +83,7 @@ export async function main({argStr, child}) {
       // @i18n parseJson
       // .ToObject ➞  jObj["files"].**ToObject**<string[]>()
       // >>> cs
-      let empty = _.isEmpty(_.trim(f.surplusNoLastExpression))||''
+      let empty = _.isEmpty(_.trim(f.beforeLastExpression))||''
       f.inputCode(surplusNoLastExpression + `
         ${empty ? 'JObject jObj = ' : ''}JObject.Parse(${f.lastExpression})${empty&&f.endSemicolon}
       `)
@@ -91,7 +91,7 @@ export async function main({argStr, child}) {
     case 'to str string jsons  ':
       // @i18n stringifyJsonTyped
       // >>> cs
-      f.inputCode(f.argStrTrimEnd + `
+      f.inputCode(f.endTrimmedArgText + `
         .ToJson()
       `)
       break
@@ -99,7 +99,7 @@ export async function main({argStr, child}) {
       // .ToObject ➞  jObj["files"].**ToObject**<string[]>()
       // language=text
       this.type = _.first(f.getTypesForIn())||f.end
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}<${this.type}>()${f.endSemicolon}
       `)
       break

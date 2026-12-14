@@ -7,7 +7,7 @@ export function main({child, argStr}) {
     case 'name 命令名':
       // language=HTML
       f.inputCode(`
-        /// ${f.argStrTrim||f.end}
+        /// ${f.trimmedArgText||f.end}
       `)
       break
     case 'j join':

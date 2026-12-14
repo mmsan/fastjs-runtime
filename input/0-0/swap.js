@@ -16,13 +16,13 @@ export async function main({child, argStr}) {
   switch(child) {
     case 'py':
       // language=HTML
-      await f.inputSync(f.surplusNoArgs + `
+      await f.inputSync(f.beforeArgs + `
         ${a}, ${b} = ${b}, ${a}
       `)
       break
     case 'cs':
       // language=HTML
-      await f.inputSync(f.surplusNoArgs + `
+      await f.inputSync(f.beforeArgs + `
         var temp = ${a};
         ${a} = ${b};
         ${b} = temp;
@@ -30,7 +30,7 @@ export async function main({child, argStr}) {
       break
     case 'js':
       // language=HTML
-      await f.inputSync(f.surplusNoArgs + `
+      await f.inputSync(f.beforeArgs + `
         let temp = ${a}
         ${a} = ${b}
         ${b} = temp

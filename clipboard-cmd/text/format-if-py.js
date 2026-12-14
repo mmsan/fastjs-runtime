@@ -31,11 +31,11 @@ export const getCmds = ({isForCode, text, lines}) => {
   if(_.includes(text, `\n`)) return
   // xx && yy && zz ➞ 多行
   // xx || yy || zz ➞ 多行
-  let t = f.encoderString(text)
+  let t = f.encodeString(text)
   let ands = _.split(t, /(?<=\S)\s* and \s*(?=\S)/g)
   if(_.size(ands) > 1 && !(_.some(ands, (and, k) => _.includes(and, ` or `)))) {
     f.fast.hasPerfectMatch = true
-    f.input.inputString(f.decoderString(_.join(ands, ' and \\\n')))
+    f.input.inputString(f.decodeString(_.join(ands, ' and \\\n')))
     return
   }
 
@@ -44,7 +44,7 @@ export const getCmds = ({isForCode, text, lines}) => {
   if(_.size(ors) > 1 && !(_.some(ors, (and, k) => _.includes(and, ` and `)))) {
     if(_.size(ors) > 2) {
       f.fast.hasPerfectMatch = true
-      f.input.inputString(f.decoderString(_.join(ors, ' or \\\n')))
+      f.input.inputString(f.decodeString(_.join(ors, ' or \\\n')))
       return
     }
   }
@@ -61,7 +61,7 @@ export function toALine(text) {
       if(_.size(v) > 150) return v
 
       let r = ' ' + _.last(o).r.replaceAll('$', '_-_dollar__')
-      has = _.includes(f.encoderStringQuotation(r), ':')
+      has = _.includes(f.encodeQuotes(r), ':')
       return v.replace(_.last(o).body, r)
     })
 

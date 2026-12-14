@@ -1,6 +1,6 @@
 // @id 5PR5yV8c4UrERLg8D161cu
 export function main({argStr, child}) {
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   let funName = _.first(_.split(child, /\s+/))
 
   function startCase() {

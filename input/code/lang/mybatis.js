@@ -11,7 +11,7 @@ export function main({child, argStr}) {
         f.lastExpression = '[[xxx]]'
       }
 
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.lastExpression}Service.list(new QueryWrapper<${_.upperFirst(f.lastExpression)}Entity>()
           .eq("${f.n2}", ${f.n3})
         )${f.end}
@@ -20,15 +20,15 @@ export function main({child, argStr}) {
     case 'list':
     case 'getOne':
       // <<< Service$
-      this.isEmptySurplus = _.isEmpty(_.trim(f.surplusNoLastExpression))
-      f.surplusNoLastExpression += f.lastExpression + `.${f.funName}(`
+      this.isEmptySurplus = _.isEmpty(_.trim(f.beforeLastExpression))
+      f.beforeLastExpression += f.lastExpression + `.${f.funName}(`
       if(this.isEmptySurplus) {
-        f.surplusNoLastExpression = _.replace(f.surplusNoLastExpression, /(?<=^\s*)[A-Z]/, v => _.toLower(v))
+        f.beforeLastExpression = _.replace(f.beforeLastExpression, /(?<=^\s*)[A-Z]/, v => _.toLower(v))
       }
       this.end = ')'
     case '查询条件 包装':
-      if(!f.lastExpression && !_.isEmpty(_.trim(f.surplusNoLastExpression))) {
-        let ls = f.surplusNoLastExpression.match(/[A-Za-z0-9]+(Entity|Service)/g)
+      if(!f.lastExpression && !_.isEmpty(_.trim(f.beforeLastExpression))) {
+        let ls = f.beforeLastExpression.match(/[A-Za-z0-9]+(Entity|Service)/g)
         f.lastExpression = _.last(ls)
       }
       if(f.lastExpression) {
@@ -36,13 +36,13 @@ export function main({child, argStr}) {
         f.lastExpression = _.upperFirst(f.lastExpression) + 'Entity'
       }
 
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         new QueryWrapper<${f.lastExpression || f.n1}>()
           .eq("${f.n2}", ${f.n3})${this.end}
       `)
       break
     case 'apply':
-      f.inputCode(f.argStrTrimEnd + `
+      f.inputCode(f.endTrimmedArgText + `
         .apply("[[xxx = {0}]]", ${f.end})
       `)
       break

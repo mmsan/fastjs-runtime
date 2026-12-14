@@ -17,25 +17,25 @@ async function main({child, argStr}) {
 
 
 function defineBool(name) {
-  let defaultValue = f.isEndSpace ? 'true' : 'false'
+  let defaultValue = f.endsWithSpace ? 'true' : 'false'
   switch (f.editCodeType) {
     case 'cs':
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         bool ${name} = ${defaultValue};
       `)
       break
     case 'java':
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         boolean ${name} = ${defaultValue};
       `)
       break
     case 'js':
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         let ${name} = ${defaultValue}
       `)
       break
     case 'py':
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         ${name} = ${_.upperFirst(defaultValue)}
       `)
       break

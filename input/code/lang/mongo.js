@@ -5,7 +5,7 @@ export async function main ({argStr, child}) {
 
 
 
-  let {beginSpaceStr,lastExpression, surplusNoLastExpression,argStrTrim} = f.getArg(argStr)
+  let {beginSpaceStr,lastExpression, surplusNoLastExpression,argStrTrim} = f.parseArgs(argStr)
   let hasDB=_.includes(argStrTrim, 'db.')
   let funName = _.first(_.split(child, /\s+/))
 

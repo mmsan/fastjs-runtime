@@ -13,12 +13,12 @@ const commandSourceFile = fileURLToPath(import.meta.url)
 const hasLocalizedOption = option => matchesCommandOption(commandSourceFile, option, f.search, f.locale)
 
 export async function main({child, argStr}) {
-  let {lastArg, surplusNoLastArg, lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastArg, surplusNoLastArg, lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   
   let isShowChain = _.includes(lastExpression, '.chain(')
   let isHideChain = !isShowChain && /(?<![^a-zA-Z$_])_\(/g.test(argStr)
   let isChain = isShowChain || isHideChain
-  let lamBody= f.isEndSpace ? `{[[<return>]]}` : ''
+  let lamBody= f.endsWithSpace ? `{[[<return>]]}` : ''
   
   // 自动链式
   let isAutoChain
@@ -35,7 +35,7 @@ export async function main({child, argStr}) {
   //
   //   if(firstFun) {
   //     if(_.includes(chainableFuns, firstFun)) {
-  //       let {expression, surplus} = f.getFirstExpression(firstFunArg)
+  //       let {expression, surplus} = f.parseFirstExpression(firstFunArg)
   //       lastExpression = `_.chain(${expression}).${firstFun}(${surplus.replace(/^\s*,\s*/g, '')})`
   //
   //       if(_.startsWith(firstFunArg, '_.')) {
@@ -121,7 +121,7 @@ export async function main({child, argStr}) {
   
   function inputReplace(arg, isSure) {
     if(!isSure &&
-      (!/^\s*$/g.test(surplusNoLastExpression) && !f.isEndSpace)) {
+      (!/^\s*$/g.test(surplusNoLastExpression) && !f.endsWithSpace)) {
       input(arg)
       return true
     }
@@ -403,14 +403,14 @@ export async function main({child, argStr}) {
       input('[[Arr...]], [[((a,b) => )]]')
       break
     case 'join 指定 - 换行1 逗号2 空格3':
-      if(!/[A-Za-z0-9_)\]]$/g.test(f.argStr) && f.isEditFast()) {
-        f.inputCode(f.argStr + `
+      if(!/[A-Za-z0-9_)\]]$/g.test(f.argText) && f.isEditFast()) {
+        f.inputCode(f.argText + `
           \${_.join(this.arr, ', ')}
         `)
         break
       }
       
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         input(`'[[(, )]]'`)
         break
       }
@@ -449,7 +449,7 @@ export async function main({child, argStr}) {
       break
     case 'duplicates 重复值':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         _.difference(${lastExpression}, _.uniq(${lastExpression}))
       `)
       break
@@ -533,7 +533,7 @@ export async function main({child, argStr}) {
       }
       
       if(f.hasChildWord('right')) {
-        f.inputCode(f.surplusNoArgs + `
+        f.inputCode(f.beforeArgs + `
           _.forInRight(_.zip(${_.join(this.arr, ', ')}), ([${_.join(this.els, ', ')}]) => {
             ${f.end}
           })
@@ -541,7 +541,7 @@ export async function main({child, argStr}) {
         return
       }
       
-      f.inputCode(f.surplusNoArgs + `
+      f.inputCode(f.beforeArgs + `
           for (let [${_.join(this.els, ', ')}] of _.zip(${_.join(this.arr, ', ')})) {
             ${f.end}
           }
@@ -574,9 +574,9 @@ export async function main({child, argStr}) {
         input(`'${f.searchArgStr}'`)
         break
       }
-      if(f.has1 || f.isEndSpace) {
+      if(f.has1 || f.endsWithSpace) {
         inputReplace(`(${singular}, k) => {[[<enter � "return ${singular}" � shift enter>]]}`)
-      } else if(_.isEmpty(_.trim(f.surplusNoLastExpression))) {
+      } else if(_.isEmpty(_.trim(f.beforeLastExpression))) {
         inputReplace(`[[Arr|((${singular}, k) => )|Obj|str]]`)
       } else {
         input(`[[Arr|((${singular}, k) => )|Obj|str]]`)
@@ -616,7 +616,7 @@ export async function main({child, argStr}) {
         this.dest = `;`
       }
       
-      input(`\'${this.dest || '[[value, fromIndex=0]]'}\'`, f.isEndSpace)
+      input(`\'${this.dest || '[[value, fromIndex=0]]'}\'`, f.endsWithSpace)
       break
     case 'sortBy 排序':
       inputReplace(lamBody ? `${singular} => ${lamBody}` : `[[Arr|Arr[]|(${singular} => )|Fun[]|Obj|Obj[]|str|str[]...]]`) ||
@@ -756,7 +756,7 @@ export async function main({child, argStr}) {
         }
       }
       
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         lastExpression = lastExpression ? ', ' + lastExpression : `[[, wait=0, ${f.t("延迟毫秒")}, args...]]`
         if(this.isZero) {
           lastExpression = ''
@@ -771,9 +771,9 @@ export async function main({child, argStr}) {
         return
       }
       
-      if(_.isEmpty(_.trim(f.surplusNoLastExpression))) {
+      if(_.isEmpty(_.trim(f.beforeLastExpression))) {
         // language=HTML
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           await f.sleep(${lastExpression})
         `)
         await f.sleep(100)
@@ -786,7 +786,7 @@ export async function main({child, argStr}) {
         return
       }
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         await${f.end} f.sleep(${lastExpression})
       `)
       
@@ -1061,7 +1061,7 @@ export async function main({child, argStr}) {
     case 'isNil':
     case 'isNull':
     case 'isUndefined':
-      input(null, f.isEndSpace)
+      input(null, f.endsWithSpace)
       // language=JavaScript
       f.info(`
         _.isNil(undefined) // true
@@ -1092,13 +1092,13 @@ export async function main({child, argStr}) {
       break
     case 'isLower 是小写':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         _.toLower(${f.lastExpression}) === ${f.lastExpression}
       `)
       break
     case 'isUpper 是大写':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         _.toUpper(${f.lastExpression}) === ${f.lastExpression}
       `)
       break
@@ -1116,7 +1116,7 @@ export async function main({child, argStr}) {
     case 'isBlank 是否空':
       // language=HTML
       f.inputCode(surplusNoLastExpression + `
-        ${f.isEndSpace && '!'}_.isEmpty(_.trim(${lastExpression}))
+        ${f.endsWithSpace && '!'}_.isEmpty(_.trim(${lastExpression}))
       `)
       break
     // endregion
@@ -1451,19 +1451,19 @@ export async function main({child, argStr}) {
       break
     case '大写 *命名 *下划线':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         _.toUpper(_.snakeCase(${f.lastExpression}))
       `)
       break
     case '大驼峰':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         _.upperFirst(_.camelCase(${f.lastExpression}))
       `)
       break
     case '小驼峰':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         _.camelCase(${f.lastExpression})
       `)
       break
@@ -1493,11 +1493,11 @@ export async function main({child, argStr}) {
       this.from = `/${f.n1}/${f.has1 ? '' : 'g'}`
       this.to = `'${f.end}'`
       if(f.has7){
-        if(f.argStrTrim === f.lastExpression) {
-          f.surplusNoLastExpression = `${f.lastExpression} = `
+        if(f.trimmedArgText === f.lastExpression) {
+          f.beforeLastExpression = `${f.lastExpression} = `
         }
         // language=text
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           _.${f.funName}(${f.lastExpression}, ${this.from}, (v, ...args) => {
             let {[[name]]} = _.last(args)
             return v
@@ -1506,7 +1506,7 @@ export async function main({child, argStr}) {
         break
       }
       if(f.has3) {
-        if(_.isEmpty(_.trim(f.surplusNoLastExpression))) {
+        if(_.isEmpty(_.trim(f.beforeLastExpression))) {
           this.pre = f.lastExpression + ' = '
         }
         
@@ -1514,7 +1514,7 @@ export async function main({child, argStr}) {
         if(f.has6) f.funName = 'replaceAll'
         
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${this.pre}${f.lastExpression}.${f.funName}('[[from]]', '${f.end}')
         `)
         return
@@ -1536,10 +1536,10 @@ export async function main({child, argStr}) {
         this.to = `v => {[[<enter \ufffd "return v" \ufffd left>]]}`
       }
       if(f.has2) {
-        if(_.isEmpty(_.trim(f.surplusNoLastExpression))) {
+        if(_.isEmpty(_.trim(f.beforeLastExpression))) {
           this.pre = f.lastExpression + ' = '
         }
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           let isChanged = false
           ${this.pre}_.replace(${f.lastExpression}, ${this.from}, v => {
             isChanged = true
@@ -1558,7 +1558,7 @@ export async function main({child, argStr}) {
     case 'replaceLast 替换 *最后-一个':
       this.from = `/${f.n1}/g`
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         let _re = ${this.from}
         ${f.lastExpression} = _.replace(${f.lastExpression}, _re, (v, ...a) => {
           if(_.isObject(a)) a.pop()
@@ -1602,7 +1602,7 @@ export async function main({child, argStr}) {
     case 'endsWith .ends 以结尾 .↑↑↑ - 空格1':
       this.arg = `[[[target] str, [position=0] ${f.t("检索位置")}]]`
       if(f.has1) this.arg = ' '
-      input(`\'${this.arg}\'`, f.isEndSpace)
+      input(`\'${this.arg}\'`, f.endsWithSpace)
       break
     case 'template 模板方法':
       input(`[[[options={}]] ]`)
@@ -1646,9 +1646,9 @@ export async function main({child, argStr}) {
       break
     
     case 'now 时间戳':
-      if(/^[a-zA-Z$_][a-zA-Z$0-9_.]*$/g.test(f.argStrTrim)) {
+      if(/^[a-zA-Z$_][a-zA-Z$0-9_.]*$/g.test(f.trimmedArgText)) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${f.lastExpression}.valueOf()
         `)
         break
@@ -1660,7 +1660,7 @@ export async function main({child, argStr}) {
       break
     case 'Unix 时间戳':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.unix()
       `)
       break
@@ -1976,7 +1976,7 @@ export async function main({child, argStr}) {
         _.uniqueId()
         // => '1'
       `)
-      if(/^[a-zA-Z$_][a-zA-Z$0-9_.]*$/g.test(f.argStrTrim)) {
+      if(/^[a-zA-Z$_][a-zA-Z$0-9_.]*$/g.test(f.trimmedArgText)) {
         // language=HTML
         f.inputCode(`
           ${f.lastExpression} = _.${funName}(${f.searchArgStr ? `'${f.searchArgStr}'` : ''})

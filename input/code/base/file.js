@@ -9,7 +9,7 @@ const hasLocalizedCommandOption = option => matchesCommandOption(commandSourceFi
 export async function main({argStr, child}) {
 
 
-  let {lastExpression, surplusNoLastExpression, argStrTrim, beginSpaceStr} = f.getArg(
+  let {lastExpression, surplusNoLastExpression, argStrTrim, beginSpaceStr} = f.parseArgs(
     argStr)
 
   let filePath = f.util.unQuotes(argStrTrim)
@@ -130,7 +130,7 @@ export async function main({argStr, child}) {
     case 'open':
       // >>> py
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           with open(${lastExpression || f.n1}) as ${f.n2}:
               ${f.end}
       `)
@@ -158,7 +158,7 @@ export async function main({argStr, child}) {
       // >>> js
       if(f.has1){
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${f.fDot}fs.readdirSync(${f.lastExpression||`${f.end}`})
         `)
         // language=HTML
@@ -168,15 +168,15 @@ export async function main({argStr, child}) {
         return
       }
 
-      if(!/^[a-zA-Z$_][a-zA-Z$0-9_.()\[\]]*$/g.test(f.argStrTrim)) {
-        f.argStrTrim = _.replace(f.argStrTrim, /\\/g, '\\\\')
-        if(f.argStrTrim) {
-          f.argStrTrim=`'${f.argStrTrim}'`
+      if(!/^[a-zA-Z$_][a-zA-Z$0-9_.()\[\]]*$/g.test(f.trimmedArgText)) {
+        f.trimmedArgText = _.replace(f.trimmedArgText, /\\/g, '\\\\')
+        if(f.trimmedArgText) {
+          f.trimmedArgText=`'${f.trimmedArgText}'`
         }
       }
 
-      f.inputCode(f.beginSpaceStr + `
-        f.util.readDir(${f.argStrTrim || "'[[path]]'"}, {
+      f.inputCode(f.leadingWhitespace + `
+        f.util.readDir(${f.trimmedArgText || "'[[path]]'"}, {
           deepness: 0,
           dirCallback: (dirPath) => {},
           fileCallback: ({filePath, parentPath}) => {

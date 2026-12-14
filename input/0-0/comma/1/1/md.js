@@ -19,7 +19,7 @@ export function main({argStr, child, search}) {
     })
     // language=HTML
     f.inputCode(`
-      ${_.join(ss, f.isEndSpace ? ' \\\\ ' : ' & ')} \\\\
+      ${_.join(ss, f.endsWithSpace ? ' \\\\ ' : ' & ')} \\\\
     `)
     return true
   }
@@ -27,7 +27,7 @@ export function main({argStr, child, search}) {
   // region $$
   // [,,] ➞ $...$
   if (f.isDouble && _.isEmpty(_.trim(search)) && !_.endsWith(f.search, `  `)) {
-    if (_.trim(argStr) === '*' && f.isEndSpace) {
+    if (_.trim(argStr) === '*' && f.endsWithSpace) {
       f.inputCode(`
         * $$
           ${f.end}
@@ -35,7 +35,7 @@ export function main({argStr, child, search}) {
       `)
       return true
     }
-    if (f.isEndSpace) {
+    if (f.endsWithSpace) {
       // language=HTML
       f.inputCode(argStr + `
         $$
@@ -117,7 +117,7 @@ export function main({argStr, child, search}) {
   //[,* ] ➞ \cdot
   if (!f.isDouble && searchTrim === '*') {
     let s = '\\times '
-    if (f.isEndSpace) {
+    if (f.endsWithSpace) {
       s = '\\cdot '
     }
     // language=HTML
@@ -131,7 +131,7 @@ export function main({argStr, child, search}) {
   //[,/ ] ➞ {a \over b}
   if (!f.isDouble && searchTrim === '/') {
     let s = '\\div '
-    if (f.isEndSpace) {
+    if (f.endsWithSpace) {
       s = '{[[a]] \\over [[b]]}'
     }
     // language=HTML
@@ -206,7 +206,7 @@ export function main({argStr, child, search}) {
   // [,i  ] ➞ 矩阵 I
   if (/i {2,}/g.test(f.search)) {
     // language=HTML
-    f.inputCode(f.argStr + `
+    f.inputCode(f.argText + `
       \\boldsymbol{I}
     `)
     return true
@@ -214,7 +214,7 @@ export function main({argStr, child, search}) {
   
   function getMathChar(char) {
     let _searchTrim = _.trim(search)
-    if (/[α-ω]/gi.test(_searchTrim) && !f.isEndSpace) {
+    if (/[α-ω]/gi.test(_searchTrim) && !f.endsWithSpace) {
       return _.toUpper(char)
     }
     let char_ = _.get(f.greeks, _.toLower(_searchTrim))
@@ -227,7 +227,7 @@ export function main({argStr, child, search}) {
   
   // [,0] ➞ _0
   // [,0 ] ➞ 0 矩阵
-  if (!f.isEndSpace && searchTrim === '0') {
+  if (!f.endsWithSpace && searchTrim === '0') {
     // language=HTML
     f.inputCode(argStr + `
       _${searchTrim}
@@ -240,7 +240,7 @@ export function main({argStr, child, search}) {
   if (!f.isDouble && new RegExp(`^[${matrixChars}]$`, 'gi').test(searchTrim)) {
     let v = ''
     searchTrim = _.toUpper(searchTrim)
-    if (f.isEndSpace) {
+    if (f.endsWithSpace) {
       searchTrim = _.toLower(searchTrim)
     }
     searchTrim = getMathChar(searchTrim)
@@ -275,7 +275,7 @@ export function main({argStr, child, search}) {
   if (!f.isDouble && new RegExp(`^(\\||\\|\\|)?[${matrixChars}](\\||\\|\\|)?$`, 'gi').test(searchTrim) && _.size(searchTrim) > 1) {
     searchTrim[0] = getMathChar(searchTrim[0])
     this.char = _.toUpper(_.replace(searchTrim, /\|/g, ''))
-    if (f.isEndSpace) {
+    if (f.endsWithSpace) {
       this.char = _.toLower(this.char)
     }
     if (_.includes(searchTrim, '||')) {
@@ -298,7 +298,7 @@ export function main({argStr, child, search}) {
   if (!f.isDouble && new RegExp(`^[${matrixChars}](\\*|t|-1)$`, 'gi').test(searchTrim)) {
     this.first = _.toUpper(searchTrim[0])
     this.first = getMathChar(this.first)
-    if (f.isEndSpace && _.size(this.first) === 1) {
+    if (f.endsWithSpace && _.size(this.first) === 1) {
       this.first = _.toLower(this.first)
     }
     this.second = searchTrim.substring(1)
@@ -349,7 +349,7 @@ export function main({argStr, child, search}) {
         case '\\cdot':
           c = '\\cdot '
           space = '\\,'
-          if (f.isEndSpace) {
+          if (f.endsWithSpace) {
             c = '\\times '
             space = ''
           }
@@ -514,7 +514,7 @@ export function main({argStr, child, search}) {
   
   
   // ,t ➞ 转置
-  if (!f.isDouble && searchTrim === 't' && !f.isEndSpace) {
+  if (!f.isDouble && searchTrim === 't' && !f.endsWithSpace) {
     // language=HTML
     f.inputCode(argStr + `
       ^{\\rm T}

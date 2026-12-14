@@ -3,7 +3,7 @@
 
 export function main ({argStr, child}) {
 
-  let {argsAll,beginSpaceStr,lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {argsAll,beginSpaceStr,lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   let name = argStr.trim()
   if (name) {

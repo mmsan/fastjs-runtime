@@ -57,7 +57,7 @@ async function csrUntil(cb) {
       ctrl shift right (${isNear ? 1 : 5})
     `)
 
-    t = await f.ctrlCUntilNotEmpty()
+    t = await f.copyUntilNotEmpty()
 
     if (_.includes(t, ')')) {
       // language=HTML

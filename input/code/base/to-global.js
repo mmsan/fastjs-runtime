@@ -42,7 +42,7 @@ export async function main({argStr, child, search = ''}) {
         define += _.includes(define, 'this') ? ' = undefined' : f.end
       }
       // language=HTML
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         ${replace}
       `)
       await f.sleep(300)
@@ -107,7 +107,7 @@ export async function main({argStr, child, search = ''}) {
 
 
         let indent = _.first(_.trimEnd(t).match(/ *(?=\}$)/g))
-        isWillMatchByIndent = _.size(indent) < _.size(f.beginSpaceStr)
+        isWillMatchByIndent = _.size(indent) < _.size(f.leadingWhitespace)
         if(isWillMatchByIndent && !countLinesLast) {
           countLines = countLines || _.size(_.split(t, /\r?\n/g))
           countLinesLast = countLines
@@ -136,7 +136,7 @@ export async function main({argStr, child, search = ''}) {
         let isFun = /^.*(@|[a-zA-Z$_][a-zA-Z$0-9_]*$\s*\()/g.test(t)
         if(isFun) {
           // language=HTML
-          f.inputCode(f.beginSpaceStr + `
+          f.inputCode(f.leadingWhitespace + `
             ${t}
             ${define}
           `)
@@ -146,7 +146,7 @@ export async function main({argStr, child, search = ''}) {
 
 
       // language=HTML
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         ${define}
         ${t}${f.keepSpace}
       `)

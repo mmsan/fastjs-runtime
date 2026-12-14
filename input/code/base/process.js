@@ -4,7 +4,7 @@
 
 export function main ({argStr,child}) {
 
-  let {beginSpaceStr,argStrTrim} = f.getArg(argStr)
+  let {beginSpaceStr,argStrTrim} = f.parseArgs(argStr)
   switch (child) {
     case 'py':
 

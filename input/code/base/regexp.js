@@ -20,10 +20,10 @@ export async function main({argStr, child}) {
   let re
   
   let regex = ''
-  let {argStrTrim, lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {argStrTrim, lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   const {isIn} = module1RegexJsModule
   let {isSimple, isInRegex} = isIn(argStr)
-  let isInMidBrace = /(?<!\\)\[[^\]]*$/g.test(f.surplusNoLastExpression)
+  let isInMidBrace = /(?<!\\)\[[^\]]*$/g.test(f.beforeLastExpression)
   
   function inputString(str) {
     if(!isSimple) {
@@ -128,7 +128,7 @@ export async function main({argStr, child}) {
       break
     case '字母':
       // .zf ] ➞ 所有语言字母+数字
-      if(!f.isEndSpace){
+      if(!f.endsWithSpace){
         // language=RegExp
         re = 'A-Za-z'
         if(!isInMidBrace) {
@@ -225,7 +225,7 @@ export async function main({argStr, child}) {
       // language=RegExp
       re = '-?\\d+(\\.\\d+)?'
       // .xs ] ➞ -?(0|[1-9]\d*)(\.\d+) **012 0非法**
-      if(f.isEndSpace){
+      if(f.endsWithSpace){
         re = '-?(0|[1-9]\\d*)(\\.\\d+)?'
       }
       inputString(re)
@@ -234,7 +234,7 @@ export async function main({argStr, child}) {
       // language=RegExp
       re = '-?\\d+(\\.\\d+)'
       // .xs ] ➞ -?(0|[1-9]\d*)(\.\d+) **012 0非法**
-      if(f.isEndSpace){
+      if(f.endsWithSpace){
         re = '-?(0|[1-9]\\d*)(\\.\\d+)'
       }
       inputString(re)
@@ -382,7 +382,7 @@ export async function main({argStr, child}) {
     case '空格':
       // language=RegExp
       re = '[　 ]'
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         re = '[ 　]+'
       }
       inputString(re)
@@ -461,9 +461,9 @@ export async function main({argStr, child}) {
       // .bl  ] ➞ [a-zA-Z$_][a-zA-Z$0-9_**.\[\]**]*
       // language=RegExp
       re = '[a-zA-Z$_][a-zA-Z$0-9_]*'
-      if(f.isEndDoubleSpace){
+      if(f.endsWithDoubleSpace){
         re = '[a-zA-Z$_][a-zA-Z$0-9_.\\[\\]]*'
-      }else if(f.isEndSpace){
+      }else if(f.endsWithSpace){
         re = '[a-zA-Z$_\\u4e00-\\u9fa5][a-zA-Z$0-9_\\u4e00-\\u9fa5]*'
       }
       inputString(re)
@@ -565,7 +565,7 @@ export async function main({argStr, child}) {
       // >>> py
       if(f.has1) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${f.fDot}re.search(r'${f.n1}', ${lastExpression || '[[str]]'}).group(0)
         `)
         return
@@ -683,7 +683,7 @@ export async function main({argStr, child}) {
       // xx.pp ] ➞ !///./.test(xx)//
       // language=JavaScript
       f.inputCode(surplusNoLastExpression + `
-        ${f.isEndSpace&&'!'}/${await getExpStr()}/g.test(${lastExpression})
+        ${f.endsWithSpace&&'!'}/${await getExpStr()}/g.test(${lastExpression})
       `)
       break
     case "match 匹配 if - 数值":
@@ -723,7 +723,7 @@ export async function main({argStr, child}) {
       // >>> js
       
       if(f.has1) {
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           for (let match of ${f.lastExpression}.matchAll(/${f.n1}/g)||[]) {
             match.groups.${f.end}
           }
@@ -734,14 +734,14 @@ export async function main({argStr, child}) {
       
       // .tq ➞ 提取一个
       // .tq ] ➞ 提取全部
-      if(f.isEndSpace || f.has2) {
-        f.inputCode(f.surplusNoLastExpression + `
+      if(f.endsWithSpace || f.has2) {
+        f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.match(/${f.end}/g)||['']
         `)
         return
       }
       
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         _.first(${f.lastExpression}.match(/${f.end}/)||[''])
       `)
       // language=HTML
@@ -788,7 +788,7 @@ export async function main({argStr, child}) {
       // >>> js
       // <<
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${lastExpression}.replace(/${f.n1}/g, '${f.end}')
       `)
       break
@@ -842,7 +842,7 @@ export async function main({argStr, child}) {
       // << reg
       // >>> js
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         let reg = new RegExp(${f.lastExpression}.source, ${f.lastExpression}.flags)
       `)
       break
@@ -855,9 +855,9 @@ export async function main({argStr, child}) {
       } else if(f.has2) {
         this.str = '\\n'
       }
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           !${f.lastExpression}.includes('${this.str}')
         `)
         return
@@ -883,8 +883,8 @@ export async function main({argStr, child}) {
         空格: ' ',
         换行: '\\n',
       }
-      f.inputCode(f.surplusNoLastExpression + `
-        ${f.isEndSpace && '!'}${f.lastExpression}.Contains("${this.values[f.hasx] || f.end}")
+      f.inputCode(f.beforeLastExpression + `
+        ${f.endsWithSpace && '!'}${f.lastExpression}.Contains("${this.values[f.hasx] || f.end}")
       `)
       break
     case "是否 匹配  ":
@@ -927,9 +927,9 @@ export async function main({argStr, child}) {
     case "提取 查找 - 一个1 .首个1":
       // @i18n csExtractRegexMatches
       // >>> cs
-      if(f.has1 || f.isEndSpace) {
-        await f.inputSync(f.surplusNoLastExpression + `
-          ${_.isEmpty(_.trim(f.surplusNoLastExpression)) ? 'var match = ' : ''}Regex.Match(${f.lastExpression}, @"[[re]]").Value;
+      if(f.has1 || f.endsWithSpace) {
+        await f.inputSync(f.beforeLastExpression + `
+          ${_.isEmpty(_.trim(f.beforeLastExpression)) ? 'var match = ' : ''}Regex.Match(${f.lastExpression}, @"[[re]]").Value;
         `)
         return
       }
@@ -972,15 +972,15 @@ export async function main({argStr, child}) {
       // >>> cs
       if(f.has1) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
-          ${f.def}new Regex(@"${f.n1}").Replace(${f.lastExpression}, "[[to]]", 1)${f.endSemicolon}
+        await f.inputSync(f.beforeLastExpression + `
+          ${f.assignmentPrefix}new Regex(@"${f.n1}").Replace(${f.lastExpression}, "[[to]]", 1)${f.endSemicolon}
         `)
         return
       }
       
       // language=HTML
       f.inputCode(surplusNoLastExpression + `
-        ${f.def}Regex.Replace(${lastExpression}, @"${f.n1}", "${f.end}")${f.endSemicolon}
+        ${f.assignmentPrefix}Regex.Replace(${lastExpression}, @"${f.n1}", "${f.end}")${f.endSemicolon}
       `)
       break
     case "split 分割 切分 - 逗号1 空格2 换行3":
@@ -1244,7 +1244,7 @@ function replaceNum(num = numPosition) {
 function getBackslash() {
   let backslash = '\\\\'
   const {isIn} = module1RegexJsModule
-  let {isSimple} = isIn(f.argStr)
+  let {isSimple} = isIn(f.argText)
   if(isSimple) {
     backslash = '\\'
   }
@@ -1255,7 +1255,7 @@ export function nameGroup(argStrTrim, name = namePosition) {
   let replace = `$1?<${name}>$2`
   let isInBrace = true
   let re = /(?<!\\)(\()(?!\?<)([^\(\)]*)$/
-  argStrTrim = f.encoderString(argStrTrim)
+  argStrTrim = f.encodeString(argStrTrim)
   let ss
   let sep
   switch(f.editCodeType) {
@@ -1282,7 +1282,7 @@ export function nameGroup(argStrTrim, name = namePosition) {
     isInBrace = false
   }
   ss[_.size(ss) - 1] = _.last(ss).replace(re, replace)
-  return f.decoderString(_.join(ss, sep || '')) + (isInBrace ? '' : f.end + ')')
+  return f.decodeString(_.join(ss, sep || '')) + (isInBrace ? '' : f.end + ')')
 }
 
 

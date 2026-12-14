@@ -3,9 +3,9 @@ import {readFile} from 'node:fs/promises'
 
 let output
 globalThis.f = {
-  getArg: () => ({argStrTrim: '', lastExpression: '', surplusNoLastExpression: ''}),
+  parseArgs: () => ({argStrTrim: '', lastExpression: '', surplusNoLastExpression: ''}),
   fast: {clipboard: {text: ''}},
-  argStr: '',
+  argText: '',
   end: '[[end]]',
   inputCode: code => { output = code.trim() }
 }

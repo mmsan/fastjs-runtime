@@ -2,7 +2,7 @@
 export function main ({context, argStr, child}) {
 
 
-  let {argStrTrim, surplusNoArgs, lastExpression,surplusNoLastExpression} = f.getArg(argStr)
+  let {argStrTrim, surplusNoArgs, lastExpression,surplusNoLastExpression} = f.parseArgs(argStr)
 
   function input(){
     // language=HTML

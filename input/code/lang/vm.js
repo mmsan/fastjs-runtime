@@ -8,7 +8,7 @@ function toLineHead () {
 }
 
 export function main ({argStr, child}) {
-  let {argStrTrim, beginSpaceStr} = f.getArg(argStr)
+  let {argStrTrim, beginSpaceStr} = f.parseArgs(argStr)
   switch (child) {
     case 's':
       // language=JavaScript

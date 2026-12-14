@@ -5,11 +5,11 @@ import _ from 'lodash';
 
 export function main({argStr, child}) {
 
-  let {beginSpaceStr, argStrTrim} = f.getArg(argStr)
+  let {beginSpaceStr, argStrTrim} = f.parseArgs(argStr)
 
   this.print = f.n2
   
-  if(f.isEndSpace){
+  if(f.endsWithSpace){
     f.has1 = true
   }
 
@@ -26,7 +26,7 @@ export function main({argStr, child}) {
       }
       f.inputCode(beginSpaceStr + `
         try {
-          ${f.argStrTrim || f.n1}
+          ${f.trimmedArgText || f.n1}
         } catch (Exception e) {
           ${this.print}
         } ${f.has1 && 'finally {'}
@@ -38,7 +38,7 @@ export function main({argStr, child}) {
       if (!this.hasCase) {
         f.inputCode(beginSpaceStr + `
           try {
-            ${f.argStrTrim || f.n1}
+            ${f.trimmedArgText || f.n1}
           } catch(e) {
             ${this.print}
           } ${f.has1 && 'finally {'}

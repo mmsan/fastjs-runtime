@@ -121,7 +121,7 @@ export async function main({argStr, child, cmdStr, isFromClick}) {
         return
       }
       
-      if(f.decoderString(argStr) === argStr && _.size(ks) > 2) k2 = _.trimStart(argStr.replace(k1, ''))
+      if(f.decodeString(argStr) === argStr && _.size(ks) > 2) k2 = _.trimStart(argStr.replace(k1, ''))
       
       if(_.size(ks) === 1) {
         let expire = await dbManager.ttl(k1)
@@ -259,7 +259,7 @@ let lastKs = ''
 let lastKsColor = ''
 
 function tipChildKey(keysChildren, k2) {
-  if(f.isEndSpace) return
+  if(f.endsWithSpace) return
   if(keysChildren[0] !== k2) {
     if(_.startsWith(keysChildren[0], k2)) {
       f.tip(keysChildren[0].replace(k2, ''))
@@ -323,7 +323,7 @@ export async function onInput({argStr, child, cmdStr}) {
         f.tip((f.funName === 'r' || _.includes(cmdStr, '.')) ? ' key' : '  key')
         return
       }
-      let isSepSpace = f.isEndSpace && !f.isEndDoubleSpace
+      let isSepSpace = f.endsWithSpace && !f.endsWithDoubleSpace
       let keys = _.split(argStr, /\s+/g)
       keys = _.compact(keys)
       let k1 = keys[0]
@@ -416,13 +416,13 @@ export async function onInput({argStr, child, cmdStr}) {
         }
       }
       // tip
-      let isNew = f.isEndSpace && key !== k1
+      let isNew = f.endsWithSpace && key !== k1
       let isMatchkey = false
       if(!k2 && (!newType || newType === type)) {
-        if(_.startsWith(key, k1) && !f.isEndSpace) {
+        if(_.startsWith(key, k1) && !f.endsWithSpace) {
           f.tip(key.replace(k1, ''))
           isMatchkey = true
-        } else if(key && !f.isEndSpace) {
+        } else if(key && !f.endsWithSpace) {
           f.tip(' ➞ ' + key)
           isMatchkey = true
         }
@@ -457,7 +457,7 @@ export async function onInput({argStr, child, cmdStr}) {
           }
           break
         case 'rename':
-          if((!isAllKey || !_.size(ks)) && (k2 || f.isEndSpace) && k1) {
+          if((!isAllKey || !_.size(ks)) && (k2 || f.endsWithSpace) && k1) {
             f.tip(f.t(" 找不到 key！"), true)
             return
           }
@@ -502,7 +502,7 @@ export async function onInput({argStr, child, cmdStr}) {
             f.tip(f.t(" 已存在！"), true)
             return
           }
-          if(k1 && !isAllKey && (f.isEndSpace || k2) && !newType) {
+          if(k1 && !isAllKey && (f.endsWithSpace || k2) && !newType) {
             f.tip(f.t(" 找不到 key！"), true)
             return
           }
@@ -525,7 +525,7 @@ export async function onInput({argStr, child, cmdStr}) {
             }
             
             let old
-            if(!k2 && key !== k1 && !f.isEndSpace) {
+            if(!k2 && key !== k1 && !f.endsWithSpace) {
               f.tip(' ➞ ' + key)
               return
             }
@@ -579,7 +579,7 @@ export async function onInput({argStr, child, cmdStr}) {
           
           if(isSet) {
             if(!k2 && !isAllKey) {
-              if(f.isEndSpace) {
+              if(f.endsWithSpace) {
                 f.tip(' value')
                 return
               }
@@ -859,7 +859,7 @@ async function getSortedSet(key, k2) {
   }
   
   
-  let arr = f.isEndSpace ? await dbManager.zrange(key, 0, max, 'withscores') : await dbManager.zrevrange(key, 0, max, 'withscores')
+  let arr = f.endsWithSpace ? await dbManager.zrange(key, 0, max, 'withscores') : await dbManager.zrevrange(key, 0, max, 'withscores')
   arr = _.chunk(arr, 2)
   arr = _.map(arr, ([kk, vv], k) => `//${kk}: //${fixScore(vv)}`)
   let len = await dbManager.zcard(key)
@@ -906,7 +906,7 @@ async function getList(key, k2) {
   let hasK2 = /^\d+$/g.test(k2) && k2
   
   let len = await dbManager.llen(key)
-  let isReverse = f.isEndSpace
+  let isReverse = f.endsWithSpace
   let list
   let start = 0
   let isStartDots = false
@@ -918,7 +918,7 @@ async function getList(key, k2) {
     end = start + max
     list = await dbManager.lrange(key, start, end)
   } else {
-    let spaces = _.first(f.argStr.match(/(?<=\S*)\s+$/) || [''])
+    let spaces = _.first(f.argText.match(/(?<=\S*)\s+$/) || [''])
     let page = _.size(spaces)
     if(page > 1) {
       list = await dbManager.lrange(key, max * (page - 1), max * page)

@@ -13,7 +13,7 @@ export function main({argStr, child}) {
     surplusNoArgs,
     args,
     argsAll
-  } = f.getArg(argStr)
+  } = f.parseArgs(argStr)
   let arg1 = _.get(args, `[0]`)
   let arg2 = _.get(args, `[1]`)
 

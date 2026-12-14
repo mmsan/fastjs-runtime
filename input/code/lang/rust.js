@@ -17,8 +17,8 @@ export async function main({child, argStr}) {
       break
     case 'eprintln! - 不换行打印':
       // language=HTML
-      if(f.argStrTrim) {
-        f.argStrTrim = ', ' + f.argStrTrim
+      if(f.trimmedArgText) {
+        f.trimmedArgText = ', ' + f.trimmedArgText
       }
       await f.inputSync(`
         ${f.funName}("${f.end}")
@@ -39,9 +39,9 @@ export async function main({child, argStr}) {
       }
 
       this.name = f.args.shift()
-      if(this.isTest && /\bfn\b/g.test(f.argStrTrim)) {
-        this.name = _.first(f.argStrTrim.match(/(?<=^\s*fn\s+)[a-zA-Z$_][a-zA-Z$0-9_]*\b/) || [])
-        await f.inputSync(f.argStrTrim)
+      if(this.isTest && /\bfn\b/g.test(f.trimmedArgText)) {
+        this.name = _.first(f.trimmedArgText.match(/(?<=^\s*fn\s+)[a-zA-Z$_][a-zA-Z$0-9_]*\b/) || [])
+        await f.inputSync(f.trimmedArgText)
         let {t, n} = await f.ctrlWUntil(t => {
           return t.includes('\n')
         })
@@ -79,28 +79,28 @@ export async function main({child, argStr}) {
       break
 
     case 'mut 可变 .m':
-      if(!f.isEndSpace) {
+      if(!f.endsWithSpace) {
         // let a = 1;.m ➞ let ++mut++ a = 1;
-        if(/^\s*let /g.test(f.argStr)) {
-          f.argStr = _.replace(f.argStr, /let /, 'let mut ')
-          await f.pasteWithoutPosition(f.argStr)
+        if(/^\s*let /g.test(f.argText)) {
+          f.argText = _.replace(f.argText, /let /, 'let mut ')
+          await f.pasteWithoutPosition(f.argText)
           break
         }
 
         // let b = a.m]; ➞ let b = ++&mut++ a;
         let has
-        f.argStr = _.replace(f.argStr, new RegExp(`(?<=((?<![!=><])=(?![=>])\\s*|^\\s*))&?${_.escapeRegExp(f.lastExpression)}`, 'g'), v => {
+        f.argText = _.replace(f.argText, new RegExp(`(?<=((?<![!=><])=(?![=>])\\s*|^\\s*))&?${_.escapeRegExp(f.lastExpression)}`, 'g'), v => {
           has = true
           return '&mut ' + _.replace(f.lastExpression, /^&/g, '')
         })
         if(has) {
-          await f.pasteWithoutPosition(f.argStr)
+          await f.pasteWithoutPosition(f.argText)
           break
         }
       }
       // a.m ] ➞ 定义处 +++mut++
       if(/^[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.lastExpression)) {
-        await f.inputSync(f.argStr + f.end + f.n1)
+        await f.inputSync(f.argText + f.end + f.n1)
 
         let defReg = new RegExp(`((?<=\\blet +)(?=${_.escapeRegExp(f.lastExpression)})|(?<=\\b(,|\\() *)(?=${_.escapeRegExp(f.lastExpression)}\\s*:))`, 'g')
         let has
@@ -129,14 +129,14 @@ export async function main({child, argStr}) {
     case 'assert! 断言':
       // language=HTML
       await f.inputSync(`
-        ${f.funName}(${f.argStrTrim}${f.end});
+        ${f.funName}(${f.trimmedArgText}${f.end});
       `)
       break
     case 'assert_eq! 相等':
-      if(f.isEndSpace) f.funName = 'assert_ne!'
+      if(f.endsWithSpace) f.funName = 'assert_ne!'
     case 'assert_ne! 不等':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.funName}(${f.lastExpression}, ${f.dStr || f.end});
       `)
       break
@@ -150,7 +150,7 @@ export async function main({child, argStr}) {
           Option: Some None
           Result: Ok Err
       `)
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.funName}(${f.lastExpression})
       `)
       break
@@ -198,18 +198,18 @@ export async function main({child, argStr}) {
       `)
       break
     case 'error':
-      if(f.isEndSpace && f.lastExpression) {
-        await f.inputSync(f.surplusNoLastExpression + `
+      if(f.endsWithSpace && f.lastExpression) {
+        await f.inputSync(f.beforeLastExpression + `
            eprintln!("{} ${f.end}:\\n  {:?}", "Error".red().bold(), ${f.lastExpression});
         `)
         break
       }
-      await f.inputSync(f.surplusNoLastExpression + `
-        eprintln!(${f.argStrTrim || f.end})
+      await f.inputSync(f.beforeLastExpression + `
+        eprintln!(${f.trimmedArgText || f.end})
       `)
       break
     case 'clone .cl':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}()${f.endSemicolon}
       `)
       break
@@ -217,7 +217,7 @@ export async function main({child, argStr}) {
       // <<< \)\s*$
       f.funName = 'unwrap'
     case 'unwrap 不包装':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}()${f.endSemicolon}
       `)
       break
@@ -248,7 +248,7 @@ export async function main({child, argStr}) {
       }
       f.argStrEndEncode = _.replace(f.argStrEndEncode, /^(?<first>.*\s*,\s*)(?<other>.*)(?<end>\);?$)/g, (v, ...args) => {
         let {other, first, end} = _.last(args)
-        first = f.encoderString(first)
+        first = f.encodeString(first)
         let ss = _.split(other, /\s*,\s*/g)
         if(countEnd) {
           ss.splice(ss.length - countEnd, 0, f.n1)
@@ -259,19 +259,19 @@ export async function main({child, argStr}) {
         return first + _.join(ss, ', ') + end
       })
       await f.shiftHomeFromEnd()
-      await f.inputSync(f.argStr + `
-        {${f.isEndSpace ? ':?' : ''}}${f.decoderString(f.argStrEndEncode)}
+      await f.inputSync(f.argText + `
+        {${f.endsWithSpace ? ':?' : ''}}${f.decodeString(f.argStrEndEncode)}
       `)
       break
     case 'Unicode .u':
       // <<< ['"`]
-      await f.inputSync(f.argStrTrimEnd + `
+      await f.inputSync(f.endTrimmedArgText + `
         \\u{${f.end}}
       `)
       break
     case '字符串格式化 - .str format':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         format!("{${f.n1}}", ${f.lastExpression || f.end})${f.endSemicolon}
       `)
       break
@@ -281,12 +281,12 @@ export async function main({child, argStr}) {
       // <<< (^\s*$|^\s*#\[derive)
 
       if(f.argStrEnd) {
-        f.argStr += f.argStrEnd
+        f.argText += f.argStrEnd
         await f.shiftHomeFromEnd()
       }
 
-      if(f.argStr.includes('#[derive')) {
-        let traits = _.first(f.argStr.match(/(?<=#\[derive\().*(?=\))/) || [])
+      if(f.argText.includes('#[derive')) {
+        let traits = _.first(f.argText.match(/(?<=#\[derive\().*(?=\))/) || [])
         this.arr.push(..._.split(traits, /\s*,\s*/g))
       }
 
@@ -414,30 +414,30 @@ export async function main({child, argStr}) {
     // region collection
     case 'list':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         let ${f.lastExpression} = vec![[[1, 2, 3]]];
       `)
       break
     case 'push .ad':
-      if(f.isEndSpace) {
-        await f.inputSync(f.surplusNoLastExpression + `
+      if(f.endsWithSpace) {
+        await f.inputSync(f.beforeLastExpression + `
           ${f.lastExpression}.extend([${f.end}])${f.endSemicolon}
         `)
         break
       }
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}(${f.end})${f.endSemicolon}
       `)
       break
     case 'insert':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}([[index]], ${f.end})${f.endSemicolon}
       `)
       break
 
     case 'remove 移除 - 返回1':
-      if(!f.isEndSpace && !f.d2Str) {
-        await f.inputSync(f.surplusNoLastExpression + `
+      if(!f.endsWithSpace && !f.d2Str) {
+        await f.inputSync(f.beforeLastExpression + `
           ${f.lastExpression}.${f.funName}(${f.dStr || '[[index]]'})${f.endSemicolon}
         `)
         break
@@ -446,12 +446,12 @@ export async function main({child, argStr}) {
       this.range = '[[1..3]]'
       if(f.d2Str) {
         this.range = `${f.dStr}..${f.d2Str}`
-      } else if(f.dStr && f.isEndDoubleSpace) {
+      } else if(f.dStr && f.endsWithDoubleSpace) {
         this.range = `..${f.dStr}`
-      } else if(f.dStr && f.isEndSpace) {
+      } else if(f.dStr && f.endsWithSpace) {
         this.range = `${f.dStr}..`
       }
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.has1 && 'let m: Vec<_> = '}${f.lastExpression}.drain(${this.range})${f.has1 && '.collect()'}${f.endSemicolon}
       `)
       break
@@ -460,13 +460,13 @@ export async function main({child, argStr}) {
       f.info(`
         ${f.t("从指定索引(包含)开始 ➞ 第二个 vec")}
       `)
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         let v2 = ${f.lastExpression}.${f.funName}(${f.dStr || '[[index]]'})${f.endSemicolon}
       `)
       break
 
     case 'get - 返回 Option':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         let v = match ${f.lastExpression}.get(${f.dStr || '[[index]]'}){
           Some(v) => v,
           None => &${f.end},
@@ -474,26 +474,26 @@ export async function main({child, argStr}) {
       `)
       break
     case 'with_capacity 指定大小':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         let mut ${f.lastExpression || '[[(ls)]]'} = Vec::with_capacity(${f.dStr || '[[size]]'});
       `)
       break
     case 'reserve 调整大小':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression || '[[(ls)]]'}.${f.funName}(${f.dStr || '[[size]]'});
       `)
       break
 
     case 'sort':
     case 'sort_unstable - 相等元素位置不保持':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}();
       `)
 
       break
     case 'sort_by':
     case 'sort_unstable_by - 相等元素位置不保持':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}(|a, b| a${f.end}.partial_cmp(b).unwrap());
       `)
       break
@@ -510,14 +510,14 @@ export async function main({child, argStr}) {
     // region datetime
     case 'datetime! parse 解析':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         time::macros::datetime!(${f.lastExpression})${f.endSemicolon}
       `)
       break
     // endregion
     // region IO
     case 'read 读':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         let [[(text)]] = match fs::read_to_string(${f.lastExpression}) {
           Ok(v) => v,
           Err(err) => {
@@ -528,7 +528,7 @@ export async function main({child, argStr}) {
       `)
       break
     case 'write 写':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         match fs::write([[file]], &${_.replace(f.lastExpression, /^&/g, '')}) {
           Ok(_) => {},
           Err(err) => {
@@ -576,7 +576,7 @@ export async function main({child, argStr}) {
     case 'overflowing_pow 溢出-幂次':
     case 'overflowing_shl 溢出-按位左移':
     case 'overflowing_shr 溢出-按位右移':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}(${f.dStr || f.end})
       `)
       break
@@ -593,7 +593,7 @@ export async function main({child, argStr}) {
         [dependencies]
         text-colorizer = '1'
       `)
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}()
       `)
       break

@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url'
 const commandSourceFile = fileURLToPath(import.meta.url)
 
 export async function main({child, argStr}) {
-  let {argStrTrim, lastExpression, surplusNoLastExpression, args, surplusNoArgs} = f.getArg(argStr)
+  let {argStrTrim, lastExpression, surplusNoLastExpression, args, surplusNoArgs} = f.parseArgs(argStr)
   argStrTrim = argStrTrim || f.end
   const clipboardText = f.fast.clipboard.text || ''
   const clipboardRange = /^\s*\d{1,2}(?:\s*,\s*\d{1,2})?\s*$/.test(clipboardText) ? clipboardText.trim() : ''
@@ -36,15 +36,15 @@ export async function main({child, argStr}) {
       `)
 
       if(argStrTrim === '}') {
-        f.inputCode(f.argStr + `
-          else if(${f.isEndSpace ? '!' : ''}f.${f.funName}()${f.n1}){
+        f.inputCode(f.argText + `
+          else if(${f.endsWithSpace ? '!' : ''}f.${f.funName}()${f.n1}){
             ${f.end}
           }
         `)
         return
-      } else if(_.isEmpty(f.argStrTrim)) {
-        f.inputCode(f.argStr + `
-          if(${f.isEndSpace ? '!' : ''}f.${f.funName}()${f.n1}){
+      } else if(_.isEmpty(f.trimmedArgText)) {
+        f.inputCode(f.argText + `
+          if(${f.endsWithSpace ? '!' : ''}f.${f.funName}()${f.n1}){
             ${f.end}
           }
         `)
@@ -52,7 +52,7 @@ export async function main({child, argStr}) {
       }
 
       // language=HTML
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         f.${f.funName}()
       `)
       break
@@ -92,48 +92,48 @@ export async function main({child, argStr}) {
       f.info(`
         ${f.tLong({"zh-CN": "{name}: 是否pip含有编号为 {number} 的关键字", "en": "{name}: whether pip contains a keyword numbered {number}", "zh-TW": "{name}：pip 是否含有編號為 {number} 的關鍵字", "ja": "{name}: pip に番号 {number} のキーワードがあるか", "es": "{name}: si pip contiene una palabra clave con número {number}", "de": "{name}: ob pip ein Schlüsselwort mit der Nummer {number} enthält", "fr": "{name} : si pip contient un mot-clé portant le numéro {number}", ko: "{name}: pip에 번호가 {number}인 키워드가 있는지 여부"}).replace("{name}", () => f.funName).replace("{number}", () => f.funName.replace("has", ""))}
       `)
-      if(/}\s*$/g.test(f.argStr)) {
-        f.inputCode(f.argStrTrimEnd + ' ' + `
-          else if(${f.isEndSpace && '!'}f.${f.funName}){
+      if(/}\s*$/g.test(f.argText)) {
+        f.inputCode(f.endTrimmedArgText + ' ' + `
+          else if(${f.endsWithSpace && '!'}f.${f.funName}){
             ${f.end}
           }
         `)
         break
       }
-      if(_.isEmpty(f.argStrTrim)) {
+      if(_.isEmpty(f.trimmedArgText)) {
         // .1] xxx ➞ if(f.has1) xxx
         if(f.argStrEnd) {
           // language=HTML
           await f.inputSync(`
-            if(${f.isEndSpace && '!'}f.${f.funName}) ${f.keepSpace}
+            if(${f.endsWithSpace && '!'}f.${f.funName}) ${f.keepSpace}
           `)
           break
         }
-        f.inputCode(f.argStr + `
-          if(${f.isEndSpace && '!'}f.${f.funName}){
+        f.inputCode(f.argText + `
+          if(${f.endsWithSpace && '!'}f.${f.funName}){
             ${f.end}
           }
         `)
         break
       }
       // language=HTML
-      f.inputCode(f.argStr + `
-        ${f.isEndSpace && '!'}f.${f.funName}
+      f.inputCode(f.argText + `
+        ${f.endsWithSpace && '!'}f.${f.funName}
       `)
       break
     case 'p position 位置':
       if(!f.searchArgStr) {
-        this.position = f.argStrTrim.match(/[a-zA-Z$_\d\u4e00-\u9fa5.][a-zA-Z$0-9_\d\u4e00-\u9fa5 .|]*$/g)
-        this.surplus = _.replace(f.argStrTrim, new RegExp(`${_.escapeRegExp(this.position)}`, 'g'), '')
+        this.position = f.trimmedArgText.match(/[a-zA-Z$_\d\u4e00-\u9fa5.][a-zA-Z$0-9_\d\u4e00-\u9fa5 .|]*$/g)
+        this.surplus = _.replace(f.trimmedArgText, new RegExp(`${_.escapeRegExp(this.position)}`, 'g'), '')
       }
       // language=HTML
-      await f.inputSync((this.surplus || f.argStr) + `
+      await f.inputSync((this.surplus || f.argText) + `
         [[${_.trim(f.searchArgStr) || this.position || f.end}]_]
       `)
       break
     case 'click':
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         // language=HTML
         await f.scriptSync(\`
           click[[((\${x}, \${y}))]]
@@ -145,26 +145,26 @@ export async function main({child, argStr}) {
     case 'd d2':
       // .d ➞ f.dStr
       // .d ] ➞ f.d2Str
-      if(f.isEndSpace || f.search === 'd2') {
+      if(f.endsWithSpace || f.search === 'd2') {
         // language=HTML
-        await f.inputSync(f.argStr + `
+        await f.inputSync(f.argText + `
           f.d2Str
         `)
         break
       }
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         f.dStr
       `)
       break
     case 'd':
       // <<< ^\s*//
-      f.argStrTrim = _.replace(f.argStrTrim, /^\/\/\s*/g, '')
-      f.argStrTrim = _.replace(f.argStrTrim, /\\/g, '\\\\')
-      f.argStrTrim = _.replace(f.argStrTrim, /`/g, '\\`')
+      f.trimmedArgText = _.replace(f.trimmedArgText, /^\/\/\s*/g, '')
+      f.trimmedArgText = _.replace(f.trimmedArgText, /\\/g, '\\\\')
+      f.trimmedArgText = _.replace(f.trimmedArgText, /`/g, '\\`')
       // language=text
       await f.inputSync(`
-        d\`${f.argStrTrim||f.end}\`
+        d\`${f.trimmedArgText||f.end}\`
       `)
       break
     case 'id':
@@ -181,7 +181,7 @@ export async function main({child, argStr}) {
     case 'end 位置':
       // yyy
       let isInJoin = /(?<!\\)\$\{/g.test(_.replace(argStr, /\$\{.*?}/g, ''))
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         isInJoin = true
       }
       let start = isInJoin ? '' : '${'
@@ -196,16 +196,16 @@ export async function main({child, argStr}) {
       if(f.has6) this.lang = 'SQL noinspection SqlNoDataSourceInspection'
       if(f.has7) this.lang = 'Python'
       if(f.has8) this.lang = 'Vue'
-      // .input ➞ input(**f.surplusNoLastExpression** + ...
-      this.surplus = 'f.surplusNoLastExpression'
-      if(f.has1 || f.isEndDoubleSpace) {
+      // .input ➞ input(**f.beforeLastExpression** + ...
+      this.surplus = 'f.beforeLastExpression'
+      if(f.has1 || f.endsWithDoubleSpace) {
         // [.input  ] ➞ input("...
         this.surplus = ''
-      } else if(f.has2 || f.isEndSpace) {
-        // [.input ] ➞ input(**f.argStr** + ...
-        this.surplus = 'f.argStrTrimEnd'
+      } else if(f.has2 || f.endsWithSpace) {
+        // [.input ] ➞ input(**f.argText** + ...
+        this.surplus = 'f.endTrimmedArgText'
       } else if(f.has3) {
-        this.surplus = 'f.surplusNoArgs'
+        this.surplus = 'f.beforeArgs'
       }
 
       if(/\bshell\.js\b/g.test(f.fast.currentWindow.title)) {
@@ -227,20 +227,20 @@ export async function main({child, argStr}) {
         await f.inputSync(${this.surplus}\`
           ${f.end}
         \`)
-        ${_.size(f.beginSpaceStr) > 7 ? 'break' : ''}__emptyRemove__
+        ${_.size(f.leadingWhitespace) > 7 ? 'break' : ''}__emptyRemove__
       `)
       break
     case 'afterPosition after position 等待自动输入定位后执行':
       // language=JavaScript
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         f.afterPosition = async () => {
-          ${f.argStrTrim || f.end}
+          ${f.trimmedArgText || f.end}
         }
       `)
       break
     case 'emit - 请求 ➞ fast.exe':
       // language=JavaScript
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         await f.emit('${f.lastExpression||f.n1}', {${f.end}})
       `)
       break
@@ -263,21 +263,21 @@ export async function main({child, argStr}) {
       if(f.has2) this.lang = 'Python'
       if(f.has3) this.lang = 'yaml'
       // .info ] ➞ 无语法
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         f.inputCode(`
           f.info(\`
-            ${f.argStrTrim || f.end}
+            ${f.trimmedArgText || f.end}
           \`)
         `)
         break
       }
-      if(f.argStrTrim) {
-        f.argStrTrim = `\${${f.argStrTrim}}`
+      if(f.trimmedArgText) {
+        f.trimmedArgText = `\${${f.trimmedArgText}}`
       }
       f.inputCode(`
         // language=Text
         f.info(\`
-          ${f.argStrTrim || f.end}
+          ${f.trimmedArgText || f.end}
         \`)
       `)
       break
@@ -285,23 +285,23 @@ export async function main({child, argStr}) {
       f.inputCode(`
         // language=HTML
         f.show(\`
-          ${f.argStrTrim || f.end}
+          ${f.trimmedArgText || f.end}
         \`)
       `)
       break
     case 'msg':
       // language=text
       await f.inputSync(`
-        f.showToast(${f.argStrTrim || `'${f.end}'`}, true)
+        f.showToast(${f.trimmedArgText || `'${f.end}'`}, true)
       `)
       break
     case 'script 按键脚本':
       // .script ] ➞ 绕过 fast 热键
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         f.inputCode(`
           // language=HTML
           f.scriptWithoutHotkey(\`
-            ${f.argStrTrim || f.end}
+            ${f.trimmedArgText || f.end}
           \`)
         `)
         return
@@ -309,13 +309,13 @@ export async function main({child, argStr}) {
       f.inputCode(`
         // language=HTML
         await f.scriptSync(\`
-          ${f.argStrTrim || f.end}
+          ${f.trimmedArgText || f.end}
         \`)
       `)
       break
     case 'clip - 剪切板':
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         f.fast.clipboard.text
       `)
       break
@@ -323,52 +323,52 @@ export async function main({child, argStr}) {
     case 'hwnd - 当前窗句柄':
     case 'process - 当前进程名':
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         f.fast.currentWindow.${f.funName}
       `)
       break
     case 'url - 当前访问的网址':
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         f.fast.currentUrl
       `)
       break
     case '重置位置 ➞ 调用处 .调用者':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         f.setCallPosition()
       `)
       break
     case 'encoderString .encode 编码':
     case 'decoderString .decode .↑↑↑ 解码':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         f.${f.funName}(${f.lastExpression})
       `)
       break
     case '加密':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         f.encoder.encode(${f.lastExpression ? f.lastExpression : `'${f.end}'`})
       `)
       break
     case '解密':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         f.encoder.decode(${f.lastExpression ? f.lastExpression : `'${f.end}'`})
       `)
       break
     case 'getTypesForIn .type 基本类型':
       // .type ➞ let type = _.first(f.getTypesForIn())
       // .type ] ➞ let types = f.getTypesForIn()
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           this.[[(type)]] = f.${f.funName}(${f.lastExpression})
         `)
         break
       }
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         this.[[(type)]] = _.first(f.${f.funName}(${f.lastExpression}))
       `)
       break
@@ -386,15 +386,15 @@ export async function main({child, argStr}) {
         return
       }
 
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         // language=HTML
-        await f.inputSync(f.argStr + `
+        await f.inputSync(f.argText + `
           [${f.end}].includes(f.editCodeType)
         `)
         return
       }
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         f.editCodeType
       `)
       break
@@ -404,16 +404,16 @@ export async function main({child, argStr}) {
     case 'isStartDoubleSpace 双空格开头':
       // isXx ] ➞ if(isXx){...}
 
-      if(f.argStrEnd && _.isEmpty(f.argStrTrim)) {
-        await f.inputSync(f.surplusNoLastExpression + `
+      if(f.argStrEnd && _.isEmpty(f.trimmedArgText)) {
+        await f.inputSync(f.beforeLastExpression + `
           if(f.${f.funName}) ${f.keepSpace}
         `)
         return
       }
 
-      if(f.isEndSpace || _.isEmpty(_.trim(f.surplusNoLastExpression))) {
-        await f.inputSync(f.surplusNoLastExpression + `
-          if(${f.isEndSpace && '!'}f.${f.funName}){
+      if(f.endsWithSpace || _.isEmpty(_.trim(f.beforeLastExpression))) {
+        await f.inputSync(f.beforeLastExpression + `
+          if(${f.endsWithSpace && '!'}f.${f.funName}){
             ${f.end}
           }
         `)
@@ -421,16 +421,16 @@ export async function main({child, argStr}) {
       }
 
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         f.${f.funName}
       `)
       break
     case 'lastExpression le':
-      // .le ] ➞ f.surplusNoLastExpression
-      if(f.isEndSpace) {
+      // .le ] ➞ f.beforeLastExpression
+      if(f.endsWithSpace) {
         // language=HTML
-        await f.inputSync(f.argStr + `
-          f.surplusNoLastExpression
+        await f.inputSync(f.argText + `
+          f.beforeLastExpression
         `)
         return
       }
@@ -457,7 +457,7 @@ export async function main({child, argStr}) {
         this.hasCase = true
       }
       // language=JavaScript
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         f.${f.funName}
       `)
 
@@ -465,13 +465,13 @@ export async function main({child, argStr}) {
     case 'dataToday .obj .dt .td - 今天数据':
     case 'dataWeek .dw .week - 这周数据':
       // language=JavaScript
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         f.${f.funName}.
       `)
       break
     case 'canArgOld 复用参数(命令属性)':
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         // @canArgOld
       `)
       // language=HTML
@@ -481,9 +481,9 @@ export async function main({child, argStr}) {
       `)
       break
     case 'ctrlWUntil 选择块':
-      if(f.isEndSpace){
+      if(f.endsWithSpace){
         // language=text
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           await f.ctrlShiftW(${f.end})
         `)
         break
@@ -496,13 +496,13 @@ export async function main({child, argStr}) {
       break
     case 'clickText':
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         await f.${f.funName}('${f.end}', '${clipboardRange || f.n1}')
       `)
       break
     case 'clickImage':
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         await f.${f.funName}(
         // region file
         ${clipboardText.startsWith('data:image/png;base64,') ? JSON.stringify(clipboardText) : `'${f.end}'`},
@@ -512,7 +512,7 @@ export async function main({child, argStr}) {
       break
     case 'findImage':
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         let {x, y} = await f.${f.funName}(
         // region file
         ${clipboardText.startsWith('data:image/png;base64,') ? JSON.stringify(clipboardText) : `'${f.end}'`},
@@ -522,37 +522,37 @@ export async function main({child, argStr}) {
       break
     case 'findText':
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         let {x, y} = await f.${f.funName}('${f.end}', '${clipboardRange || f.n1}')
       `)
       break
     case 'getText':
       // .gett ] ➞ getTexts
-      if(f.isEndSpace){
+      if(f.endsWithSpace){
         // language=text
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           let ts = await f.${f.funName}s('${clipboardRange || '[[range]]'}')
         `)
         return
       }
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         let text = await f.${f.funName}('${clipboardRange || '[[range]]'}')
       `)
       break
     case 'clickChrome 点击 选择器':
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         await f.${f.funName}('${f.n1}')
       `)
       break
     case 'sendToChrome - send chrome':
     case 'sendToChromeBackground':
-      if(f.isEndSpace){
+      if(f.endsWithSpace){
         this.def='let {value:r} = '
       }
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${this.def}await f.${f.funName}({
           type: '${f.n1}'
         })
@@ -563,37 +563,37 @@ export async function main({child, argStr}) {
       f.info(`
         'js
         // language=JavaScript
-        await f.inputSync(f.surplusNoLastExpression + \`
+        await f.inputSync(f.beforeLastExpression + \`
           \${f.keepSpace}  ${f.tLong({"zh-CN": "保留前面空格", "en": "Keep leading spaces", "zh-TW": "保留前方空白", "ja": "前の空白を保持", "es": "Conservar espacios iniciales", "de": "Führende Leerzeichen beibehalten", "fr": "Conserver les espaces initiaux", ko: "앞쪽 공백 유지"})}
           ${f.tLong({"zh-CN": "保留后面空格", "en": "Keep trailing spaces", "zh-TW": "保留後方空白", "ja": "後ろの空白を保持", "es": "Conservar espacios finales", "de": "Nachgestellte Leerzeichen beibehalten", "fr": "Conserver les espaces finaux", ko: "뒤쪽 공백 유지"})}  \${f.keepSpace}
         \`)
         '
       `)
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         \${f.keepSpace}
       `)
       break
     case 'ctrlShiftW':
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         await f.ctrlShiftW(${f.lastExpression || f.end})
       `)
       break
     case 'ctrlC 复制':
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         let t = await f.ctrlC()
       `)
       break
     case 'paste':
       // language=HTML
       await f.inputSync(`
-        await f.pasteWithoutPosition(${f.argStrTrim || f.end})
+        await f.pasteWithoutPosition(${f.trimmedArgText || f.end})
       `)
       break
     case 'markLastRun':
       // language=HTML
-      await f.inputSync(f.beginSpaceStr + `
-        await f.markLastRun(__filename + ': ${f.argStrTrim}')
+      await f.inputSync(f.leadingWhitespace + `
+        await f.markLastRun(__filename + ': ${f.trimmedArgText}')
         await f.markLastRun('')
       `)
       break
@@ -601,24 +601,24 @@ export async function main({child, argStr}) {
     // region common
     case '编号 - 关键字编号':
       // <<< \bcase\b
-      let ds = (f.argStr + f.argStrEnd).match(/\d+/g) || [0]
+      let ds = (f.argText + f.argStrEnd).match(/\d+/g) || [0]
       ds = _.map(ds, (d, k) => parseInt(d))
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         ${_.max(ds) + 1}
       `)
       break
     case 'hide':
       // <<< ^\s*$
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         await f.emit('hide')
       `)
       break
     case 'isInputable':
       // <<< ^\s*$
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         if(await f.isInputable()) {
           ${f.end}
         }
@@ -626,9 +626,9 @@ export async function main({child, argStr}) {
       break
     case 'setTopWindow':
       // <<< ^\s*$
-      if(f.isEndSpace){
+      if(f.endsWithSpace){
         // language=text
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           let {ok} = await f.setTopWindow({
             data: JSON.stringify({
               process,
@@ -640,7 +640,7 @@ export async function main({child, argStr}) {
 
 
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         let {ok} = await f.setTopWindow({
           data: hwnd
         })
@@ -658,8 +658,8 @@ export async function main({child, argStr}) {
       f.input.inputString(`// @id ${newFeatureId()}`)
       break
     case 'cmd .cmd 执行系统命令':
-      if(f.isEndSpace) f.funName = 'cmdShow'
-      if(f.isEndDoubleSpace) f.funName = 'cmdAdminShow'
+      if(f.endsWithSpace) f.funName = 'cmdShow'
+      if(f.endsWithDoubleSpace) f.funName = 'cmdAdminShow'
     case 'cmdShow .cmd 执行系统命令 - 显示窗口':
       if(f.lastExpression) {
         f.inputCode(`
@@ -682,8 +682,8 @@ export async function main({child, argStr}) {
       `)
       break
     case 'hasCase 非当前case 从之前case执行':
-      if(f.isEndSpace) {
-        f.inputCode(f.beginSpaceStr + `
+      if(f.endsWithSpace) {
+        f.inputCode(f.leadingWhitespace + `
           if(!this.hasCase) {
             this.hasCase = true
             ${f.end}
@@ -692,14 +692,14 @@ export async function main({child, argStr}) {
         break
       }
 
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         this.hasCase = true
       `)
       break
     case 'ifHasCase 是从之前case执行':
     case 'ifNoCase 不是从之前case执行':
       // language=JavaScript
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         if(${child === 'ifNoCase' ? '!' : ''}this.hasCase) {
           ${f.end}
         }
@@ -749,7 +749,7 @@ export async function main({child, argStr}) {
         let timeId = f.util.getTimeId()
         f.inputCode(`
           f.${f.has1 ? 'throttle' : 'debounce'}('${timeId}', () => {
-            ${f.argStrTrim||f.end}
+            ${f.trimmedArgText||f.end}
           }, {${_.join(this.arr, ', ')}})
         `)
 
@@ -798,7 +798,7 @@ export async function main({child, argStr}) {
       break
     case 'addRun addCmd 添加命令 ➞ fast.exe':
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         f.addRun({
           name: '${f.n1}',
           isDefault: true,
@@ -811,7 +811,7 @@ export async function main({child, argStr}) {
       break
     case 'addFocusRuns 添加焦点命令 ➞ fast.exe':
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         f.addFocusRuns({
           name: '${f.n1}',
           isDefault: true,
@@ -842,7 +842,7 @@ export async function main({child, argStr}) {
         this.prop = `.ctimeMs`
       }
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         f.fs.statSync(${lastExpression || f.n1})${this.prop}
       `)
       break
@@ -871,7 +871,7 @@ export async function main({child, argStr}) {
       break
     case '文档 提示':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         // .${f.n1} ➞ ${f.end}
       `)
       break
@@ -881,7 +881,7 @@ export async function main({child, argStr}) {
         .map(root => f.path.relative(root, filePath))
         .filter(relative => relative && !f.path.isAbsolute(relative) && !/^\.\.(?:[\\/]|$)/.test(relative))
         .sort((a, b) => a.length - b.length)[0]?.split(/[\\/]/)[0]
-      const template = scriptDemo(directory, filePath, f.isEndSpace)
+      const template = scriptDemo(directory, filePath, f.endsWithSpace)
       if(!template) {
         f.info(f.tLong({"zh-CN": "无法识别当前脚本目录, 未插入模板", "en": "Cannot identify the current script directory; no template inserted", "zh-TW": "無法識別目前腳本目錄, 未插入範本", "ja": "現在のスクリプトのディレクトリを識別できないため、テンプレートを挿入しませんでした", "es": "No se pudo identificar el directorio del script; no se insertó ninguna plantilla", "de": "Skriptverzeichnis nicht erkannt; keine Vorlage eingefügt", "fr": "Répertoire du script non reconnu ; aucun modèle inséré", ko: "현재 스크립트 폴더를 확인할 수 없어 템플릿을 삽입하지 않았습니다"}), true)
         break

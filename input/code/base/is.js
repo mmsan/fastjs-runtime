@@ -1,7 +1,7 @@
 // @id 57T5tNk7ji7D7KNVNbIDl8
 export async function main ({child, argStr}) {
 
-  let {lastExpression, surplusNoLastExpression, beginSpaceStr, argStrTrim} = f.getArg(
+  let {lastExpression, surplusNoLastExpression, beginSpaceStr, argStrTrim} = f.parseArgs(
     argStr)
 
   switch (child) {

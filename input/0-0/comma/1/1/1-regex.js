@@ -7,7 +7,7 @@ export function isIn(argStr) {
   let isInRegex = false
   let isForFast = false
   let lang = false
-  let argStrEncode = f.encoderStringQuotation(argStr)
+  let argStrEncode = f.encodeQuotes(argStr)
   switch(f.editCodeType) {
     case 'js':
       if(f.isEditFast() &&
@@ -88,7 +88,7 @@ export function isIn(argStr) {
 export async function main({argStr, child, search}) {
   let {isSimple, isInRegex, isForFast, lang} = isIn(argStr)
   if(!isInRegex) {
-    let isInString = /['"`]/g.test(f.encoderStringQuotation(argStr))
+    let isInString = /['"`]/g.test(f.encodeQuotes(argStr))
     if(isInString) {
       if(['c'].includes(f.editCodeType)) {
         // ,0 ➞ \0
@@ -164,7 +164,7 @@ export async function main({argStr, child, search}) {
     d`[,,   ] ➞ \\{\\}`
     if(f.isDouble) {
       if(search === '') {
-        let argStr_ = f.encoderStringQuotation(argStr)
+        let argStr_ = f.encodeQuotes(argStr)
         argStr_ = _.replace(argStr_, /\\['"`]/g, f.replaceEncode)
         
         if(f.isJs()) {
@@ -181,7 +181,7 @@ export async function main({argStr, child, search}) {
           this.body = _.last(_.split(argStr_, /"/g))
         }
         
-        this.body = f.decoderString(this.body)
+        this.body = f.decodeString(this.body)
         if(this.body) {
           argStr = _.replace(argStr, new RegExp(`${_.escapeRegExp(this.body)}$`, 'g'), '')
         }
@@ -224,8 +224,8 @@ export async function main({argStr, child, search}) {
     d`[,,abc ] ➞ [^abc]`
     if(_.chain(searchtrim).countBy().values().every((v, k) => v === 1).value()) {
       // language=HTML
-      f.inputCode(f.argStr + `
-        [${f.isEndSpace ? '^' : ''}${escape(searchtrim)}]
+      f.inputCode(f.argText + `
+        [${f.endsWithSpace ? '^' : ''}${escape(searchtrim)}]
       `)
       return
     }
@@ -234,7 +234,7 @@ export async function main({argStr, child, search}) {
   
   let nReg = `r?${backslash}n`
   
-  if(f.isEndSpace && searchtrim === 'n') {
+  if(f.endsWithSpace && searchtrim === 'n') {
     d`,n ➞ \\r?\\n`
     d`[,n ] ➞ (\\r?\\n|^)`
     d`[,n  ] $ ➞ (\\r?\\n|$)`
@@ -252,7 +252,7 @@ export async function main({argStr, child, search}) {
   if(searchtrim === '<') {
     d`[,<] ➞ (?<=)`
     d`[,< ] ➞ (?<!)`
-    let c = `(?<${f.isEndSpace ? '!' : '='}${f.end})`
+    let c = `(?<${f.endsWithSpace ? '!' : '='}${f.end})`
     // language=HTML
     f.inputCode(argStr + `
       ${c}
@@ -263,7 +263,7 @@ export async function main({argStr, child, search}) {
   if(searchtrim === '>') {
     d`[,>] ➞ (?=)`
     d`[,> ] ➞ (?!)`
-    let c = `(?${f.isEndSpace ? '!' : '='}${f.end})`
+    let c = `(?${f.endsWithSpace ? '!' : '='}${f.end})`
     // language=HTML
     f.inputCode(argStr + `
       ${c}
@@ -282,7 +282,7 @@ export async function main({argStr, child, search}) {
       let nameOld = nameGroup('(', name)
       if(_.includes(argStr, nameOld)) {
         let replace = replaceName(name)
-        if(_.includes(argStr, name) && !_.includes(f.encoderString(argStr), name)) {
+        if(_.includes(argStr, name) && !_.includes(f.encodeString(argStr), name)) {
           name_ = argStr + replace
         } else {
           name_ = argStr + refName(name)
@@ -311,7 +311,7 @@ export async function main({argStr, child, search}) {
   function getSymbo(char) {
     let c = char
     if(char === 's' || char === 'S') {
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         c += '+'
       } else {
         c += '*'
@@ -320,7 +320,7 @@ export async function main({argStr, child, search}) {
       c = nReg
     } else if(char === 'd') {
       c += '+'
-    } else if(char === 'b' && f.isEndSpace) {
+    } else if(char === 'b' && f.endsWithSpace) {
       c = `(${backslash}b|^|${backslash}s)`
     }
     return c
@@ -409,11 +409,11 @@ export async function main({argStr, child, search}) {
     d`,'' ➞ (['"\`]) end \\1`
     
     let c = '\'"`'
-    if(f.isCs() && f.argStr.includes('@"')) {
+    if(f.isCs() && f.argText.includes('@"')) {
       c = '\'""`'
     }
     
-    if(!_.includes(f.encoderString(_.replace(argStr, /\\\[/g, '')), '[')) {
+    if(!_.includes(f.encodeString(_.replace(argStr, /\\\[/g, '')), '[')) {
       c = `[${c}]`
     }
     
@@ -446,29 +446,29 @@ export async function main({argStr, child, search}) {
     let ss = _.split(searchtrim, /\s+/g)
     if(_.size(ss) === 2) {
       // language=HTML
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         {${ss[0]},${ss[1]}}
       `)
       return
     }
     if(_.size(ss) === 1) {
-      if(f.isEndDoubleSpace) {
+      if(f.endsWithDoubleSpace) {
         // language=HTML
-        f.inputCode(f.argStr + `
+        f.inputCode(f.argText + `
           {1,${ss[0]}}
         `)
         return
       }
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         // language=HTML
-        f.inputCode(f.argStr + `
+        f.inputCode(f.argText + `
           {${ss[0]},}
         `)
         return
       }
       
       // language=HTML
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         {${ss[0]}}
       `)
       return
@@ -506,7 +506,7 @@ export async function main({argStr, child, search}) {
     d`,/ ➞ \\/`
     d`,/ ] ➞ [/\\]`
     d`,\\ ➞ \\\\`
-    if(f.isEndSpace && searchtrim === '/') {
+    if(f.endsWithSpace && searchtrim === '/') {
       searchtrim = '/\\'
       let searchtrim_ = escape(searchtrim)
       // language=HTML
@@ -540,8 +540,8 @@ export async function main({argStr, child, search}) {
 
     if(_.chain(searchtrim).countBy().values().every((v, k) => v === 1).value()) {
       // language=HTML
-      f.inputCode(f.argStr + `
-        [${f.isEndSpace ? '^' : ''}${searchtrim}]
+      f.inputCode(f.argText + `
+        [${f.endsWithSpace ? '^' : ''}${searchtrim}]
       `)
       return
     }

@@ -34,7 +34,7 @@ export async function main({child, argStr}) {
   }
   let q = f.quoteChar
   let key = `${q}${f.n1}${q}`
-  if(!_.trim(f.argStrEncode).includes(' ')) key = f.argStrTrim
+  if(!_.trim(f.argStrEncode).includes(' ')) key = f.trimmedArgText
   if(/^[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.lastExpression)) {
     if(_.includes(_.toLower(f.lastExpression), 'key') || /^k\d+/g.test(f.lastExpression)) {
       key = f.lastExpression
@@ -47,16 +47,16 @@ export async function main({child, argStr}) {
     case 'client 客户端':
       // >>> cs
       // language=text
-      if(f.argStrTrim) f.argStrTrim += f.endSemicolon
+      if(f.trimmedArgText) f.trimmedArgText += f.endSemicolon
       await f.inputSync(`
         using (var redis = F.GetRedisClient()){
-          ${f.argStrTrim||f.end}
+          ${f.trimmedArgText||f.end}
         }
       `)
       break
     case 'INFO':
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         ${redis}.${f.funName}()
       `)
       break
@@ -65,19 +65,19 @@ export async function main({child, argStr}) {
     case 'setnx 不存在时 - nx':
     case 'append 追加字符串':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${f.dStr || f.end})
       `)
       break
     case 'sadd 增 .增加|添加 set 元素':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, [[...values]])
       `)
       break
     case 'zadd 增加|添加 有序set|sort - /d':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${f.dStr || '[[score]]'}, ${q}${f.n2}${q})
       `)
       break
@@ -105,13 +105,13 @@ export async function main({child, argStr}) {
     case 'spop 随机 弹出一个元素 set':
     case 'smembers 所有 .all get set':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key})
       `)
       break
     case 'lindex get 索引 .index 列表|list - /d':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${f.dStr || '[[index]]'})
       `)
       break
@@ -120,36 +120,36 @@ export async function main({child, argStr}) {
       // @i18n getSortedSetScore
       // 返回 字符串|null
 
-      if(f.isJs() && !f.surplusNoLastExpression) {
+      if(f.isJs() && !f.beforeLastExpression) {
         this.def = `let [[str|null]] = `
       }
 
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${this.def}${redis}.${f.funName}(${key}, ${q}${f.n2}${q})
       `)
       break
     case 'sismember 包含|存在 set 中':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${f.dStr || f.end})
       `)
       break
     case 'getrange 截取-字符串 - 偏移 start /d end /d2':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${f.dStr || '[[start]]'}, ${f.d2Str || f.end})
       `)
       break
     case 'setrange 覆盖-字符串 - 偏移-位置 /d':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${f.dStr || '[[offset]]'}, ${q}${f.n2}${q})
       `)
       break
     case 'keys 查询':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${q}[[ match * ]]${q})
       `)
       break
@@ -167,14 +167,14 @@ export async function main({child, argStr}) {
         }
       }
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${q}${f.n2}${q}, ${f.dStr || '[[num]]'})
       `)
       break
 
     case 'lset 改 .修改 .set 索引位置 *列表 *list - /d':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${f.dStr || '[[index]]'}, ${f.end})
       `)
       break
@@ -182,7 +182,7 @@ export async function main({child, argStr}) {
     case 'ltrim 删除 *索引|index 列表|list - trim /d /d2':
       // @i18n removeListIndex
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${redis}.lset(${key}, [[index]], '__delFlag__')
         ${redis}.lrem(${key}, 1, '__delFlag__')
       `)
@@ -219,7 +219,7 @@ export async function main({child, argStr}) {
 
       if(f.hasChildWord('limit')) this.arr.push(`${q}limit${q}`, '[[(0) index]]', '[[len]]')
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${_.join(this.arr, ', ')})
       `)
       break
@@ -227,7 +227,7 @@ export async function main({child, argStr}) {
     case 'zrangebylex 查 .查询 *前缀 有序 zset|sort':
     case 'zremrangebylex 删 .删除 .del .remove *前缀 有序 zset|sort':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, [[ [|( prefixStart ]], [[ [|( prefixEnd ]] )
       `)
       // language=HTML
@@ -239,7 +239,7 @@ export async function main({child, argStr}) {
     case 'zrevrank *排名|名次 - 从大到小 有序 zset|sort':
     case 'zrank *排名|名次 - 从小到大 有序 zset|sort':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${q}[[key2 0:${f.t("第一")}]]${q})
       `)
       break
@@ -248,19 +248,19 @@ export async function main({child, argStr}) {
     case 'sinter 交集':
     case 'sunion 并集':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${q}${f.n2}${q})
       `)
       break
     case 'brpoplpush 弹出到 阻塞 为空-等待 列表|list - pop to /d':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${q}[[dest]]${q}, ${f.dStr || '[[delay s]]'})
       `)
       break
     case 'smove 指定元素 移动到 set - move to':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${q}[[dest]]${q}, ${q}[[el]]${q})
       `)
       break
@@ -273,7 +273,7 @@ export async function main({child, argStr}) {
       if(f.funName === 'zinterstore') this.arr.push(`2`)
       this.arr.push(key, `${q}${f.n2}${q}`)
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${_.join(this.arr, ', ')})
       `)
       break
@@ -299,7 +299,7 @@ export async function main({child, argStr}) {
       }
 
       if(f.isJs()) {
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           let idx=0
           do {
             let [idx_, arr] = ${redis}.${f.funName}(${_.join(this.arr, ', ')})
@@ -310,7 +310,7 @@ export async function main({child, argStr}) {
         break
       }
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         let [idx, arr] = ${redis}.${f.funName}(${_.join(this.arr, ', ')})
       `)
       break
@@ -326,7 +326,7 @@ export async function main({child, argStr}) {
       }
 
       if(f.isJs()) {
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           let idx=0
           do {
             let [idx_, arr] = ${redis}.${f.funName}(${_.join(this.arr, ', ')})
@@ -339,14 +339,14 @@ export async function main({child, argStr}) {
         break
       }
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${_.join(this.arr, ', ')})
       `)
       break
 
     case '迭代1|遍历1 分批 list|列表':
       // >>> js
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         let pageSize = ${f.dStr || 1000}
         let offset = 0
         let key = ${key}
@@ -365,7 +365,7 @@ export async function main({child, argStr}) {
     case 'srem 删 .删除 .del .remove set 元素':
     case 'zrem 删 .删除 .del .remove 有序 zset|sort 元素':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, [[...values]])
       `)
       break
@@ -387,14 +387,14 @@ export async function main({child, argStr}) {
       }
 
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${this.ex})
       `)
       break
     case 'persist 取消-过期':
       // @i18n cancelExpiry
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key})
       `)
       break
@@ -412,7 +412,7 @@ export async function main({child, argStr}) {
 
       if(f.isCs()) {
         // language=text
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           using (var redis = F.GetRedisClient()){
             redis.Set(${key}, ${f.end},TimeSpan.FromSeconds(${f.dStr || this.unit || '[[s]]'}));
           }
@@ -422,7 +422,7 @@ export async function main({child, argStr}) {
       }
 
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${f.dStr || this.unit || '[[s]]'}, ${f.end})
       `)
       break
@@ -433,14 +433,14 @@ export async function main({child, argStr}) {
     case 'zscore 获取分数':
       // @i18n getMemberScore
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${q}${f.n2}${q})
       `)
       break
     case 'hset set 增|改 *字典|hash|键值对 .修改|增加|添加':
     case 'hsetnx 增|改 字典|hash|键值对 .修改|增加|添加 不存在时 - nx':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${q}${f.n2}${q}, ${f.end})
       `)
       break
@@ -449,7 +449,7 @@ export async function main({child, argStr}) {
       if(f.funName === 'hmget') this.arr.push(key)
       this.arr.push(`[[k1, k2, ...]]`)
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${_.join(this.arr, ', ')})
       `)
       break
@@ -459,7 +459,7 @@ export async function main({child, argStr}) {
       if(f.funName === 'hmset') this.arr.push(key)
       this.arr.push(`[[k1, v1, k2, v2, ...]]`)
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${_.join(this.arr, ', ')})
       `)
       break
@@ -477,7 +477,7 @@ export async function main({child, argStr}) {
       if(this.count === '-0') this.count = '0'
 
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${this.count}, ${this.value})
       `)
       break
@@ -490,13 +490,13 @@ export async function main({child, argStr}) {
         this.positon = 'after'
       }
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, '${this.positon}', [[fromEl]], ${f.end})
       `)
       break
     case 'zincrby *增加分数 *加分 有序set|sort - /d':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${f.dStr || '[[score]]'}, ${q}${f.n2}${q})
       `)
       break
@@ -504,7 +504,7 @@ export async function main({child, argStr}) {
     case 'rename 改名':
     case 'renamenx 改名 新名不存在时 - nx':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}(${key}, ${q}${f.end}${q})
       `)
       break
@@ -512,7 +512,7 @@ export async function main({child, argStr}) {
     case 'exec 执行事务 提交':
     case 'discard 回滚事务':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${redis}.${f.funName}()
       `)
       break
@@ -527,19 +527,19 @@ export async function main({child, argStr}) {
         this.arr.push(...f.args)
       }
       // language=HTML
-      f.inputCode(f.surplusNoArgs + `
+      f.inputCode(f.beforeArgs + `
         ${redis}.${f.funName}(${_.join(this.arr, ', ')})
       `)
       break
     case 'publish 发布|发送|广播':
       // language=HTML
-      f.inputCode(f.surplusNoArgs + `
+      f.inputCode(f.beforeArgs + `
         ${redis}.${f.funName}(${q}[[channel]]${q}, ${q}[[msg]]${q})
       `)
       break
     case 'pubsub 查看|查询 订阅':
       // language=HTML
-      f.inputCode(f.surplusNoArgs + `
+      f.inputCode(f.beforeArgs + `
         ${redis}.${f.funName}(${q}channels${q})
       `)
       break
@@ -549,7 +549,7 @@ export async function main({child, argStr}) {
       f.inputCode(f.startSpaceStr + `
         // ${f.t("监听")}
         redisListener.on('message', function(channel, msg) {
-          ${f.argStrTrim || f.end}
+          ${f.trimmedArgText || f.end}
         })
       `)
       break

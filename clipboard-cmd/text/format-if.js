@@ -30,7 +30,7 @@ export const getCmds = ({isForCode, text,lines}) => {
   if (_.includes(text, `\n`)) return
   // xx && yy && zz ➞ 多行
   // xx || yy || zz ➞ 多行
-  let t = f.encoderString(text)
+  let t = f.encodeString(text)
 
   let ands = _.split(t, /(?<=\S)\s*&&\s*(?=\S)/g)
   if (_.size(ands) > 1 && !(_.some(ands, (and, k) => _.includes(and, `||`)))) {
@@ -38,7 +38,7 @@ export const getCmds = ({isForCode, text,lines}) => {
       name: f.tLong({"zh-CN":"&& ➞ 多行","en":"&& ➞ Multiple lines","zh-TW":"&& ➞ 多行","ja":"&& ➞ 複数行","es":"&& ➞ Varias líneas","de":"&& ➞ Mehrere Zeilen","fr":"&& ➞ Plusieurs lignes", ko: "&& ➞ 여러 줄"}),
       isDefault: true,
       run: () => {
-        f.input.inputString(f.decoderString(_.join(ands, ' &&\n')))
+        f.input.inputString(f.decodeString(_.join(ands, ' &&\n')))
       }
     })
     return
@@ -52,7 +52,7 @@ export const getCmds = ({isForCode, text,lines}) => {
         name: f.tLong({"zh-CN":"|| ➞ 多行","en":"|| ➞ Multiple lines","zh-TW":"|| ➞ 多行","ja":"|| ➞ 複数行","es":"|| ➞ Varias líneas","de":"|| ➞ Mehrere Zeilen","fr":"|| ➞ Plusieurs lignes", ko: "|| ➞ 여러 줄"}),
         isDefault: true,
         run: () => {
-          f.input.inputString(f.decoderString(_.join(ors, ' ||\n')))
+          f.input.inputString(f.decodeString(_.join(ors, ' ||\n')))
         }
       })
       return

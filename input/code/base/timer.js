@@ -5,7 +5,7 @@ export function main ({argStr,child}) {
 
   argStr=argStr.trim()
 
-  let {lastExpression,argStrTrim,beginSpaceStr} = f.getArg(argStr)
+  let {lastExpression,argStrTrim,beginSpaceStr} = f.parseArgs(argStr)
 
   let t=parseFloat(argStrTrim)
 

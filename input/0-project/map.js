@@ -20,7 +20,7 @@ export function main ({child, argStr}) {
       break
     case 'synchronized 同步':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression+`
+      f.inputCode(f.beforeLastExpression+`
         Subject subject = ThreadContext.getSubject();
         synchronized (${f.lastExpression}) {
           ThreadContext.bind(subject);

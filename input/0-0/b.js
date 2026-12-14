@@ -3,16 +3,16 @@
 export async function main({argStr, child}) {
   switch(child) {
     case 'b':
-      if(/(?<!.*[\p{L}\d]+.*)[)}]\s*$/gu.test(f.argStrTrim)) {
+      if(/(?<!.*[\p{L}\d]+.*)[)}]\s*$/gu.test(f.trimmedArgText)) {
         // language=text
-        await f.inputSync(f.argStrTrim + `
+        await f.inputSync(f.trimmedArgText + `
           ${f.keepSpace}
           break${f.endSemicolon}
         `)
         break
       }
       // language=HTML
-      f.inputCode(f.argStrTrimEnd + (_.endsWith(f.argStrTrimEnd, ' ') ? '' : ' ') + `
+      f.inputCode(f.endTrimmedArgText + (_.endsWith(f.endTrimmedArgText, ' ') ? '' : ' ') + `
         break${f.endSemicolon}
       `)
       break

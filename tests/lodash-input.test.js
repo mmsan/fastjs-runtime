@@ -3,7 +3,7 @@ import {main} from '../input/0-project/2-lodash.js'
 
 let output
 globalThis.f = {
-  getArg: () => ({lastExpression: 'items', surplusNoLastExpression: ''}),
+  parseArgs: () => ({lastExpression: 'items', surplusNoLastExpression: ''}),
   getSingular: expression => {
     assert.equal(expression, 'items')
     return 'item'

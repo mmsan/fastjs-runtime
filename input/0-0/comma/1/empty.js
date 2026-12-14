@@ -5,7 +5,7 @@ export async function main({argStr, child, search}) {
 
   if(f.isRs() && /".*\{$/g.test(f.argStrEncode) && _.startsWith(f.argStrEnd, '}')){
     d`"{\`,\`}" ➞ "{:?}"`
-    await f.pasteWithoutPosition(f.argStr+':?')
+    await f.pasteWithoutPosition(f.argText+':?')
     return true
   }
   
@@ -15,15 +15,15 @@ export async function main({argStr, child, search}) {
   d`[Xxx,] ➞ Xxx xxx = new Xxx(end);`
   // [[<x,x>]]
   //     └── [[<x \ufffd x>]]
-  // f.argStr.indexOf()
-  if(f.argStr.indexOf('[[<') > f.argStr.indexOf('>]]')) {
+  // f.argText.indexOf()
+  if(f.argText.indexOf('[[<') > f.argText.indexOf('>]]')) {
     // language=HTML
-    await f.inputSync(f.argStrTrim + ' ' + `
+    await f.inputSync(f.trimmedArgText + ' ' + `
       \ufffd ${f.keepSpace}
     `)
     return
   }
-  var isType = isAllVarBefore && f.argStrTrim === _.upperFirst(f.argStrTrim)
+  var isType = isAllVarBefore && f.trimmedArgText === _.upperFirst(f.trimmedArgText)
 
   var isVarBefore = /\s*[a-zA-Z$_][a-zA-Z$0-9_.\[+\-\]]*\s*$/g.test(argStr)
   if(!isVarBefore) return
@@ -31,8 +31,8 @@ export async function main({argStr, child, search}) {
 
 
   var isAllVarBefore = /^\s*[a-zA-Z$_][a-zA-Z$0-9_]*\s*$/g.test(argStr)
-  if((f.isEndSpace || isType) && isAllVarBefore) {
-    let init = getInit(f.argStrTrim)
+  if((f.endsWithSpace || isType) && isAllVarBefore) {
+    let init = getInit(f.trimmedArgText)
 
     // language=HTML
     await f.inputSync(`
@@ -58,9 +58,9 @@ export async function main({argStr, child, search}) {
   // xx.aa, ] ➞ let aa = xx.aa
   if(isVarBefore && _.includes(argStr, '.')) {
     let name = _.first(argStr.match(/[a-zA-Z$_][a-zA-Z$0-9_]*$/) || [])
-    if(f.isEndSpace) {
+    if(f.endsWithSpace) {
       let init = getInit(name)
-      init = _.replace(init, /(?<==\s*).*(?=;?)/g, f.argStrTrim)
+      init = _.replace(init, /(?<==\s*).*(?=;?)/g, f.trimmedArgText)
       // language=HTML
       await f.inputSync(`
         ${init}

@@ -12,7 +12,7 @@ import * as foriJsModule from "../base/fori.js";
 export async function main({argStr, child}) {
 
 
-  let {lastExpression, surplusNoLastExpression, argStrTrim} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression, argStrTrim} = f.parseArgs(argStr)
   let isFast = f.isEditFast()
   switch(child) {
     // region snippets
@@ -33,7 +33,7 @@ export async function main({argStr, child}) {
     case 'random 随机数':
       // @tip [min, max] 包含 min 和 max
       {
-        let {args, surplusNoArgs} = f.getArg(argStr)
+        let {args, surplusNoArgs} = f.parseArgs(argStr)
         // language=JavaScript
         f.inputCode(surplusNoArgs+`
           parseInt(Math.random()*(${args[1] || '[[max]]'}-${args[0] || '[[min]]'}+1) + ${args[0] || '[[min]]'})
@@ -42,7 +42,7 @@ export async function main({argStr, child}) {
       break
     case 'todo':
       {
-        let {beginSpaceStr} = f.getArg(argStr)
+        let {beginSpaceStr} = f.parseArgs(argStr)
         // language=JavaScript
         f.inputCode(beginSpaceStr+`
         // TODO
@@ -58,7 +58,7 @@ export async function main({argStr, child}) {
       if(f.__pathForImportTime && new Date() - f.__pathForImportTime < 15_000 &&
         _.startsWith(f.__pathForImport, '~/')) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           const {${f.lastExpression || f.end}} = require('${f.__pathForImport}')
         `)
         f.__pathForImport = null
@@ -68,7 +68,7 @@ export async function main({argStr, child}) {
         isFast &&
         f.isJs()) {
         // language=HTML
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           const {${f.lastExpression || f.end}} = require('~/${f.fast.clipboard.text}')
         `)
         break
@@ -89,14 +89,14 @@ export async function main({argStr, child}) {
       break
     case '$ jquery':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         $(${f.lastExpression})
       `)
       break
     case 'jquery import 引入':
       if(f.isEditFast()) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           const $ = requier('jquery')
         `)
         return
@@ -107,7 +107,7 @@ export async function main({argStr, child}) {
       f.inputHome(`import _ from 'lodash'`)
       break
     case 'ex export':
-      if(_.includes(f.encoderString(argStr), 'export ')) {
+      if(_.includes(f.encodeString(argStr), 'export ')) {
         argStr = _.replace(argStr, 'export ', ' ')
       } else {
         argStr = 'export ' + _.trimStart(argStr)
@@ -137,20 +137,20 @@ export async function main({argStr, child}) {
       return
     case 'instanceof 实例 属于':
       // language=HTML
-      f.inputCode(f.argStrTrimEnd + ' ' + `
+      f.inputCode(f.endTrimmedArgText + ' ' + `
         ${f.funName} ${f.end}
       `)
       break
     case 'as async':
-      if(/^\s*export\s+/g.test(f.argStrTrim)) {
-        f.argStrTrim = _.replace(f.argStrTrim, /(?<=^\s*export) /g, ' async ')
+      if(/^\s*export\s+/g.test(f.trimmedArgText)) {
+        f.trimmedArgText = _.replace(f.trimmedArgText, /(?<=^\s*export) /g, ' async ')
       } else {
-        f.argStrTrim = 'async ' + f.argStrTrim
+        f.trimmedArgText = 'async ' + f.trimmedArgText
         
       }
       // language=HTML
-      f.inputCode(f.beginSpaceStr + `
-        ${f.argStrTrim}
+      f.inputCode(f.leadingWhitespace + `
+        ${f.trimmedArgText}
       `)
       break
     case 'sleep 定义 函数':
@@ -173,9 +173,9 @@ export async function main({argStr, child}) {
         : ''}${isFast ? '], true' : ''})`
       
       
-      if(isFast && (!((await f.matchPinyinInSearch('简单') || hasLocalizedCommandOption('simple'))) || f.isEndSpace)) {
+      if(isFast && (!((await f.matchPinyinInSearch('简单') || hasLocalizedCommandOption('simple'))) || f.endsWithSpace)) {
         // language=JavaScript
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           let _e = new Error()
           let fromFile = _.find(f.getFilesFromException(_e), (file, k) => {
             return f.isValidFileRowCol(file)
@@ -186,7 +186,7 @@ export async function main({argStr, child}) {
         break
       }
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         let _e = new Error()
         let fromFile = _e.stack.toString().match(/(((?<=\\().+?(?=\\)))|((?<=at )[^\\(\\)]+?(?=\\n)))/g)[1]
         ${msg}${f.end}
@@ -202,13 +202,13 @@ export async function main({argStr, child}) {
       `)
       if(f.has2 || f.has3) {
         // language=text
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           let r = await Promise.${f.has2 ? 'all' : 'any'}(${f.lastExpression||'[[promises]]'})
         `)
         break
       }
       f.inputCode(`
-        ${f.has1 || f.isEndSpace || !f.argStrTrim ? 'return ' : argStr}new Promise((resolve, reject) => {
+        ${f.has1 || f.endsWithSpace || !f.trimmedArgText ? 'return ' : argStr}new Promise((resolve, reject) => {
           ${f.end}
         })
       `)
@@ -217,33 +217,33 @@ export async function main({argStr, child}) {
     case 'promisify':
       // callback ➞ await
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
-        await f.util.promisify(${f.argStrTrim})(${f.end})
+      await f.inputSync(f.beforeLastExpression + `
+        await f.util.promisify(${f.trimmedArgText})(${f.end})
       `)
       break
     case 'date':
       // @i18n dateConstructor
     case 'date 0':
       // @i18n dateEpochConstructor
-      if(/^([a-zA-Z]+\s+)?[a-zA-Z$_][a-zA-Z$\d_\.]*$/g.test(f.argStrTrim)) {
-        f.argStrTrimEnd = f.beginSpaceStr + (/(let |\.)/g.test(f.argStrTrimEnd) ? '' : 'let ') + f.argStrTrim + ' = '
+      if(/^([a-zA-Z]+\s+)?[a-zA-Z$_][a-zA-Z$\d_\.]*$/g.test(f.trimmedArgText)) {
+        f.endTrimmedArgText = f.leadingWhitespace + (/(let |\.)/g.test(f.endTrimmedArgText) ? '' : 'let ') + f.trimmedArgText + ' = '
         // language=JavaScript
-        f.inputCode(_.trimEnd(f.argStrTrimEnd) + ' ' + `
-          new Date(${(f.hasChildWord('0')||f.isEndSpace) ? '0' : ''})
+        f.inputCode(_.trimEnd(f.endTrimmedArgText) + ' ' + `
+          new Date(${(f.hasChildWord('0')||f.endsWithSpace) ? '0' : ''})
         `)
         break
       }
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
-        new Date(${(f.hasChildWord('0') || f.isEndSpace) ? '0' : f.lastExpression})
+      f.inputCode(f.beforeLastExpression + `
+        new Date(${(f.hasChildWord('0') || f.endsWithSpace) ? '0' : f.lastExpression})
       `)
       break
     case 't':
       // <<< \)\s*$
       
-      f.argStrTrimEnd = _.replace(f.argStrTrimEnd, /\bawait\b\s*/g, '')
+      f.endTrimmedArgText = _.replace(f.endTrimmedArgText, /\bawait\b\s*/g, '')
       // language=HTML
-      await f.inputSync(f.argStrTrimEnd + `
+      await f.inputSync(f.endTrimmedArgText + `
         .then()
       `)
       
@@ -281,9 +281,9 @@ export async function main({argStr, child}) {
       `)
       break
     case 'then':
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${f.lastExpression}.then(() => ${f.end})
         `)
         return
@@ -295,20 +295,20 @@ export async function main({argStr, child}) {
       break
     case '环境变量':
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         process.env.[[name]]
       `)
       break
     case 'rename 从命名':
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
          f.fs.renameSync(${f.lastExpression}, ${f.end})
       `)
       break
     case 'joinPath - 路径':
       if(isFast) {
         // language=JavaScript
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           f.path.join(${f.lastExpression || f.n1}, ${f.end})
         `)
         return
@@ -320,7 +320,7 @@ export async function main({argStr, child}) {
       `)
       break
     case 'getSet getter setter':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         _${f.lastExpression}: null,
         get ${f.lastExpression}(){
           return this._${f.lastExpression}
@@ -332,7 +332,7 @@ export async function main({argStr, child}) {
       break
     case '异常信息':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.message + '\\n' + ${f.lastExpression}.stack.toString()
       `)
       break
@@ -352,14 +352,14 @@ export async function main({argStr, child}) {
         /**
          * ${f.end}
          */
-        ${f.argStr + f.argStrEnd}
+        ${f.argText + f.argStrEnd}
       `)
       break
     case 'resolve 解决':
     case 'reject 拒绝':
       // language=HTML
       await f.inputSync(`
-        ${f.funName}(${f.argStrTrim})
+        ${f.funName}(${f.trimmedArgText})
       `)
       break
     case '问号 - 访问符':
@@ -384,19 +384,19 @@ export async function main({argStr, child}) {
         return '?' + (/[\[\(]/g.test(v) ? '.' + v : v);
       })
       while (true) {
-        let lastExpression = f.decoderString(f.lastExpression)
+        let lastExpression = f.decodeString(f.lastExpression)
         
         if(lastExpression === f.lastExpression) break
         f.lastExpression = lastExpression
       }
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}
       `)
       break
     case '平方':
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         Math.pow(${f.lastExpression}, 2)
       `)
       break
@@ -418,7 +418,7 @@ export async function main({argStr, child}) {
     
     case 'BigInt long':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         BigInt(${f.lastExpression || `'${f.end}'`})
       `)
       // language=HTML
@@ -439,7 +439,7 @@ export async function main({argStr, child}) {
         this.n = 2
       }
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.lastExpression || f.end}.toString(${this.n})
       `)
       break
@@ -447,21 +447,21 @@ export async function main({argStr, child}) {
     // region string
     case 'symbol 唯一标识':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         Symbol()
       `)
       break
     case 'char':
       // @i18n characterCode
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.charCodeAt()
       `)
       break
     case 'char to string':
       // @i18n characterCodeToString
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         String.fromCharCode(${f.lastExpression})
       `)
       break
@@ -489,14 +489,14 @@ export async function main({argStr, child}) {
     case '补全 开头':
       // @i18n padStringStart
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${lastExpression || '[[09-12]]'}.padStart(10, '[[YYYY-MM-DD]]')
       `)
       return
     case '补全 结尾':
       // @i18n padStringEnd
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${lastExpression || '[[2018-12]]'}.padEnd(10, '[[YYYY-MM-DD]]')
       `)
       return
@@ -504,7 +504,7 @@ export async function main({argStr, child}) {
       // @i18n encodeUrlComponent
     case 'encodeURI 转义 url - 轻度':
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.funName}(${f.lastExpression||f.end})
       `)
       return
@@ -512,34 +512,34 @@ export async function main({argStr, child}) {
       // @i18n encodeUrlComponentLegacy
     case 'decodeURI 解码 url - 轻度':
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.funName}(${f.lastExpression||f.end})
       `)
       return
     case 'ASCII Unicode 编码值 - 十六进制1':
       // 'a'.asc ➞ 'a'.codePointAt(0) // 97//
       // 97.asc ] ➞ String.fromCharCode(97) //a//
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         // language=HTML
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           String.fromCharCode(${f.lastExpression || '[[codeInt]]'})
         `)
         break
       }
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.has1 && '\'0x\' + '}${f.lastExpression}.codePointAt(0)${f.has1 && '.toString(16)'}
       `)
       break
     case '后缀':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         _.last(${f.lastExpression}.match(/\\.[a-z]+$/g))
       `)
       break
     case 'charCodeAt 字符值':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.lastExpression}.charCodeAt(0)
       `)
       break
@@ -547,14 +547,14 @@ export async function main({argStr, child}) {
     
     case 'fromCharCode 字符 解析':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         String.fromCharCode(${f.lastExpression})
       `)
       break
     case 'Proxy 代理 - set1':
       if(f.has1) {
         // language=JavaScript
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           const [[name]] = new Proxy(${f.lastExpression}, {
             get(target, k) {
               if(!_.has(target, k)) {
@@ -574,7 +574,7 @@ export async function main({argStr, child}) {
       }
       
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         const [[name]] = new Proxy(${f.lastExpression}, {
           get(target, k) {
             if(!_.has(target, k)) {
@@ -596,7 +596,7 @@ export async function main({argStr, child}) {
       }
       this.start = ss[0]
       this.end = ss[1]
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         if(${f.lastExpression}.indexOf('${this.start}') > ${f.lastExpression}.indexOf('${this.end}')){
           ${f.end}
         }
@@ -605,19 +605,19 @@ export async function main({argStr, child}) {
     case 'md5':
       f.currentImport = 'const md5 = require(\'md5\')'
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.fDot}md5(${f.lastExpression})
       `)
       break
     case 'yml':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.fDot}yml.parse(${f.lastExpression})
       `)
       break
     case 'ymlStr':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.fDot}yml.stringify(${f.lastExpression})
       `)
       break
@@ -634,16 +634,16 @@ export async function main({argStr, child}) {
     case 'offsetWidth 实际-宽度':
     case 'offsetHeight 实际-高度':
       // 原生属性
-      if(/\$\(.+\)$/g.test(f.argStrTrimEnd)) {
+      if(/\$\(.+\)$/g.test(f.endTrimmedArgText)) {
         this.isJquery = true
       }
       // language=HTML
-      f.inputCode(f.argStrTrimEnd + `
+      f.inputCode(f.endTrimmedArgText + `
         ${this.isJquery && f.t("[[➞ 普通元素]]")}.${f.funName}
       `)
       break
     case 'add js load':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         $.getScript('[[url]]',()=>{
           ${f.end}
         })
@@ -667,7 +667,7 @@ export async function main({argStr, child}) {
     case 'url 参数':
       // @i18n urlParameters
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         let params = new URLSearchParams(_.last(${f.lastExpression || '[[url (window.location.href)]]'}.split('?')))
         params.get('[[key]]')
       `)
@@ -675,7 +675,7 @@ export async function main({argStr, child}) {
     
     case '观察者 监听属性':
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         const observer = new MutationObserver(mutations => {
           _.forEach(mutations, (mutation, i) => {
             let el = mutation.target${f.end}
@@ -696,10 +696,10 @@ export async function main({argStr, child}) {
     
     
     case 'onload':
-      if(f.isEndSpace){
+      if(f.endsWithSpace){
         // .onload ] ➞ DOMContentLoaded **不等图片 css**
         // language=text
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           document.addEventListener('DOMContentLoaded', () => {
             ${f.end}
           })
@@ -707,7 +707,7 @@ export async function main({argStr, child}) {
         break
       }
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         window.addEventListener('load', () => {
           ${f.end}
         })
@@ -717,14 +717,14 @@ export async function main({argStr, child}) {
     // region nodeJs
     case '修改时间 .修改日期 - 文件':
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.fDot}fs.statSync(${lastExpression}).mtime
       `)
       return
     case 'isFile 文件':
     case 'isDirectory 目录':
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.fDot}fs.${f.funName}(${lastExpression})
       `)
       return
@@ -735,19 +735,19 @@ export async function main({argStr, child}) {
         f.lastExpression=`'${_.replace(path, /\\/g, '\\\\')}'`
       }
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         f.fs.existsSync(${f.lastExpression})
       `)
       break
     case 'remove 删除(文件|目录) ':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         f.fs.removeSync(${f.lastExpression})
       `)
       break
     case 'mkdirs 创建目录 ':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         if(!f.fs.existsSync(${f.lastExpression})) f.fs.mkdirsSync(${f.lastExpression})
       `)
       break
@@ -758,7 +758,7 @@ export async function main({argStr, child}) {
       // jQuery
       if(_.startsWith(argStrTrim, '$(')) {
         // language=text
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${argStrTrim}.find('[[(*)]]').each((i, el) => {
             ${f.end}
           })
@@ -790,7 +790,7 @@ export async function main({argStr, child}) {
         /size$/gi.test(argStrTrim) ||
         /length$/gi.test(argStrTrim)
       // language=JavaScript
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         for(let ${this.i} = ${isCount ? argStrTrim : argStrTrim + this.count || f.n1} - 1; ${this.i} >= 0; ${this.i}--) {
           let ${f.getSingular(argStrTrim)} = ${argStrTrim}[${this.i}]
           ${f.end}
@@ -837,14 +837,14 @@ export async function main({argStr, child}) {
       // @i18n awaitPromiseIteration
       if(argStrTrim) {
         // language=JavaScript
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           for await (let r of ${argStrTrim}) {
             ${f.end}
           }
         `)
       } else {
         // language=JavaScript
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           for await (let e of [
             ${f.n1}
           ]) {
@@ -855,7 +855,7 @@ export async function main({argStr, child}) {
       break
     case 'race any *promise':
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         let r = await Promise.any(
           ${f.lastExpression||f.n1}.map(async e => {
             [[${f.t("提前返回")}]]
@@ -867,7 +867,7 @@ export async function main({argStr, child}) {
       break
     case 'splice 裁剪 .抠出 .挖出 拼接数组 .↑↑↑':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}([[index]], [[deleteLen, ...adds]])
       `)
       
@@ -888,7 +888,7 @@ export async function main({argStr, child}) {
       `)
       this.ex = '[[(a - b)]]'
       if(f.has1) this.ex = '[[(b - a)]]'
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         f.inputCode(argStr + `
           .sort((a, b) => {
             return ${this.ex}
@@ -908,7 +908,7 @@ export async function main({argStr, child}) {
       break
     case '模块 导出':
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         module.exports = {
           ${f.end}
         }
@@ -922,14 +922,14 @@ export async function main({argStr, child}) {
       break
     case 'stat 文件属性':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         fs.statSync(${lastExpression || f.n1})[[(.ctimeMs)]]
       `)
       break
     
     case 'flat 扁平化 .降维':
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${argStrTrim}.flat()
       `)
       break
@@ -946,14 +946,14 @@ export async function main({argStr, child}) {
     case 'push 添加':
     case 'ad add':
       // .ad ] ➞ .push(...end)
-      if(!f.isEndSpace) {
+      if(!f.endsWithSpace) {
         if(_.isEmpty(_.trim(f.lastExpression)) && isFast) {
-          f.inputCode(f.argStrTrimEnd + `
+          f.inputCode(f.endTrimmedArgText + `
             this.arr.push(\`${f.end}\`)
           `)
           break
         }
-        if(!f.isEndSpace) {
+        if(!f.endsWithSpace) {
           // language=HTML
           f.inputCode(argStr + `
             .push(${f.end})
@@ -963,7 +963,7 @@ export async function main({argStr, child}) {
       }
     case 'adds':
       if(_.isEmpty(_.trim(f.lastExpression)) && isFast) {
-        f.inputCode(f.argStrTrimEnd + `
+        f.inputCode(f.endTrimmedArgText + `
           this.arr.push(...${f.end})
         `)
         break
@@ -974,7 +974,7 @@ export async function main({argStr, child}) {
       break
     case 'clear':
       if(_.isEmpty(_.trim(f.lastExpression)) && isFast) {
-        f.inputCode(f.argStrTrimEnd + `
+        f.inputCode(f.endTrimmedArgText + `
           this.arr.length = 0
         `)
         break
@@ -996,7 +996,7 @@ export async function main({argStr, child}) {
       break
     case 'in':
       f.inputCode(surplusNoLastExpression + `
-        ${f.isEndSpace && '!'}[${f.end}].includes(${lastExpression})
+        ${f.endsWithSpace && '!'}[${f.end}].includes(${lastExpression})
       `)
       break
     // endregion

@@ -36,7 +36,7 @@ export async function getFunStr(text) {
 export async function addVar(text) {
   if (!f.isEditFast()) return
   let line = await f.editorBridge.getCurrentLineContent()
-  if (f.encoderString(line).includes('=')) return
+  if (f.encodeString(line).includes('=')) return
   let fun = _.first(text.match(/\bf\.[a-zA-Z$_][a-zA-Z$0-9_]*\b/g))
   if (_.includes(fun, 'redis')) return text
   if (!_.startsWith(fun, 'f.')) return
@@ -52,8 +52,8 @@ export async function addVar(text) {
   let matchArr
   while ((matchArr = regex.exec(funStr)) != null) {
     let obj = matchArr.groups.obj
-    obj = _.replace(f.encoderString(obj.substring(1, _.size(obj) - 1)), /:.+?(?=(,|$))/g, '')
-    obj = `{${f.decoderString(obj)}}`
+    obj = _.replace(f.encodeString(obj.substring(1, _.size(obj) - 1)), /:.+?(?=(,|$))/g, '')
+    obj = `{${f.decodeString(obj)}}`
     if(/^\s*await /g.test(line) && !_.startsWith(text, 'await ')) {
       return
     }

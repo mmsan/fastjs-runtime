@@ -18,10 +18,10 @@ export async function main({child, argStr, search}) {
 
   let {
     lastArg, surplusNoLastArg, lastExpression, surplusNoLastExpression, args, surplusNoArgs, argStrTrim
-  } = f.getArg(argStr)
+  } = f.parseArgs(argStr)
   let [arg1, arg2, arg3] = args || []
 
-  let propArgStr = f.getPropArgStr(f.argStr)
+  let propArgStr = f.getPropArgStr(f.argText)
 
   let funName = f.funName
   funName = _.replace(funName, /_+$/g, '')
@@ -126,7 +126,7 @@ export async function main({child, argStr, search}) {
       break
     case `pi pai 圆周率`:
       if (!/(\-)?\d+(\.\d+)?/g.test(f.lastExpression)) {
-        surplusNoLastExpression = f.argStr
+        surplusNoLastExpression = f.argText
         f.lastExpression = ''
       }
       if (f.lastExpression) f.lastExpression += '*'
@@ -136,7 +136,7 @@ export async function main({child, argStr, search}) {
       `)
       break
     case 'na nan':
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
           np.nan
       `)
       break
@@ -150,7 +150,7 @@ export async function main({child, argStr, search}) {
       break
     case 'conj 共轭':
       // language=Python
-      f.inputCode(f.argStrTrimEnd+`
+      f.inputCode(f.endTrimmedArgText+`
           .${funName}()
       `)
       break
@@ -564,7 +564,7 @@ export async function main({child, argStr, search}) {
     case 'ogrid 切片网格 - 开放式 索引':
       if (_.size(this.arr) === 0) this.arr.push(f.lastExpression || `[[rowSlice]]`, '[[colSlice]]')
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         np.${funName}[${_.join(this.arr, ', ')}]
       `)
       f.info(`
@@ -798,7 +798,7 @@ export async function main({child, argStr, search}) {
       this.arr.push(f.lastExpression || f.n1)
       if (await matchesNumpyOption('指定-偏移')) this.arr.push(`k=[[1:${f.t("上偏")} -1:${f.t("下偏")}]]`)
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           np.${funName}(${_.join(this.arr, ', ')})
       `)
       this.hasCase = true
@@ -806,7 +806,7 @@ export async function main({child, argStr, search}) {
       if (!this.hasCase) {
         if (await matchesNumpyOption('指定-偏移')) this.arr.push(`[[1:${f.t("上偏")} -1:${f.t("下偏")}]]`)
         // language=HTML
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}(${_.join(this.arr, ', ')})
         `)
       }
@@ -832,7 +832,7 @@ export async function main({child, argStr, search}) {
     case `diagIndicesFrom 获取对角线索引`:
       if (!this.hasCase) this.arr.push(f.lastExpression || `[[arr]]`)
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           np.${funName}(${_.join(this.arr, ', ')})
       `)
       f.info(`
@@ -849,7 +849,7 @@ export async function main({child, argStr, search}) {
       this.arr.push(f.lastExpression, `[[scalar|arr]]`)
       if (f.hasChildWord('wrap') || (await matchesNumpyOption('循环'))) this.arr.push(`wrap=True`)
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           np.${funName}(${_.join(this.arr, ', ')})
       `)
       f.info(`
@@ -877,7 +877,7 @@ export async function main({child, argStr, search}) {
       if (!this.hasCase) this.arr.push(f.lastExpression || `[[n shape n*n]]`)
       if (await matchesNumpyOption('指定-偏移')) this.arr.push(`k=[[1:${f.t("上偏")} -1:${f.t("下偏")}]]`)
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           np.${funName}(${_.join(this.arr, ', ')})
 
       `)
@@ -910,7 +910,7 @@ export async function main({child, argStr, search}) {
         this.arr.push(`np.tril`)
       }
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           np.${funName}(${_.join(this.arr, ', ')})
 
       `)
@@ -925,7 +925,7 @@ export async function main({child, argStr, search}) {
         this.arr.push(f.lastExpression || f.n1)
         this.arr.push(`[[cols]]`)
         // language=Python
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
             np.${funName}(${_.join(this.arr, ', ')})
 
         `)
@@ -1697,7 +1697,7 @@ export async function main({child, argStr, search}) {
       if (!this.hasCase) {
         this.arr.push(f.lastExpression || `[[[rowArr]]]`, '[[[colArr]]]')
         // language=HTML
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           np.ix_(${_.join(this.arr, ', ')})
         `)
       }
@@ -1732,7 +1732,7 @@ export async function main({child, argStr, search}) {
         this.arr.push(`order='F'`)
       }
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         np.${funName}(${_.join(this.arr, ', ')})
       `)
       f.info(`
@@ -1757,7 +1757,7 @@ export async function main({child, argStr, search}) {
       this.arr.push(f.lastExpression || `[[arrLike]]`, '[[indices]]')
       await getAxis()
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         np.${funName}(${_.join(this.arr, ', ')})
       `)
       f.info(`
@@ -1785,7 +1785,7 @@ export async function main({child, argStr, search}) {
       this.arr.push(`[[indices]]`, f.lastExpression || '[[sourseArr]]')
       await getMode()
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         np.${funName}(${_.join(this.arr, ', ')})
       `)
       f.info(`
@@ -1803,7 +1803,7 @@ export async function main({child, argStr, search}) {
       this.arr.push(`[[bools]]`, f.lastExpression || '[[arr]]')
       await getAxis()
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         np.${funName}(${_.join(this.arr, ', ')})
       `)
       f.info(`
@@ -1827,7 +1827,7 @@ export async function main({child, argStr, search}) {
       this.arr.push('[[condlist]]', f.lastExpression || '[[arr]]')
       if (await matchesNumpyOption('指定-默认值')) this.arr.push(`default=${f.end}`)
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         np.${funName}(${_.join(this.arr, ', ')})
       `)
       f.info(`
@@ -2111,7 +2111,7 @@ export async function main({child, argStr, search}) {
       f.formatArgs()
       if (this.hasCase) {
         // language=HTML
-        f.inputCode(f.surplusNoArgs + `
+        f.inputCode(f.beforeArgs + `
           np.${funName}(${_.join(f.args, ', ')})
         `)
         break
@@ -2121,7 +2121,7 @@ export async function main({child, argStr, search}) {
 
       f.currentImport = 'from numpy.linalg import multi_dot'
       // language=Python
-      f.inputCode(f.surplusNoArgs + `
+      f.inputCode(f.beforeArgs + `
           ${funName}([${_.join(f.args, ', ')}])
       `)
       break
@@ -2165,7 +2165,7 @@ export async function main({child, argStr, search}) {
       }
       this.hasCase = true
       // language=HTML
-      f.inputCode(f.surplusNoArgs + `
+      f.inputCode(f.beforeArgs + `
         np.${funName}(${_.join(f.args, ', ')})
       `)
       break
@@ -2173,7 +2173,7 @@ export async function main({child, argStr, search}) {
     case 'kron 克罗内克积':
       f.formatArgs()
       // language=HTML
-      f.inputCode(f.surplusNoArgs+`
+      f.inputCode(f.beforeArgs+`
         np.${funName}(${_.join(f.args, ', ')})
       `)
       f.info(`
@@ -2216,14 +2216,14 @@ export async function main({child, argStr, search}) {
         f.args.push(`optimize=np.einsum_path('${this.rule}', ${_.join(f.args, ', ')})[0]`)
       }
       // language=HTML
-      f.inputCode(f.surplusNoArgs + `
+      f.inputCode(f.beforeArgs + `
         np.${funName}('${this.rule}', ${_.join(f.args, ', ')})
       `)
       this.hasCase = true
     case 'einsumPath 爱因斯坦优化路径':
       if (!this.hasCase) {
         // language=HTML
-        f.inputCode(f.surplusNoArgs + `
+        f.inputCode(f.beforeArgs + `
           np.${funName}('${_.join(this.arr, ',')}->${f.end}', ${_.join(f.args, ', ')})[0]
         `)
       }
@@ -2248,7 +2248,7 @@ export async function main({child, argStr, search}) {
       break
     case 'trace 矩阵的迹 - 对角线和':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         np.${funName}(${f.lastExpression})
       `)
       break;
@@ -2729,13 +2729,13 @@ export async function main({child, argStr, search}) {
       this.hasCase = true
     case 'eigvals 特征值':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         np.linalg.${funName}(${f.lastExpression})
       `)
       break
     case 'matrixPower 矩阵次方':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression+`
+      f.inputCode(f.beforeLastExpression+`
         np.linalg.${funName}(${f.lastExpression}, [[n]])
       `)
       break
@@ -2771,7 +2771,7 @@ export async function main({child, argStr, search}) {
           this.arr.push(i + 1)
         }
         // language=HTML
-        f.inputCode(f.argStr + `
+        f.inputCode(f.argText + `
           [${_.join(this.arr, ', ')}]
         `)
       }
@@ -2793,8 +2793,8 @@ export async function main({child, argStr, search}) {
           this.arr.push(`[${_.join(arr, ', ')}]`)
         }
         // language=HTML
-        f.inputCode(f.argStr + `
-          [${_.join(this.arr, ',\n' + _.repeat(' ', _.size(f.argStr) + 1))}]
+        f.inputCode(f.argText + `
+          [${_.join(this.arr, ',\n' + _.repeat(' ', _.size(f.argText) + 1))}]
         `)
       }
       break

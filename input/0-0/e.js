@@ -4,7 +4,7 @@
 // a.e b ] ➞ a != b
 // a.e  b ➞ a == 'b'
 export async function main({argStr, child}) {
-  let isNotEq = f.isEndSpace
+  let isNotEq = f.endsWithSpace
   let hasIf = f.has10 || /\bif\b/g.test(f.searchArgStr)
   let hasIfEl = /\bifel\b/g.test(f.searchArgStr)
   let other = _.trim(_.replace(f.searchArgStr, /\s*\bif(el)?\b/g, ''))
@@ -37,7 +37,7 @@ export async function main({argStr, child}) {
   switch(child) {
     case 'py':
       if(hasIf) {
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           if ${f.lastExpression} ${isNotEq ? '!=' : '=='} ${other || f.n1}:
               ${f.end}
         `)
@@ -45,7 +45,7 @@ export async function main({argStr, child}) {
       }
 
       if(hasIfEl) {
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           if ${f.lastExpression} ${isNotEq ? '!=' : '=='} ${other || f.n1}:
               ${f.n2}
           else:
@@ -56,7 +56,7 @@ export async function main({argStr, child}) {
 
 
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.lastExpression} ${isNotEq ? '!=' : '=='} ${other || f.end}
       `)
       break
@@ -64,7 +64,7 @@ export async function main({argStr, child}) {
     case 'js':
       if(!isEndBlock) {
         if(hasIf) {
-          f.inputCode(f.surplusNoLastExpression + `
+          f.inputCode(f.beforeLastExpression + `
             if (${f.lastExpression} ${isNotEq ? '!==' : '==='} ${other || f.n1}) {
               ${f.end}
             }
@@ -73,7 +73,7 @@ export async function main({argStr, child}) {
         }
 
         if(hasIfEl) {
-          f.inputCode(f.surplusNoLastExpression + `
+          f.inputCode(f.beforeLastExpression + `
           if (${f.lastExpression} ${isNotEq ? '!==' : '==='} ${other || f.n1}) {
             ${f.n2}
           } else {
@@ -84,7 +84,7 @@ export async function main({argStr, child}) {
         }
 
         // language=HTML
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression} ${isNotEq ? '!==' : '==='} ${other || '_'}
         `)
         if(!other) {
@@ -97,9 +97,9 @@ export async function main({argStr, child}) {
       // }.e ➞ } else {
       if(isEndBlock) {
         // }`.e ` **\n** if //...// ➞ } else if //...//
-        if(f.isEndSpace) {
+        if(f.endsWithSpace) {
           // language=text
-          await f.inputSync(f.surplusNoLastExpression + `
+          await f.inputSync(f.beforeLastExpression + `
             else
           `)
           await f.sleep(200)
@@ -120,7 +120,7 @@ export async function main({argStr, child}) {
         }
 
 
-        f.inputCode(f.argStrTrimEnd + ' ' + `
+        f.inputCode(f.endTrimmedArgText + ' ' + `
           else {
             ${f.end}
           }
@@ -134,12 +134,12 @@ export async function main({argStr, child}) {
 
       // java str
       if(other && f.isJava() && !f.has9 && !['null'].includes(other)) {
-        this.condition = `${f.isEndSpace && '!'}Objects.equals(${f.lastExpression}, ${other})`
+        this.condition = `${f.endsWithSpace && '!'}Objects.equals(${f.lastExpression}, ${other})`
       }
 
 
       if(hasIf) {
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           if (${this.condition}){
             ${f.end}
           }
@@ -148,7 +148,7 @@ export async function main({argStr, child}) {
       }
 
       if(hasIfEl) {
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           if (${this.condition}) {
             ${f.n2}
           } else {
@@ -159,7 +159,7 @@ export async function main({argStr, child}) {
       }
 
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${this.condition}
       `)
       break

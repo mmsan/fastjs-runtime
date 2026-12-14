@@ -224,7 +224,7 @@ export function main({argStr, child, search}) {
     defineStr = _.replace(defineStr, /,{2,}/g, ',')
     defineStr = _.replace(defineStr, /\.\.\.,\s*/g, '...')
 
-    if(f.isEndSpace) {
+    if(f.endsWithSpace) {
       defineStr = _.replace(defineStr, /\'/g, '')
     }
 

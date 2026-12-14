@@ -50,7 +50,7 @@ export function main({text, lines, ins, isFirst}) {
   if (_.size(logs)<1) return
   let logArr = []
   _.forEach(logs, (log, i) => {
-    let arr = _.split(f.encoderString(_.first(log.match(/(?<=\().*(?=\))/g))), /\s*,\s*/g)
+    let arr = _.split(f.encodeString(_.first(log.match(/(?<=\().*(?=\))/g))), /\s*,\s*/g)
     arr = toArr(arr)
 
     _.forEach(arr, (v, i) => {
@@ -68,7 +68,7 @@ export function main({text, lines, ins, isFirst}) {
       lineCurrent = _.replace(lineCurrent, new RegExp(`${_.escapeRegExp(v)}$`, 'g'), '')
       let startsSpace = lineCurrent.match(/^\s*/g)
 
-      let surplus = _.split(f.encoderString(lineCurrent), /\s*,\s*/g)
+      let surplus = _.split(f.encodeString(lineCurrent), /\s*,\s*/g)
       surplus = _.map(surplus, (v, k) => _.trim(v))
       logArr.push(...surplus)
       logArr = _.uniq(logArr)
@@ -80,7 +80,7 @@ export function main({text, lines, ins, isFirst}) {
       })
 
       lineCurrent = startsSpace + _.join(logArr, sep) + v + p
-      lineCurrent = f.decoderString(lineCurrent)
+      lineCurrent = f.decodeString(lineCurrent)
     })
   } else {
     lineCurrent += p
@@ -101,7 +101,7 @@ function toArr(arr) {
   let ls = []
   let has = false
   arr = _.map(arr, (v, k) => {
-    v = f.decoderString(v)
+    v = f.decodeString(v)
     v = _.replace(v, /[$@f]?((?<ref>['"`])\s*(\d+\s*:\||\\n\s*|\s+).*?\k<ref>\s*\+?\s*)+/, '')
     v = _.trim(v)
     let hasBrace = (_.startsWith(v, '(') && _.endsWith(v, ')')) ||
@@ -110,7 +110,7 @@ function toArr(arr) {
       if(hasBrace) {
         v = v.substring(1, _.size(v) - 1)
       }
-      v = f.encoderString(v)
+      v = f.encodeString(v)
       if(_.includes(v, ',')) {
         ls.push(..._.split(v, /\s*,\s*/g))
         has = true

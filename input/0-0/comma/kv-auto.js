@@ -63,7 +63,7 @@ export function double(search) {
 
     return `${k}: ${value},`
   }).join('\n').value()
-  return f.beginSpaceStr + str
+  return f.leadingWhitespace + str
 }
 
 export async function main({argStr, child, search}) {
@@ -73,7 +73,7 @@ export async function main({argStr, child, search}) {
   if(!['py', 'js'].includes(f.editCodeType)) return
   if(/:\s*$/g.test(argStr)) return
   
-  let isAfterDict = /(\{|.+:[^\[(]+),*\s*$/g.test(f.encoderStringQuotation(argStr))
+  let isAfterDict = /(\{|.+:[^\[(]+),*\s*$/g.test(f.encodeQuotes(argStr))
   if(!(_.isEmpty(_.trim(argStr)) ||
     _.endsWith(argStr, ',') ||
     isAfterDict
@@ -90,7 +90,7 @@ export async function main({argStr, child, search}) {
     if(['t', 'f'].includes(search)) {
       let v= search === 't' ? 'true' : 'false'
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         , ${v}
       `)
       return true

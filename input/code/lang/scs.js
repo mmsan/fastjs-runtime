@@ -37,32 +37,32 @@ export function main ({argStr, child}) {
     case '28':
     case '29':
       // language=HTML
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         {${f.funName}?${f.searchArgStr||f.end}}
       `)
       break
     case '参数':
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         <>
       `)
       break
     case '有参数':
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         {?${f.end}}
       `)
       break
     case '无参数':
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         {!?${f.end}}
       `)
       break
     case 'e else':
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         {!${f.searchArgStr||f.end}}
       `)
       break
     case 'r return':
-      f.inputCode(f.argStr + `
+      f.inputCode(f.argText + `
         return
       `)
       break

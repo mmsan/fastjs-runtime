@@ -2,7 +2,7 @@
 // @id 7UD9lyu22yu3oBDHwAuIWS
 //  ➞ ${lastExpression}
 export function main ({argStr, child}) {
-  var {argStrTrim, surplusNoLastExpression} = f.getArg(argStr)
+  var {argStrTrim, surplusNoLastExpression} = f.parseArgs(argStr)
 
   let re
   let argStr_ = argStr

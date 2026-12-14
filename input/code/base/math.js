@@ -2,7 +2,7 @@
 // @id 5oemDxNDb9I6rTi3Xh7W40
 export async function main ({child, argStr}) {
 
-  let {lastExpression,surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression,surplusNoLastExpression} = f.parseArgs(argStr)
 
 
   switch (child) {

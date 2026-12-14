@@ -96,8 +96,8 @@ async function main_({context}) {
           continue
         }
         
-        let tEncode = f.encoderString(t)
-        let lastEncode = f.encoderString(last)
+        let tEncode = f.encodeString(t)
+        let lastEncode = f.encodeString(last)
         let hasCharLast = /[\p{L}\d]+/gu.test(last)
         if(/[a-zA-Z$_\u4e00-\u9fa5][a-zA-Z$0-9_\u4e00-\u9fa5]*/gu.test(t) && !firstWord) {
           firstWord = t
@@ -449,7 +449,7 @@ async function main_({context}) {
             let lines = _.split(_.trimEnd(t), /\r?\n/g)
             if(_.first(_.first(lines).match(/^\s*/g)) === _.first(_.last(lines).match(/^\s*/g)) &&
               (_.size(lines) < 3 || _.size(_.first(lines[1].match(/^\s*/g))) > _.size(_.first(_.last(lines).match(/^\s*/g))))) {
-              if(_.endsWith(f.encoderString(_.last(lines)), `)`) &&
+              if(_.endsWith(f.encodeString(_.last(lines)), `)`) &&
                 !_.startsWith(t, `{`) &&
                 t !== ')') {
                 return r('...)')

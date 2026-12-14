@@ -252,7 +252,7 @@ function onChangeJsFile(fileName, watchPath) {
   text = _.replace(text, /(?<=f\.input\.inputCode\s*\(\s*)(argStr\+\s*)?`[\S\s]*?`(?=\s*\))/g, v => {
     if(_.includes(v, 'lastExpression')) {
       has = true
-      return 'f.surplusNoLastExpression + ' + _.replace(v, /^\s*argStr\+\s*/g, '')
+      return 'f.beforeLastExpression + ' + _.replace(v, /^\s*argStr\+\s*/g, '')
     }
     return v
   })

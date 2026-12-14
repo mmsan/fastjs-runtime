@@ -3,7 +3,7 @@
 // 编程语言 ➞ ProgramingLanguage
 
 export async function main ({child, argStr}) {
-  let {lastArg, surplusNoLastArg} = f.getArg(argStr)
+  let {lastArg, surplusNoLastArg} = f.parseArgs(argStr)
   let tr = await f.translate(lastArg)
 
   // 短语? ➞ 驼峰

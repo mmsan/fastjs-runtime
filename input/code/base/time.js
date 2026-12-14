@@ -6,7 +6,7 @@ export async function main({argStr, child}) {
 
   let i = await f.getLogId()
   argStr = argStr.trim()
-  let {lastExpression, argStrTrim, beginSpaceStr} = f.getArg(argStr)
+  let {lastExpression, argStrTrim, beginSpaceStr} = f.parseArgs(argStr)
 
   let argName = argStrTrim ? ' ' + argStrTrim.replace(/['"`]/g, '') : ''
 
@@ -64,7 +64,7 @@ export async function main({argStr, child}) {
     case '耗时   ':
       // @i18n elapsedTime
       // >>> py
-      if (!f.isEndSpace) {
+      if (!f.endsWithSpace) {
         f.currentImport = 'import time'
 
         this.time = 'time.time()'
@@ -76,9 +76,9 @@ export async function main({argStr, child}) {
           msg = `f.show(title=f'${name}${elapsedTimeLabel}: {round((${this.time} - time${i})*1000, 3)} ms')`
         }
         // language=Python
-        f.inputCode(f.beginSpaceStr+`
+        f.inputCode(f.leadingWhitespace+`
             time${i} = ${this.time}  # ${name}${elapsedTimeLabel}"
-            ${f.argStrTrim}__emptyRemove__
+            ${f.trimmedArgText}__emptyRemove__
             ${msg}
         `)
         break
@@ -87,10 +87,10 @@ export async function main({argStr, child}) {
       // @i18n repeatedTiming
       // >>> py
       f.currentImport = `from timeit import timeit`
-      this.funName = await f.inputDefineFun('',f.argStrTrim)
+      this.funName = await f.inputDefineFun('',f.trimmedArgText)
       this.name = `${(i + '').padStart(3,'   ')} ${vLine} `
       // language=Python
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
           print(f'${this.name}${elapsedTimeLabel}: {round(10000 * timeit(${this.funName}, number=100), 3)} μs')
       `)
       break

@@ -37,18 +37,18 @@ const streamSymbol = [
 export async function main({child, argStr}) {
 
 
-  let {argStrTrim} = f.getArg(argStr)
+  let {argStrTrim} = f.parseArgs(argStr)
   function isStream() {
     if (argStr.trim() === '' || _.includes(argStr, 'Streamable.of')) return true
     return _.some(streamSymbol, (v, k) => _.includes(argStr, v))
   }
 
-  let {lastExpression, surplusNoLastExpression, args, surplusNoArgs} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression, args, surplusNoArgs} = f.parseArgs(argStr)
   let isStream_ = isStream()
   let stream = isStream_ ? argStr.trimEnd() : lastExpression + '.stream()'
   let surplusNoStream = ''
   if(!isStream_) {
-    surplusNoStream=f.surplusNoLastExpression
+    surplusNoStream=f.beforeLastExpression
   }
   stream += '\n'
   let type = f.getInType()
@@ -89,7 +89,7 @@ export async function main({child, argStr}) {
       // language=HTML
       f.inputCode(`
         new Thread(() -> {
-          ${f.argStrTrim||f.end}
+          ${f.trimmedArgText||f.end}
         }).start();
       `)
       break
@@ -111,7 +111,7 @@ export async function main({child, argStr}) {
     // region 基础 -----------------------------------------------------
     case '小数 有效位数 数字格式化':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         DecimalFormat df = new DecimalFormat("#.##");
         df.format(${lastExpression || '[[double]]'});
       `)
@@ -146,85 +146,85 @@ export async function main({child, argStr}) {
       }
 
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${this.abstract}class ${className}${this.p}{
           ${f.end}
         }
       `)
       break
     case 'int':
-      if (!f.isEndSpace) {
-        f.inputCode(f.surplusNoLastExpression + `
+      if (!f.endsWithSpace) {
+        f.inputCode(f.beforeLastExpression + `
           int ${lastExpression} = 0${f.end};
         `)
         break
       }
     case 'Int':
     case 'integer':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         Integer ${lastExpression} = 0${f.end};
       `)
       break
     case 'bool':
     case 'boolean':
-      if (!f.isEndSpace) {
-        f.inputCode(f.surplusNoLastExpression + `
+      if (!f.endsWithSpace) {
+        f.inputCode(f.beforeLastExpression + `
           boolean ${lastExpression} = false${f.end};
         `)
         break
       }
     case 'Bool':
     case 'Boolean':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         Boolean ${lastExpression} = false${f.end};
       `)
       break
     case 'long':
       // @i18n longDeclaration
-      if (!f.isEndSpace) {
-        f.inputCode(f.surplusNoLastExpression + `
+      if (!f.endsWithSpace) {
+        f.inputCode(f.beforeLastExpression + `
           long ${lastExpression} = 0${f.end};
         `)
         break
       }
 
     case 'Long':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         Long ${lastExpression} = 0${f.end}L;
       `)
       break
     case 'double':
-      if (!f.isEndSpace) {
-        f.inputCode(f.surplusNoLastExpression + `
+      if (!f.endsWithSpace) {
+        f.inputCode(f.beforeLastExpression + `
           double ${lastExpression} = 0${f.end};
         `)
         break
       }
     case 'Double':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         Double ${lastExpression} = 0${f.end};
       `)
       break
     case 'str':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         String ${lastExpression} = "${f.end}";
       `)
       break
     case 'sb':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         StringBuilder ${lastExpression || 'sb'} = new StringBuilder();
       `)
       break
     case 'date':
       if(/^[a-zA-Z$_][a-zA-Z$0-9_.]*$/g.test(lastExpression)) {
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           Date ${lastExpression} = new Date();
         `)
         break
       }
 
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         new Date(${f.lastExpression})${f.endSemicolon}
       `)
       break
@@ -320,7 +320,7 @@ export async function main({child, argStr}) {
         this.type='String'
       }
       // language=Java
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.lastExpression} instanceof ${this.type||'[[type]]'}
       `)
       break
@@ -388,14 +388,14 @@ export async function main({child, argStr}) {
       break
     case 'add .ad':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.add(${f.end})${f.endSemicolon}
       `)
       break
 
     case 'size':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.size()
       `)
       break
@@ -405,13 +405,13 @@ export async function main({child, argStr}) {
 
       if(/[A-Za-z]+\S/g.test(f.searchArgStr)) {
         // language=text
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${f.lastExpression}.${f.funName}("${f.searchArgStr}")
         `)
         break
       }
       // language=text
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}(${f.dStr || f.searchArgStr ||f.end})
       `)
       break
@@ -419,7 +419,7 @@ export async function main({child, argStr}) {
     // endregion
     // region 文件 io --------------------------------------------------
     case 'exists 存在':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         if (new File(${lastExpression || '[[filePath]]'}).exists()) {
           ${f.end}
         }
@@ -451,7 +451,7 @@ export async function main({child, argStr}) {
       break
     case 'kv 流':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${lastExpression}.entrySet().stream()
       `)
       break
@@ -471,7 +471,7 @@ export async function main({child, argStr}) {
     case 'anyMatch some find 流':
     case 'noneMatch 流':
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression+`
+      f.inputCode(f.beforeLastExpression+`
         ${stream}.${funName}(e -> ${f.end})
       `)
       break
@@ -614,7 +614,7 @@ export async function main({child, argStr}) {
     // region 类 -------------------------------------------------------
     case 'arr':
       // @i18n arrayAsList
-      f.inputCode(f.argStr+`
+      f.inputCode(f.argText+`
         Arrays.asList([[e1, e2]])
       `)
       break
@@ -675,7 +675,7 @@ export async function main({child, argStr}) {
     // region str
     case 'toLowerCase 小写':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.toLowerCase()
       `)
       break
@@ -705,7 +705,7 @@ export async function main({child, argStr}) {
 
     case 'getenv 环境变量':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         StringUtils.trim(System.getenv("${f.lastExpression||f.end}"))
       `)
       break

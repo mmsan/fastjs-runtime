@@ -61,7 +61,7 @@ export function main({argStr, child, search}) {
 
         // language=HTML
         f.inputCode(argStr + `
-          ${f.isEndSpace ? u : v}
+          ${f.endsWithSpace ? u : v}
         `)
         break
       }

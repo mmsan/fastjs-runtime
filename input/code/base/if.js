@@ -10,7 +10,7 @@ const {match} = caseJsModule
 
 export function negate(argStr) {
   let express = argStr.trim()
-  express = f.encoderString(express)
+  express = f.encodeString(express)
   let hasAndOr = /(\|\||&&)/.test(express)
   if(hasAndOr) {
     if(/^!\(.*\)$/g.test(express)) {
@@ -18,7 +18,7 @@ export function negate(argStr) {
     } else {
       if(f.isPy()) {
         express = `not (${express})`
-        if(_.trim(f.surplusNoLastExpression)) {
+        if(_.trim(f.beforeLastExpression)) {
           express = f.keepSpace + ' ' + express
         }
       } else {
@@ -50,13 +50,13 @@ export function negate(argStr) {
       }
       
       express = (f.isPy() ? 'not ' : '!') + express
-      if(f.isPy() && _.trim(f.surplusNoLastExpression)) {
+      if(f.isPy() && _.trim(f.beforeLastExpression)) {
         express = f.keepSpace + ' ' + express
       }
     }
   }
   
-  let r = f.decoderString(express)
+  let r = f.decodeString(express)
   if(/^!\([A-Za-z0-9()$_\[\] ,.]+\)$/g.test(r)) {
     r = '!'+r.substring(2, _.size(r)-1)
   }
@@ -68,16 +68,16 @@ export function negate(argStr) {
 // 通用
 export async function main({argStr, child}) {
 
-  let {beginSpaceStr, lastExpression, surplusNoLastExpression, argStrTrim} = f.getArg(argStr)
+  let {beginSpaceStr, lastExpression, surplusNoLastExpression, argStrTrim} = f.parseArgs(argStr)
   let hasIndex = /^([a-zA-Z$_][a-zA-Z$0-9_.]*)?index$/gi.test(argStrTrim) ||
     /^index([a-zA-Z$_][a-zA-Z$0-9_.]*)?$/gi.test(argStrTrim)
   if(!f.has28 && hasIndex) {
-    if(!f.isEndSpace) {
+    if(!f.endsWithSpace) {
       argStrTrim += f.isJs() ? ' !== -1' : ' != -1'
     } else {
       argStrTrim += f.isJs() ? ' === -1' : ' == -1'
     }
-    f.argStrTrim = argStrTrim
+    f.trimmedArgText = argStrTrim
   }
 
 
@@ -85,7 +85,7 @@ export async function main({argStr, child}) {
     switch(f.editCodeType) {
       case 'java':
       case 'cs':
-        argStr = argStrTrim + (f.isEndSpace ? ' != null ' : ' == null')
+        argStr = argStrTrim + (f.endsWithSpace ? ' != null ' : ' == null')
         break
       default:
         break
@@ -101,7 +101,7 @@ export async function main({argStr, child}) {
     }
 
     if(!express) {
-      f.inputCode(f.beginSpaceStr.substring(4) + `
+      f.inputCode(f.leadingWhitespace.substring(4) + `
           else:
               ${f.end}
       `)
@@ -141,7 +141,7 @@ export async function main({argStr, child}) {
       this.end = ''
       let search = _.trim(f.search)
       if(['e', 'else'].includes(search) &&
-        f.isEndSpace &&
+        f.endsWithSpace &&
         /\s*[a-zA-Z$_][a-zA-Z$0-9_.]*\s*/g.test(argStr)) {
         this.end = `${argStrTrim} = !${argStrTrim}${f.endSemicolonSure}`
       }
@@ -226,7 +226,7 @@ export async function main({argStr, child}) {
   }
   
   this.lockSelf='__emptyRemove__'
-  if(f.has29 && /[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.lastExpression) && !f.encoderString(f.lastExpression).includes(' ')){
+  if(f.has29 && /[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.lastExpression) && !f.encodeString(f.lastExpression).includes(' ')){
     this.lockSelf=`${f.lastExpression} = !${f.lastExpression}${f.endSemicolon}`
   }
 
@@ -292,7 +292,7 @@ export async function main({argStr, child}) {
       // >>> py
       if(f.hasChildWord('n|null|none')) {
         this.noneStr = ' is None'
-        if(f.isEndSpace) {
+        if(f.endsWithSpace) {
           // language=Python
           f.inputCode(`
               if ${argStr.trim() || f.end} is not None:
@@ -318,7 +318,7 @@ export async function main({argStr, child}) {
         inputIfElsePy()
         return
       }
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         inputElsePy()
         return
       }
@@ -383,17 +383,17 @@ export async function main({argStr, child}) {
       }
 
 
-      if(/\([^)]*$/g.test(f.argStrTrim)) { // isNotSame(t.i)  ➞ isNotSame(t..i)
+      if(/\([^)]*$/g.test(f.trimmedArgText)) { // isNotSame(t.i)  ➞ isNotSame(t..i)
         // language=HTML
         await f.scriptSync(`
           left
           shift end
         `)
-        f.argStr = await f.ctrlC()
-        f.argStr = _.replace(f.argStr, argStr + '.' + f.search, argStr)
-        argStr = f.argStr
+        f.argText = await f.ctrlC()
+        f.argText = _.replace(f.argText, argStr + '.' + f.search, argStr)
+        argStr = f.argText
         f.initArgStr()
-        argStrTrim = f.argStrTrim
+        argStrTrim = f.trimmedArgText
       }
 
       if(this.other) {
@@ -402,7 +402,7 @@ export async function main({argStr, child}) {
           argStrTrim += ' === ' + this.other
 
           if(this.other === 'null') {
-            argStrTrim = `_.isNil(${f.argStrTrim})`
+            argStrTrim = `_.isNil(${f.trimmedArgText})`
             argStr = argStrTrim
           }
         } else {
@@ -426,7 +426,7 @@ export async function main({argStr, child}) {
       
       
       if(this.r) {
-        if(f.isEndSpace) {
+        if(f.endsWithSpace) {
           // language=HTML
           await f.inputSync(`
             if(${negate(argStrTrim) || '[[expression]]'})${this.r}
@@ -443,7 +443,7 @@ export async function main({argStr, child}) {
       if(_.endsWith(f.search, '  ')) {
         inputIfElse()
         break
-      } else if(f.isEndSpace && !hasIndex) {
+      } else if(f.endsWithSpace && !hasIndex) {
         await inputElse.call(this, this.r)
         break
       }
@@ -481,7 +481,7 @@ export async function main({argStr, child}) {
     case 'ifNull':
       // >>> java|cs
       f.inputCode(f.startSpaceStr + `
-        if(${argStrTrim} ${f.isEndSpace ? '!=' : '=='} null){
+        if(${argStrTrim} ${f.endsWithSpace ? '!=' : '=='} null){
           ${f.end}
         }
       `)
@@ -527,11 +527,11 @@ export async function main({argStr, child}) {
     }
     case 'ifBreak   ': {
       // >>> js
-      f.inputCode(`if(${f.isEndSpace ? negate(argStr.trim()) : argStr.trim()}) break${f.endSemicolon}`)
+      f.inputCode(`if(${f.endsWithSpace ? negate(argStr.trim()) : argStr.trim()}) break${f.endSemicolon}`)
       break
     }
     case 'ifBreak  ': {
-      f.inputCode(`if(${f.isEndSpace ? negate(argStr.trim()) : argStr.trim()}) break${f.endSemicolon}`)
+      f.inputCode(`if(${f.endsWithSpace ? negate(argStr.trim()) : argStr.trim()}) break${f.endSemicolon}`)
       f.input.script('return')
       break
     }
@@ -567,7 +567,7 @@ export async function main({argStr, child}) {
         express = `(${express})`
       }
       f.inputCode(`
-          if ${f.isEndSpace ? negate(express) : express}: return
+          if ${f.endsWithSpace ? negate(express) : express}: return
 
       `)
 
@@ -602,7 +602,7 @@ export async function main({argStr, child}) {
       break
     case 'ifReturn  ': {
       // >>> js
-      let re = `if (${f.isEndSpace ? negate(argStr) : argStr.trim()}) return`
+      let re = `if (${f.endsWithSpace ? negate(argStr) : argStr.trim()}) return`
       f.inputCode(re)
       break
     }
@@ -670,7 +670,7 @@ export async function main({argStr, child}) {
     case 'ifContinue  ':
       // >>> js
       if(!f.isEditFast() || !_.isEmpty(_.trim(argStr))) {
-        let re = `if (${f.isEndSpace ? negate(argStrTrim) : argStr.trim()}) continue`
+        let re = `if (${f.endsWithSpace ? negate(argStrTrim) : argStr.trim()}) continue`
         f.inputCode(re)
         f.input.script('return')
 
@@ -906,7 +906,7 @@ export async function main({argStr, child}) {
       break
     case 'ifContinue ': {
       let re = `if (${argStr.trim()}) continue;`
-      if(f.isEndSpace){
+      if(f.endsWithSpace){
         re = `if (${negate(argStr.trim())}) continue;`
       }
 
@@ -966,7 +966,7 @@ export async function main({argStr, child}) {
     // region elseif
     case 'elseif elif':
       //  >>> py
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
           elif ${argStr.trim() || f.n1}:
               ${f.end}
       `)

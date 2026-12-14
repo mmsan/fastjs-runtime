@@ -25,7 +25,7 @@ export async function main({argStr, child, search}) {
       argStr = _.replace(argStr, /,$/g, '')
     }
     _.set(arguments, `[0].argStr`, argStr)
-    f.argStr = argStr
+    f.argText = argStr
   }
   f.initArgStr()
 
@@ -76,7 +76,7 @@ export function readArgStr(argStr) {
       isAddComma = false
     }
   }
-  let argStrTrim = f.argStrTrim
+  let argStrTrim = f.trimmedArgText
   let commaStr = argStrTrim
   if(isAddSpace) {
     commaStr += ' '

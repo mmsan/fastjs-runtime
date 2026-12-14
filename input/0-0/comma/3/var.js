@@ -15,14 +15,14 @@ export async function main({argStr, child, search}) {
   let isIndex = /^[ijkl]( |$)/g.test(search)
   if(!f.isDouble && !isIndex && !/^\s*[a-zA-Z$_][a-zA-Z$\d_\.]*\s*$/g.test(argStr)) return
   let isBoolName = /^[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.lastExpression) && f.isBoolVar(f.lastExpression)
-  let isEndVar = /[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.argStr)
-  let isDef = !f.argStrTrim || /^[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.argStrTrim)
+  let isEndVar = /[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.argText)
+  let isDef = !f.trimmedArgText || /^[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.trimmedArgText)
   if(_.isEmpty(_.trim(search))) { // --------------------------- 空
-    if(f.argStrTrim && !/([{\[(]|\|\||=|\b(var|let|const))\s*$/g.test(f.argStrTrim)) {
+    if(f.trimmedArgText && !/([{\[(]|\|\||=|\b(var|let|const))\s*$/g.test(f.trimmedArgText)) {
       this.before = ', '
     }
     
-    let isVarBefore = /^[a-zA-Z$_][a-zA-Z$0-9_.]*$/g.test(f.argStrTrim)
+    let isVarBefore = /^[a-zA-Z$_][a-zA-Z$0-9_.]*$/g.test(f.trimmedArgText)
     d`xx,, ➞ let xx = []`
     d`xx,, ] ➞ let xx = {}`
     d`xx(,, ➞ xx([]`
@@ -31,19 +31,19 @@ export async function main({argStr, child, search}) {
       case 'js':
         if(f.isDouble) {
           this.value = `[${f.end}]`
-          if(f.isEndSpace) {
+          if(f.endsWithSpace) {
             this.value = `{${f.end}}`
           }
           if(isVarBefore) {
             // language=HTML
-            await f.inputSync(f.surplusNoLastExpression + `
+            await f.inputSync(f.beforeLastExpression + `
               ${_.includes(f.lastExpression, 'this.') ? '' : 'let'} ${f.lastExpression} = ${this.value}
             `)
             return
           }
           
           // language=JavaScript
-          f.inputCode(f.argStr + `
+          f.inputCode(f.argText + `
             ${this.before}${this.value}
           `)
           break
@@ -52,14 +52,14 @@ export async function main({argStr, child, search}) {
         if(isBoolName) v = 'false'
         this.def = isDef ? `${_.includes(f.lastExpression, '.') ? '' : 'let '}${f.lastExpression} = ` : ''
         // language=JavaScript
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           ${this.def}${v}
         `)
         break
       case 'rs':
         if(f.isDouble) {
           this.value = `vec![${f.end}]`
-          if(f.isEndSpace) {
+          if(f.endsWithSpace) {
             this.value = `vec![${f.end}]`
           }
           if(isVarBefore) {
@@ -68,14 +68,14 @@ export async function main({argStr, child, search}) {
               this.def = `${_.includes(f.lastExpression, 'self.') ? '' : 'let mut'} ${f.lastExpression} = `
             }
             // language=HTML
-            await f.inputSync(f.surplusNoLastExpression + `
+            await f.inputSync(f.beforeLastExpression + `
               ${this.def}${this.value}${f.endSemicolon}
             `)
             return
           }
           
           // language=JavaScript
-          f.inputCode(f.argStr + `
+          f.inputCode(f.argText + `
             ${this.before}${this.value}
           `)
           break
@@ -87,26 +87,26 @@ export async function main({argStr, child, search}) {
           this.def = `${_.includes(f.lastExpression, '.') ? '' : 'let '}${f.lastExpression} = `
         }
         // language=JavaScript
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           ${this.def}${this.v}
         `)
         break
       case 'py':
         if(f.isDouble) {
           this.value = `[${f.end}]`
-          if(f.isEndSpace) {
+          if(f.endsWithSpace) {
             this.value = `{${f.end}}`
           }
           if(isVarBefore) {
             // language=HTML
-            await f.inputSync(f.surplusNoLastExpression + `
+            await f.inputSync(f.beforeLastExpression + `
               ${f.lastExpression} = ${this.value}
             `)
             return
           }
           
           // language=JavaScript
-          f.inputCode(f.argStr + `
+          f.inputCode(f.argText + `
             ${this.before}${this.value}
           `)
           break
@@ -119,7 +119,7 @@ export async function main({argStr, child, search}) {
           this.def = `${f.lastExpression} = `
         }
         // language=Python
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
             ${this.def}${this.value}
         `)
         break
@@ -130,10 +130,10 @@ export async function main({argStr, child, search}) {
             this.var = f.lastExpression
           }
           if(f.isCs()) {
-            if(f.isEndSpace) {
+            if(f.endsWithSpace) {
               d`dict,, ] ➞ new Dictionary`
               d`dict,,  ] ➞ new Dictionary +++ ${f.tLong({"zh-CN": "初始化", "en": "Initialize", "zh-TW": "初始化", "ja": "初期化", "es": "Inicializar", "de": "Initialisieren", "fr": "Initialiser", ko: "초기화"})}++`
-              if(f.isEndDoubleSpace){
+              if(f.endsWithDoubleSpace){
                 // language=text
                 await f.inputSync(`
                   ${this.var || `Dictionary<string, string> ${f.lastExpression}`} = new Dictionary<string, string>(){
@@ -144,7 +144,7 @@ export async function main({argStr, child, search}) {
                 
               }
               
-              await f.inputSync(f.surplusNoLastExpression + `
+              await f.inputSync(f.beforeLastExpression + `
                 ${this.var || `Dictionary<string, object${f.end}> ${f.lastExpression}`} = new ();
               `)
               return
@@ -163,24 +163,24 @@ export async function main({argStr, child, search}) {
                 '
               `)
             }
-            await f.inputSync(f.surplusNoLastExpression + `
+            await f.inputSync(f.beforeLastExpression + `
               ${this.def}new ()${f.endSemicolon}
             `)
             return
           }
           if(!isVarBefore) {
             // language=HTML
-            f.argStr = _.replace(f.argStr, /\s*,\s*$/g, '')
-            await f.inputSync(f.argStr + `
+            f.argText = _.replace(f.argText, /\s*,\s*$/g, '')
+            await f.inputSync(f.argText + `
               , Lists.newArrayList(${f.n1})
             `)
             return
           }
-          if(f.isEndSpace) {
+          if(f.endsWithSpace) {
             d`map,, ] ➞ new HashMap`
             d`map,,  ] ➞ new HashMap +++ ${f.tLong({"zh-CN": "初始化", "en": "Initialize", "zh-TW": "初始化", "ja": "初期化", "es": "Inicializar", "de": "Initialisieren", "fr": "Initialiser", ko: "초기화"})}++`
             // language=Text
-            if(f.isEndDoubleSpace){
+            if(f.endsWithDoubleSpace){
               // language=text
               await f.inputSync(`
                 Map <String, [[(Integer)]]> ${f.lastExpression} = new HashMap(){
@@ -192,13 +192,13 @@ export async function main({argStr, child, search}) {
               break
             }
             
-            await f.inputSync(f.surplusNoLastExpression + `
+            await f.inputSync(f.beforeLastExpression + `
               Map <String, [[(Integer)]]> ${f.lastExpression} = new HashMap<>();
             `)
             break
           }
           this.def = isDef ? `${this.var || `List<[[(String)]]> ${f.lastExpression}`} = ` : ''
-          f.inputCode(f.surplusNoLastExpression + `
+          f.inputCode(f.beforeLastExpression + `
             ${this.def}Lists.newArrayList(${f.end})${f.endSemicolon}
           `)
           break
@@ -214,7 +214,7 @@ export async function main({argStr, child, search}) {
             this.type = 'boolean '
           }
         }
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           ${_.includes(f.lastExpression, '.') ? '' : this.type}${f.lastExpression} = ${this.value};
         `)
         break
@@ -224,14 +224,14 @@ export async function main({argStr, child, search}) {
           
           if(isVarBefore) {
             // language=HTML
-            await f.inputSync(f.surplusNoLastExpression + `
+            await f.inputSync(f.beforeLastExpression + `
               ${f.lastExpression} = ${this.value}
             `)
             return
           }
           
           // language=JavaScript
-          f.inputCode(f.argStr + `
+          f.inputCode(f.argText + `
             ${this.before}${this.value}
           `)
         }

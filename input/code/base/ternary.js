@@ -11,11 +11,11 @@ export async function main({argStr, child}) {
       `)
       break
     default:
-      this.other = f.argStrEnd && f.getFirstExpression(f.argStrEnd)?.expression
+      this.other = f.argStrEnd && f.parseFirstExpression(f.argStrEnd)?.expression
       this.other = _.trimStart(this.other)
 
       // a[.sm ] b ➞  a ? b : end
-      if(f.isEndSpace && this.other) {
+      if(f.endsWithSpace && this.other) {
         await f.shiftHomeFromEnd()
         f.inputCode(surplusNoCondition + `
           ${condition} ? ${this.other} : ${f.n1}${f.argStrEnd.replace(this.other, '')}

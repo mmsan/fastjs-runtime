@@ -1,7 +1,7 @@
 // >>> .*Test\.java\b.*
 // @id 7KkDcRGjVZ2xMOkfWjfV4r
 export function main ({child, argStr}) {
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   switch (child) {
     case 'test 测试方法':

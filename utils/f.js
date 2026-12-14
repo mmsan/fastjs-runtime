@@ -1,3 +1,4 @@
+import {withAliases} from './argument-names.js'
 import path from 'node:path'
 import {registerItems} from './content-items.js'
 import md5 from 'md5'
@@ -49,7 +50,7 @@ export {shared}
 /** @type {{locale?: string, supportedLocales?: string[]}|undefined} */
 const previousF = Reflect.get(/** @type {object} */ (globalThis), 'f')
 
-const f = Object.assign(new FAccessors(db), {
+const f = withAliases(Object.assign(new FAccessors(db), {
   registerItems,
   // Preserve the Host language selection when utility hot reload rebuilds the facade.
   locale: previousF?.locale ?? 'en',
@@ -99,7 +100,30 @@ const f = Object.assign(new FAccessors(db), {
   // Do not replace this stub with an RPC call; fast.js installs the real heartbeat after readiness
   // and restores it after utility hot reload so the running service keeps reporting liveness.
   isLiveJs: () => {},
-})
+}), /** @type {const} */ ({
+  beforeLastExpression: 'surplusNoLastExpression',
+  beforeLastArg: 'surplusNoLastArg',
+  beforeArgs: 'surplusNoArgs',
+  argText: 'argStr',
+  trimmedArgText: 'argStrTrim',
+  endTrimmedArgText: 'argStrTrimEnd',
+  allArgs: 'argsAll',
+  unquotedArgs: 'argsNoQuotes',
+  leadingWhitespace: 'beginSpaceStr',
+  endsWithSpace: 'isEndSpace',
+  endsWithDoubleSpace: 'isEndDoubleSpace',
+  startsWithSpace: 'isStartSpace',
+  startsWithDoubleSpace: 'isStartDoubleSpace',
+  commandCleared: 'isClearCmdStr',
+  assignmentPrefix: 'def',
+  parseArgs: 'getArg',
+  parseLastExpression: 'getLastExpression',
+  parseFirstExpression: 'getFirstExpression',
+  encodeString: 'encoderString',
+  decodeString: 'decoderString',
+  encodeQuotes: 'encoderStringQuotation',
+  copyUntilNotEmpty: 'ctrlCUntilNotEmpty',
+}), true)
 
 /**
  * Add extension methods whose names do not conflict with shared methods

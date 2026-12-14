@@ -27,21 +27,21 @@ export async function main({argStr, child}) {
       }
 
       // language=HTML
-      f.inputCode(f.argStrTrimEnd + (_.isEmpty(_.trim(f.argStrTrimEnd)) ? '' : ' ') + `
+      f.inputCode(f.endTrimmedArgText + (_.isEmpty(_.trim(f.endTrimmedArgText)) ? '' : ' ') + `
         continue
       `)
       break
     default:
-      if(/(?<!.*[\p{L}\d]+.*)[)}]\s*$/gu.test(f.argStrTrim)) {
+      if(/(?<!.*[\p{L}\d]+.*)[)}]\s*$/gu.test(f.trimmedArgText)) {
         // language=text
-        await f.inputSync(f.argStrTrim + `
+        await f.inputSync(f.trimmedArgText + `
           ${f.keepSpace}
           continue${f.endSemicolon}
         `)
         break
       }
       // language=HTML
-      f.inputCode(f.argStrTrimEnd + ' ' + `
+      f.inputCode(f.endTrimmedArgText + ' ' + `
         continue${f.endSemicolon}
       `)
       break

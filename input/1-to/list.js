@@ -1,6 +1,6 @@
 // @id 6gny6YB1svr7qmfjwJUMmT
 export function main ({child, argStr}) {
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   let arg = lastExpression || '[[1]]'
 

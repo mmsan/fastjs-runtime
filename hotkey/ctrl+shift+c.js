@@ -504,9 +504,9 @@ async function main_({context, isNest}, upOrDown) {
       if(isComment(_line)) return false
       if(!_.startsWith(_line, startSpaces + ' ') && _.startsWith(_line, startSpaces)) {
         if(isUp) {
-          return /[\(\{\[]/g.test(f.encoderString(_line)) && !/^\s*[\)\}\]]/g.test(f.encoderString(_line))
+          return /[\(\{\[]/g.test(f.encodeString(_line)) && !/^\s*[\)\}\]]/g.test(f.encodeString(_line))
         } else {
-          return /[\)\}\]]\s*$/g.test(f.encoderString(_line))
+          return /[\)\}\]]\s*$/g.test(f.encodeString(_line))
         }
       }
     }
@@ -514,9 +514,9 @@ async function main_({context, isNest}, upOrDown) {
     function isWhole(lastLine) {
       if(_.startsWith(lastLine, startSpaces + ' ')) return true
       if(isUp) {
-        return !/[\)\}\]]/g.test(f.encoderString(lastLine))
+        return !/[\)\}\]]/g.test(f.encodeString(lastLine))
       } else {
-        return !/[\(\{\[]/g.test(f.encoderString(lastLine))
+        return !/[\(\{\[]/g.test(f.encodeString(lastLine))
       }
     }
     

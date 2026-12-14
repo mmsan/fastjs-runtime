@@ -30,13 +30,13 @@ export async function main({argStr, child}) {
   
   let id = await f.getLogId()
   
-  let {argStrTrim, beginSpaceStr, lastExpression} = f.getArg(argStr)
+  let {argStrTrim, beginSpaceStr, lastExpression} = f.parseArgs(argStr)
   
   
   if(f.argStrEncode.includes('{')) {
     let i = f.argStrEncode.lastIndexOf('{')
-    beginSpaceStr = f.decoderString(f.argStrEncode.substring(0, i+1))
-    argStrTrim = f.decoderString(f.argStrEncode.substring(i+1))
+    beginSpaceStr = f.decodeString(f.argStrEncode.substring(0, i+1))
+    argStrTrim = f.decodeString(f.argStrEncode.substring(i+1))
   }
   
   let argName = argStrTrim ? ' ' + argStrTrim.replace(/['"`]/g, '') : ''
@@ -53,7 +53,7 @@ export async function main({argStr, child}) {
   
   // xx, yy.log ➞ [xx, yy].log
   if(['js', 'py'].includes(f.editCodeType)) {
-    if(_.includes(f.encoderString(argStrTrim), ',')) {
+    if(_.includes(f.encodeString(argStrTrim), ',')) {
       argStrTrim = `[${argStrTrim}]`
     }
   }
@@ -72,20 +72,20 @@ export async function main({argStr, child}) {
       // 100.s ➞ sleep
       if (await inputSleep.call(this, argStrTrim, argStr, 'js')) return
       let varRegExp = /^\s*((var|let|count)\s+)?(?<var>[a-zA-Z$_][a-zA-Z$0-9_.]*)\s*=(?![>=<])/g
-      if(varRegExp.test(f.argStr)) {
+      if(varRegExp.test(f.argText)) {
         varRegExp.lastIndex = 0
         let regex = varRegExp
         let matchArr
         let varName
-        while ((matchArr = regex.exec(f.argStr)) != null) {
+        while ((matchArr = regex.exec(f.argText)) != null) {
           varName = matchArr.groups.var
           break
         }
         
         argStrTrim = varName
         argName = argStrTrim ? ' ' + argStrTrim.replace(/['"`]/g, '') : ''
-        beginSpaceStr = f.argStr + '\n'
-        f.argStr = f.beginSpaceStr + varName
+        beginSpaceStr = f.argText + '\n'
+        f.argText = f.leadingWhitespace + varName
       }
       
       if(f.isEditFast()) {
@@ -105,11 +105,11 @@ export async function main({argStr, child}) {
       if(f.funName === 's') {
         f.funName = 'log'
       }
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         argStrTrim=`JSON.stringify(${argStrTrim})`
       }
       if(f.isEditFast() && !f.has29) {
-        if(!argName || f.isEndSpace) {
+        if(!argName || f.endsWithSpace) {
           f.input.inputString(beginSpaceStr + `f.${f.funName}(\`${_.trim(argName)||f.end}\`, true)`)
           return
         }
@@ -141,9 +141,9 @@ export async function main({argStr, child}) {
     // >>> java
       if (await inputSleep.call(this, argStrTrim, argStr, 'java')) return
     case 'java':
-      argStrTrim = _.replace(f.encoderString(argStrTrim), /,\s*/g, '+"\\n"+')
-      argStrTrim = f.decoderString(argStrTrim)
-      if(f.isEndSpace) {
+      argStrTrim = _.replace(f.encodeString(argStrTrim), /,\s*/g, '+"\\n"+')
+      argStrTrim = f.decodeString(argStrTrim)
+      if(f.endsWithSpace) {
         argStrTrim = `JSON.toJSONString(${argStrTrim})`
       }
       f.input.inputString(beginSpaceStr +
@@ -155,9 +155,9 @@ export async function main({argStr, child}) {
       break
     case 's show - str1 .字符串1 float2 八进制3 十六进制4 无符号5 指数6 字符7 char7 指针8 long9 double10 time11 .时间11 int12':
       // >>> c
-      if(!f.has12 && f.isIntVar(f.argStrTrim)) f.has12 = 'has12'
-      if(!f.has1 && f.isStrVar(f.argStrTrim)) f.has1 = 'has1'
-      if(!f.has11 && f.isTimeVar(f.argStrTrim)) f.has11 = 'has11'
+      if(!f.has12 && f.isIntVar(f.trimmedArgText)) f.has12 = 'has12'
+      if(!f.has1 && f.isStrVar(f.trimmedArgText)) f.has1 = 'has1'
+      if(!f.has11 && f.isTimeVar(f.trimmedArgText)) f.has11 = 'has11'
       let format = {
         has1: '%s',
         has2: '%f',
@@ -305,9 +305,9 @@ export async function main({argStr, child}) {
       if(argStrTrim && !/^[a-zA-Z$_][a-zA-Z$0-9_.]*$/g.test(argStrTrim)) {
         argStrTrim = `(${argStrTrim})`
       }
-      argStrTrim = f.encoderString(argStrTrim)
+      argStrTrim = f.encodeString(argStrTrim)
       let ss = _.split(argStrTrim, /\s*,\s*/g)
-      ss = _.map(ss, (v, k) => f.decoderString(v))
+      ss = _.map(ss, (v, k) => f.decodeString(v))
       
       let leftBrackets = ''
       let rightBrackets = ''
@@ -317,7 +317,7 @@ export async function main({argStr, child}) {
       }
       
       // obj.s ] ➞ log(obj.toJson())
-      if(_.size(ss) === 1 && f.isEndSpace) {
+      if(_.size(ss) === 1 && f.endsWithSpace) {
         ss[0]=ss[0]+'.ToJson()'
       }
       
@@ -336,7 +336,7 @@ export async function main({argStr, child}) {
       
       if(!f.has29 && f.isEditFast()) {
         f.inputCode(beginSpaceStr + `
-          Log.${f.isEndSpace ? 'ErrorOnlyLog' : 'Error'}($"${(id + '').padStart(3,
+          Log.${f.endsWithSpace ? 'ErrorOnlyLog' : 'Error'}($"${(id + '').padStart(3,
           '   ')} ${vLine}${argName}${_.join(ss, ', ')
           ? '\\n     | " + ' + leftBrackets + _.join(ss, ' + " ┃ " + ') + rightBrackets
           : '"'});

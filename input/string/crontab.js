@@ -10,9 +10,9 @@ export async function main({child, argStr}) {
   } else if(_.isEmpty(_.trim(argStr))) {
     argStr = '// @ '
   }
-  f.argStr = argStr
+  f.argText = argStr
   let per = f.dStr || '[[(1)]' + ']'
-  let parts = _.split(f.argStr, /\s+/g)
+  let parts = _.split(f.argText, /\s+/g)
   let isReplace = _.size(parts) === 7
 
   let doc = `
@@ -40,12 +40,12 @@ export async function main({child, argStr}) {
         ${doc}
       `)
       if(isReplace) {
-        parts[2] = (f.isEndSpace ? parts[2] + ',' : '') + per
+        parts[2] = (f.endsWithSpace ? parts[2] + ',' : '') + per
         await f.inputSync(_.join(parts, ' '))
         return
       }
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         ${per} * * * *
       `)
       break
@@ -57,12 +57,12 @@ export async function main({child, argStr}) {
         ${doc}
       `)
       if(isReplace) {
-        parts[3] = (f.isEndSpace ? parts[3] + ',' : '') + per
+        parts[3] = (f.endsWithSpace ? parts[3] + ',' : '') + per
         await f.inputSync(_.join(parts, ' '))
         return
       }
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         * ${per} * * *
       `)
       break
@@ -74,12 +74,12 @@ export async function main({child, argStr}) {
         ${doc}
       `)
       if(isReplace) {
-        parts[4] = (f.isEndSpace ? parts[4] + ',' : '') + per
+        parts[4] = (f.endsWithSpace ? parts[4] + ',' : '') + per
         await f.inputSync(_.join(parts, ' '))
         return
       }
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         * * ${per} * *
       `)
       break
@@ -91,12 +91,12 @@ export async function main({child, argStr}) {
         ${doc}
       `)
       if(isReplace) {
-        parts[5] = (f.isEndSpace ? parts[5] + ',' : '') + per
+        parts[5] = (f.endsWithSpace ? parts[5] + ',' : '') + per
         await f.inputSync(_.join(parts, ' '))
         return
       }
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         * * * ${per} *
       `)
       break
@@ -109,13 +109,13 @@ export async function main({child, argStr}) {
       `)
       if(isReplace) {
 
-        parts[6] = (f.isEndSpace ? parts[6] + ',' : '') + per
+        parts[6] = (f.endsWithSpace ? parts[6] + ',' : '') + per
 
         await f.inputSync(_.join(parts, ' '))
         return
       }
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         * * * * ${per}
       `)
 
@@ -126,12 +126,12 @@ export async function main({child, argStr}) {
         0-7 ${f.t("周日")}: 0|7
       `)
       if(isReplace) {
-        parts[6] = (f.isEndSpace ? parts[6] + ',' : '') + '0,6'
+        parts[6] = (f.endsWithSpace ? parts[6] + ',' : '') + '0,6'
         await f.inputSync(_.join(parts, ' '))
         return
       }
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         * * * * 0,6
       `)
       //
@@ -144,12 +144,12 @@ export async function main({child, argStr}) {
         ${doc}
       `)
       if(isReplace) {
-        parts[5] = (f.isEndSpace ? parts[5] + ',' : '') + `*/${per}`
+        parts[5] = (f.endsWithSpace ? parts[5] + ',' : '') + `*/${per}`
         await f.inputSync(_.join(parts, ' '))
         return
       }
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         * * * */${per} *
       `)
       break
@@ -161,19 +161,19 @@ export async function main({child, argStr}) {
         ${doc}
       `)
       if(isReplace) {
-        parts[4] = (f.isEndSpace ? parts[4] + ',' : '') + `*/${per}`
+        parts[4] = (f.endsWithSpace ? parts[4] + ',' : '') + `*/${per}`
         await f.inputSync(_.join(parts, ' '))
         return
       }
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         * * */${per} * *
       `)
       break
     case '每小时':
 
       if(isReplace) {
-        parts[3] = (f.isEndSpace ? parts[3] + ',' : '') + `*/${per}`
+        parts[3] = (f.endsWithSpace ? parts[3] + ',' : '') + `*/${per}`
         await f.inputSync(_.join(parts, ' '))
         return
       }
@@ -184,13 +184,13 @@ export async function main({child, argStr}) {
         ${doc}
       `)
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         * */${per} * * *
       `)
       break
     case '每分钟':
       if(isReplace) {
-        parts[2] = (f.isEndSpace ? parts[2] + ',' : '') + `*/${per}`
+        parts[2] = (f.endsWithSpace ? parts[2] + ',' : '') + `*/${per}`
         await f.inputSync(_.join(parts, ' '))
         return
       }
@@ -201,7 +201,7 @@ export async function main({child, argStr}) {
         ${doc}
       `)
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         */${per} * * * *
       `)
       break

@@ -2,7 +2,7 @@
 // @id 0hbI3bgJ0ap7H4l36p2blO
 
 export function main ({context, argStr, child}) {
-  let {argStrTrim, surplusNoArgs} = f.getArg(argStr)
+  let {argStrTrim, surplusNoArgs} = f.parseArgs(argStr)
 
   switch (child) {
     case 'java':

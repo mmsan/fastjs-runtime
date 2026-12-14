@@ -8,7 +8,7 @@
 import * as aJsModule from './a.js'
 
 export async function main({argStr, child}) {
-  let {argStrTrim} = f.getArg(argStr)
+  let {argStrTrim} = f.parseArgs(argStr)
   
   const {getExpressionBefore} = aJsModule
   getExpressionBefore.call(this)
@@ -19,7 +19,7 @@ export async function main({argStr, child}) {
       break
     case 'o':
       // <<< ^\s*[a-zA-Z$_][a-zA-Z$0-9_.]*(\[[a-zA-Z$_][a-zA-Z$0-9_.]*\])?\s*$
-      if(!_.isEmpty(_.trim(f.searchArgStr)) || f.isEndDoubleSpace) {
+      if(!_.isEmpty(_.trim(f.searchArgStr)) || f.endsWithDoubleSpace) {
         if(f.isJs()) {
           // language=text
           await f.inputSync(`
@@ -49,19 +49,19 @@ export async function main({argStr, child}) {
     default:
       if(!f.lastExpression) {
         // language=text
-        await f.inputSync(f.argStrTrimEnd + `
+        await f.inputSync(f.endTrimmedArgText + `
           ${f.end} || ${f.keepSpace}
         `)
         break
       }
       
       if(/\)\s*\{\s*$/g.test(argStrTrim)) {
-        f.argStrEnd = _.first(f.argStr.match(/\)\s*\{\s*$/) || [])
-        f.argStr = _.replace(f.argStr, /\)\s*\{\s*$/g, '')
-        await f.paste(f.argStr)
+        f.argStrEnd = _.first(f.argText.match(/\)\s*\{\s*$/) || [])
+        f.argText = _.replace(f.argText, /\)\s*\{\s*$/g, '')
+        await f.paste(f.argText)
         await f.shiftHome()
         f.initArgStr()
-        await main.call(this, {argStr: f.argStr, child})
+        await main.call(this, {argStr: f.argText, child})
         break
       }
       this.last__ = _.replace(this.last_, /(?<q>['"`])(?<text>(?:\\[\s\S]|(?!\k<q>)[^\\])*)\k<q>/g, '$<q>[[($<text>)]]$<q>')
@@ -70,7 +70,7 @@ export async function main({argStr, child}) {
         this.last_ = this.last__
       }
       
-      f.input.inputString(f.argStrTrimEnd + ` || ` + this.last_)
+      f.input.inputString(f.endTrimmedArgText + ` || ` + this.last_)
       break
   }
   

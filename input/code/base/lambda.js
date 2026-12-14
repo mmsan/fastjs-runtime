@@ -2,7 +2,7 @@
 // @id 06Ohz8k4AMRwXRhl5OYPh7
 export function main({argStr, child}) {
 
-  let {args, surplusNoArgs} = f.getArg(argStr)
+  let {args, surplusNoArgs} = f.parseArgs(argStr)
   let lastDotArgIndex = _.findLastIndex(args, e => e.includes('.'))
   surplusNoArgs = _.replace(surplusNoArgs, /(?<=,)[, ]+$/g, '')
   let noArgs = args.splice(0, lastDotArgIndex + 1)
@@ -16,8 +16,8 @@ export function main({argStr, child}) {
     arg = args[0]
   }
 
-  if(f.isEndSpace) {
-    this.end = `{\n${f.beginSpaceStr}  ${f.end}\n${f.beginSpaceStr}}`
+  if(f.endsWithSpace) {
+    this.end = `{\n${f.leadingWhitespace}  ${f.end}\n${f.leadingWhitespace}}`
   } else {
     this.end = f.end
   }
@@ -30,7 +30,7 @@ export function main({argStr, child}) {
         `)
         return
       }
-      if(!f.isEndSpace) {
+      if(!f.endsWithSpace) {
         f.inputCode(surplusNoArgs + `
           lambda: ${f.keepSpace}
         `)

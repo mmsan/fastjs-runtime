@@ -6,7 +6,7 @@ const types = ['string', 'int8', 'int16', 'int32', 'int64', 'int', 'float32', 'f
 export async function main({argStr, child}) {
 
 
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   let isVarLastExpression = /[a-zA-Z$_][a-zA-Z$\d_]*/g.test(lastExpression)
 
   let isTypeLastExpression = types.includes(lastExpression)
@@ -122,7 +122,7 @@ export async function main({argStr, child}) {
     case 'len - list1':
       if(f.has1) {
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${f.lastExpression}.Len()
         `)
         break
@@ -352,11 +352,11 @@ export async function main({argStr, child}) {
 
     case '海象 局部':
       // <<< ^\s*var\s+.*(?<!:)=
-      f.argStr = _.replace(f.argStr, /(?<=^\s*)var\s*/g, '')
-      f.argStr = _.replace(f.argStr, /=/, ':=')
+      f.argText = _.replace(f.argText, /(?<=^\s*)var\s*/g, '')
+      f.argText = _.replace(f.argText, /=/, ':=')
       // language=HTML
       await f.inputSync(`
-        ${f.argStr}
+        ${f.argText}
       `)
       break
     // endregion
@@ -366,7 +366,7 @@ export async function main({argStr, child}) {
       typeLastExpression()
       // .sz ] ➞ var arr = []
       this.type = _.first(f.getTypesForIn()) || '[[(int)]]'
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         this.len = f.dStr
 
         // language=HTML
@@ -378,7 +378,7 @@ export async function main({argStr, child}) {
     case `定义数组 - ${f.types}}}`:
       this.type = _.first(f.getTypesForIn()) || '[[(int)]]'
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         var ${f.lastExpression || '[[name]]'} [${f.dStr}]${this.type}
       `)
       break
@@ -430,7 +430,7 @@ export async function main({argStr, child}) {
       break
     case 'list 链表':
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         var ${f.lastExpression} = list.New()
       `)
       break
@@ -453,11 +453,11 @@ export async function main({argStr, child}) {
         break
       }
       // ls.ad ] ➞ ls.Push**Front**()
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         f.funName = _.replace(f.funName, /PushBack/g, 'PushFront')
       }
       // language=HTML
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.${f.funName}(${f.end})
       `)
       break

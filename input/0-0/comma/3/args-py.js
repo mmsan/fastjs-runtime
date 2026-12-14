@@ -15,8 +15,8 @@ export function main({argStr, child, search}) {
   }
 
   if(isMatch) {
-    f.inputCode(f.argStrTrimEnd + `
-      ${_.endsWith(f.argStrTrim, '(') ? '' : ', '}*args, **kwargs
+    f.inputCode(f.endTrimmedArgText + `
+      ${_.endsWith(f.trimmedArgText, '(') ? '' : ', '}*args, **kwargs
     `)
   }
 

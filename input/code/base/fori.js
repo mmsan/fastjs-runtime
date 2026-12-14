@@ -7,7 +7,7 @@
 
 
 export async function main({argStr, child}) {
-  let {beginSpaceStr, argStrTrim, lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {beginSpaceStr, argStrTrim, lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
   
   let len
   this.i = 'i'
@@ -83,7 +83,7 @@ export async function main({argStr, child}) {
       }
       
       if(!isCount && !f.has28) {
-        f.inputCode(f.beginSpaceStr + `
+        f.inputCode(f.leadingWhitespace + `
           for (let ${this.i} = ${start}, ${this.n} = ${end}; ${this.i} ${gt} ${this.n}; ${this.i}${add}) {
             ${this.letStr}${f.end}
           }
@@ -91,7 +91,7 @@ export async function main({argStr, child}) {
         break
       }
       
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         for (let ${this.i} = ${start}; ${this.i} ${gt} ${end}; ${this.i}${add}) {
           ${this.letStr}${f.end}
         }
@@ -109,7 +109,7 @@ export async function main({argStr, child}) {
       len = number ? number : (argStrTrim ? `${argStrTrim}${isCount ? '' : this.len}` : '')
       end = `${len}`
       if(f.fDot && !number) {
-        end = `F.size(${f.argStrTrim})`
+        end = `F.size(${f.trimmedArgText})`
       }
       if(f.has28) {
         start = end + ' - 1'
@@ -119,7 +119,7 @@ export async function main({argStr, child}) {
       if(!isCount && !f.has28) {
         this.letStr = `var e = ${argStrTrim}[${this.i}];`
         if(!f.has28) {
-          f.inputCode(f.beginSpaceStr + `
+          f.inputCode(f.leadingWhitespace + `
             for (int ${this.i} = ${start}, ${this.n} = ${end}; ${this.i} ${gt} ${this.n}; ${this.i}${add}) {
               ${this.letStr}${f.end}
             }
@@ -128,7 +128,7 @@ export async function main({argStr, child}) {
         }
       }
       
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         for (int ${this.i} = ${start}, n = ${end}; ${this.i} ${gt} n; ${this.i}${add}) {
           ${this.letStr}${f.end}
         }
@@ -141,15 +141,15 @@ export async function main({argStr, child}) {
     case 'c':
       if(!isCount) {
         this.len = `len`
-        if(/^[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.argStrTrim)) {
-          this.len += _.upperFirst(_.camelCase(f.argStrTrim))
+        if(/^[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(f.trimmedArgText)) {
+          this.len += _.upperFirst(_.camelCase(f.trimmedArgText))
         }
-        this.lenDefine = `int ${this.len} = sizeof(${f.argStrTrim}) / sizeof(${f.argStrTrim}[0]);`
+        this.lenDefine = `int ${this.len} = sizeof(${f.trimmedArgText}) / sizeof(${f.trimmedArgText}[0]);`
         
         if(!f.has28){
           // language=text
           await f.inputSync(`
-            for (int ${this.i} = ${start}, ${this.n} = sizeof(${f.argStrTrim}) / sizeof(${f.argStrTrim}[0]); ${this.i} ${gt} ${this.n}; ${this.i}${add}) {
+            for (int ${this.i} = ${start}, ${this.n} = sizeof(${f.trimmedArgText}) / sizeof(${f.trimmedArgText}[0]); ${this.i} ${gt} ${this.n}; ${this.i}${add}) {
               ${this.letStr}${f.end}
             }
           `)
@@ -163,7 +163,7 @@ export async function main({argStr, child}) {
         start = end + ' - 1'
         end = '0'
       }
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         ${this.lenDefine}__emptyRemove__
         for (int ${this.i} = ${start}; ${this.i} ${gt} ${end}; ${this.i}${add}) {
           ${this.letStr}${f.end}

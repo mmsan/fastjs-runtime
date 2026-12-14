@@ -7,7 +7,7 @@ import * as path from "path";
 
 async function replace(search, argStr) {
   if (!/[^\p{P}\s]/gu.test(search)) return
-  if(f.isStartSpace && !_.isEmpty(_.trim(search))) {
+  if(f.startsWithSpace && !_.isEmpty(_.trim(search))) {
     let source = ''
     let to = _.replace(search, /^\s*\S+\s*/g, v => {
       source = _.trim(v)
@@ -77,7 +77,7 @@ export async function main({argStr, child, search}) {
   f.lastSelect.isUpNLine = undefined
   search = _.replace(search, /^;\s/g, '')
   f.search = search
-  f.argStr = argStr
+  f.argText = argStr
   f.initArgStr()
   
   _.set(arguments, `[0].search`, search)

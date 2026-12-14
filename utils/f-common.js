@@ -31,7 +31,7 @@ export function openTerminal(cmd, path) {
       break
   }
   
-  if(f.isEndSpace) {
+  if(f.endsWithSpace) {
     f.show(['  8 :| _cmd '+'\n     | ', _cmd], true)
     f.cmd(_cmd)
   } else {
@@ -631,7 +631,7 @@ export async function getVarName() {
   let hasDoubleColon = false
   let varNameFirst
   let line = await f.ctrlC()
-  let lineEncode = f.encoderString(line)
+  let lineEncode = f.encodeString(line)
   let {n} = await f.ctrlWUntil(async t => {
     
     if(['rs', 'java'].includes(f.editCodeType)) {
@@ -645,12 +645,12 @@ export async function getVarName() {
     if(/^\(.*\)$/g.test(last_)) {
       last_ = last_.substring(1, _.size(last_) - 1)
     }
-    let lastEncode = f.encoderString(last_)
+    let lastEncode = f.encodeString(last_)
     let t_ = _.replace(t, /\b(new|await)\s+/g, '')
     if(/^\(.*\)$/g.test(t_)) {
       t_ = t_.substring(1, _.size(t_) - 1)
     }
-    let tEncode = f.encoderString(t_)
+    let tEncode = f.encodeString(t_)
     let isEntire = !tEncode.includes(' ')
     
     let isEntireLast = lastEncode && !lastEncode.includes(' ')
@@ -905,7 +905,7 @@ export async function getVarName() {
     
     // _.round(xxx)
     //   └── _.round(xxx)
-    if(varName && varName.includes('(') && new RegExp(`^[a-zA-Z$_][a-zA-Z$0-9_.]*\\.${_.escapeRegExp(f.encoderString(varName))}$`, 'g').test(tEncode)) {
+    if(varName && varName.includes('(') && new RegExp(`^[a-zA-Z$_][a-zA-Z$0-9_.]*\\.${_.escapeRegExp(f.encodeString(varName))}$`, 'g').test(tEncode)) {
       setVarName(t, true)
     }
     
@@ -968,14 +968,14 @@ export async function getVarName() {
   
   
   isInCtrlW = false
-  let lastEncode = f.encoderString(last)
+  let lastEncode = f.encodeString(last)
   // if(_.includes(_.trim(last), '\n') &&
   //   !/(\|\||&&|[+\-*/\\=])\s*(\r?\n|$)/g.test(last) &&
   //   !/^\s*(if|switch)\b/g.test(last)) { // Code block
   //   setPositionIsAfter()
   // }
   let isDefine = new RegExp(`^.*\\b${_.escapeRegExp(varName)}\\b(\\s*,\\s*[a-zA-Z$_][a-zA-Z$0-9_]*)*[}\\]]?\\s*[+*\/-]?(?<![!=><])=(?![=>])`, 'g').test(last)
-  let isEntireVarName = varName && !_.includes(f.encoderString(varName), ' ')
+  let isEntireVarName = varName && !_.includes(f.encodeString(varName), ' ')
   // let xxx = 123
   //      └── Next line xxx
   if(!isAfter && isEntireVarName && isDefine) {
@@ -1018,7 +1018,7 @@ export async function getVarName() {
     isNewLine = true
     varName = ''
   } else if(!isAfter) {
-    let name_ = f.encoderString(varName)
+    let name_ = f.encodeString(varName)
     isNewLine = /\([^(]*$/g.test(name_)
     isAfter = /(?<!\(\s*)[{;]\s*$/g.test(name_)
     if(isAfter) {
@@ -1100,7 +1100,7 @@ function isArgOfDefineFun(all, arg) {
     let firstLine_ = _.replace(firstLine, /(?<!\b(if|for|catch)\s*\(.*)\)\s*\{\s*$/g, '')
     if(firstLine !== firstLine_) {
       firstLine_ = _.replace(firstLine_, /\)(?=.*?$)/g, '')
-      firstLine_ = f.decoderString(firstLine_)
+      firstLine_ = f.decodeString(firstLine_)
       let args = _.split(_.replace(firstLine_, /.*\(/g, ''), /\s*,\s*/g)
       if(_.some(args, (a, k) => {
         let isItem = new RegExp(`\\b${_.escapeRegExp(arg)}(\\s*=\\s*|\\b(in|of|,)\\b)`, 'g').test(a)

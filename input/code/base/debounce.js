@@ -2,7 +2,7 @@
 // @id 2Y4uuQCX48yaDnmAfPJkyU
 export async function main({argStr, child}) {
 
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   let funName = lastExpression || '[[funName]]'
 

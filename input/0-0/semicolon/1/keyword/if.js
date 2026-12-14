@@ -35,7 +35,7 @@ export async function main({argStr, search}) {
       return true
     }
       await f.selectTextFromKeyword(matches, text)
-    if(!f.isEndSpace) {
+    if(!f.endsWithSpace) {
       // language=HTML
       await f.scriptSync(`
         right

@@ -11,7 +11,7 @@ export async function main({argStr, child}) {
 
 
 
-  let {argsAll, beginSpaceStr, lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {argsAll, beginSpaceStr, lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   let funName = '[[funName]]'
   let args = ''
@@ -38,7 +38,7 @@ export async function main({argStr, child}) {
       }
 
       // demo.fun ] ➞ demo(){}, 对象方法
-      if(f.isEndSpace){
+      if(f.endsWithSpace){
         f.inputCode(`
           ${_.size(this.arr) === 0 ? '' : (_.join(this.arr, ' ') + ' ')}${funName}(${args}) {
             ${f.end}
@@ -109,10 +109,10 @@ export async function main({argStr, child}) {
       // >>> py
       if(!this.hasCase) {
         f.currentImport = `import asyncio`
-        if(_.includes(f.argStrTrim, '(')) {
+        if(_.includes(f.trimmedArgText, '(')) {
           // language=HTML
-          f.inputCode(f.beginSpaceStr + `
-            async ${f.argStrTrim}
+          f.inputCode(f.leadingWhitespace + `
+            async ${f.trimmedArgText}
           `)
           break
         }
@@ -130,7 +130,7 @@ export async function main({argStr, child}) {
       }
       if(!/[(\[{]/g.test(argStr)) {
 
-        let isForClass = f.isEndSpace && _.size(f.beginSpaceStr) > 0
+        let isForClass = f.endsWithSpace && _.size(f.leadingWhitespace) > 0
         this.arr.length = 0
         if(isForClass) {
           this.arr.push(`self`)
@@ -151,7 +151,7 @@ export async function main({argStr, child}) {
 
       this.fn = await f.inputDefineFun(_.join(_.split(f.args, /[ ,]+/g), ', '))
       f.inputCode(this.funDefine + `
-          ${f.surplusNoArgs}${this.fn}
+          ${f.beforeArgs}${this.fn}
       `)
       break
 

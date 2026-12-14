@@ -26,7 +26,7 @@ export async function main({child, argStr, search}) {
 
   let {
     lastArg, surplusNoLastArg, lastExpression, surplusNoLastExpression, args, surplusNoArgs, argStrTrim
-  } = f.getArg(argStr)
+  } = f.parseArgs(argStr)
   let [arg1, arg2, arg3] = args || []
 
   let funName = f.funName
@@ -37,7 +37,7 @@ export async function main({child, argStr, search}) {
 
   let funName2 = _.get(_.split(child, /\s+/g), `[1]`)
   this.funName2 = funName2
-  let propArgStr = f.getPropArgStr(f.argStr)
+  let propArgStr = f.getPropArgStr(f.argText)
 
 
   let dtype = f.getInType('pandas') || f.getInType('numpy')
@@ -82,7 +82,7 @@ export async function main({child, argStr, search}) {
       }
       funName = 'dtypes'
     case 'dtypes types type':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}
       `)
       break
@@ -158,7 +158,7 @@ export async function main({child, argStr, search}) {
       break
     case 'freq 频率 - 年/月/周/日/时/分/秒':
       // @i18n frequencyUnits
-      propArgStr = getPropArgStr(f.surplusNoLastExpression)
+      propArgStr = getPropArgStr(f.beforeLastExpression)
 
       if((await f.matchPinyinInSearch('年') || hasLocalizedOption('year'))) {
         this.arr.push(`Y`)
@@ -229,19 +229,19 @@ export async function main({child, argStr, search}) {
 
       }
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           pd.${funName}(${_.join(this.arr, ', ')})
       `)
       break
     case 'fromtimestamp 时间戳➞Timestamp':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           pd.Timestamp.fromtimestamp(${f.lastExpression})
       `)
       break
     case 'now':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           pd.Timestamp.now()
       `)
       break
@@ -391,7 +391,7 @@ export async function main({child, argStr, search}) {
             this.indexCol = `, index_col=0`
           }
           // language=Python
-          f.inputCode(f.surplusNoLastExpression + `
+          f.inputCode(f.beforeLastExpression + `
               df = pd.read_${v}(${f.lastExpression || '\'[[file]]\''}${usecols}${nrows}${this.indexCol})
           `)
           return false
@@ -426,7 +426,7 @@ export async function main({child, argStr, search}) {
     case 'read sheet 工作表':
       // @i18n readWorksheet
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           with pd.ExcelFile(${/\.xlsx?$/g.test(f.lastExpression) ? f.lastExpression : '${f.end}'}) as xls:
               data['Sheet1'] = pd.read_excel(xls, 'Sheet1', index_col=None, na_values=['NA'])
               data['Sheet2'] = pd.read_excel(xls, 'Sheet2', index_col=None, na_values=['NA'])
@@ -434,7 +434,7 @@ export async function main({child, argStr, search}) {
       break
     case 'to sheet 工作表':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           with pd.ExcelWriter('{f.end}.xlsx') as writer:
               [[df1]].to_excel(writer, sheet_name='Sheet1')
               [[df2]].to_excel(writer, sheet_name='Sheet2')
@@ -475,7 +475,7 @@ export async function main({child, argStr, search}) {
 
 
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${this.df}.to_${this.type}(${this.file}${_.includes(child, '追加') ? ', mode=\'a\', header=False' : ''})
       `)
       break
@@ -488,7 +488,7 @@ export async function main({child, argStr, search}) {
     case 'toClipboard to 剪切板':
     case 'toMarkdown toMd':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}()
       `)
       break
@@ -564,7 +564,7 @@ export async function main({child, argStr, search}) {
     case 'Categorical new 分类':
     case 'CategoricalIndex new 分类索引':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           pd.${funName}(${f.lastExpression || '[[[end]]]'})
       `)
       break
@@ -585,7 +585,7 @@ export async function main({child, argStr, search}) {
         this.arr.push(`'index'`)
       }
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}(${_.join(this.arr, ', ')})
       `)
       f.info(`
@@ -619,7 +619,7 @@ export async function main({child, argStr, search}) {
         this.arr.push(`orient='index'`)
       }
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}(${_.join(this.arr, ', ')})
       `)
       f.info(`
@@ -636,14 +636,14 @@ export async function main({child, argStr, search}) {
     case 'toRecords to a NumPy record array':
     case 'toString 表格样式 字符串':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}()
       `)
       break
     // endregion
     // region attr
     case 'ndim 维度':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}
       `)
       break
@@ -651,12 +651,12 @@ export async function main({child, argStr, search}) {
     // endregion
     // region fun
     case 'memory_usage 内存':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}()
       `)
       break
     case 'squeeze 挤压 获取(标量/值)':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}()
       `)
       break
@@ -738,7 +738,7 @@ export async function main({child, argStr, search}) {
     case 'isnull isna 是空值':
     case 'notna isnotna 不是空值':
     case 'notnull notna 不是空值':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}()
       `)
       break
@@ -750,7 +750,7 @@ export async function main({child, argStr, search}) {
     case 'isObject':
     case 'isInterval':
     case 'isMixed 混合数据':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}()
       `)
       // language=HTML
@@ -764,14 +764,14 @@ export async function main({child, argStr, search}) {
     case 'isAllDates 都是(时间|日期)':
     case 'is_monotonic_increasing 递增 单调递增':
     case 'is_monotonic_decreasing 递减 单调递减':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}
       `)
       break
     case 'bool isBool':
     case 'all isAll':
     case 'any isAny isSome':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}()
       `)
       break
@@ -1059,7 +1059,7 @@ export async function main({child, argStr, search}) {
       // @i18n rankWithMethod
       if((await f.matchPinyinInSearch('所有') || hasLocalizedOption('all'))) {
         // language=Python
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
             for method in ['average', 'min', 'max', 'dense', 'first']:
                 ${f.lastExpression}[f'{method}'] = ${f.lastExpression}.groupby('[[col]]')['[[statisticsCol]]'].rank(
                     method)
@@ -1560,7 +1560,7 @@ export async function main({child, argStr, search}) {
     case 'mask 修改 满足 条件的值':
     case 'where 修改 不满足 条件的值':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}([[${f.lastExpression} > 0]], [[value]])
       `)
       f.info(`
@@ -1583,7 +1583,7 @@ export async function main({child, argStr, search}) {
         this.col = `'[[col]]`
       }
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}(${this.col})
       `)
 
@@ -1601,7 +1601,7 @@ export async function main({child, argStr, search}) {
         this.n = '[[[ns]]]'
       }
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}(${this.n})
       `)
       f.info(`
@@ -1773,14 +1773,14 @@ export async function main({child, argStr, search}) {
     case 'setIndex 设置索引列':
       // @i18n setIndexColumns
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}('${f.end}')
       `)
       break
     case 'setIndex 第一列作为索引':
       // @i18n setFirstColumnAsIndex
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}(${f.lastExpression}.columns[0])
       `)
       break
@@ -1789,7 +1789,7 @@ export async function main({child, argStr, search}) {
         this.allow = `, allow_duplicates=True`
       }
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}([[index]], '[[colName]]', [[[value]]]
           ${this.allow})
       `)
@@ -1975,7 +1975,7 @@ export async function main({child, argStr, search}) {
       if((await f.matchPinyinInSearch('指定names') || hasLocalizedOption('names'))) {
         this.arr.push(`names=[${f.end}]`)
       }
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           pd.MultiIndex.${funName}(${_.join(this.arr, ', ')})
       `)
       break
@@ -2010,13 +2010,13 @@ export async function main({child, argStr, search}) {
       `)
       break
     case `astype to - ${f.types}`:
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.astype(${dtype})
       `)
       break
     case 'convert_dtypes 自动 转换为 (最/更)匹配 (最/更)合适 类型':
     case 'infer_objects 自动 推断 类型':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}()
       `)
       // language=HTML
@@ -2055,7 +2055,7 @@ export async function main({child, argStr, search}) {
       `)
       break
     case 'copy':
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${/^[a-zA-Z$_][a-zA-Z$\d_]*$/g.test(f.lastExpression) ? (f.lastExpression + '2') : 'df2'} = ${f.lastExpression}.${funName}()
       `)
       // language=HTML
@@ -2196,7 +2196,7 @@ export async function main({child, argStr, search}) {
 
     case '嵌入列表 ➞ 多层索引':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           pd.concat({ind: row.apply(lambda x: pd.Series(x))
                      for ind, row in ${f.lastExpression}.iterrows()})
       `)
@@ -2221,7 +2221,7 @@ export async function main({child, argStr, search}) {
     case 'addPrefix 加前缀':
     case 'addSuffix 加后缀':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}('[[name]]')
       `)
       f.info(`
@@ -2243,7 +2243,7 @@ export async function main({child, argStr, search}) {
       break
     case 'assign 分配 新增列':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}([[newCol]] = lambda x: x['${f.end}'])
       `)
       break
@@ -2273,7 +2273,7 @@ export async function main({child, argStr, search}) {
       this.arr = _.map(this.arr, (v, k) => `'${v}'`)
       this.include = _.size(this.arr) === 1 ? this.arr[0] : `[${_.join(this.arr, ', ')}]`
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.select_dtypes(include=${this.include})
       `)
       break
@@ -3407,14 +3407,14 @@ export async function main({child, argStr, search}) {
 
     case '分割':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           list(zip(*${f.lastExpression}.groupby((1 * (df['[[col]]'] == '${f.end}')).cumsum()
                                                 .rolling(window=3, min_periods=1).median())))[-1]
       `)
       break
     case '透视表':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           pd.pivot_table(${f.lastExpression}, values=['[[vCol]]'], index=['[[iCol]]'],
                          columns=['[[cols]]'], aggfunc=np.sum, margins=True)
       `)
@@ -3422,7 +3422,7 @@ export async function main({child, argStr, search}) {
 
     case '频率表 透视表':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.groupby('[[groupCol]]').agg({'[[${f.t("df 的列名 colName")}]]': lambda x: x)
       `)
       // language=Python
@@ -3435,7 +3435,7 @@ export async function main({child, argStr, search}) {
       break
     case '按年月 透视表':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           pd.pivot_table(${f.lastExpression}, index=df.index.month, columns=df.index.year,
                          values='value', aggfunc='sum')
       `)
@@ -3577,7 +3577,7 @@ export async function main({child, argStr, search}) {
         this.arr.push(`microsecond=[[microsecond]]`)
       }
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.replace(${_.join(this.arr, ', ')})
       `)
       break
@@ -3585,25 +3585,25 @@ export async function main({child, argStr, search}) {
       // @i18n formatDate
       this.arr.push(`%Y-%m-%d[[( %H:%M:%S)]]`)
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}(${_.join(this.arr, ', ')})
       `)
       break
     case 'timestamp to 时间戳':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}(${_.join(this.arr, ', ')})
       `)
       break
     case 'toPydatetime':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}(${_.join(this.arr, ', ')})
       `)
       break
     case 'weekday 周几 星期几':
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.${funName}(${_.join(this.arr, ', ')})
       `)
       // language=HTML
@@ -3614,7 +3614,7 @@ export async function main({child, argStr, search}) {
     case 'utcfromtimestamp to 标准时间':
       this.arr.push(`${f.lastExpression || f.end}`)
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           pd.Timestamp.${funName}(${_.join(this.arr, ', ')})
       `)
       // language=HTML
@@ -3982,7 +3982,7 @@ export async function main({child, argStr, search}) {
         this.n = 'repeats=[[[ns]]]'
       }
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ${f.lastExpression}.str.${funName}(${this.n})
       `)
       break
@@ -4374,7 +4374,7 @@ export async function main({child, argStr, search}) {
       break
     case `叠加 均值 标准差`:
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           price = pd.Series(
               np.random.randn(150).cumsum(),
               index=pd.date_range("2000-1-1", periods=150, freq="B"),
@@ -4391,7 +4391,7 @@ export async function main({child, argStr, search}) {
 
     case `yerr 均值 叠加 标准差 bar`:
       // language=Python
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
           ix3 = pd.MultiIndex.from_arrays(
               [
                   ["a", "a", "a", "a", "a", "b", "b", "b", "b", "b"],

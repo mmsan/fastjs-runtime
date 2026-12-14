@@ -6,7 +6,7 @@ export async function main({argStr, child, search = ''}) {
 
 
   let hasSleep = f.hasChildWord('sleep', 'wait')
-  let {beginSpaceStr, argStrTrim} = f.getArg(argStr)
+  let {beginSpaceStr, argStrTrim} = f.parseArgs(argStr)
   switch(child) {
     case 'gowhile':
       // >>> go
@@ -52,7 +52,7 @@ export async function main({argStr, child, search = ''}) {
         f.d=f.d*1000
       }
       
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         f.has2 = true
       }
       let timeDefine
@@ -74,14 +74,14 @@ export async function main({argStr, child, search = ''}) {
       if(f.isPy()) {
         const pyCondition = `${f.has2 ? 'not ' + this.leftBrackets : ''}${argStrTrim || 'True'}${f.has2 ? this.rightBrackets : ''}`
         if(timeDefine) {
-          await f.inputSync(f.beginSpaceStr + `
+          await f.inputSync(f.leadingWhitespace + `
             for t in iter(lambda t=${timeDefine}: t, None):
                 if not (${pyCondition}): break
                 ${timeBreak}__emptyRemove__
                 ${this.sleep}
           `)
         } else {
-          await f.inputSync(f.beginSpaceStr + `
+          await f.inputSync(f.leadingWhitespace + `
             while ${pyCondition}:
                 ${timeBreak}__emptyRemove__
                 ${this.sleep}

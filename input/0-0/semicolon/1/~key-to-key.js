@@ -27,8 +27,8 @@ export async function selectAndCopy() {
   }
 
   let t = await f.ctrlC()
-  if(!_.includes(t, '\n') && f.argStr) {
-    if(!_.startsWith(t, f.argStr)) {
+  if(!_.includes(t, '\n') && f.argText) {
+    if(!_.startsWith(t, f.argText)) {
       return selectAndCopy()
     }
   }

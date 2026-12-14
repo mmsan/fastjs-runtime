@@ -4,7 +4,7 @@ export async function main({argStr, child}) {
 
   let re
 
-  let {argStrTrim, beginSpaceStr} = f.getArg(argStr)
+  let {argStrTrim, beginSpaceStr} = f.parseArgs(argStr)
   switch (child) {
     case 'cs':
       // language=HTML

@@ -1,3 +1,4 @@
+import {withAliases} from './argument-names.js'
 import _ from 'lodash'
 import {writeInputDiagnostic} from './input-diagnostics.js'
 import {CacheType, getCache, setCache} from './f-common.js'
@@ -400,7 +401,7 @@ export async function moveLinesIntoBlock(countLinesOrToKey, countLinesInputPosit
   await f.shiftDown(countLinesInputPositionToEnd)
   
   let isOut = true
-  let t = await f.ctrlCUntilNotEmpty()
+  let t = await f.copyUntilNotEmpty()
   let lines = _.split(t, /\r?\n/g)
   let ends = []
   for(let i = 1; i < countLinesInputPositionToEnd - 1; i++) {
@@ -422,7 +423,7 @@ export async function moveLinesIntoBlock(countLinesOrToKey, countLinesInputPosit
   let isChildLast = false
   do {
     await f.shiftDown()
-    let temp = await f.ctrlCUntilNotEmpty()
+    let temp = await f.copyUntilNotEmpty()
     let lineEnding = _.endsWith(temp, '\n')
     if(!lineEnding && lastTemp !== temp) { // Soft-wrapped line
       lastTemp = temp
@@ -455,7 +456,7 @@ export async function moveLinesIntoBlock(countLinesOrToKey, countLinesInputPosit
         if(isOutIndent ||
           (f.isPy() && isMore && !isChild && countNotEmpty > countLinesOrToKey)) {
           await f.shiftUp()
-          t = await f.ctrlCUntilNotEmpty()
+          t = await f.copyUntilNotEmpty()
         }
         break
       }
@@ -645,9 +646,9 @@ export async function inputHome(code) {
   if(!code) {
     throw new Error('inputHome arg is empty')
   }
-  f.show(['  9 :| f.argStr '+'\n     | ', f.argStr], true)
+  f.show(['  9 :| f.argText '+'\n     | ', f.argText], true)
   if((await f.editorBridge?.inputTop?.(code))?.success === true) return
-  f.inputCode(f.argStr + `
+  f.inputCode(f.argText + `
     ${f.end}${f.n1}
   `)
   f.afterPosition = async () => {
@@ -859,10 +860,10 @@ export function setDefaultLastExpression(defaultValue) {
 /**
  * Parse the condition expression from the argument string
  * @param {string} argStr - Argument text to parse
- * @returns {{condition: string, surplusNoCondition: string}} Condition and preceding text
+ * @returns {{condition: string, beforeCondition: string, surplusNoCondition: string}} Condition and preceding text
  */
 export function getCondition(argStr) {
-  argStr = f.encoderString(argStr)
+  argStr = f.encodeString(argStr)
   argStr = _.replace(argStr, /.*(-|=)>/g, f.replaceEncode)
   let condition = _.last(_.split(argStr, /([\(\[]|(&&|\|\|)(?=.*[=!>]=)|(?<![><=!])=(?!=))/g))
   let argStr_ = _.chain(_.toArray(argStr)).reverse().join('').value()
@@ -870,12 +871,12 @@ export function getCondition(argStr) {
   let condition_ = _.chain(_.toArray(condition)).reverse().join('').value()
   let surplusNoCondition = argStr_.replace(condition_, '')
   surplusNoCondition = _.chain(_.toArray(surplusNoCondition)).reverse().join('').value()
-  condition = _.trim(f.decoderString(condition))
-  surplusNoCondition = f.decoderString(surplusNoCondition)
+  condition = _.trim(f.decodeString(condition))
+  surplusNoCondition = f.decodeString(surplusNoCondition)
   if(_.endsWith(surplusNoCondition, '=')) {
     surplusNoCondition += ' '
   }
-  return {condition, surplusNoCondition}
+  return withAliases({condition, surplusNoCondition}, {beforeCondition: 'surplusNoCondition'})
 }
 
 /**
@@ -884,7 +885,7 @@ export function getCondition(argStr) {
  * @returns {void}
  */
 export function delOppositionFromArgstr(...words) {
-  f.argStr = _.replace(f.argStr, new RegExp(`\\b(${_.escapeRegExp(_.join(words, '|'))}) `, 'g'), v => {
+  f.argText = _.replace(f.argText, new RegExp(`\\b(${_.escapeRegExp(_.join(words, '|'))}) `, 'g'), v => {
     this.has = true
     return ''
   })
@@ -981,10 +982,10 @@ export function initArgStr() {
     })()
   }
   
-  f.isStartSpace = _.startsWith(f.search, ' ') || ''
-  f.isStartDoubleSpace = _.startsWith(f.search, '  ') || ''
+  f.startsWithSpace = _.startsWith(f.search, ' ') || ''
+  f.startsWithDoubleSpace = _.startsWith(f.search, '  ') || ''
   f.__resultGetArg = null
-  f.__resultGetArg = f.getArg(f.argStr)
+  f.__resultGetArg = f.parseArgs(f.argText)
   let {
     argsAll, // All arguments in the line
     beginSpaceStr,
@@ -998,37 +999,37 @@ export function initArgStr() {
     last,
   } = f.__resultGetArg
   f.lastArg = lastArg
-  f.surplusNoLastArg = surplusNoLastArg
+  f.beforeLastArg = surplusNoLastArg
   f.lastExpression = lastExpression
-  f.surplusNoLastExpression = surplusNoLastExpression
-  f.isEndSpace = _.endsWith(f.search, ' ') || ''
-  f.isEndDoubleSpace = _.endsWith(f.search, '  ') || ''
+  f.beforeLastExpression = surplusNoLastExpression
+  f.endsWithSpace = _.endsWith(f.search, ' ') || ''
+  f.endsWithDoubleSpace = _.endsWith(f.search, '  ') || ''
   if(f.isJsCmd) {
-    f.argsNoQuotes = _.map(args, (arg, k) => {
-      let a = f.decoderString(arg)
+    f.unquotedArgs = _.map(args, (arg, k) => {
+      let a = f.decodeString(arg)
       if(a !== arg) return a
       return f.util.unQuotes(arg)
     })
     
-    f.isEndSpace = f.isEndSpace || _.endsWith(f.argStr, ' ') || ''
-    f.isEndDoubleSpace = f.isEndDoubleSpace || _.endsWith(f.argStr, '  ') || ''
+    f.endsWithSpace = f.endsWithSpace || _.endsWith(f.argText, ' ') || ''
+    f.endsWithDoubleSpace = f.endsWithDoubleSpace || _.endsWith(f.argText, '  ') || ''
   }
   f.args = args
   
-  f.surplusNoArgs = surplusNoArgs
-  f.argStrTrim = argStrTrim
-  f.argStrTrimEnd = _.isEmpty(_.trim(f.argStr)) ? f.argStr : _.trimEnd(f.argStr)
-  f.argsAll = argsAll
-  f.beginSpaceStr = beginSpaceStr
-  f.isClearCmdStr = false
+  f.beforeArgs = surplusNoArgs
+  f.trimmedArgText = argStrTrim
+  f.endTrimmedArgText = _.isEmpty(_.trim(f.argText)) ? f.argText : _.trimEnd(f.argText)
+  f.allArgs = argsAll
+  f.leadingWhitespace = beginSpaceStr
+  f.commandCleared = false
   f.startSpaceStr = beginSpaceStr
   f.inputTime = new Date()
   f.isSetPropPy = f.isPy() && /[,(]\s*[a-zA-Z$_][a-zA-Z$\d_]*\s*=$/g.test(argStrTrim)
   if(!f.isSetPropPy && _.endsWith(argStrTrim, '=') && /<[A-Za-z]+/g.test(f.argStrEncode) && (f.argStrEnd.includes('>') || _.startsWith(f.argStrEnd, '"'))) {
     f.isSetPropPy = true
   }
-  f.argStrEncode = f.encoderString(f.argStr)
-  f.argStrEndEncode = f.encoderString(f.argStrEnd)
+  f.argStrEncode = f.encodeString(f.argText)
+  f.argStrEndEncode = f.encodeString(f.argStrEnd)
   f.isInParenthesis = _.includes(f.argStrEncode, '(') || _.includes(f.argStrEndEncode, ')')
   f.isInBracket = _.includes(f.argStrEncode, '[') || _.includes(f.argStrEndEncode, ']')
   
@@ -1050,7 +1051,7 @@ export function initArgStr() {
   } else {
     f.quoteChar = '\''
   }
-  f.def = _.isEmpty(_.trim(f.surplusNoLastExpression)) ? f.lastExpression + ' = ' : ''
+  f.assignmentPrefix = _.isEmpty(_.trim(f.beforeLastExpression)) ? f.lastExpression + ' = ' : ''
   f.last = last
   let [arg1, arg2, arg3, arg4, arg5] = args || []
   f.arg1 = arg1

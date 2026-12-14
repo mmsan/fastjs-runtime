@@ -58,7 +58,7 @@ export const getCmds = ({isForCode, text, lines}) => {
     }
   }
 
-  let {delimiter, arr} = splitText(f.encoderString(text))
+  let {delimiter, arr} = splitText(f.encodeString(text))
   if (!delimiter) {
     return
   }
@@ -75,7 +75,7 @@ export const getCmds = ({isForCode, text, lines}) => {
     cmdsLow: [],
   }
 
-  arr = _.map(arr, (v, k) => f.decoderString(v))
+  arr = _.map(arr, (v, k) => f.decodeString(v))
   results.cmdsHigh.push({
     name: `${f.tLong({"zh-CN":"交换位置","en":"Swap positions","zh-TW":"交換位置","ja":"位置を交換","es":"Intercambiar posiciones","de":"Positionen tauschen","fr":"Échanger les positions", ko: "위치 맞바꾸기"})}: ${arr[1]}${delimiter}${arr[0]}`,
     value: `${spaceStart}${arr[1]}${delimiter}${arr[0]}${spaceEnd}`,
@@ -184,11 +184,11 @@ function splitOriginalText(text) {
   let text2 = text
   if (isUseDouble) {
     text2 = text.replace(/".*?"/g, (e) => {
-      return f.encoderString(e)
+      return f.encodeString(e)
     })
   } else if (isUseSingle) {
     text2 = text.replace(/'.*?'/g, (e) => {
-      return f.encoderString(e)
+      return f.encodeString(e)
     })
   }
 
@@ -203,7 +203,7 @@ function splitOriginalText(text) {
   let arr = []
 
   for (let e of text2.split(delimiterRegexp)) {
-    e && arr.push(f.decoderString(e) || e)
+    e && arr.push(f.decodeString(e) || e)
   }
   
 

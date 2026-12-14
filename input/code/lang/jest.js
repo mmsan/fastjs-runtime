@@ -1,7 +1,7 @@
 // >>> .*\.(spec|test)\.js.*
 // @id 6e6gcZUzjaB27VBnruhhGn
 export function main ({child, argStr}) {
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   let not=(_.includes(child, '不') || _.includes(child, 'not'))?'.not.':'.'
 

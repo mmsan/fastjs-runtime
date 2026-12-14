@@ -33,7 +33,7 @@ export async function main({argStr, child}) {
       `)
       break
     case 'js':
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         t = t === 0 ? '' : `, ${t}`
         f.inputCode(`
           setTimeout(() => {
@@ -47,7 +47,7 @@ export async function main({argStr, child}) {
       let isInScript = false
       if(f.isEditFast()) {
         let hasRetrunLast = false
-        await f.pasteWithoutPosition(f.surplusNoLastExpression)
+        await f.pasteWithoutPosition(f.beforeLastExpression)
         
         let {t, n} = await f.ctrlWUntil(t => {
           if(_.startsWith(t, '`') && _.endsWith(t, '`')) {
@@ -70,17 +70,17 @@ export async function main({argStr, child}) {
         })
         await f.ctrlShiftW(n)
         // Replace the prefix restored for context probing instead of inserting after it.
-        if(f.surplusNoLastExpression) await f.shiftLeft(f.surplusNoLastExpression.length)
+        if(f.beforeLastExpression) await f.shiftLeft(f.beforeLastExpression.length)
       }
       if(isInScript) {
         // language=text
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           sleep ${t}
         `)
         break
       }
       // language=HTML
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         await f.sleep(${t})${this.log}
       `)
       
@@ -91,7 +91,7 @@ export async function main({argStr, child}) {
         argStr += '000'
         this.log = `[[( // ${logSign} sleep)]]`
       }
-      if(f.isEndSpace && f.isEditFast()) {
+      if(f.endsWithSpace && f.isEditFast()) {
         f.inputCode(f.startSpaceStr + `
           Runner.aThread = () => {
             Thread.Sleep(${_.trim(argStr)});
@@ -104,7 +104,7 @@ export async function main({argStr, child}) {
       f.inputCode(`Thread.Sleep(${argStr || f.end});${this.log}`)
       break
     case 'java':
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         // language=text
         await f.inputSync(`
           new Thread(() -> {

@@ -63,7 +63,7 @@ export async function main({argStr, child, search}) {
 
       }
 
-      await f.pasteWithoutPosition(f.decoderString(this.argStrEncode))
+      await f.pasteWithoutPosition(f.decodeString(this.argStrEncode))
       break
 
     default:

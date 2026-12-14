@@ -2,7 +2,7 @@
 // >>> .*\.java.*
 // @id 3FtuBn6sCIwlqUfZFuNgGB
 export function main ({child, argStr}) {
-  let {lastExpression, surplusNoLastExpression} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(argStr)
 
   let annotation = _.split(child, /\s+/g, 1)
 

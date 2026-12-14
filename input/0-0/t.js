@@ -3,7 +3,7 @@
 import * as vJsModule from "./comma/1/1/v.js";
 
 export async function main({argStr, child}) {
-  let argStrTrim = f.argStrTrim
+  let argStrTrim = f.trimmedArgText
   let re
   let isSetValue = _.trim(argStr) !== 'return' && /^\s*[a-zA-Z$_][a-zA-Z$\d_\.]*\s*$/g.test(argStr)
   switch(child) {
@@ -14,7 +14,7 @@ export async function main({argStr, child}) {
         let last = _.last(f.searchArgStr)
         f.searchArgStr = f.searchArgStr.substring(0, _.size(f.searchArgStr) - 1)
         // language=HTML
-        await f.inputSync(f.surplusNoLastExpression + `
+        await f.inputSync(f.beforeLastExpression + `
           ${f.lastExpression}${f.isPy() ? 'self' : 'this'}.${_.trim(f.searchArgStr)}
         `)
         // language=HTML
@@ -23,7 +23,7 @@ export async function main({argStr, child}) {
         `)
         return
       }
-      if(_.isEmpty(_.trim(f.argStr)) && _.includes(_.trim(f.search), ' ')) {
+      if(_.isEmpty(_.trim(f.argText)) && _.includes(_.trim(f.search), ' ')) {
         f.search = f.search.substring(2)
         let regex = /(?<name>[a-zA-Z$_][a-zA-Z$\d_]*)\s+(?<value>.*)/g
         let matchArr
@@ -53,10 +53,10 @@ export async function main({argStr, child}) {
         case 'py':
           if(/[\]]$/g.test(argStrTrim)) { // [] ➞ () tuple
             let s = argStrTrim.substring(0, _.size(argStrTrim) - 1)
-            s = f.encoderString(s)
+            s = f.encodeString(s)
             s = _.replace(s, /\[/g, (v, i, all) => all.lastIndexOf(v) == i ? '(' : v)
             s += ')'
-            f.input.inputString(f.beginSpaceStr + f.decoderString(s))
+            f.input.inputString(f.leadingWhitespace + f.decodeString(s))
             return
           }
           re = `True`
@@ -75,7 +75,7 @@ export async function main({argStr, child}) {
       }
       if(f.isJs()) {
         if(/}\s*$/g.test(argStr)) {
-          f.inputCode(f.beginSpaceStr + `
+          f.inputCode(f.leadingWhitespace + `
             ${_.trimEnd(argStr)} finally {
               ${f.end}
             }
@@ -103,19 +103,19 @@ export async function main({argStr, child}) {
   }
   
   let isStartWithSpace = !f.isSetPropPy && (
-    _.endsWith(f.argStrTrim, '=') ||
+    _.endsWith(f.trimmedArgText, '=') ||
     _.endsWith(argStr, ' '))
-  isStartWithSpace = isStartWithSpace && !_.isEmpty(_.trim(f.argStr))
+  isStartWithSpace = isStartWithSpace && !_.isEmpty(_.trim(f.argText))
   
   // let a.t ➞ let a = true
   if(!_.includes(f.keywords(), f.lastExpression)) {
-    if(/^[a-zA-Z$_][a-zA-Z$0-9_ ]*$/g.test(f.argStrTrim) ||
-      _.endsWith(f.argStrTrim, ']')) {
-      f.argStrTrimEnd += ' = '
+    if(/^[a-zA-Z$_][a-zA-Z$0-9_ ]*$/g.test(f.trimmedArgText) ||
+      _.endsWith(f.trimmedArgText, ']')) {
+      f.endTrimmedArgText += ' = '
     }
   }
   
-  let str = f.argStrTrimEnd + (isStartWithSpace ? ' ' : '') + re
+  let str = f.endTrimmedArgText + (isStartWithSpace ? ' ' : '') + re
   
   
   // return .t ➞ return true

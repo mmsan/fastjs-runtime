@@ -54,7 +54,7 @@ export function main({argStr, child, search}) {
   // argStr:变量名 ➞ 赋值
   if(!isDefine || /[a-zA-Z$_][a-zA-Z$\d_]*/g.test(_.trim(argStr))) {
     argStr = _.trim(argStr)
-    let isStartBigBrace = /\{\s*$/g.test(f.argStr)
+    let isStartBigBrace = /\{\s*$/g.test(f.argText)
     switch(f.editCodeType) {
       case 'py':
 
@@ -87,14 +87,14 @@ export function main({argStr, child, search}) {
 
         if(isNull) {
           // language=Python
-          f.inputCode(f.surplusNoLastExpression + `
+          f.inputCode(f.beforeLastExpression + `
               ${f.lastExpression} = {${f.end}}
           `)
           break
         }
 
         // language=Python
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
             ${f.lastExpression} = {
                 ${strs}
             }
@@ -123,13 +123,13 @@ export function main({argStr, child, search}) {
 
         if(isNull) {
           // language=JavaScript
-          f.inputCode(f.surplusNoLastExpression + `
+          f.inputCode(f.beforeLastExpression + `
             let ${f.lastExpression} = {${f.end}}
           `)
           break
         }
         // language=JavaScript
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           let ${f.lastExpression} = {
             ${strs}
           }
@@ -158,12 +158,12 @@ export function main({argStr, child, search}) {
 
 
         if(isNull) {
-          f.inputCode(f.surplusNoLastExpression + `
+          f.inputCode(f.beforeLastExpression + `
             Map ${f.lastExpression} = new HashMap<String, [[(String)]]>();
           `)
           break
         }
-        f.inputCode(f.surplusNoLastExpression + `
+        f.inputCode(f.beforeLastExpression + `
           Map ${f.lastExpression} = new HashMap<String, ${isFloat ? 'Double' : (isNum ? 'Integer' : 'String')}>(){{
               ${_.join(lines, '\n')}
             }};

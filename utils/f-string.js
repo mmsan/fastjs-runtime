@@ -1,3 +1,4 @@
+import {withAliases} from './argument-names.js'
 import _ from 'lodash'
 import * as to from './to.js'
 import {_stringify, toYamlSafeValue, yml as __state_yml, pyCallbacks, processShowEvents, phone, reactiveMap, isPlainObject, createReactive, types, createDeepProxy, exe} from './f-state.js'
@@ -375,7 +376,7 @@ const keyWordsComp = {
  * @returns {object} Last expression and the remaining argument text
  */
 export function getLastExpression(argStr) {
-  let re = {lastExpression: '', surplusNoLastExpression: argStr}
+  let re = withAliases({lastExpression: '', surplusNoLastExpression: argStr}, {beforeLastExpression: 'surplusNoLastExpression'})
   if(!argStr) {
     return re
   }
@@ -440,7 +441,7 @@ export function getLastExpression(argStr) {
   
   // [a==b.xxx]  ➞ lastExpression=b
   // [a==b. xxx] ➞ lastExpression=a==b
-  if(f.isStartSpace) {
+  if(f.startsWithSpace) {
     for(let [k, v] of Object.entries(keyWordsComp)) {
       let reg = new RegExp(`\\s*\\b${_.escapeRegExp(k)}\\b\\s*`, 'g')
       argStr = _.replace(argStr, reg, v)
@@ -453,7 +454,7 @@ export function getLastExpression(argStr) {
   
   // [a+b.xxx]  ➞ lastExpression=b
   // [a+b. xxx] ➞ lastExpression=a+b
-  if(!f.isStartSpace) { // Last variable
+  if(!f.startsWithSpace) { // Last variable
     // -1
     if(!re.lastExpression) {
       regx = /(?<=([^$a-zA-Z0-9\u4e00-\u9fa5_~\s\. ]|^))\s*-\d+[$a-zA-Z0-9\u4e00-\u9fa5_~'"`\.]*$/
@@ -491,7 +492,7 @@ export function getLastExpression(argStr) {
   }
   
   // With both logical and arithmetic operations, use a double space to match both
-  if(!re.lastExpression && !f.isStartDoubleSpace) {
+  if(!re.lastExpression && !f.startsWithDoubleSpace) {
     let a = _.last(_.split(argStr, /(&&|\|\||\band |\bor )/g))
     getLastOperation(a)
     if(/^[a-zA-Z$0-9_.]*$/g.test(re.lastExpression)) {
@@ -531,7 +532,7 @@ export function getLastExpression(argStr) {
       re.surplusNoLastExpression = _.replace(re.surplusNoLastExpression, reg, k)
     }
     
-    if(f.isStartSpace) {
+    if(f.startsWithSpace) {
       for(let [k, v] of Object.entries(keyWordsComp)) {
         let reg = new RegExp(_.escapeRegExp(v), 'g')
         re.lastExpression = _.replace(re.lastExpression, reg, ` ${k} `)
@@ -539,12 +540,12 @@ export function getLastExpression(argStr) {
       }
       
       // a+b ➞ _(_a+b_)_
-      f.isStartSpace = false
+      f.startsWithSpace = false
       let r = getLastExpression(...arguments)
       if(r.lastExpression !== re.lastExpression) {
         re.lastExpression = `_(_${re.lastExpression}_)_`
       }
-      f.isStartSpace = true
+      f.startsWithSpace = true
     }
   }
   
@@ -621,7 +622,7 @@ function getFirstExpression_(e, re) {
  * @returns {object} First expression and the remaining argument text
  */
 export function getFirstExpression(argStr) {
-  argStr = f.encoderString(argStr)
+  argStr = f.encodeString(argStr)
   let re = {expression: '', surplus: argStr}
   if(!argStr) {
     return re
@@ -666,8 +667,8 @@ export function getFirstExpression(argStr) {
       re.expression = _.replace(re.expression, v, k)
       re.surplus = _.replace(re.surplus, v, k)
       
-      re.expression = f.decoderString(re.expression)
-      re.surplus = f.decoderString(re.surplus)
+      re.expression = f.decodeString(re.expression)
+      re.surplus = f.decodeString(re.surplus)
     }
   }
   

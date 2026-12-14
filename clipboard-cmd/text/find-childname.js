@@ -91,7 +91,7 @@ export async function getCmds({isForCode, text}) {
               f.child = child
               f.funName = _.first(_.split(f.child, /\s+/))
               f.search = ''
-              f.argStr = ''
+              f.argText = ''
               let that = {
                 context: f.fast.currentWindow,
                 child,

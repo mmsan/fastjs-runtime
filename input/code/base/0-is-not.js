@@ -1,7 +1,7 @@
 // @id 4N6bjBYrYbMpVV7qj1RKYT
 export async function main ({child, argStr}) {
 
-  let {lastExpression, surplusNoLastExpression} = f.getArg(
+  let {lastExpression, surplusNoLastExpression} = f.parseArgs(
     argStr)
 
   let eq='=='

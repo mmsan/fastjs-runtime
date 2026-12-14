@@ -31,7 +31,7 @@ function javaDateTimeInfo() {
 export async function main({argStr, child}) {
 
 
-  let {lastExpression, surplusNoLastExpression, argStrTrim} = f.getArg(argStr)
+  let {lastExpression, surplusNoLastExpression, argStrTrim} = f.parseArgs(argStr)
 
   let fDot = ''
   if(f.isEditFast()) {
@@ -54,7 +54,7 @@ export async function main({argStr, child}) {
       //  >>> js
       // language=JavaScript
       f.inputCode(surplusNoLastExpression + `
-        ${fDot}moment(${lastExpression}${f.isEndSpace && ', \'YYYY-MM-DD[[( HH:mm:ss)]]\''})
+        ${fDot}moment(${lastExpression}${f.endsWithSpace && ', \'YYYY-MM-DD[[( HH:mm:ss)]]\''})
       `)
       break
     case 'now':
@@ -77,7 +77,7 @@ export async function main({argStr, child}) {
       // @i18n timestampMilliseconds
       // >>> js
       // <<< \.moment\b
-      await f.inputSync(f.surplusNoLastExpression + `
+      await f.inputSync(f.beforeLastExpression + `
         ${f.lastExpression}.valueOf()
       `)
       break
@@ -87,7 +87,7 @@ export async function main({argStr, child}) {
 
       // .xingqi ] ➞ 星期一 //星期日 (中文)//
       // .xingqi ➞ 1 //0 (星期日)//
-      if(f.isEndSpace) {
+      if(f.endsWithSpace) {
         // language=JavaScript
         f.inputCode(surplusNoLastExpression + `
           ${sorce}.format('dddd')
@@ -274,7 +274,7 @@ export async function main({argStr, child}) {
     case 'humanize 人性化 短时间':
       // >>> js
       // language=JavaScript
-      f.inputCode(f.surplusNoLastExpression + `
+      f.inputCode(f.beforeLastExpression + `
         ${f.fDot}moment.duration(${f.lastExpression} - new Date()).humanize(true)
       `)
       break
@@ -514,7 +514,7 @@ export async function main({argStr, child}) {
       }
 
       // language=HTML
-      await f.inputSync(f.argStr + `
+      await f.inputSync(f.argText + `
         System.currentTimeMillis()
       `)
 

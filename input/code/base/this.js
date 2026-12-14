@@ -21,7 +21,7 @@ export function main({child, argStr}) {
   switch (child) {
     case 'py':
       // language=Python
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
           ${r}
           ${f.end}
       `)
@@ -30,7 +30,7 @@ export function main({child, argStr}) {
     case 'cs':
       this.hasSep = true
     case 'js':
-      f.inputCode(f.beginSpaceStr + `
+      f.inputCode(f.leadingWhitespace + `
         ${r}${this.hasSep ? ';' : ''}
         ${f.end}
       `)

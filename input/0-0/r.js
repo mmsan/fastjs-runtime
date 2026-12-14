@@ -1,7 +1,7 @@
 /// r
 // @id 2Cn1IgIG9eQq0cqqEZgyXj
 export async function main({argStr, child, search}) {
-  let {argStrTrim, beginSpaceStr, lastExpression, surplusNoLastExpression, args, surplusNoArgs} = f.getArg(argStr)
+  let {argStrTrim, beginSpaceStr, lastExpression, surplusNoLastExpression, args, surplusNoArgs} = f.parseArgs(argStr)
 
 
   switch(child) {
@@ -11,7 +11,7 @@ export async function main({argStr, child, search}) {
 
       if(f.argStrEncode.includes('{')) {
         result = f.lastExpression
-        beginSpaceStr = f.surplusNoLastExpression
+        beginSpaceStr = f.beforeLastExpression
       }
 
 
@@ -20,7 +20,7 @@ export async function main({argStr, child, search}) {
       } else if(/^\s*n$/g.test(result)) {
         result = f.nullStr2Null(result)
       }
-      if(_.endsWith(f.argStrTrim, ';')) {
+      if(_.endsWith(f.trimmedArgText, ';')) {
         f.endSemicolon = ''
       }
       result = `${result}${f.endSemicolon}`
@@ -42,7 +42,7 @@ export async function main({argStr, child, search}) {
 
 
       // v = b.r ➞ return b
-      let r = f.encoderString(result)
+      let r = f.encodeString(result)
       let has
       r = _.replace(r, /.*(?<![!=><])=(?![=>])\s*/g, v => {
         has = true
@@ -51,7 +51,7 @@ export async function main({argStr, child, search}) {
       if(has) {
         // language=HTML
         f.inputCode(beginSpaceStr + `
-          return ${f.decoderString(r)}${f.keepSpace}
+          return ${f.decodeString(r)}${f.keepSpace}
         `)
         break
       }
