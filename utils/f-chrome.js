@@ -141,25 +141,63 @@ export function notifyBrowserUrlChange(invalidate = false) {
   })()
 }
 
+/** Read the authenticated background or active-page connection used by the Chrome helpers. */
+function chromeExtensionConnected() {
+  return f.chrome?.wsChromeBackground?.readyState === 1 || f.chrome?.focusWsFast?.readyState === 1
+}
+
+/** Report missing Fast Bridge setup only when the operation saw no connected extension. */
+function reportChromeDisconnection(wasConnected = false) {
+  if(wasConnected || chromeExtensionConnected()) return false
+  const locale = f.normalizeLocale(f.locale)
+  const docsLocale = ['zh-CN', 'zh-TW', 'es', 'ja', 'de', 'fr', 'ko'].includes(locale) ? locale.toLowerCase() : 'en'
+  const title = f.tLong({
+    en: 'Browser extension not connected',
+    'zh-CN': '浏览器扩展未连接',
+    'zh-TW': '瀏覽器擴充功能未連線',
+    es: 'La extensión del navegador no está conectada',
+    ja: 'ブラウザー拡張機能が接続されていません',
+    de: 'Die Browser-Erweiterung ist nicht verbunden',
+    fr: 'L’extension de navigateur n’est pas connectée',
+    ko: '브라우저 확장 프로그램이 연결되지 않았습니다',
+  })
+  const help = f.tLong({
+    en: 'Installation and connection guide',
+    'zh-CN': '安装与连接说明',
+    'zh-TW': '安裝與連線說明',
+    es: 'Guía de instalación y conexión',
+    ja: 'インストールと接続の手順',
+    de: 'Anleitung zur Installation und Verbindung',
+    fr: 'Guide d’installation et de connexion',
+    ko: '설치 및 연결 안내',
+  })
+  f.error(`${title}\n[${help}](https://fastgoto.com/${docsLocale}/docs/extensions/#fast-bridge)`)
+  return true
+}
+
 /**
  * Send a message to the Chrome extension background and wait for a response
  * @param {object} [msg={}] - Message to send
  * @param {number} [timeout=6000] - Response timeout in milliseconds
+ * @param {{showDisconnected?: boolean}} [options] - Suppress the setup hint for background requests
  * @returns {Promise<*>} Extension response, or undefined on timeout
  */
-export async function sendToChromeBackground(msg = {}, timeout = 6000) {
+export async function sendToChromeBackground(msg = {}, timeout = 6000, {showDisconnected = true} = {}) {
   let tid = _.uniqueId()
   const message = JSON.stringify({
     ...msg,
     tid,
   })
   let lastSentSocket
+  let wasConnected = false
   
   let t_ = new Date()
   while (!f.__msgsFromChrome?.[tid]) {
     if(new Date() - t_ > timeout) {
+      if(showDisconnected) reportChromeDisconnection(wasConnected)
       return
     }
+    wasConnected ||= chromeExtensionConnected()
 
     const socket = f.chrome?.wsChromeBackground
     if(socket?.readyState === 1 && socket !== lastSentSocket) {
@@ -180,10 +218,12 @@ export async function sendToChromeBackground(msg = {}, timeout = 6000) {
  * Send a message to the Fast extension on the current page and wait for a response
  * @param {object} [msg={}] - Message to send
  * @param {number} [timeout=6000] - Response timeout in milliseconds
+ * @param {{showDisconnected?: boolean}} [options] - Suppress the setup hint when a caller owns the timeout
  * @returns {Promise<*>} Page response, or undefined on timeout
  */
-export async function sendToChrome(msg = {}, timeout = 6000) {
+export async function sendToChrome(msg = {}, timeout = 6000, {showDisconnected = true} = {}) {
   let tid = _.uniqueId()
+  let wasConnected = chromeExtensionConnected()
   f.chrome?.focusWsFast?.send(JSON.stringify({
     ...msg,
     tid,
@@ -193,8 +233,10 @@ export async function sendToChrome(msg = {}, timeout = 6000) {
   let t_ = new Date()
   while (!_.has(f.__msgsFromChrome, tid)) {
     if(new Date() - t_ > timeout) {
+      if(showDisconnected) reportChromeDisconnection(wasConnected)
       return
     }
+    wasConnected ||= chromeExtensionConnected()
     await f.sleep(20)
   }
   
@@ -215,10 +257,19 @@ export const chrome = {
 export async function gotoChrome(domain) {
   const isRunning = await f.isRunningProcess('chrome')
   if(!isRunning) {
-    f.cmd('start chrome', err => err && f.error(err, true))
+    let launchSucceeded = false
+    let wasConnected = false
+    f.cmd('start chrome', err => {
+      launchSucceeded = !err
+      if(err) f.error(err, true)
+    })
     const t_ = new Date()
     while(f.chrome?.wsChromeBackground?.readyState !== 1) {
-      if(new Date() - t_ > 6000) return {success: false}
+      if(new Date() - t_ > 6000) {
+        if(launchSucceeded) reportChromeDisconnection(wasConnected)
+        return {success: false}
+      }
+      wasConnected ||= chromeExtensionConnected()
       await f.sleep(100)
     }
   }
@@ -246,7 +297,7 @@ export async function gotoChrome(domain) {
     const started = Date.now()
     do {
       await f.sleep(100)
-      result = (await f.sendToChromeBackground({type: 'goto', domain}))?.data
+      result = (await f.sendToChromeBackground({type: 'goto', domain}, 6000, {showDisconnected: false}))?.data
     } while(result?.reason === 'tab_not_found' && Date.now() - started < 6000)
   }
   if(result?.success && !result.pageAnnounced) {
@@ -266,7 +317,7 @@ export async function gotoChrome(domain) {
 export async function clickChrome(selector, isMouse) {
   let timeout = 6000
   if(isMouse) {
-    let {x, y} = await positionChrome(selector, {timeout})
+    const {x, y} = await positionChrome(selector, {timeout}) ?? {}
     if(x) {
       // language=HTML
       await f.scriptSync(`
@@ -279,12 +330,15 @@ export async function clickChrome(selector, isMouse) {
   
   
   let t_ = new Date()
+  let wasConnected = false
   f.__clickOk = false
   while (!(f.__clickOk)) {
     if(new Date() - t_ > 6000) {
+      if(reportChromeDisconnection(wasConnected)) return
       f.error(`${f.tLong({en: "Not found", "zh-CN": "未找到", "zh-TW": "找不到", es: "No encontrado", ja: "見つかりません", de: "Nicht gefunden", fr: "Introuvable", ko: "찾을 수 없음"})}: ${selector}\n${f.tLong({en: "Type", "zh-CN": "类型", "zh-TW": "類型", es: "Tipo", ja: "種類", de: "Typ", fr: "Type", ko: "유형"})}: Chrome click ${f.tLong({en: "error", "zh-CN": "异常", "zh-TW": "錯誤", es: "error", ja: "エラー", de: "Fehler", fr: "erreur", ko: "오류"})}\n${f.tLong({en: "File", "zh-CN": "文件", "zh-TW": "檔案", es: "Archivo", ja: "ファイル", de: "Datei", fr: "Fichier", ko: "파일"})}: ${f.getCallPosition()}`)
       return
     }
+    wasConnected ||= chromeExtensionConnected()
     f.chrome?.focusWsFast?.send(JSON.stringify({
       type: 'click',
       selector,
@@ -302,11 +356,14 @@ export async function clickChrome(selector, isMouse) {
  */
 export async function hasChrome(selector) {
   let t_ = new Date()
+  let wasConnected = false
   f.__hasOk = false
   while (!(f.__hasOk)) {
     if(new Date() - t_ > 6000) {
+      reportChromeDisconnection(wasConnected)
       return
     }
+    wasConnected ||= chromeExtensionConnected()
     f.chrome?.focusWsFast?.send(JSON.stringify({
       type: 'has',
       selector,
@@ -325,12 +382,15 @@ export async function hasChrome(selector) {
  */
 export async function getValueChrome(selector, isImmediately) {
   let t_ = new Date()
+  let wasConnected = false
   f.__getValueOk = false
   while (!(f.__getValueOk)) {
     if(new Date() - t_ > 6000) {
+      if(reportChromeDisconnection(wasConnected)) return
       f.error(`${f.tLong({en: "Not found", "zh-CN": "未找到", "zh-TW": "找不到", es: "No encontrado", ja: "見つかりません", de: "Nicht gefunden", fr: "Introuvable", ko: "찾을 수 없음"})}: ${selector}\n${f.tLong({en: "Type", "zh-CN": "类型", "zh-TW": "類型", es: "Tipo", ja: "種類", de: "Typ", fr: "Type", ko: "유형"})}: Chrome getValue ${f.tLong({en: "error", "zh-CN": "异常", "zh-TW": "錯誤", es: "error", ja: "エラー", de: "Fehler", fr: "erreur", ko: "오류"})}\n${f.tLong({en: "File", "zh-CN": "文件", "zh-TW": "檔案", es: "Archivo", ja: "ファイル", de: "Datei", fr: "Fichier", ko: "파일"})}: ${f.getCallPosition()}`)
       return
     }
+    wasConnected ||= chromeExtensionConnected()
     f.chrome?.focusWsFast?.send(JSON.stringify({
       type: 'getValue',
       selector,
@@ -353,16 +413,19 @@ export async function getValueChrome(selector, isImmediately) {
  */
 export async function positionChrome(selector, {height, timeout = 6000, more} = {}) {
   let t_ = new Date()
+  let wasConnected = false
   while (true) {
     if(new Date() - t_ > timeout) {
+      if(reportChromeDisconnection(wasConnected)) return
       f.error(`${f.tLong({en: "Not found", "zh-CN": "未找到", "zh-TW": "找不到", es: "No encontrado", ja: "見つかりません", de: "Nicht gefunden", fr: "Introuvable", ko: "찾을 수 없음"})}: ${selector}\n${f.tLong({en: "Type", "zh-CN": "类型", "zh-TW": "類型", es: "Tipo", ja: "種類", de: "Typ", fr: "Type", ko: "유형"})}: Chrome ${f.getFunNameFromException()} ${f.tLong({en: "error", "zh-CN": "异常", "zh-TW": "錯誤", es: "error", ja: "エラー", de: "Fehler", fr: "erreur", ko: "오류"})}\n${f.tLong({en: "File", "zh-CN": "文件", "zh-TW": "檔案", es: "Archivo", ja: "ファイル", de: "Datei", fr: "Fichier", ko: "파일"})}: ${f.getCallPosition()}`)
       return
     }
+    wasConnected ||= chromeExtensionConnected()
     let r = await f.sendToChrome({
       type: 'position',
       selector,
       height,
-    }, 300)
+    }, 300, {showDisconnected: false})
     if(r) {
       if(_.isArray(r.value)) {
         r.value = _.map(r.value, (v, k) => {
@@ -395,12 +458,15 @@ export async function positionChrome(selector, {height, timeout = 6000, more} = 
  */
 export async function focusChrome(selector) {
   let t_ = new Date()
+  let wasConnected = false
   f.__focusOk = false
   while (!(f.__focusOk)) {
     if(new Date() - t_ > 6000) {
+      if(reportChromeDisconnection(wasConnected)) return
       f.error(`${f.tLong({en: "Not found", "zh-CN": "未找到", "zh-TW": "找不到", es: "No encontrado", ja: "見つかりません", de: "Nicht gefunden", fr: "Introuvable", ko: "찾을 수 없음"})}: ${selector}\n${f.tLong({en: "Type", "zh-CN": "类型", "zh-TW": "類型", es: "Tipo", ja: "種類", de: "Typ", fr: "Type", ko: "유형"})}: Chrome focus ${f.tLong({en: "error", "zh-CN": "异常", "zh-TW": "錯誤", es: "error", ja: "エラー", de: "Fehler", fr: "erreur", ko: "오류"})}\n${f.tLong({en: "File", "zh-CN": "文件", "zh-TW": "檔案", es: "Archivo", ja: "ファイル", de: "Datei", fr: "Fichier", ko: "파일"})}: ${f.getCallPosition()}`, false)
       return
     }
+    wasConnected ||= chromeExtensionConnected()
     f.chrome?.focusWsFast?.send(JSON.stringify({
       type: 'focus',
       selector,
