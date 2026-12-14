@@ -117,7 +117,18 @@ jobs:
           export PUBLISHED_VERSIONS
           PUBLISHED_VERSIONS="$(npm view fastjs-runtime versions --json --registry "$REGISTRY" --prefer-online)"
           node --input-type=module -e 'import assert from "node:assert/strict"; assert.ok(!JSON.parse(process.env.PUBLISHED_VERSIONS).includes(process.env.RELEASE_VERSION), "Version already exists")'
-          npm publish "./$archive" --registry "$REGISTRY" --access public --tag latest --ignore-scripts
+          # Report only the OIDC stage and HTTP status, never tokens or raw debug logs.
+          logs="$RUNNER_TEMP/npm-publish-logs"
+          if ! npm publish "./$archive" --registry "$REGISTRY" --access public --tag latest --ignore-scripts --logs-dir "$logs"; then
+            if grep -q 'oidc Successfully retrieved and set token' "$logs"/*.log; then
+              echo 'npm exchanged the GitHub identity successfully. Check the registry publish error.'
+            elif grep -q 'oidc Failed to fetch id_token' "$logs"/*.log; then
+              echo 'GitHub could not issue an OIDC identity.'
+            else
+              grep -hEo 'POST [0-9]{3} https://registry[.]npmjs[.]org/-/npm/v1/oidc/token/exchange/package/fastjs-runtime' "$logs"/*.log || echo 'No npm OIDC exchange status recorded.'
+            fi
+            exit 1
+          fi
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             latest="$(npm view fastjs-runtime dist-tags.latest --registry "$REGISTRY" --prefer-online)"
             if [[ "$latest" = "$RELEASE_VERSION" ]] &&
