@@ -1,6 +1,6 @@
 import {environmentDefaults} from './environment-defaults.js'
 import _ from 'lodash'
-import {getSeries} from './series.js'
+import {stepSeries} from './series.js'
 
 export let selections = []
 export const currentSelection = {
@@ -146,10 +146,10 @@ async function selectLinesOrWord(type, option) {
     // Increment or decrement
     let t = await f.copyUntilNotEmpty()
     if(!_.includes(t, '\n')) {
+      if(await handleSeries(t, type)) return
       if(await handleNum(t, ...arguments)) return
       if(await hancleChar(t, ...arguments)) return
       if(await handleDate(t, ...arguments)) return
-      if(await handleSeries(t, ...arguments)) return
     } else {
       // Zen ctrl+shift+c
       let {getLastSelection, main} = await import('../hotkey/ctrl+shift+c.js')
@@ -364,43 +364,13 @@ async function hancleChar(t, type) {
   }
 }
 
-let sameKeyLast
-let sameWordLast
-
+/** Replace the selection and keep the new item selected for another step. */
 async function handleSeries(t, type) {
-  let node
-  if(sameWordLast && sameWordLast === t + '__' + sameKeyLast) {
-    node = getSeries()[t + '__' + sameKeyLast]
-  }
-  
-  if(!node) node = getSeries()[t]
-  if(node) {
-    let [last, next, sameKey] = node
-    let dest
-    if(type === 'up') {
-      dest = next
-    } else {
-      dest = last
-    }
-    
-    if(sameKey) {
-      let regExp = new RegExp(`__${sameKey}$`, 'g')
-      if(regExp.test(dest)) {
-        sameWordLast = dest
-        dest = _.replace(dest, regExp, '')
-      } else {
-        sameWordLast = null
-      }
-      sameKeyLast = sameKey
-    } else {
-      sameKeyLast = null
-      sameWordLast = null
-    }
-    
-    await f.ctrlV(dest)
-    await f.shiftLeft(_.size(dest), true)
-    return true
-  }
+  const dest = stepSeries(t, type)
+  if (dest === undefined) return false
+  await f.ctrlV(dest)
+  await f.shiftLeft(_.size(dest), true)
+  return true
 }
 
 async function handleDate(t, type, {isLong}) {

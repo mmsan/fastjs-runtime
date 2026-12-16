@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import {syncRoot, extract} from '../node-init/i18n-sync.js'
+import {syncAll, syncRoot, extract} from '../node-init/i18n-sync.js'
 
 function fixture(t, relative, before, yaml) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fast-i18n-key-preservation-'))
@@ -54,4 +54,22 @@ test('source deletion never deletes the companion or its translations', t => {
   fs.unlinkSync(source)
   syncRoot(root, [source])
   assert.equal(fs.readFileSync(resource, 'utf8'), yaml)
+})
+
+test('configuration title translations are recognized without hiding unrelated keys', t => {
+  const previous = globalThis.f
+  t.after(() => {
+    if(previous === undefined) delete globalThis.f
+    else globalThis.f = previous
+  })
+  const messages = []
+  globalThis.f = {error: message => messages.push(message)}
+  const yaml = 'defaultLocale: zh-CN\ncmd:\n  J: {en: J sequences}\n'
+  const {root, resource} = fixture(t, 'node-init/series.js', '// @title J 键枚举切换\n', yaml)
+  syncAll([])
+  assert.equal(messages.some(message => message.includes(root)), false)
+  fs.writeFileSync(resource, yaml + '  Unused: {en: Unused}\n')
+  syncRoot(root, [resource])
+  syncAll([])
+  assert.ok(messages.some(message => message.includes(root) && message.includes(': Unused')))
 })

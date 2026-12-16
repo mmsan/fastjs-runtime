@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 import YAML from 'yaml'
 import {normalizeLocale, supportedLocales} from '../utils/i18n.js'
 
-import {scriptCommandTitles} from '../utils/feature-metadata.js'
+import {featureDirectories, parseFeatureSource, scriptCommandTitles} from '../utils/feature-metadata.js'
 
 // Keep literal f.t calls visible to the scanner, including standalone synchronization.
 const f = {t: text => globalThis.f?.t?.(text) ?? text}
@@ -127,6 +127,17 @@ function syncFile(root, relative, previous) {
       const data = doc.toJS()
       if(!data || typeof data !== 'object' || Array.isArray(data)) throw new Error(f.t('The translation file must contain named entries, not a list or a single value'))
       const commandEntries = data.cmd && typeof data.cmd === 'object' && !Array.isArray(data.cmd) ? data.cmd : {}
+      // Non-command features also use cmd for their configuration title and description.
+      const category = commandSource.split('/')[0]
+      if(extension === '.js' && category !== 'cmd' && category !== 'input' &&
+        featureDirectories.includes(category) && Object.keys(commandEntries).length) {
+        const titleKey = source => {
+          const feature = parseFeatureSource(source, {category, relativePath: commandSource})
+          return feature.commandI18nId || feature.title.trim().split(/\s+/)[0]
+        }
+        after.cmd.add(titleKey(current))
+        if(before !== after) before.cmd.add(titleKey(old))
+      }
       if(Object.keys(commandEntries).length && !supportedLocales().includes(normalizeLocale(data.defaultLocale || 'en')))
         errors.add(`${resourceLabel}: ${f.t('The translation file uses an unsupported default language. Check its language setting')}: ${data.defaultLocale}`)
       const ambiguous = [...after.duplicates].filter(id => Object.hasOwn(commandEntries, id))

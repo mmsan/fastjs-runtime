@@ -1,0 +1,36 @@
+defaultLocale: zh-CN
+cmd:
+  J:
+    en: J key sequence cycling
+    zh-TW: J 鍵列舉切換
+    ja: J キーで項目を切り替える
+    ko: J 키로 항목 전환
+    de: Einträge mit J wechseln
+    fr: Parcourir une liste avec J
+    es: Recorrer listas con J
+    "@desc":
+      en: Select an item. J + E moves to the next item and J + D to the previous one. Lists wrap around.
+      zh-TW: 選取一項，按 J + E 切到下一項，按 J + D 切回上一項。首尾循環。
+      ja: 項目を選択し、J + E で次へ、J + D で前へ循環します。
+      ko: 항목을 선택하고 J + E로 다음 항목, J + D로 이전 항목으로 순환합니다.
+      de: Eintrag markieren und mit J + E vorwärts oder mit J + D rückwärts durch die Liste wechseln.
+      fr: Sélectionnez un élément. J + E passe au suivant et J + D au précédent, en boucle.
+      es: Selecciona un elemento. J + E avanza y J + D retrocede de forma circular.
+config:
+  series:
+    label:
+      en: Custom lists
+      zh-TW: 自訂列舉
+      ja: カスタムリスト
+      ko: 사용자 지정 목록
+      de: Eigene Listen
+      fr: Listes personnalisées
+      es: Listas personalizadas
+    desc:
+      en: One list per entry, with at least two distinct values separated by spaces, e.g. low medium high. First match wins. Leave empty for built-in rules.
+      zh-TW: 每筆一組，至少兩個不重複的值，以空格分隔，例如「低 中 高」。優先比對前面的組，留空使用內建規則。
+      ja: 1 行に重複しない値を空白区切りで 2 個以上入力します（例：低 中 高）。先頭の一致を優先し、空欄なら標準設定を使います。
+      ko: "항목마다 서로 다른 값을 공백으로 구분해 두 개 이상 입력하세요(예: 낮음 보통 높음). 첫 번째 일치 목록이 우선이며 비우면 기본 규칙을 사용합니다."
+      de: Pro Liste mindestens zwei unterschiedliche Werte mit Leerzeichen trennen, z. B. klein mittel groß. Die erste passende Liste hat Vorrang. Leer lassen für Standardregeln.
+      fr: Au moins deux valeurs distinctes séparées par des espaces par liste, par exemple bas moyen haut. La première liste correspondante est prioritaire. Laissez vide pour les règles intégrées.
+      es: Escribe al menos dos valores distintos por lista separados por espacios, por ejemplo bajo medio alto. Se usa la primera coincidencia. Deja vacío para usar las reglas integradas.
