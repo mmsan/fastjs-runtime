@@ -2,6 +2,7 @@
 import {DatabaseSync} from 'node:sqlite'
 import {mkdirSync} from 'node:fs'
 import path from 'node:path'
+import {dictionaryOwner} from './dictionary-fields.js'
 import {createScriptDbStore} from './script-db-store.js'
 import {createPeriodDataStore} from './script-period-data.js'
 import {captureScriptContext, resolveScriptIdentity, scriptStorageScope} from './script-identity.js'
@@ -106,4 +107,13 @@ export function runtimeScriptDatabase(databasePath) {
   if(!storage) throw new Error('Script storage has not been initialized.')
   // Initialize the existing schema without resolving or assigning a functional ID.
   return storage.managementDatabase()
+}
+
+/** Bind internal dictionary batch operations to the same resolved identity as f.db. */
+export async function currentDictionaryStore(databasePath) {
+  const identity = await resolveScriptIdentity()
+  if(scriptStorageScope(identity) !== dictionaryOwner) throw new Error('Dictionary owner required')
+  const storage = runtimeStores.get(databasePath)
+  if(!storage) throw new Error('Script storage has not been initialized.')
+  return storage.storeForIdentity(identity)
 }

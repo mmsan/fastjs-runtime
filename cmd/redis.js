@@ -463,7 +463,7 @@ export async function onInput({argStr, child, cmdStr}) {
 
 
       if(_.size(ksColor) > 6) {
-        ksColor = _.map(_.zip(..._.chunk(ksColor, _.ceil(_.size(ksColor) / 2))), (v, k) => `| !!  !!${v[0]} │ ${v[1]}`)
+        ksColor = _.map(_.zip(..._.chunk(ksColor, _.ceil(_.size(ksColor) / 2))), (v, k) => `| !!  !!${v[0]} │ ${v[1] ?? ''}`)
       }
 
       f.info(`
@@ -826,10 +826,48 @@ function stringify(j) {
   return f.yml.stringify(JSON.parse(str))
 }
 
+/** Count trailing spaces without interpreting a Redis scan cursor as a row number. */
+function pageSpaces() {
+  return (f.argText || '').match(/ *$/)[0].length
+}
+
+/** Clamp the requested page to the last non-empty page. */
+function pageOffset(total, page = pageSpaces()) {
+  return max * Math.min(page, Math.max(0, Math.ceil(total / max) - 1))
+}
+
+/** Show one-based positions in display order, keeping actual list indices zero-based. */
+function rangeLabel(start, count, total) {
+  return count ? `${start + 1}–${start + count} / ${total}` : `0 / ${total}`
+}
+
+/** HSCAN and SSCAN may return empty, oversized or overlapping batches. */
+async function scanPreview(key, start, hash) {
+  const seen = new Set()
+  const items = []
+  let cursor = '0'
+  do {
+    const [next, batch] = hash
+      ? await f.redis.hscan(key, cursor, 'count', max)
+      : await f.redis.sscan(key, cursor, 'count', max)
+    cursor = String(next)
+    for(let i = 0; i < batch.length; i += hash ? 2 : 1) {
+      const member = batch[i]
+      if(seen.has(member)) continue
+      seen.add(member)
+      if(seen.size <= start) continue
+      items.push(hash ? [member, batch[i + 1]] : member)
+      if(items.length === max) return items
+    }
+  } while(cursor !== '0')
+  return items
+}
+
 async function getChildValue(ks, k2, v, key, kvs) {
   let priority = {}
   let {colors: ksColor, list} = f.find(ks, k2, {similarities: priority})
-  ks = _.take(list, max)
+  const start = pageOffset(list.length)
+  ks = list.slice(start, start + max)
   let type = await getType(key)
   if(v) {
     if(isJson(v)) {
@@ -869,18 +907,10 @@ async function getChildValue(ks, k2, v, key, kvs) {
       `, true)
     }
   }
-  if(_.size(ks) >= max) {
-    ks = _.take(ks, max)
-    ksColor[ks[max - 1]] = ''
-    kvs[ks[max - 1]] = '...'
-  }
-
+  const range = rangeLabel(start, ks.length, list.length)
   f.info(`
-    **${key}**: //<${type}>// ${delUi(key)}${await countdown(key)}
-      ${_.join(_.map(ks, (key, k) => {
-    if(kvs[key] == '...') return '//...//'
-    return ksColor[key] + ': ' + clipStr(kvs[key])
-  }), '\n__indent__  ')}
+    **${key}**: //<${type}> ${range}// ${delUi(key)}${await countdown(key)}
+      ${_.join(ks.map(field => ksColor[field] + ': ' + clipStr(kvs[field])), '\n__indent__  ')}
   `, true)
 }
 
@@ -956,91 +986,38 @@ async function getSortedSet(key, k2) {
   }
 
 
-  let arr = f.endsWithSpace ? await f.redis.zrange(key, 0, max, 'withscores') : await f.redis.zrevrange(key, 0, max, 'withscores')
-  arr = _.chunk(arr, 2)
-  arr = _.map(arr, ([kk, vv], k) => `//${kk}: //${fixScore(vv)}`)
-  let len = await f.redis.zcard(key)
-  if(_.size(arr) >= max && len > max) {
-    arr = _.take(arr, max)
-    arr.push(`//...//`)
-  }
-
-  if(len < 4) {
-    len = ''
-  } else {
-    len = f.t("共 {count} 条").replace("{count}", len)
-  }
-
+  const total = Number(await f.redis.zcard(key))
+  const spaces = pageSpaces()
+  const start = pageOffset(total, Math.floor(spaces / 2))
+  const pairs = spaces % 2
+    ? await f.redis.zrange(key, start, start + max - 1, 'withscores')
+    : await f.redis.zrevrange(key, start, start + max - 1, 'withscores')
+  const arr = _.chunk(pairs, 2).map(([member, score]) => `//${member}: //${fixScore(score)}`)
   f.info(`
-    **${key}**: //<sorted set> ${len}// ${delUi(key)}${await countdown(key)}
+    **${key}**: //<sorted set> ${rangeLabel(start, arr.length, total)}// ${delUi(key)}${await countdown(key)}
       ${_.join(arr, '\n__indent__  ')}
   `, true)
 }
 
-
 async function getHash(key) {
-  let kvs = []
-  let len = await f.redis.hlen(key)
-  len = len > 4 ? ' ' + len : ''
-  let [, arr] = await f.redis.hscan(key, 0, 'count', max)
-  for(let [k, v] of _.chunk(arr, 2) || []) {
-    v = clipStr(v)
-
-    if(_.size(kvs) == max - 1) {
-      kvs.push(`//...//`)
-      break
-    } else {
-      kvs.push(`${k}: ${v}`)
-    }
-  }
+  const total = Number(await f.redis.hlen(key))
+  const start = pageOffset(total)
+  const items = await scanPreview(key, start, true)
+  const kvs = items.map(([field, value]) => `${field}: ${clipStr(value)}`)
   f.info(`
-    **${key}**: //<hash>${len}// ${delUi(key)}${await countdown(key)}
+    **${key}**: //<hash> ${rangeLabel(start, kvs.length, total)}// ${delUi(key)}${await countdown(key)}
       ${_.join(kvs, '\n__indent__  ')}
   `, true)
 }
 
 async function getList(key, k2) {
-  let hasK2 = /^\d+$/g.test(k2) && k2
-
-  let len = await f.redis.llen(key)
-  let isReverse = f.endsWithSpace
-  let list
-  let start = 0
-  let isStartDots = false
-  let end=max
-  if(hasK2) {
-    start = parseInt(k2) - 3
-    if(start + max > len - 1) start = len - max - 1
-    if(start < 0) start = 0
-    end = start + max
-    list = await f.redis.lrange(key, start, end)
-  } else {
-    let spaces = _.first(f.argText.match(/(?<=\S*)\s+$/)||[''])
-    let page = _.size(spaces)
-    if(page>1) {
-      list = await f.redis.lrange(key, max*(page-1), max*page)
-      start = max*(page-1)
-      end = max*page
-    } else {
-      list = isReverse ? await f.redis.lrange(key, -max, -1) : await f.redis.lrange(key, 0, max)
-      if(isReverse) {
-        start = len - max
-        end=len
-      }
-    }
-  }
-  if(_.size(list) >= max && len !== max) {
-    if(start !== 0) {
-      list.shift()
-      list.unshift(`//...//`)
-    }
-    if(end < len - 1) {
-      list.push(`//...//`)
-    }
-  }
-  list = _.map(list, (v, k) => clipStr(v))
-  let lenStr = ''
-  if(len > max) lenStr = f.t("共 {count} 条").replace("{count}", len)
+  const hasK2 = /^\d+$/.test(k2)
+  const total = Number(await f.redis.llen(key))
+  const spaces = pageSpaces()
+  const last = Math.max(0, total - max)
+  const start = hasK2 ? Math.max(0, Math.min(Number(k2) - 3, last))
+    : spaces === 1 ? last : pageOffset(total, Math.max(0, spaces - 1))
+  const values = await f.redis.lrange(key, start, start + max - 1)
 
   if(hasK2) {
     let v = await f.redis.lindex(key, k2)
@@ -1065,30 +1042,10 @@ async function getList(key, k2) {
       }
     }
   }
-  let countIndexStrLast
-  let isPadIndex = false
-  list = _.map(list, (v, k) => {
-    let isDots = v === '//...//'
-    if(!isDots) {
-      k += start
-      let countKstr = _.size(k.toString())
-      if(countIndexStrLast && countIndexStrLast !== countKstr) isPadIndex = true
-      countIndexStrLast = countKstr
-    }
-
-    return isDots ? v : `//${k}// ${v}`
-  })
-
-  if(isPadIndex !== -1) {
-    list = _.map(list, (v, k) => _.replace(v, /\d+/, v => {
-      v = _.padStart(v, countIndexStrLast, _.repeat(' ', countIndexStrLast))
-      return v
-    }))
-  }
-
-
+  const width = String(start + values.length - 1).length
+  const list = values.map((value, index) => `//${String(start + index).padStart(width)}// ${clipStr(value)}`)
   f.info(`
-    **${key}**: //<list> ${lenStr}// ${delUi(key)}${await countdown(key)}
+    **${key}**: //<list> ${rangeLabel(start, list.length, total)}// ${delUi(key)}${await countdown(key)}
       ${_.join(list, '\n__indent__  ')}
   `, true)
 }
@@ -1153,26 +1110,21 @@ async function getSet(key, k2) {
     } while (idx !== '0')
 
     let {colors, list: ls} = f.find(list, k2, {similarities})
-    list = ls
+    const start = pageOffset(ls.length)
+    list = ls.slice(start, start + max)
+    len = rangeLabel(start, list.length, ls.length)
     for(let i = 0; i < _.size(list); i++) {
       let v = list[i]
       list[i] = '//• //' + clipStr(colors[v]) + ' ' + delUi(key, v) + ' ' + (await f.copyUi(v))
     }
   } else {
-    let [, arr] = await f.redis.sscan(key, 0, 'count', max)
-    len = await f.redis.scard(key)
-    if(len < 4) {
-      len = ''
-    } else {
-      len = f.t("共 {count} 条").replace("{count}", len)
-    }
+    const total = Number(await f.redis.scard(key))
+    const start = pageOffset(total)
+    const arr = await scanPreview(key, start, false)
+    len = rangeLabel(start, arr.length, total)
     for(let i = 0; i < _.size(arr); i++) {
       let v = arr[i]
       arr[i] = '//• //' + clipStr(v) + ' ' + delUi(key, v) + ' ' + (await f.copyUi(v))
-    }
-    if(_.size(arr) === max && len !== max) {
-      arr.pop()
-      arr.push(`//...//`)
     }
     list = arr
   }

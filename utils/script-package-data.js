@@ -1,3 +1,5 @@
+import {ensureFieldSchema, readPayload, replacePayload} from './script-fields.js'
+import {isDictionary, validateDictionary} from './dictionary-fields.js'
 import {createHash} from 'node:crypto'
 import {TextDecoder} from 'node:util'
 import {canonicalFeatureId} from './feature-id.js'
@@ -102,8 +104,14 @@ export function createPackageDataStore(database, {now = Date.now} = {}) {
       throw error
     }
   }
+  const materialize = (id, name, row) => {
+    if(id && row?.value === 'null') {
+      row.value = JSON.stringify(readPayload(database, id, name, row.type))
+    }
+  }
   const read = record => {
     const row = exists('script_store_records') ? database.prepare('SELECT type,value,expires_at,revision FROM script_store_records WHERE script_id=? AND name=?').get(record.scriptId, record.name) : undefined
+    materialize(record.scriptId, record.name, row)
     const tombstone = exists('script_store_revisions') ? database.prepare('SELECT revision FROM script_store_revisions WHERE script_id=? AND name=?').get(record.scriptId, record.name) : undefined
     const fingerprint = hash(JSON.stringify([row ? [row.type, row.value, row.expires_at, row.revision] : null, tombstone?.revision ?? null]))
     let status = 'added'
@@ -168,6 +176,7 @@ export function createPackageDataStore(database, {now = Date.now} = {}) {
         const result = []
         let total = 0
         for(const id of scriptIds) for(const row of statement.iterate(id)) {
+          materialize(row.script_id, row.name, row)
           const record = {scriptId: row.script_id, name: row.name, type: row.type, value: JSON.parse(row.value)}
           const bytes = encodePackageDataRecord(record)
           total += bytes.length
@@ -208,6 +217,7 @@ export function createPackageDataStore(database, {now = Date.now} = {}) {
           return state
         })
         database.exec('CREATE TABLE IF NOT EXISTS script_store_records (script_id TEXT NOT NULL,name TEXT NOT NULL,type TEXT NOT NULL,value TEXT NOT NULL,expires_at INTEGER,revision INTEGER NOT NULL,PRIMARY KEY(script_id,name)); CREATE TABLE IF NOT EXISTS script_store_revisions (script_id TEXT NOT NULL,name TEXT NOT NULL,revision INTEGER NOT NULL,PRIMARY KEY(script_id,name)); CREATE TABLE IF NOT EXISTS script_package_data_installs (installation_id TEXT PRIMARY KEY,digest TEXT NOT NULL,result TEXT NOT NULL)')
+        ensureFieldSchema(database)
         const write = database.prepare('INSERT INTO script_store_records(script_id,name,type,value,expires_at,revision) VALUES(?,?,?,?,NULL,?) ON CONFLICT(script_id,name) DO UPDATE SET type=excluded.type,value=excluded.value,expires_at=NULL,revision=excluded.revision')
         const rev = database.prepare('INSERT INTO script_store_revisions(script_id,name,revision) VALUES(?,?,?) ON CONFLICT(script_id,name) DO UPDATE SET revision=excluded.revision')
         const counts = {added: 0, unchanged: 0, kept: 0, replaced: 0}
@@ -220,7 +230,15 @@ export function createPackageDataStore(database, {now = Date.now} = {}) {
           const revision = Math.max(rowRevision, tombstoneRevision) + 1
           if(!Number.isSafeInteger(revision) || revision < 1) throw new RangeError('Invalid script data revision')
           rev.run(record.scriptId, record.name, revision)
-          write.run(record.scriptId, record.name, record.type, JSON.stringify(record.value), revision)
+          if(isDictionary(record.scriptId, record.name)) {
+            if(!['string', 'hash'].includes(record.type)) throw new TypeError('Invalid dictionary package type')
+            const values = record.type === 'string' ? JSON.parse(record.value) : record.value
+            replacePayload(database, record.scriptId, record.name, 'hash', validateDictionary(values))
+            write.run(record.scriptId, record.name, 'hash', 'null', revision)
+          } else {
+            replacePayload(database, record.scriptId, record.name, record.type, record.value)
+            write.run(record.scriptId, record.name, record.type, 'null', revision)
+          }
           counts[state.status === 'added' ? 'added' : 'replaced']++
         }
         database.prepare('INSERT INTO script_package_data_installs(installation_id,digest,result) VALUES(?,?,?)').run(installationId, digest, JSON.stringify(counts))

@@ -2,6 +2,7 @@
 // @i18n database
 // @id 4Frjwqy9prayA8RBXt7i9w
 
+import {isDictionary} from '../utils/dictionary-fields.js'
 import {dbManager, registerDatabaseEdit} from '../utils/script-db-manager.js'
 import {featureForId} from '../utils/feature-runtime.js'
 
@@ -140,7 +141,7 @@ export async function main({argStr, child, cmdStr, isFromClick}) {
         if(new Date() - timeLastDelArgstr < delayDel) {
           lastDelArgstr = null
           if(expire > 0) {
-            await dbManager.del(argStr)
+            await dbManager.del(k1)
             f.showToast(f.t("已删除"), false)
             await refresh(cmdStr)
           } else {
@@ -173,8 +174,7 @@ export async function main({argStr, child, cmdStr, isFromClick}) {
             await dbManager.zrem(k1, k2)
             break
           case 'list':
-            await dbManager.lset(k1, k2, '__delFlag__')
-            await dbManager.lrem(k1, 1, '__delFlag__')
+            await dbManager.removeListIndex(k1, k2)
             break
           case 'set':
             k1 = _.replace(k1, /\\n/g, '\n')
@@ -247,16 +247,19 @@ async function refresh(cmdStr, isImediately) {
 }
 
 
-let timeKeys = new Date(0)
-let countKeysLast = 0
-let keysAll = null
 const max = 20
 const maxKeys = 10
 
+/** Start on the first page and advance with trailing spaces, bounded by the last page. */
+function pageStart(length) {
+  const spaces = (f.argText || '').match(/ *$/)[0].length
+  return Math.min(spaces, Math.max(0, Math.ceil(length / max) - 1)) * max
+}
 
-let lastK1 = ''
-let lastKs = ''
-let lastKsColor = ''
+/** Include the displayed interval only for multi-page results. */
+function pageRange(start, length) {
+  return length > max ? ` ${start + 1}–${Math.min(length, start + max)} / ${length}` : length > 4 ? ' ' + length : ''
+}
 
 function tipChildKey(keysChildren, k2) {
   if(f.endsWithSpace) return
@@ -329,46 +332,15 @@ export async function onInput({argStr, child, cmdStr}) {
       let k1 = keys[0]
       
       // ks
-      let ks = []
-      let ksColor = []
-      let hasMatch = false
-      if(lastK1 !== k1) {
-        if(new Date() - timeKeys > 10_000) {
-          timeKeys = new Date()
-          let keysAllNow = await dbManager.keys('*')
-          let countKeys = _.size(keysAllNow)
-          if(countKeysLast !== countKeys) {
-            countKeysLast = countKeys
-            keysAll = keysAllNow
-          }
-        }
-        if(_.includes(keysAll, k1)) {
-          hasMatch = true
-          ks.push(k1)
-          ksColor.push(`//${k1}//`)
-        }
-        ks = await dbManager.keys(`*${_.first(k1) || ''}*`)
-        let {colors: likesColor, list} = f.find(ks, k1)
-        ks = list
-        ks = _.take(ks, maxKeys)
-        
-        let types = {}
-        for(let k of ks || []) {
-          let t = await getType(k)
-          types[k] = t
-        }
-        
-        _.remove(ks, (v, i) => !likesColor[v])
-        lastKs = ks
-        ksColor = _.map(ks, (like, k) => likesColor[like] + ` //<${types[like]}>//`)
-        
-        lastKsColor = ksColor
-      } else {
-        ks = lastKs
-        ksColor = lastKsColor
+      const names = await dbManager.keys('*')
+      const {colors, list} = f.find(names, k1)
+      const ks = _.take(list.filter(name => colors[name]), maxKeys)
+      if(names.includes(k1)) {
+        _.pull(ks, k1)
+        ks.unshift(k1)
       }
-      
-      ksColor = _.map(ksColor, (v, k) => `${v}`)
+      let ksColor = []
+      for(const name of ks) ksColor.push((colors[name] || name) + ` //<${await getType(name)}>//`)
       if(!_.size(ksColor)) {
         ksColor.push('//none//')
       }
@@ -383,7 +355,7 @@ export async function onInput({argStr, child, cmdStr}) {
           ${_.join(ksColor, '\n__indent__  ')}
       `, true, {tag: 'keysLike'})
       
-      hasMatch = _.size(ks) > 0
+      const hasMatch = _.size(ks) > 0
       let k2 = keys[1]
       let k3
       if(k2) {
@@ -410,7 +382,7 @@ export async function onInput({argStr, child, cmdStr}) {
       if(hasMatch && type) {
         const owners = await dbManager.owners(key)
         for(const owner of owners) {
-          f.info(`//${await dbManager.alias(owner)}//`, true)
+          if(owners.length !== 1 || displayKey(owner) !== key) f.info(`//${await dbManager.alias(owner)}//`, true)
           const children = await showValue(owner, k2)
           if(owners.length === 1) keysChildren = children || []
         }
@@ -429,6 +401,7 @@ export async function onInput({argStr, child, cmdStr}) {
       }
       if(type === 'multiple') return
       switch(f.funName) {
+        case 'd':
         case 'r':
           if(isHash || isSortedSet) {
             if(k2 && _.size(keys) == 2) {
@@ -711,9 +684,8 @@ async function getType(key) {
 
 
 function isJson(v) {
-  if(/^(\[?\{.+\}\]?|\[.+\])$/g.test(v)) {
-    return true
-  }
+  if(typeof v !== 'string' || !/^\s*[\[{]/.test(v)) return false
+  try { return JSON.parse(v) !== null } catch { return false }
 }
 
 function stringify(j) {
@@ -739,7 +711,7 @@ async function getChildValue(ks, k2, v, key, kvs) {
       f.info(`
         ${k2} ${delUi(key, k2)} ${editUi(key, k2)} ${await f.copyUi(getValue, type, key, k2)}
         'yml
-        ${f.formatWithIndent(stringify(v))}
+        ${f.formatWithIndent(stringify(JSON.parse(v)))}
         '
       `, true)
     } else {
@@ -752,7 +724,7 @@ async function getChildValue(ks, k2, v, key, kvs) {
     }
   }
   
-  if(ks[0] !== k2 && priority[ks[0]] >= _.size(k2) - 1) {
+  if(ks.length && ks[0] !== k2 && priority[ks[0]] >= _.size(k2) - 1) {
     if(isJson(kvs[ks[0]])) {
       try {
         f.info(`
@@ -788,9 +760,14 @@ async function getChildValue(ks, k2, v, key, kvs) {
 }
 
 async function getHashHash(key, k2) {
+  const exact = await dbManager.hget(key, k2)
+  if(exact !== null && isDictionary(...key.split(':'))) {
+    await getChildValue([k2], k2, exact, key, {[k2]: exact})
+    return [k2]
+  }
   let ks = []
-  let kvs = {}
-  let similarities = {}
+  let kvs = Object.create(null)
+  let similarities = Object.create(null)
   
   let idx = 0
   do {
@@ -805,7 +782,7 @@ async function getHashHash(key, k2) {
         similarities[k] = similarity
       }
     }
-  } while (idx !== '0')
+  } while (idx !== '0' && ks.length < max * 10)
   ks.sort((a, b) => {
     return similarities[b] - similarities[a]
   })
@@ -817,7 +794,7 @@ async function getHashHash(key, k2) {
       k2 = ks[0]
     }
   }
-  v = v || (await dbManager.hget(key, k2))
+  v = v || exact
   await getChildValue(ks, k2, v, key, kvs)
   if(!_.isNil(v)) {
     if(!_.includes(ks, k2)) {
@@ -830,8 +807,8 @@ async function getHashHash(key, k2) {
 async function getSortedSet(key, k2) {
   if(k2) {
     let ks = []
-    let kvs = {}
-    let similarities = {}
+    let kvs = Object.create(null)
+    let similarities = Object.create(null)
     
     let idx = 0
     do {
@@ -846,7 +823,7 @@ async function getSortedSet(key, k2) {
           similarities[k] = similarity
         }
       }
-    } while (idx !== '0')
+    } while (idx !== '0' && ks.length < max * 10)
     ks.sort((a, b) => similarities[b] - similarities[a])
     let v = await dbManager.zscore(key, k2)
     await getChildValue(ks, k2, v, key, kvs)
@@ -859,21 +836,13 @@ async function getSortedSet(key, k2) {
   }
   
   
-  let arr = f.endsWithSpace ? await dbManager.zrange(key, 0, max, 'withscores') : await dbManager.zrevrange(key, 0, max, 'withscores')
-  arr = _.chunk(arr, 2)
-  arr = _.map(arr, ([kk, vv], k) => `//${kk}: //${fixScore(vv)}`)
-  let len = await dbManager.zcard(key)
-  if(_.size(arr) >= max && len > max) {
-    arr = _.take(arr, max)
-    arr.push(`//...//`)
-  }
-  
-  if(len < 4) {
-    len = ''
-  } else {
-    len = f.t("共 {count} 条").replace("{count}", len)
-  }
-  
+  const total = await dbManager.zcard(key)
+  const spaces = (f.argText || '').match(/ *$/)[0].length
+  const start = Math.min(Math.floor(spaces / 2), Math.max(0, Math.ceil(total / max) - 1)) * max
+  const range = spaces % 2 ? dbManager.zrange : dbManager.zrevrange
+  const pairs = await range(key, start, start + max - 1, 'withscores')
+  const arr = _.chunk(pairs, 2).map(([member, score]) => `//${member}: //${fixScore(score)}`)
+  const len = pageRange(start, total)
   f.info(`
     **${displayKey(key)}**: //<sorted set> ${len}// ${delUi(key)}${await countdown(key)}
       ${_.join(arr, '\n__indent__  ')}
@@ -882,20 +851,11 @@ async function getSortedSet(key, k2) {
 
 
 async function getHash(key) {
-  let kvs = []
-  let len = await dbManager.hlen(key)
-  len = len > 4 ? ' ' + len : ''
-  let [, arr] = await dbManager.hscan(key, 0, 'count', max)
-  for(let [k, v] of _.chunk(arr, 2) || []) {
-    v = clipStr(v)
-    
-    if(_.size(kvs) == max - 1) {
-      kvs.push(`//...//`)
-      break
-    } else {
-      kvs.push(`${k}: ${v}`)
-    }
-  }
+  const total = await dbManager.hlen(key)
+  const start = pageStart(total)
+  const len = pageRange(start, total)
+  const [, arr] = await dbManager.hscan(key, start, 'count', max)
+  const kvs = _.chunk(arr, 2).map(([field, value]) => `${field}: ${clipStr(value)}`)
   f.info(`
     **${displayKey(key)}**: //<hash>${len}// ${delUi(key)}${await countdown(key)}
       ${_.join(kvs, '\n__indent__  ')}
@@ -906,45 +866,13 @@ async function getList(key, k2) {
   let hasK2 = /^\d+$/g.test(k2) && k2
   
   let len = await dbManager.llen(key)
-  let isReverse = f.endsWithSpace
-  let list
-  let start = 0
-  let isStartDots = false
-  let end = max
-  if(hasK2) {
-    start = parseInt(k2) - 3
-    if(start + max > len - 1) start = len - max - 1
-    if(start < 0) start = 0
-    end = start + max
-    list = await dbManager.lrange(key, start, end)
-  } else {
-    let spaces = _.first(f.argText.match(/(?<=\S*)\s+$/) || [''])
-    let page = _.size(spaces)
-    if(page > 1) {
-      list = await dbManager.lrange(key, max * (page - 1), max * page)
-      start = max * (page - 1)
-      end = max * page
-    } else {
-      list = isReverse ? await dbManager.lrange(key, -max, -1) : await dbManager.lrange(key, 0, max)
-      if(isReverse) {
-        start = len - max
-        end = len
-      }
-    }
-  }
-  if(_.size(list) >= max && len !== max) {
-    if(start !== 0) {
-      list.shift()
-      list.unshift(`//...//`)
-    }
-    if(end < len - 1) {
-      list.push(`//...//`)
-    }
-  }
-  list = _.map(list, (v, k) => clipStr(v))
-  let lenStr = ''
-  if(len > max) lenStr = f.t("共 {count} 条").replace("{count}", len)
-  
+  const spaces = (f.argText || '').match(/ *$/)[0].length
+  const start = hasK2 ? Math.max(0, Math.min(Number(k2) - 3, len - max))
+    : spaces === 1 ? Math.max(0, len - max)
+    : Math.min(Math.max(0, spaces - 1), Math.max(0, Math.ceil(len / max) - 1)) * max
+  const values = await dbManager.lrange(key, start, start + max - 1)
+  const lenStr = pageRange(start, len)
+
   if(hasK2) {
     let v = await dbManager.lindex(key, k2)
     if(!_.isNil(v)) {
@@ -953,7 +881,7 @@ async function getList(key, k2) {
           f.info(`
           ${displayKey(key)}[**${k2}**] ${delUi(key, k2)} ${await f.copyUi(getValue, 'list', key, k2)}
           'yml
-          ${f.formatWithIndent(stringify(v))}
+          ${f.formatWithIndent(stringify(JSON.parse(v)))}
           '
         `, true)
         } catch (e) {
@@ -968,32 +896,25 @@ async function getList(key, k2) {
       }
     }
   }
-  let countIndexStrLast
-  let isPadIndex = false
-  list = _.map(list, (v, k) => {
-    let isDots = v === '//...//'
-    if(!isDots) {
-      k += start
-      let countKstr = _.size(k.toString())
-      if(countIndexStrLast && countIndexStrLast !== countKstr) isPadIndex = true
-      countIndexStrLast = countKstr
-    }
-    
-    return isDots ? v : `//${k}// ${v}`
-  })
-  
-  if(isPadIndex !== -1) {
-    list = _.map(list, (v, k) => _.replace(v, /\d+/, v => {
-      v = _.padStart(v, countIndexStrLast, _.repeat(' ', countIndexStrLast))
-      return v
-    }))
-  }
-  
-  
+  const width = String(start + values.length - 1).length
+  const list = values.map((value, index) => `//${String(start + index).padStart(width)}// ${clipStr(value)}`)
+
   f.info(`
     **${displayKey(key)}**: //<list> ${lenStr}// ${delUi(key)}${await countdown(key)}
       ${_.join(list, '\n__indent__  ')}
   `, true)
+}
+
+/** Page the top-level JSON entries for display only. Keep copy and edit bound to the original key. */
+function previewJson(value, pageIndex) {
+  const array = Array.isArray(value)
+  const keys = array ? null : Object.keys(value)
+  const total = array ? value.length : keys.length
+  if(total <= max) return {value, range: ''}
+  const start = Math.min(pageIndex, Math.floor((total - 1) / max)) * max
+  const end = Math.min(start + max, total)
+  const page = array ? value.slice(start, end) : Object.fromEntries(keys.slice(start, end).map(k => [k, value[k]]))
+  return {value: page, range: ` //${start + 1}–${end} / ${total}//`}
 }
 
 async function getString(key) {
@@ -1001,17 +922,18 @@ async function getString(key) {
   
   if(v) {
     if(isJson(v)) {
+      const preview = previewJson(JSON.parse(v), (f.argText || '').match(/ *$/)[0].length)
       f.info(`
-        ${displayKey(key)} ${delUi(key)} ${editUi(key)}${await countdown(key)} ${await f.copyUi(getValue, 'string', key)}
+        ${displayKey(key)}${preview.range} ${delUi(key)} ${editUi(key)}${await countdown(key)} ${await f.copyUi(getValue, 'string', key)}
         'yml
-        ${f.formatWithIndent(stringify(JSON.parse(v)))}
+        ${f.formatWithIndent(stringify(preview.value))}
         '
       `, true)
     } else {
       f.info(`
         ${displayKey(key)}  ${delUi(key)} ${editUi(key)}${await countdown(key)}
         'xx
-        ${v}
+        ${v.length > 4096 ? v.slice(0, 4096) + '…' : v}
         '
       `, true)
     }
@@ -1035,7 +957,7 @@ async function getValue(type, k1, k2) {
 
 async function getSet(key, k2) {
   let list = []
-  let similarities = {}
+  let similarities = Object.create(null)
   
   let len = ''
   if(k2) {
@@ -1056,26 +978,19 @@ async function getSet(key, k2) {
     } while (idx !== '0')
     
     let {colors, list: ls} = f.find(list, k2, {similarities})
-    list = ls
+    list = _.take(ls, max)
     for(let i = 0; i < _.size(list); i++) {
       let v = list[i]
       list[i] = '//• //' + clipStr(colors[v]) + ' ' + delUi(key, v) + ' ' + (await f.copyUi(v))
     }
   } else {
-    let [, arr] = await dbManager.sscan(key, 0, 'count', max)
-    len = await dbManager.scard(key)
-    if(len < 4) {
-      len = ''
-    } else {
-      len = f.t("共 {count} 条").replace("{count}", len)
-    }
+    const total = await dbManager.scard(key)
+    const start = pageStart(total)
+    const [, arr] = await dbManager.sscan(key, start, 'count', max)
+    len = pageRange(start, total)
     for(let i = 0; i < _.size(arr); i++) {
       let v = arr[i]
       arr[i] = '//• //' + clipStr(v) + ' ' + delUi(key, v) + ' ' + (await f.copyUi(v))
-    }
-    if(_.size(arr) === max && len !== max) {
-      arr.pop()
-      arr.push(`//...//`)
     }
     list = arr
   }
@@ -1107,5 +1022,7 @@ function ownerLabel(key) {
 
 /** Change presentation only; storage operations and editor bindings retain the original ID. */
 function displayKey(key) {
-  return ownerLabel(key) + ':' + key.slice(key.indexOf(':') + 1)
+  const separator = key.indexOf(':')
+  const name = key.slice(separator + 1)
+  return isDictionary(key.slice(0, separator), name) ? name : ownerLabel(key) + ':' + name
 }

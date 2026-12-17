@@ -28,7 +28,10 @@ export const run = ({pathName, what}) => {
   pathName = f.path.join(pathName)
   
   if(what === 'open') {
-    exec(`start ${pathName}`)
+    if(f.fs.statSync(pathName, {throwIfNoEntry: false})?.isDirectory()) {
+      return f.openExplorer(pathName)
+    }
+    exec(`start "" "${pathName}"`)
   } else if(what === 'location') {
     const input = inputJsModule
     input.script(`location(${pathName})`)

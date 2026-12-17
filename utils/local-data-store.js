@@ -1,3 +1,4 @@
+import {temporaryExpiry} from './temporary-expiry.js'
 import {DatabaseSync} from 'node:sqlite'
 import {dirname} from 'node:path'
 import {mkdirSync} from 'node:fs'
@@ -39,7 +40,8 @@ function keys(pattern = '*') {
   try {
     cleanup(db)
     const like = pattern.replaceAll('\\', '\\\\').replaceAll('%', '\\%').replaceAll('_', '\\_').replaceAll('*', '%').replaceAll('?', '_')
-    return db.prepare("SELECT name,type,expires_at FROM store_keys WHERE name LIKE ? ESCAPE '\\' ORDER BY name").all(like)
+    const scoped = db.prepare("SELECT 1 FROM pragma_table_info('store_keys') WHERE name='script_id'").get()
+    return db.prepare("SELECT name,type,expires_at FROM store_keys WHERE " + (scoped ? 'script_id IS NULL AND ' : '') + "name LIKE ? ESCAPE '\\' ORDER BY name").all(like)
   } finally { db.close() }
 }
 
@@ -85,7 +87,7 @@ function setString(name, value, expiresSeconds) {
   const db = open()
   try {
     remove(db, name)
-    db.prepare('INSERT INTO store_keys(name,type,expires_at) VALUES(?,?,?)').run(name, 'string', expiresSeconds ? Date.now() + expiresSeconds * 1000 : null)
+    db.prepare('INSERT INTO store_keys(name,type,expires_at) VALUES(?,?,?)').run(name, 'string', expiresSeconds ? Date.now() + expiresSeconds * 1000 : temporaryExpiry(name))
     db.prepare('INSERT INTO store_strings(name,value) VALUES(?,?)').run(name, value == null ? '' : String(value))
   } finally { db.close() }
 }
@@ -99,8 +101,11 @@ function setString(name, value, expiresSeconds) {
 function setHash(name, field, value) {
   const db = open()
   try {
-    db.prepare("INSERT INTO store_keys(name,type,expires_at) VALUES(?,'hash',NULL) ON CONFLICT(name) DO UPDATE SET type='hash'").run(name)
+    db.exec('BEGIN IMMEDIATE')
+    if(db.prepare('SELECT 1 FROM store_keys WHERE name=? AND expires_at<=?').get(name, Date.now())) remove(db, name)
+    db.prepare("INSERT INTO store_keys(name,type,expires_at) VALUES(?,'hash',?) ON CONFLICT(name) DO UPDATE SET type='hash',expires_at=COALESCE(store_keys.expires_at,excluded.expires_at)").run(name, temporaryExpiry(name))
     db.prepare('INSERT INTO store_hashes(name,field,value) VALUES(?,?,?) ON CONFLICT(name,field) DO UPDATE SET value=excluded.value').run(name, field, value == null ? '' : String(value))
+    db.exec('COMMIT')
   } finally { db.close() }
 }
 

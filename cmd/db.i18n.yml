@@ -226,14 +226,6 @@ text:
     de: "Zum Aufheben klicken"
     fr: "Cliquez pour annuler"
     ko: "클릭하여 취소"
-  "共 {count} 条":
-    en: "{count} entries total"
-    zh-TW: "共 {count} 筆"
-    ja: "合計 {count} 件"
-    es: "{count} entradas en total"
-    de: "Insgesamt {count} Einträge"
-    fr: "{count} entrées au total"
-    ko: "총 {count}개 항목"
   " 找不到 key！":
     en: " no key!"
     zh-TW: " 找不到 key！"

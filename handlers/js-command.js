@@ -199,7 +199,9 @@ async function runJsCmdTimed(msg, isForCopy) {
       await runtimeDb.hset('__tempKv', keyOld, argStr)
     }
     if(isForCopy) return result
-    if(result) await sendToFast(result)
+    // Commands may return a successful Host receipt directly, e.g. from openExplorer.
+    const isReceipt = result?.result === true && !result.type && result.tag !== '__temp'
+    if(result && !isReceipt) await sendToFast(result)
     autoDotSucceeded = true
     }, featureSnapshot)
   } catch (e) {

@@ -1,3 +1,4 @@
+import {temporaryExpiry} from './temporary-expiry.js'
 import {DatabaseSync} from 'node:sqlite'
 import {mkdirSync} from 'node:fs'
 import path from 'node:path'
@@ -99,8 +100,8 @@ class DbStore {
       if(!overwrite) this.wrongType(name)
       this.removeData(name)
     }
-    database.prepare('INSERT INTO store_keys(name,type,expires_at) VALUES(?,?,NULL) ON CONFLICT(name) DO UPDATE SET type=excluded.type')
-      .run(name, type)
+    database.prepare('INSERT INTO store_keys(name,type,expires_at) VALUES(?,?,?) ON CONFLICT(name) DO UPDATE SET type=excluded.type,expires_at=COALESCE(store_keys.expires_at,excluded.expires_at)')
+      .run(name, type, temporaryExpiry(name))
   }
 
   /**
@@ -274,7 +275,7 @@ class DbStore {
     this.removeData(to)
     database.prepare('DELETE FROM store_keys WHERE name=?').run(to)
     for(const table of tables) database.prepare(`UPDATE ${table} SET name=? WHERE name=?`).run(to, from)
-    database.prepare('UPDATE store_keys SET name=? WHERE name=?').run(to, from)
+    database.prepare('UPDATE store_keys SET name=?,expires_at=COALESCE(expires_at,?) WHERE name=?').run(to, temporaryExpiry(to), from)
     return 'OK'
   }
 
@@ -285,7 +286,8 @@ class DbStore {
    */
   async keys(pattern = '*') {
     const regex = globToRegExp(pattern)
-    const rows = database.prepare('SELECT name FROM store_keys ORDER BY name').all()
+    const scoped = database.prepare("SELECT 1 FROM pragma_table_info('store_keys') WHERE name='script_id'").get()
+    const rows = database.prepare('SELECT name FROM store_keys ' + (scoped ? 'WHERE script_id IS NULL ' : '') + 'ORDER BY name').all()
     return rows.map(row => row.name).filter(name => {
       this.cleanup(name)
       return regex.test(name)

@@ -28,7 +28,7 @@ async function darkenImages(images) {
       const name = Buffer.isBuffer(source) ? 'clipboard.png' : path.basename(source)
       await image.linear(brightMax / brightness).toFile(path.join(resultDir, name))
     }
-    f.cmd(`start "" "${resultDir}"`)
+    await f.openExplorer(resultDir).catch(error => f.error(error))
     setTimeout(() => fs.rm(resultDir, {recursive: true, force: true}).catch(error => f.error(error)),
       3 * 60_000).unref()
   } catch(error) {

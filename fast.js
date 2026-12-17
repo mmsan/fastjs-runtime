@@ -36,7 +36,9 @@ import {requestScriptPackage} from './utils/script-package.js'
 import {createConfigurationPolicyHooks} from './utils/config-web/policy.js'
 import runtimeDb from './utils/db.js'
 import {reloadLastRunnedJs} from './utils/f-accessors.js'
-import {prepareNodeExit} from './utils/node-exit.js'
+import {prepareNodeExit, subscribeOnExit} from './utils/node-exit.js'
+import {sweepExpiredScripts} from './utils/script-fields.js'
+import {createScriptRetention} from './utils/script-retention.js'
 import {setScriptIdentityResolver, bindScriptCallback, runWithProjectIdentity} from './utils/script-identity.js'
 import {installScriptTimers, invalidateScriptTimers, registerScriptCleanup, currentScriptTimerOwner} from './utils/script-timers.js'
 import {invalidateScriptModule} from './utils/script-modules.js'
@@ -72,7 +74,7 @@ const personalFacadeFile = applicationProjectRoot && path.join(applicationProjec
 const moduleProjectRoots = [moduleProjectRoot, applicationProjectRoot].filter(Boolean)
 const fixedRuntimeModules = new Set(['content-items.js', 'content-source-ready.js', 'host-init-lifecycle.js', 'feature-runtime.js', 'feature-metadata.js', 'feature-manifest.js', 'package-install-runtime.js', 'package-utilities.js', 'package-data-runtime.js', 'script-package-data.js', 'script-identity.js', 'script-timers.js', 'script-modules.js', 'service-endpoints.js',
   'api-access.js', 'api-listeners.js', 'api-channel-service.js', 'api-channel-authority.js', 'api-device-grants.js', 'api-device-host-provider.js', 'api-tls-pipe.js', 'api-pair-pipe.js', 'api-pairing.js', 'api-connect-guide.js', 'api-phone-locales.js', 'api-protocol-server.js',
-  'editor-service-status.js', 'f-message.js', 'f-state.js', 'js-grpc-server.js', 'script-db-store.js', 'script-period-data.js', 'script-storage.js', 'node-exit.js', 'node-resume.js', 'open-service-auth.js', 'encoder.js', 'password-cipher.js', 'db.js', 'f-accessors.js', 'f-fast.js', 'i18n.js', 'runtime-paths.js',
+  'editor-service-status.js', 'f-message.js', 'f-state.js', 'js-grpc-server.js', 'script-db-store.js', 'script-fields.js', 'dictionary-fields.js', 'script-retention.js', 'script-missing-tracker.js', 'script-period-data.js', 'script-storage.js', 'node-exit.js', 'node-resume.js', 'open-service-auth.js', 'encoder.js', 'password-cipher.js', 'db.js', 'f-accessors.js', 'f-fast.js', 'i18n.js', 'runtime-paths.js',
   'browser-bridge-auth.js', 'browser-native-host.js', 'socket-browser.js', 'socket-idea.js', 'socket-vscode.js', 'socket-visual-studio.js', 'editor-bridge.js', 'editor-bridge-live.js', 'editor-bridge-focus.js', 'editor-bridge-path.js', 'editor-package-target.js'])
 
 /** Infrastructure shares one module instance until the managed Node handover. */
@@ -1914,6 +1916,31 @@ function init() {
 
 
 init()
+
+// Schedule only after successful service admission. Unobserved time is never charged to an owner.
+const maintenanceDatabase = () => runtimeScriptDatabase(featureDatabasePath)
+const retention = createScriptRetention({
+  database: maintenanceDatabase, roots: configRoots, categories: featureDirectories,
+  features: featuresInCategory, isFeature: isFeatureFile,
+  ready: () => startupFeaturesReady && hasOpenService() && isFeatureConfigurationReady() &&
+    !packageInstaller.held && packageDataRecoveredGeneration === configController.generation && packageUtilities.ready(),
+  report: () => reportPersistenceError(new Error('Script retention deferred pending a verified inventory.'), 'script-retention'),
+})
+let orderlyShutdown = false
+subscribeOnExit(() => { orderlyShutdown = true })
+process.once('exit', code => retention.close(orderlyShutdown && code === 0))
+onOpenServiceChange(() => { if(!orderlyShutdown) retention.invalidate() })
+
+/** Expire ordinary keys independently of the separate missing-owner review. */
+function maintainScriptStorage() {
+  if(!startupFeaturesReady || !hasOpenService() || packageInstaller.held) return
+  try { sweepExpiredScripts(maintenanceDatabase()) }
+  catch(error) { reportPersistenceError(error, 'script-expiration') }
+  retention.check()
+}
+setTimeout(maintainScriptStorage, 15000).unref()
+setInterval(maintainScriptStorage, 3600000).unref()
+
 
 
 // endregion

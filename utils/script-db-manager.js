@@ -1,3 +1,4 @@
+import {isDictionary} from './dictionary-fields.js'
 // Internal database-command access; ordinary scripts continue using scoped f.db.
 import {randomUUID} from 'node:crypto'
 import path from 'node:path'
@@ -11,7 +12,7 @@ const managers = new WeakMap()
 const readable = ['get', 'exists', 'type', 'ttl', 'hget', 'hexists', 'hlen', 'hgetall', 'hscan',
   'llen', 'lindex', 'lrange', 'smembers', 'sismember', 'scard', 'sscan',
   'zscore', 'zcard', 'zrange', 'zrevrange', 'zscan']
-const writable = ['set', 'hset', 'zadd', 'lset', 'sadd', 'rpush', 'del', 'hdel', 'zrem', 'lrem', 'srem', 'persist', 'expire']
+const writable = ['removeListIndex', 'set', 'hset', 'zadd', 'lset', 'sadd', 'rpush', 'del', 'hdel', 'zrem', 'lrem', 'srem', 'persist', 'expire']
 
 /** Build an internal manager using explicit namespace-qualified keys and existing-only writes. */
 export function createScriptDbManager(database, lookupFeature = featureForId) {
@@ -75,7 +76,13 @@ export function createScriptDbManager(database, lookupFeature = featureForId) {
     const matcher = globToRegExp(pattern)
     const rows = database.prepare('SELECT script_id,name FROM script_store_records WHERE script_id<>? AND (expires_at IS NULL OR expires_at>?) ORDER BY name,script_id').all('', Date.now())
     if(qualifiedKey.test(pattern)) return rows.some(row => row.script_id + ':' + row.name === pattern) ? [pattern] : []
-    return rows.filter(row => matcher.test(row.name)).map(row => row.name + '_' + names.get(row.script_id))
+    return rows.filter(row => matcher.test(row.name)).map(row => {
+      if(isDictionary(row.script_id, row.name)) {
+        const matches = owners(row.name)
+        if(matches.length === 1 && matches[0] === row.script_id + ':' + row.name) return row.name
+      }
+      return row.name + '_' + names.get(row.script_id)
+    })
   }
   manager.owners = async name => owners(name)
   manager.alias = async qualified => labels().get(qualified.slice(0, qualified.indexOf(':')))

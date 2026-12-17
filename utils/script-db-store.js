@@ -1,6 +1,7 @@
 // Redis-style SQLite storage whose namespace is fixed at construction time.
-// This module never opens a runtime database or reads legacy store_* tables.
-
+import {ensureFieldSchema, checkPayload, readPayload, replacePayload, physicalKey} from './script-fields.js'
+import {dictionaryOwner, migrateDictionaryFields, isDictionary, validateDictionary} from './dictionary-fields.js'
+import {temporaryExpiry} from './temporary-expiry.js'
 import {canonicalFeatureId,canonicalBase62FeatureId} from './feature-id.js'
 
 const recordTable = 'script_store_records'
@@ -101,13 +102,19 @@ export class ScriptDbStore {
     this.#scriptId = scope
     this.#existingOnly = existingOnly
     this.#now = now
-    this.#transaction(() => database.exec(
-      `CREATE TABLE IF NOT EXISTS ${recordTable} (` +
-      'script_id TEXT NOT NULL,name TEXT NOT NULL,type TEXT NOT NULL,value TEXT NOT NULL,' +
-      'expires_at INTEGER,revision INTEGER NOT NULL,PRIMARY KEY(script_id,name));' +
-      `CREATE TABLE IF NOT EXISTS ${revisionTable} (` +
-      'script_id TEXT NOT NULL,name TEXT NOT NULL,revision INTEGER NOT NULL,PRIMARY KEY(script_id,name));'
-    ))
+    this.#transaction(() => {
+      database.exec(
+        `CREATE TABLE IF NOT EXISTS ${recordTable} (` +
+        'script_id TEXT NOT NULL,name TEXT NOT NULL,type TEXT NOT NULL,value TEXT NOT NULL,' +
+        'expires_at INTEGER,revision INTEGER NOT NULL,PRIMARY KEY(script_id,name));' +
+        `CREATE TABLE IF NOT EXISTS ${revisionTable} (` +
+        'script_id TEXT NOT NULL,name TEXT NOT NULL,revision INTEGER NOT NULL,PRIMARY KEY(script_id,name));'
+      )
+      ensureFieldSchema(database)
+      if(scope === dictionaryOwner && database.prepare("SELECT 1 FROM script_store_records WHERE script_id=? AND type='string' AND name IN ('dictionary','dictionary_en')").get(scope)) {
+        migrateDictionaryFields(database, true)
+      }
+    })
   }
 
   get scriptId() { return this.#scriptId }
@@ -138,28 +145,54 @@ export class ScriptDbStore {
     }
   }
 
+  /** Hold a consistent revision and payload snapshot across separate SQLite statements. */
+  #snapshot(action) {
+    if(this.#transactionDepth || this.#database.isTransaction) return action()
+    this.#database.exec('BEGIN')
+    try {
+      const result = action()
+      this.#database.exec('COMMIT')
+      return result
+    } catch(error) {
+      this.#database.exec('ROLLBACK')
+      throw error
+    }
+  }
+
   #raw(name) {
     return this.#database.prepare(`SELECT type,value,expires_at,revision FROM ${recordTable} WHERE script_id=? AND name=?`)
       .get(this.#scriptId, text(name))
   }
 
-  #read(name) {
-    const row = this.#raw(name)
-    if(!row || row.expires_at !== null && Number(row.expires_at) <= this.#clock()) return null
-    let value
-    try { value = JSON.parse(row.value) } catch {
-      throw storageError('FAST_STORAGE_CORRUPT', `Invalid JSON record: ${text(name)}`)
-    }
-    const valid = supportedTypes.has(row.type) && (
-      row.type === 'string' ? typeof value === 'string' :
-      row.type === 'hash' ? value !== null && !Array.isArray(value) && typeof value === 'object' && Object.values(value).every(item => typeof item === 'string') :
-      row.type === 'zset' ? Array.isArray(value) && value.every(item => Array.isArray(item) && item.length === 2 && typeof item[0] === 'string' && Number.isFinite(item[1])) && new Set(value.map(item => item[0])).size === value.length :
-      Array.isArray(value) && value.every(item => typeof item === 'string') && (row.type !== 'set' || new Set(value).size === value.length)
-    )
-    if(!valid || !Number.isSafeInteger(row.revision) || row.revision < 1 || row.expires_at !== null && !Number.isSafeInteger(row.expires_at)) {
-      throw storageError('FAST_STORAGE_CORRUPT', `Invalid ${row.type} record: ${text(name)}`)
-    }
-    return {type: row.type, value, expiresAt: row.expires_at === null ? null : Number(row.expires_at), revision: row.revision}
+  #read(name, metadataOnly = false) {
+    return this.#snapshot(() => {
+      const row = this.#raw(name)
+      if(!row || row.expires_at !== null && Number(row.expires_at) <= this.#clock()) return null
+      if(row.value === 'null' && this.#scriptId && (metadataOnly || row.type === 'hash')) {
+        if(!supportedTypes.has(row.type) || !Number.isSafeInteger(row.revision) || row.revision < 1 ||
+            row.expires_at !== null && !Number.isSafeInteger(row.expires_at)) throw storageError('FAST_STORAGE_CORRUPT', 'Invalid metadata')
+        checkPayload(this.#database, this.#scriptId, name, row.type)
+        return {type: row.type, value: null, expiresAt: row.expires_at, revision: row.revision}
+      }
+      let value
+      try {
+        value = row.value === 'null' && this.#scriptId
+          ? readPayload(this.#database, this.#scriptId, name, row.type)
+          : JSON.parse(row.value)
+      } catch {
+        throw storageError('FAST_STORAGE_CORRUPT', `Invalid storage record: ${text(name)}`)
+      }
+      const valid = supportedTypes.has(row.type) && (
+        row.type === 'string' ? typeof value === 'string' :
+        row.type === 'hash' ? value !== null && !Array.isArray(value) && typeof value === 'object' && Object.values(value).every(item => typeof item === 'string') :
+        row.type === 'zset' ? Array.isArray(value) && value.every(item => Array.isArray(item) && item.length === 2 && typeof item[0] === 'string' && Number.isFinite(item[1])) && new Set(value.map(item => item[0])).size === value.length :
+        Array.isArray(value) && value.every(item => typeof item === 'string') && (row.type !== 'set' || new Set(value).size === value.length)
+      )
+      if(!valid || !Number.isSafeInteger(row.revision) || row.revision < 1 || row.expires_at !== null && !Number.isSafeInteger(row.expires_at)) {
+        throw storageError('FAST_STORAGE_CORRUPT', `Invalid ${row.type} record: ${text(name)}`)
+      }
+      return {type: row.type, value, expiresAt: row.expires_at === null ? null : Number(row.expires_at), revision: row.revision}
+    })
   }
 
   #typed(name, type) {
@@ -182,21 +215,27 @@ export class ScriptDbStore {
     return revision
   }
 
-  #write(name, type, value, expiresAt = null) {
+  #write(name, type, value, expiresAt = null, persist = false) {
+    if(isDictionary(this.#scriptId, name) && (type !== 'hash' || value !== null)) {
+      throw new TypeError('Dictionary keys must be indexed hashes')
+    }
+    if(expiresAt === null && !persist) expiresAt = temporaryExpiry(name, () => this.#clock())
     if(this.#existingOnly) {
       const row = this.#read(name)
       if(!row) throw storageError('FAST_STORAGE_MISSING', 'Database management cannot create a key')
       if(row.type !== type) this.wrongType(name)
     }
     const revision = this.#nextRevision(name)
+    if(this.#scriptId && value !== null) replacePayload(this.#database, this.#scriptId, text(name), type, value)
     this.#database.prepare(`INSERT INTO ${recordTable}(script_id,name,type,value,expires_at,revision) VALUES(?,?,?,?,?,?) ` +
       'ON CONFLICT(script_id,name) DO UPDATE SET type=excluded.type,value=excluded.value,expires_at=excluded.expires_at,revision=excluded.revision')
-      .run(this.#scriptId, text(name), type, JSON.stringify(value), expiresAt, revision)
+      .run(this.#scriptId, text(name), type, this.#scriptId ? 'null' : JSON.stringify(value), expiresAt, revision)
     return {type, value, expiresAt, revision}
   }
 
   #delete(name) {
-    if(!this.#raw(name)) return 0
+    const row = this.#raw(name)
+    if(!row) return 0
     this.#nextRevision(name)
     return Number(this.#database.prepare(`DELETE FROM ${recordTable} WHERE script_id=? AND name=?`).run(this.#scriptId, text(name)).changes)
   }
@@ -222,7 +261,13 @@ export class ScriptDbStore {
   }
 
   // Synchronous snapshots support persistent proxies without detached scope lookup.
-  readRecord(name) { return this.#read(name) }
+  readRecord(name) {
+    return this.#snapshot(() => {
+      const row = this.#read(name)
+      if(row?.type === 'hash' && row.value === null) row.value = readPayload(this.#database, this.#scriptId, name, 'hash')
+      return row
+    })
+  }
   getSync(name) { return this.#typed(name, 'string')?.value ?? null }
 
   compareAndSet(name, expectedRevision, value, expireSeconds, expiresAt) {
@@ -282,7 +327,7 @@ export class ScriptDbStore {
     })
   }
 
-  keyType(name) { return this.#read(name)?.type }
+  keyType(name) { return this.#read(name, true)?.type }
   wrongType(name) { throw storageError('WRONGTYPE', `Operation against a key holding the wrong kind of value: ${text(name)}`) }
   assertType(name, type) { return this.#typed(name, type)?.type }
 
@@ -316,7 +361,7 @@ export class ScriptDbStore {
     }, 0))
   }
   async remove(...names) { return this.del(...names) }
-  async exists(name) { return this.#read(name) ? 1 : 0 }
+  async exists(name) { return this.#read(name, true) ? 1 : 0 }
   async type(name) { return this.keyType(name) ?? 'none' }
   async expire(name, seconds) {
     return this.#transaction(() => {
@@ -340,19 +385,20 @@ export class ScriptDbStore {
     return this.#transaction(() => {
       const row = this.#read(name)
       if(!row || row.expiresAt === null) return 0
-      this.#write(name, row.type, row.value)
+      this.#write(name, row.type, row.value, null, true)
       return 1
     })
   }
   async ttl(name) {
-    const row = this.#read(name)
+    const row = this.#read(name, true)
     return !row ? -2 : row.expiresAt === null ? -1 : Math.max(0, Math.ceil((row.expiresAt - this.#clock()) / 1000))
   }
   async rename(from, to) {
     return this.#transaction(() => {
-      const row = this.#read(from)
+      const row = this.readRecord(from)
       if(!row) throw storageError('ERR', `Key does not exist: ${text(from)}`)
       if(text(from) === text(to)) return 'OK'
+      if(isDictionary(this.#scriptId, from) || isDictionary(this.#scriptId, to)) throw new Error('Dictionary names are fixed')
       this.#delete(to)
       this.#write(to, row.type, row.value, row.expiresAt)
       this.#delete(from)
@@ -383,10 +429,64 @@ export class ScriptDbStore {
     })
   }
 
-  async hget(name, field) { const value = this.#typed(name, 'hash')?.value; return value && own(value, text(field)) ? value[text(field)] : null }
+  /** Read a single indexed field without decoding the corpus. */
+  async hget(name, field) {
+    return this.#snapshot(() => {
+      const row = this.#typed(name, 'hash')
+      if(!row) return null
+      if(row.value === null) return this.#database.prepare('SELECT value FROM store_hashes WHERE name=? AND field=? AND script_id=?').get(physicalKey(this.#scriptId, name), text(field), this.#scriptId)?.value ?? null
+      return own(row.value, text(field)) ? row.value[text(field)] : null
+    })
+  }
+
+  /** Query alternative spellings in order in one SQLite statement. */
+  dictionaryWords(name, words) {
+    return this.#snapshot(() => {
+      if(!isDictionary(this.#scriptId, name)) throw new TypeError('Invalid dictionary owner')
+      if(!this.#typed(name, 'hash')) return words.map(() => null)
+      return this.#database.prepare('SELECT h.value FROM json_each(?) w LEFT JOIN store_hashes h ON h.name=? AND h.field=w.value AND h.script_id=? ORDER BY w.key')
+        .all(JSON.stringify(words), physicalKey(this.#scriptId, name), this.#scriptId).map(row => row.value)
+    })
+  }
+
+  /** Commit an entire validated publication or roll it back on the first conflict. */
+  publishDictionary(name, entries) {
+    if(!isDictionary(this.#scriptId, name) || this.#existingOnly) throw new TypeError('Invalid dictionary owner')
+    validateDictionary(entries)
+    return this.#transaction(() => {
+      const row = this.#typed(name, 'hash')
+      if(!row) replacePayload(this.#database, this.#scriptId, name, 'hash', {})
+      const find = this.#database.prepare('SELECT value FROM store_hashes WHERE name=? AND field=? AND script_id=?')
+      const insert = this.#database.prepare('INSERT INTO store_hashes(name,field,value,script_id) VALUES(?,?,?,?)')
+      let added = 0, unchanged = 0
+      for(const [field, value] of Object.entries(entries)) {
+        const previous = find.get(physicalKey(this.#scriptId, name), field, this.#scriptId)
+        if(previous) {
+          if(previous.value !== value) throw storageError('FAST_DICTIONARY_CONFLICT', 'Conflicting dictionary entry')
+          unchanged++
+        } else {
+          insert.run(physicalKey(this.#scriptId, name), field, value, this.#scriptId)
+          added++
+        }
+      }
+      if(added || !row) this.#write(name, 'hash', null, row?.expiresAt ?? null)
+      return {added, unchanged}
+    })
+  }
+
   async hset(name, field, value) {
     return this.#transaction(() => {
       const row = this.#typed(name, 'hash')
+      if(this.#scriptId && (!row || row.value === null)) {
+        if(isDictionary(this.#scriptId, name)) validateDictionary({[text(field)]: text(value)})
+        if(!row) replacePayload(this.#database, this.#scriptId, name, 'hash', {})
+        const existed = this.#database.prepare('SELECT script_id FROM store_hashes WHERE name=? AND field=?').get(physicalKey(this.#scriptId, name), text(field))
+        if(existed && existed.script_id !== this.#scriptId) throw storageError('FAST_STORAGE_CONFLICT', 'Hash field ownership mismatch')
+        this.#database.prepare('INSERT INTO store_hashes(name,field,value,script_id) VALUES(?,?,?,?) ON CONFLICT(name,field) DO UPDATE SET value=excluded.value')
+          .run(physicalKey(this.#scriptId, name), text(field), text(value), this.#scriptId)
+        this.#write(name, 'hash', null, row?.expiresAt ?? null)
+        return existed ? 0 : 1
+      }
       const hash = Object.assign(Object.create(null), row?.value ?? {})
       const existed = own(hash, text(field))
       hash[text(field)] = text(value)
@@ -399,23 +499,66 @@ export class ScriptDbStore {
       const row = this.#typed(name, 'hash')
       if(!row) return 0
       let count = 0
+      if(row.value === null) {
+        const remove = this.#database.prepare('DELETE FROM store_hashes WHERE name=? AND field=? AND script_id=?')
+        for(const field of fields) count += remove.run(physicalKey(this.#scriptId, name), text(field), this.#scriptId).changes
+        if(count) {
+          if(this.#database.prepare('SELECT 1 FROM store_hashes WHERE name=? LIMIT 1').get(physicalKey(this.#scriptId, name))) this.#write(name, 'hash', null, row.expiresAt)
+          else this.#delete(name)
+        }
+        return count
+      }
       for(const field of fields) if(own(row.value, text(field))) { delete row.value[text(field)]; count++ }
       if(count) Object.keys(row.value).length ? this.#write(name, 'hash', row.value, row.expiresAt) : this.#delete(name)
       return count
     })
   }
-  async hexists(name, field) { const value = this.#typed(name, 'hash')?.value; return value && own(value, text(field)) ? 1 : 0 }
-  async hlen(name) { return Object.keys(this.#typed(name, 'hash')?.value ?? {}).length }
+  async hexists(name, field) {
+    return Number(await this.hget(name, field) !== null)
+  }
+  async hlen(name) {
+    return this.#snapshot(() => {
+      const row = this.#typed(name, 'hash')
+      if(row?.value === null) return this.#database.prepare('SELECT count(*) AS n FROM store_hashes WHERE script_id=? AND name=?').get(this.#scriptId, physicalKey(this.#scriptId, name)).n
+      return Object.keys(row?.value ?? {}).length
+    })
+  }
   async hgetall(name) {
-    const hash = this.#typed(name, 'hash')?.value ?? {}
-    return Object.fromEntries(Object.keys(hash).sort(lexical).map(field => [field, hash[field]]))
+    return this.#snapshot(() => {
+      const row = this.#typed(name, 'hash')
+      if(row?.value === null) return readPayload(this.#database, this.#scriptId, name, 'hash')
+      const hash = row?.value ?? {}
+      return Object.fromEntries(Object.keys(hash).sort(lexical).map(field => [field, hash[field]]))
+    })
   }
   async hscan(name, cursor = 0, ...options) {
-    const hash = this.#typed(name, 'hash')?.value ?? {}
-    const {count, match} = this.scanOptions(options)
-    const regex = globToRegExp(match ?? '*')
-    const [next, page] = scanPage(Object.keys(hash).sort(lexical).filter(field => regex.test(field)), cursor, count)
-    return [next, page.flatMap(field => [field, hash[field]])]
+    return this.#snapshot(() => {
+      const row = this.#typed(name, 'hash')
+      const {count, match} = this.scanOptions(options)
+      const regex = globToRegExp(match ?? '*')
+      if(row?.value === null) {
+        const start = Math.max(0, Math.floor(Number(cursor) || 0))
+        const physical = physicalKey(this.#scriptId, name)
+        if(match === undefined || match === '*') {
+          const limit = Math.min(Number.MAX_SAFE_INTEGER, count + 1)
+          const rows = this.#database.prepare('SELECT field,value FROM store_hashes WHERE name=? AND script_id=? ORDER BY field LIMIT ? OFFSET ?')
+            .all(physical, this.#scriptId, limit, start)
+          return [rows.length > count ? String(start + count) : '0', rows.slice(0, count).flatMap(item => [item.field, item.value])]
+        }
+        const page = []
+        let index = 0
+        const rows = this.#database.prepare('SELECT field,value FROM store_hashes WHERE name=? AND script_id=? ORDER BY field')
+        for(const item of rows.iterate(physical, this.#scriptId)) {
+          if(!regex.test(item.field) || index++ < start) continue
+          if(page.length === count * 2) return [String(start + count), page]
+          page.push(item.field, item.value)
+        }
+        return ['0', page]
+      }
+      const hash = row?.value ?? {}
+      const [next, page] = scanPage(Object.keys(hash).sort(lexical).filter(field => regex.test(field)), cursor, count)
+      return [next, page.flatMap(field => [field, hash[field]])]
+    })
   }
 
   list(name) { return this.#typed(name, 'list')?.value ?? [] }
@@ -464,6 +607,19 @@ export class ScriptDbStore {
       row.value[normalized] = text(value)
       this.#replaceList(name, row.value, row.expiresAt)
       return 'OK'
+    })
+  }
+  /** Remove exactly one indexed list item without a placeholder that may collide with user data. */
+  async removeListIndex(name, index) {
+    return this.#transaction(() => {
+      const row = this.#typed(name, 'list')
+      const position = Number(index)
+      if(!row || !Number.isInteger(position) || position < 0 || position >= row.value.length) {
+        throw storageError('ERR', 'Invalid list index')
+      }
+      row.value.splice(position, 1)
+      this.#replaceList(name, row.value, row.expiresAt)
+      return 1
     })
   }
   async lrem(name, count, value) {
