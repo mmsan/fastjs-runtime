@@ -3,6 +3,7 @@ import {redeemApiPair,requestApiPairLink,commitApiPair,leaseApiPair,cancelApiPai
 import {createConnectGuide} from './utils/api-connect-guide.js'
 import {waitContentSourceReady, markContentNodeReady, markContentHostReady, resetContentHostReady} from './utils/content-source-ready.js'
 import {createHostInitLifecycle, startupResult} from './utils/host-init-lifecycle.js'
+import {updateWindowHistory} from './utils/window-history.js'
 import childProcess from 'node:child_process'
 import {configureContentItems, contentItemAction, withdrawFeatureContent, expireContentItemActions, hasFeatureContent, traceContentLifecycle} from './utils/content-items.js'
 import fs from 'node:fs'
@@ -1128,15 +1129,11 @@ setTimeout(async () => {
   // Period objects are acquired lazily from each script's fixed identity/date bucket.
   // Legacy global __dataToday/__dataWeek values remain untouched for later migration.
 
-  let focusContent = JSON.parse(await runtimeDb.hget('fast', 'currentWindow')) || f.fast.currentWindow
+  // The host synchronizes both windows on connect. A delayed cache read can overwrite live focus.
   if(f.timeInputManual === 0) {
     f.timeInputManual = new Date(await runtimeDb.hget('fast', 'timeInputManual'))
   }
   
-  focusContent.lastFocusContent = f.fast.currentWindow
-  f.fast.lastWindow = f.fast.currentWindow
-  f.fast.currentWindow = focusContent
-  bindIdeCurrentWindowProperties()
 })
 
 // endregion
@@ -1403,7 +1400,7 @@ function onMsg(channel, msg) {
     }
     case Listen.ToFocusCmdContent: // create focus
       let focusContent = JSON.parse(msg)
-      focusContent = focusContent || {}
+      if(!focusContent?.hwnd) break
       if(f.isVsCode?.()) {
         let has
         focusContent.title = _.replace(focusContent.title, /^[•●] /g, v => {
@@ -1413,10 +1410,7 @@ function onMsg(channel, msg) {
         if(has) msg = JSON.stringify(focusContent)
       }
       const previousWindow = f.fast.currentWindow
-      _.unset(previousWindow, `lastFocusContent`)
-      focusContent.lastFocusContent = previousWindow
-      f.fast.lastWindow = previousWindow
-      f.fast.currentWindow = focusContent
+      updateWindowHistory(f.fast, focusContent)
       const focusChanged = String(previousWindow?.hwnd ?? '') !== String(focusContent.hwnd ?? '') ||
         previousWindow?.title !== focusContent.title || previousWindow?.process !== focusContent.process
       if(f.isBrowser(focusContent.process)) f.notifyBrowserUrlChange(focusChanged)
@@ -1449,9 +1443,6 @@ function onMsg(channel, msg) {
       focusContent.__getTime = _.now()
       f.fast.windows ??= {}
       f.fast.windows[focusContent.hwnd] = focusContent
-      setTimeout(async () => {
-        await runtimeDb.hset('fast', 'currentWindow', msg)
-      })
       
       const windowCutoff = Date.now() - 30 * 60_000
       for(const [hwnd, window] of Object.entries(f.fast.windows)) {

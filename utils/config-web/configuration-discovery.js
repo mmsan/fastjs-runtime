@@ -2,10 +2,22 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {randomUUID} from 'node:crypto'
+import {isConfigValuePresent} from '../feature-metadata.js'
 
 const uuid=value=>typeof value==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(value)
 const identity=feature=>feature.id
-export function createConfigurationDiscovery({file,refresh,openConfiguration,onWarning=()=>{},now=Date.now,settleMs=550}={}) {
+
+/** A new script needs attention only for required fields without a usable default. */
+export function needsConfigurationPrompt(feature, missingFields) {
+  const candidates = feature.fields.filter(field => field.required === true &&
+    !(field.hasDefaultValue ?? isConfigValuePresent(field.type, field.defaultValue)))
+  if (!candidates.length) return false
+  if (!missingFields) return true
+  const missing = missingFields(feature)
+  return candidates.some(field => missing.includes(field.key))
+}
+
+export function createConfigurationDiscovery({file,refresh,openConfiguration,missingFields,onWarning=()=>{},now=Date.now,settleMs=550}={}) {
   const known=new Map(),probes=new Map()
   let seeded=false,timer,disposed=false,delivery=Promise.resolve(),latest=new Map()
   try {
@@ -59,13 +71,25 @@ export function createConfigurationDiscovery({file,refresh,openConfiguration,onW
         probes.set(key,{sourceRevision:feature.sourceRevision,observedAt:now()});retry();continue
       }
       if(now()-previous.observedAt<settleMs){retry();continue}
-      known.set(key,{id:feature.id,libraryId:feature.libraryId,prompted:feature.fields.length===0})
+      known.set(key,{id:feature.id,libraryId:feature.libraryId,prompted:!needsConfigurationPrompt(feature)})
       probes.delete(key);changed=true
     }
     if(changed)persist()
     const work=async()=>{
       if(disposed)return {configurationIds:[]}
-      const eligible=[...latest.values()].filter(feature=>feature.fields.length>0&&known.get(identity(feature))?.prompted===false)
+      const eligible=[]
+      let settled=false
+      for(const feature of latest.values()) {
+        const record=known.get(identity(feature))
+        if(record?.prompted!==false)continue
+        // Recheck queued and previously failed prompts against the latest inventory.
+        if(needsConfigurationPrompt(feature,missingFields))eligible.push(feature)
+        else {
+          record.prompted=true
+          settled=true
+        }
+      }
+      if(settled)persist()
       const ids=eligible.map(feature=>feature.id)
       if(!ids.length||typeof openConfiguration!=='function')return {configurationIds:[]}
       // One page carries the whole batch; closing it keeps every default and enablement choice.

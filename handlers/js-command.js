@@ -203,7 +203,10 @@ async function runJsCmdTimed(msg, isForCopy) {
     autoDotSucceeded = true
     }, featureSnapshot)
   } catch (e) {
-    handleException(e)
+    if(e?.code !== 'FAST_SCRIPT_NOT_AUTHORIZED' || !e.staleInvocation) handleException(e)
+    else if(!cmd.isAuto && !cmd.systemInitRunId) {
+      f.info(f.tLong({en: 'Session changed. Please run the command again.', 'zh-CN': '会话已切换，请重新执行命令。', 'zh-TW': '工作階段已切換，請重新執行命令。', es: 'La sesión ha cambiado. Vuelve a ejecutar el comando.', ja: 'セッションが変わりました。コマンドを再実行してください。', de: 'Sitzung gewechselt. Bitte den Befehl erneut ausführen.', fr: 'La session a changé. Relancez la commande.', ko: '세션이 변경되었습니다. 명령을 다시 실행하세요.'}), false)
+    }
   } finally {
     try { await drainAutoDotWork() } catch { autoDotSucceeded = false }
     if(cmd.autoDotResponseId) await sendToFast({type: 'autoDotComplete', autoDotResponseId: cmd.autoDotResponseId, success: autoDotSucceeded})

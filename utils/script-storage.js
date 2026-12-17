@@ -20,15 +20,35 @@ export async function flushRuntimeScriptStorage() {
 }
 
 /** An injected database makes synthetic verification independent of runtime startup. */
-export function createScriptStorage({database, createDatabase, bucketForPeriod, onError, now, delay} = {}) {
+export function createScriptStorage({database, createDatabase, bucketForPeriod, oldestDailyBucket, expiresAtForDailyBucket,
+  onError, now, delay} = {}) {
   if(!database && typeof createDatabase !== 'function') throw new TypeError('A database or lazy database provider is required.')
   const stores = new Map()
   let activeDatabase = database
+  let lastPrunedDailyCutoff
+
+  /** Open the project database lazily and apply daily retention once per local date. */
+  function databaseForAccess() {
+    activeDatabase ||= createDatabase()
+    const cutoff = oldestDailyBucket?.()
+    if(cutoff !== lastPrunedDailyCutoff) {
+      managementStore().pruneDailyRecords(cutoff)
+      lastPrunedDailyCutoff = cutoff
+    }
+    return activeDatabase
+  }
+
+  /** Initialize the shared schema without assigning a functional script identity. */
+  function managementStore() {
+    if(!stores.has('')) stores.set('', createScriptDbStore({database: activeDatabase, scriptId: '', now}))
+    return stores.get('')
+  }
+
   const storeForIdentity = identity => {
     const scope = scriptStorageScope(identity)
+    const database = databaseForAccess()
     if(!stores.has(scope)) {
-      activeDatabase ||= createDatabase()
-      stores.set(scope, createScriptDbStore({database: activeDatabase, scriptId: scope, now}))
+      stores.set(scope, createScriptDbStore({database, scriptId: scope, now}))
     }
     return stores.get(scope)
   }
@@ -36,13 +56,13 @@ export function createScriptStorage({database, createDatabase, bucketForPeriod, 
     const context = captureScriptContext()
     return resolveScriptIdentity(context).then(identity => storeForIdentity(identity)[method](...args))
   }])))
-  const periods = createPeriodDataStore({storeForIdentity, bucketForPeriod, onError, delay})
+  const periods = createPeriodDataStore({storeForIdentity, bucketForPeriod, expiresAtForDailyBucket, onError, delay})
   return Object.freeze({db, periods, storeForIdentity,
     /** Initialize the shared schema without assigning a functional script identity. */
     managementDatabase() {
-      activeDatabase ||= createDatabase()
-      if(!stores.has('')) stores.set('', createScriptDbStore({database: activeDatabase, scriptId: ''}))
-      return activeDatabase
+      const database = databaseForAccess()
+      managementStore()
+      return database
     },
     dispose() { periods.dispose(); if(!database) activeDatabase?.close() },
   })
@@ -60,7 +80,9 @@ export function installRuntimeScriptStorage(f, {databasePath} = {}) {
       return database
     },
     bucketForPeriod: period => period === 'today'
-      ? f.moment().format('YYYY-MM-DD') : f.moment().startOf('isoWeek').format('YYYY-MM-DD'),
+      ? f.moment().locale('en').format('YYYY-MM-DD') : f.moment().startOf('isoWeek').format('YYYY-MM-DD'),
+    oldestDailyBucket: () => f.moment().locale('en').subtract(1, 'day').format('YYYY-MM-DD'),
+    expiresAtForDailyBucket: bucket => f.moment(bucket, 'YYYY-MM-DD', 'en', true).add(2, 'days').startOf('day').valueOf(),
     onError: error => f.error(error, false),
   })
   runtimeStores.set(databasePath, storage)

@@ -6,7 +6,11 @@ const embeddedCipherPattern = /\*\*\*.*?(?=[\s'"`@;,\)\]]|$)/
 const embeddedCipherReplacePattern = /\*\*\*.*?(?=[\s'"`@;,\)\]]|$)/g
 
 export const getCmds = async ({isForCode, text}) => {
-  if(isForCode || !f.encoder.isEncryptionConfigured()) return
+  if(isForCode) return
+  if(!f.encoder.isEncryptionConfigured()) {
+    if(_.size(text)>10000 || text.startsWith('***') || embeddedCipherPattern.test(text)) return
+    return {cmds: [{name: ` ➞ ${f.t("加密")}`, isDefault: true, needsEncryptionPassword: true}]}
+  }
   let result = {
     cmds: [],
     cmdsHigh: [],
@@ -46,7 +50,9 @@ export const getCmds = async ({isForCode, text}) => {
 
 };
 
-export const run = async ({text_, isCopy, isDecode}) => {
+export const run = async ({text_, isCopy, isDecode, needsEncryptionPassword}) => {
+  // A setup-only candidate never carries a replacement, including on older Hosts.
+  if(needsEncryptionPassword) return
   let text = text_
   if(isDecode) {
     if(fullCipherPattern.test(text_)) {

@@ -27,7 +27,7 @@ function jsonClone(value) {
   return JSON.parse(text)
 }
 
-export function createPeriodDataStore({storeForIdentity, bucketForPeriod, onError = () => {}, delay = 1000,
+export function createPeriodDataStore({storeForIdentity, bucketForPeriod, expiresAtForDailyBucket, onError = () => {}, delay = 1000,
   schedule = (callback, milliseconds) => setTimeout(callback, milliseconds), cancel = clearTimeout} = {}) {
   if(typeof storeForIdentity !== 'function' || typeof bucketForPeriod !== 'function') throw new TypeError('Storage and period providers are required.')
   const entries = new Map(), states = new WeakMap()
@@ -149,6 +149,7 @@ export function createPeriodDataStore({storeForIdentity, bucketForPeriod, onErro
     const key = keyFor(identity, period, bucket)
     if(entries.has(key)) return entries.get(key).proxy
     const state = {context, period, bucket, name: '__data' + (period === 'today' ? 'Today' : 'Week') + ':' + bucket,
+      expiresAt: period === 'today' ? expiresAtForDailyBucket?.(bucket) : undefined,
       ttl: (period === 'today' ? 3 : 21) * 86400, target: {}, generation: 0, dirty: false, ready: false,
       proxies: new WeakMap(), targets: new WeakMap(), revision: null}
     state.proxy = wrap(state, state.target)
@@ -164,8 +165,14 @@ export function createPeriodDataStore({storeForIdentity, bucketForPeriod, onErro
       await state.initialization
       if(!state.dirty) return stateFor(object)
       const generation = state.generation, snapshot = JSON.stringify(state.target)
-      const committed = state.store.compareAndSet(state.name, state.revision, snapshot, state.ttl)
-      state.revision = committed.revision; state.error = undefined
+      try {
+        const committed = state.store.compareAndSet(state.name, state.revision, snapshot, state.ttl, state.expiresAt)
+        state.revision = committed.revision
+      } catch(error) {
+        if(error.code !== 'FAST_STORAGE_PERIOD_EXPIRED') throw error
+        // A held proxy may outlive its bucket. Let pending autosaves drain without recreating it.
+      }
+      state.error = undefined
       if(state.generation === generation) state.dirty = false
       return stateFor(object)
     })()
@@ -195,7 +202,7 @@ export function createPeriodDataStore({storeForIdentity, bucketForPeriod, onErro
       if(!plain(next) || Array.isArray(next)) throw failure('FAST_STORAGE_OBJECT_VALUE', 'Automatic data must remain an object.')
       if(state.generation !== generation) throw failure('FAST_STORAGE_PENDING_CHANGES', 'The updater changed the live automatic data object.')
       return JSON.stringify(next)
-    }, state.ttl)
+    }, state.ttl, state.expiresAt)
     replaceRoot(state, next); state.revision = record.revision; state.error = undefined
     return state.proxy
   }

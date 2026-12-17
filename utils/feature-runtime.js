@@ -13,9 +13,11 @@ import {captureScriptModule, waitScriptModule, importScriptModule, invalidateScr
 import {invalidateScriptTimers} from './script-timers.js'
 
 export {featureDirectories}
-function invocationError() {
+/** Distinguishes revoked work from other admission failures at command boundaries. */
+function invocationError(staleInvocation = false) {
   const error = new Error('Script invocation is no longer current')
   error.code = 'FAST_SCRIPT_NOT_AUTHORIZED'
+  if(staleInvocation) error.staleInvocation = true
   throw error
 }
 const descriptors = new Map()
@@ -328,8 +330,13 @@ async function admitFeatureInvocation(value, registrationSnapshot) {
   const file = sourcePath(value)
   if(!isFeatureFile(file)) return
   const snapshot = assertFeatureConfiguration(file, registrationSnapshot), epoch = invocationEpoch
-  await beforeInvocation?.()
-  if(epoch !== invocationEpoch) invocationError()
+  try {
+    await beforeInvocation?.()
+  } catch(error) {
+    if(epoch !== invocationEpoch && error?.code === 'FAST_SCRIPT_NOT_AUTHORIZED') invocationError(true)
+    throw error
+  }
+  if(epoch !== invocationEpoch) invocationError(true)
   if(packageBarrier && !packageLifecycle.getStore() && packageBarrier.features.includes(file)) invocationError()
   assertFeatureEnabled(file, snapshot)
   const invocation = Object.freeze({file, toJSON: () => undefined})
@@ -434,7 +441,8 @@ export function assertFeatureContinuation(value, invocation) {
   const file = sourcePath(value), record = invocation && invocationRecords.get(invocation)
   if(!record || record.released || record.identity.file !== file) invocationError()
   for(const member of record.members?.values() || [record]) {
-    if(member.released || member.epoch !== invocationEpoch) invocationError()
+    if(member.epoch !== invocationEpoch) invocationError(true)
+    if(member.released) invocationError()
     assertFeatureEnabled(member.identity.file, member.snapshot)
   }
   return invocation

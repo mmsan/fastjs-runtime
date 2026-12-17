@@ -10,6 +10,7 @@ import {publish} from './f-message.js'
 import {To} from './channel.js'
 import {checkpointLastRunnedJs} from './f-accessors.js'
 import {prepareNodeExit} from './node-exit.js'
+import {emptyWindow} from './window-history.js'
 export {subscribeOnExit} from './node-exit.js'
 
 export const timeNotRebackPoint = new Date(0);
@@ -177,8 +178,8 @@ export function confirmCurrentUrlCache(context, url, observedAt, generation) {
 
 /** Host bridge state and runtime-derived state, with navigation to the actual property declarations. */
 export const fast = installCurrentUrlCache({
-  /** @type {FastWindowInfo|null} Previous foreground window, with the same fields as currentWindow. */
-  lastWindow: null,
+  /** @type {Partial<FastWindowInfo>} Previous distinct window, or an empty object before the first switch. */
+  lastWindow: {},
   /** @type {Object<string, FastWindowInfo>} Recently observed windows keyed by handle. */
   windows: {},
   /** @type {Partial<FastWindowInfo>} Legacy startup placeholder; not updated by the window bridge. */
@@ -206,22 +207,11 @@ export const fast = installCurrentUrlCache({
    * @property {boolean} [skipFocusCommands]
    * @property {WindowScreenInfo|null} monitor
    * @property {WindowScreenInfo[]} screens
-   * @property {FastWindowInfo} [lastFocusContent]
+   * @property {Partial<FastWindowInfo>} [lastFocusContent]
    * @property {number} [__getTime] - Runtime observation timestamp.
    */
   /** @type {FastWindowInfo} */
-  currentWindow: {
-    title: '',
-    process: '',
-    hwnd: '',
-    className: '',
-    filePath: '', // IDEA: file being edited
-    dir: '', // Explorer | IDEA: project root directory
-    clipboard: '',
-    x: 0,
-    y: 0,
-    width: 0,
-    height: 0,
+  currentWindow: emptyWindow(),
     /**
      * One display reported by the Host; bounds use physical desktop pixels.
      * @typedef {object} WindowScreenInfo
@@ -237,11 +227,6 @@ export const fast = installCurrentUrlCache({
      * @property {number} workWidth
      * @property {number} workHeight
      */
-    /** @type {WindowScreenInfo|null} Nearest display; null when unavailable. */
-    monitor: null,
-    /** @type {WindowScreenInfo[]} */
-    screens: [],
-  },
   /**
    * Clipboard payload fields may be absent after expiry or replacement.
    * @typedef {object} FastClipboardInfo

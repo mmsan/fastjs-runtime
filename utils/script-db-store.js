@@ -212,22 +212,32 @@ export class ScriptDbStore {
     return expiresAt
   }
 
+  /** Enforce the fixed deadline of an automatic daily bucket inside the write transaction. */
+  #checkPeriodExpiration(expiresAt) {
+    if(expiresAt === undefined) return
+    if(!Number.isSafeInteger(expiresAt)) throw storageError('FAST_STORAGE_INVALID_EXPIRY', 'Invalid automatic daily data deadline.')
+    if(expiresAt <= this.#clock()) {
+      throw storageError('FAST_STORAGE_PERIOD_EXPIRED', 'The automatic daily data bucket has expired.')
+    }
+  }
+
   // Synchronous snapshots support persistent proxies without detached scope lookup.
   readRecord(name) { return this.#read(name) }
   getSync(name) { return this.#typed(name, 'string')?.value ?? null }
 
-  compareAndSet(name, expectedRevision, value, expireSeconds) {
+  compareAndSet(name, expectedRevision, value, expireSeconds, expiresAt) {
     if(expectedRevision !== null && (!Number.isSafeInteger(expectedRevision) || expectedRevision < 1)) {
       throw new TypeError('expectedRevision must be null or a positive safe integer')
     }
     return this.#transaction(() => {
+      this.#checkPeriodExpiration(expiresAt)
       const row = this.#read(name)
       if((row?.revision ?? null) !== expectedRevision) {
         throw storageError('FAST_STORAGE_CONFLICT', `Record revision changed: ${text(name)}`)
       }
       if(row && row.type !== 'string') this.wrongType(name)
       if(typeof value !== 'string') throw new TypeError('compareAndSet requires a string payload')
-      return this.#write(name, 'string', value, this.#expiration(expireSeconds, row?.expiresAt ?? null))
+      return this.#write(name, 'string', value, expiresAt ?? this.#expiration(expireSeconds, row?.expiresAt ?? null))
     })
   }
 
@@ -236,10 +246,11 @@ export class ScriptDbStore {
   }
 
   // Return the exact committed revision, rather than performing a racy follow-up read.
-  atomicUpdateRecord(name, updater, expireSeconds) {
+  atomicUpdateRecord(name, updater, expireSeconds, expiresAt) {
     if(typeof updater !== 'function') throw new TypeError('updater must be a synchronous function')
     if(updater.constructor?.name === 'AsyncFunction') throw storageError('FAST_STORAGE_ASYNC_UPDATE', 'updater must be synchronous')
     return this.#transaction(() => {
+      this.#checkPeriodExpiration(expiresAt)
       const row = this.#typed(name, 'string')
       const value = updater(row?.value ?? null)
       if(value && typeof value.then === 'function') {
@@ -247,7 +258,8 @@ export class ScriptDbStore {
       }
       if(value === null) { this.#delete(name); return null }
       if(typeof value !== 'string') throw new TypeError('updater must return a string or null')
-      return this.#write(name, 'string', value, this.#expiration(expireSeconds, row?.expiresAt ?? null))
+      this.#checkPeriodExpiration(expiresAt)
+      return this.#write(name, 'string', value, expiresAt ?? this.#expiration(expireSeconds, row?.expiresAt ?? null))
     })
   }
 
@@ -255,6 +267,18 @@ export class ScriptDbStore {
     return this.#transaction(() => {
       const row = this.#raw(name)
       return row && row.expires_at !== null && Number(row.expires_at) <= this.#clock() ? this.#delete(name) : 0
+    })
+  }
+
+  /** Remove retired daily buckets across the project, preserving their revision history. */
+  pruneDailyRecords(oldestBucket) {
+    const before = '__dataToday:' + oldestBucket
+    const retired = "type='string' AND name<? AND name GLOB '__dataToday:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'"
+    return this.#transaction(() => {
+      this.#database.prepare(`INSERT INTO ${revisionTable}(script_id,name,revision) ` +
+        `SELECT script_id,name,revision FROM ${recordTable} WHERE ${retired} ` +
+        `ON CONFLICT(script_id,name) DO UPDATE SET revision=MAX(${revisionTable}.revision,excluded.revision)`).run(before)
+      return this.#database.prepare(`DELETE FROM ${recordTable} WHERE ${retired}`).run(before).changes
     })
   }
 

@@ -1,9 +1,10 @@
 /** Runtime-owned authorization/discovery/package policy; host remains a fixed effect and trust-custody boundary. */
 import {invariant} from './errors.js'
-import {createConfigurationDiscovery} from './configuration-discovery.js'
+import {createConfigurationDiscovery,needsConfigurationPrompt} from './configuration-discovery.js'
 const sameReceipt=(a,b)=>a&&b&&['id','libraryId','relativePath','installId','packageSha256','installedAt'].every(key=>a[key]===b[key])
 export function createConfigurationPolicyHooks({service,getInstallReceipt,call,discoveryFile,refreshRuntime,openConfiguration}) {
-  const discovery=createConfigurationDiscovery({file:discoveryFile,refresh:refreshRuntime,openConfiguration,onWarning:code=>globalThis.f?.log?.(code,true)})
+  const missingFields=feature=>service.configuration(feature).missingRequiredFields
+  const discovery=createConfigurationDiscovery({file:discoveryFile,missingFields,refresh:refreshRuntime,openConfiguration,onWarning:code=>globalThis.f?.log?.(code,true)})
   getInstallReceipt ??= typeof call==='function'?async target=> (await call('getInstallReceipt',target)).receipt:undefined
   async function approveBatch({ids,expectedRevisions,receipts},context={}) {
     const generation=service.host.generation??0
@@ -57,7 +58,7 @@ export function createConfigurationPolicyHooks({service,getInstallReceipt,call,d
       ids.push(feature.id)
     }
     await discovery.observe([...service.inventory.values()])
-    return {ids,requiresExplicitApproval:false,openConfigurationId:null,configurationIds:ids.filter(id=>service.feature(id).fields.length>0)}
+    return {ids,requiresExplicitApproval:false,openConfigurationId:null,configurationIds:ids.filter(id=>needsConfigurationPrompt(service.feature(id),missingFields))}
   }
 
   function resolveSchedule({file,sourceCron}) {

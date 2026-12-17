@@ -376,8 +376,9 @@ async function createClipboardCmd_(clipBoardContent) {
   
   cmds = [...cmdsHigh, ...cmds, ...cmdsLow]
   if(cmds.length > 0) {
-    let resultObjs = cmds.map(({name, tip, tips, id, icon, isShowLater, canArgs, isDefault}) =>
+    let resultObjs = cmds.map(({name, tip, tips, id, icon, isShowLater, canArgs, isDefault, needsEncryptionPassword}) =>
       ({name, tip, tips, id, icon, isShowLater, canArgs, isDefault,
+        needsEncryptionPassword: needsEncryptionPassword === true || undefined,
         filePath: clipboardRunsMap[id]?.filePath}))
     
     publishToFast(To.ListenClipboardReturnCmd, JSON.stringify(resultObjs))

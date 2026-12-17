@@ -12,6 +12,7 @@ const options = {allowJs: true, skipLibCheck: true, target: ts.ScriptTarget.ESNe
 const applicationRoots = [path.resolve(root, '..', 'fastjs')]
 if(process.env.FASTJS_TEST_APP_ROOT) applicationRoots.push(path.resolve(process.env.FASTJS_TEST_APP_ROOT))
 for(const appRoot of applicationRoots) {
+  const app = path.basename(appRoot)
   const globals = path.join(appRoot, 'fastjs.d.ts')
   let text = ''
   const host = {

@@ -1141,6 +1141,22 @@ export function createRuntimeConfigController({roots, request, isConnected, subs
     }
     return {protocol: CONFIG_RUNTIME_PROTOCOL, generation, ok: true, result}
   }
+  /** Join a fresh inventory after transient reconnect failures, never replay the interrupted command. */
+  async function restoreSessionBindings(generation) {
+    const delays = [300, 1200]
+    for(let attempt = 0; ; attempt++) {
+      if(disposed || host.generation !== generation || !host.connected || !isConnected()) return
+      try {
+        if(attempt && ensureRuntimeReady) await ensureRuntimeReady()
+        else await refreshRuntime?.()
+        return
+      } catch(error) {
+        if(!['HOST_SESSION_EXPIRED', 'CONFIGURATION_NOT_READY', 'IDENTITY_REPAIR_SOURCE_CHANGED'].includes(error?.code)) throw error
+        if(attempt >= delays.length) throw error
+        await new Promise(resolve => setTimeout(resolve, delays[attempt]))
+      }
+    }
+  }
   function expire() {
     publicPairingIntent=undefined;pairingIntentRevision++
     apiTlsBinding?.revoke()
@@ -1161,9 +1177,11 @@ export function createRuntimeConfigController({roots, request, isConnected, subs
     const generation = host.generation
     const revoked = Promise.resolve(invalidateRuntime?.()).catch(() => {})
     packageInstaller?.trackInvalidation?.(revoked)
-    if(host.connected && infrastructureReady) revoked.then(() => {
-      if(host.generation === generation && host.connected) return refreshRuntime?.()
-    }).catch(() => {})
+    if(host.connected && infrastructureReady) revoked.then(() => restoreSessionBindings(generation)).catch(error => {
+      if(!disposed && host.generation === generation && host.connected) {
+        console.warn('Configuration reconnect failed', error instanceof ConfigError ? error.code : 'UNAVAILABLE')
+      }
+    })
   }
   const detach = subscribeGeneration(expire)
   hooks = createPolicyHooks?.({service, refresh, refreshRuntime, repository, host, call,
