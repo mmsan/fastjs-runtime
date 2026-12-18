@@ -46,7 +46,7 @@ FastGoTo Windows 宿主
 
 ### 普通输出与错误诊断
 
-- `f.log(msg, isShow, {tag, isFromSelf} = {})` 与 `f.info(...)` 使用相同逻辑和返回值，默认不立即显示，输出类型为 `info`。`tag`、`__temp`、格式化与防抖均沿用 `f.info`。
+- `f.log(msg, isShow, tag, isFromSelf)` 和 `f.info(msg, isShow, tag, isFromSelf)` 默认延迟显示，输出类型为 `info`。两者使用相同的标签和格式化规则，`f.log` 还会为已有身份的脚本逐条写入 Host INFO 日志。`__temp` 只保留在内存中。
 - `f.error(msg, isShow = true, tag)` 保留独立的错误诊断处理：异常堆栈、已有脚本来源 ID 和诊断合批，输出类型仍为 `log`。默认请求显示，但空闲等显示策略仍可抑制显示。
 - 普通 `f.log` / `f.info` 不附加诊断的 `scriptId` / `sourceId`。旧代码中的 `f.log` 调用现在也按普通输出处理；需要保留错误诊断格式和来源的调用，应明确使用 `f.error`。
 

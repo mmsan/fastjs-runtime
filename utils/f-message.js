@@ -409,16 +409,18 @@ export function error(msg, isShow = true, tag) {
  * Displays informational output and persists identified script messages as Host INFO logs.
  * @param {*} msg - Message content
  * @param {boolean} [isShow=false] - Whether to display immediately
- * @param {object} [options] - Additional message options
- * @param {string} [options.tag] - Message tag
- * @param {boolean} [options.isFromSelf=false] - Whether the message comes from the current process
+ * @param {string} [tag] - Message tag. Existing calls may pass a message options object.
+ * @param {boolean} [isFromSelf=false] - Whether the message comes from the current process
  * @returns {void|Promise<boolean>} Temporary messages return their delivery result.
  */
-export function log(msg, isShow, {tag, isFromSelf} = {}) {
-  if(tag === '__temp' || msg === 'showFindChildName') return info(msg, isShow, {tag, isFromSelf})
+export function log(msg, isShow, tag, isFromSelf) {
+  if(tag && typeof tag === 'object') {
+    ({tag, isFromSelf} = tag)
+  }
+  if(tag === '__temp' || msg === 'showFindChildName') return info(msg, isShow, tag, isFromSelf)
   const identity = currentScriptIdentity()
   sendInfo()
-  info(msg, isShow, {tag, isFromSelf})
+  info(msg, isShow, tag, isFromSelf)
   sendInfo(identity)
 }
 
@@ -441,7 +443,7 @@ function handleInfo(msg, isFromSelf) {
     if(!lastInfoSepTime || new Date() - lastInfoSepTime > 500) {
       lastInfoSepTime = new Date()
       info('   ' + `--------------------------------------------------------------------`,
-        false, {tag: null, isFromSelf: true})
+        false, null, true)
     }
   }
 
@@ -569,12 +571,14 @@ export function createFromMarker(fromFile) {
  * __temp keeps literal text and Copy in memory for this viewing session; the next wake clears it if 10 seconds old.
  * @param {*} msg - Message content
  * @param {boolean} [isShow=false] - Whether to display immediately
- * @param {object} [options] - Additional message options
- * @param {string} [options.tag] - Message tag
- * @param {boolean} [options.isFromSelf=false] - Whether the message comes from the current process
- * @returns {void}
+ * @param {string} [tag] - Message tag. Existing calls may pass a message options object.
+ * @param {boolean} [isFromSelf=false] - Whether the message comes from the current process
+ * @returns {void|Promise<boolean>} Temporary messages return their delivery result.
  */
-export function info(msg, isShow, {tag, isFromSelf} = {}) {
+export function info(msg, isShow, tag, isFromSelf) {
+  if(tag && typeof tag === 'object') {
+    ({tag, isFromSelf} = tag)
+  }
   if(tag === '__temp') return sendTemporaryInfo(msg)
   if(msg === 'showFindChildName') {
     if(!f.fast.hasPerfectMatch) {
@@ -666,12 +670,14 @@ export function info(msg, isShow, {tag, isFromSelf} = {}) {
  * Ask Fast to display a message in a popup
  * @param {*} msg - Popup content
  * @param {boolean} [isAutoClose=true] - Whether to close the popup automatically
- * @param {object} [options] - Additional popup options
- * @param {string} [options.tag] - Deduplication tag; only one popup is shown per tag
- * @param {boolean} [options.isError=false] - Whether to use error styling
+ * @param {string} [tag] - Popup deduplication tag. Existing calls may pass a popup options object.
+ * @param {boolean} [isError=false] - Whether to use error styling
  * @returns {void}
  */
-export function show(msg, isAutoClose = true, {tag, isError} = {}) {
+export function show(msg, isAutoClose = true, tag, isError) {
+  if(tag && typeof tag === 'object') {
+    ({tag, isError} = tag)
+  }
   if(_.isNil(isAutoClose)) isAutoClose = true
   if(isError !== true) isError = false
   if(msg === '') {

@@ -149,17 +149,16 @@ export function whenShow(processName, cb) {
  * Cache and invoke a one-time callback for the specified key
  * @param {string} key - Callback cache key
  * @param {Function} callback - Callback to execute once
- * @param {object} [options] - Invocation options
- * @param {Array} [options.args] - Arguments passed to the callback
+ * @param {Array|{args?: Array}} [args] - Callback arguments, with support for the legacy options object
  */
-export function once(key, callback, options = {}) {
-  options.args = options.args || []
+export function once(key, callback, args = []) {
+  if(!Array.isArray(args)) args = args?.args || []
   let cb = _.get(callbackContext(), `${key}`)
   if(!cb) {
     cb = _.once(bindScriptCallback(callback))
     _.set(callbackContext(), `${key}`, cb)
   }
-  cb(...options.args)
+  cb(...args)
 }
 
 /**

@@ -46,7 +46,7 @@ Script authoring documentation is maintained in [fastjs/docs](https://github.com
 
 ### Informational output and error diagnostics
 
-- `f.log(msg, isShow, {tag, isFromSelf} = {})` delegates to `f.info(...)` with the same arguments and return value. Both default to deferred display and emit `type: 'info'`, including the existing info tag, `__temp`, formatting and debounce behavior.
+- `f.log(msg, isShow, tag, isFromSelf)` and `f.info(msg, isShow, tag, isFromSelf)` default to deferred display and emit `type: 'info'`. They share tag and formatting rules. For scripts with an existing identity, `f.log` also sends each call separately for Host INFO persistence. `__temp` stays in memory.
 - `f.error(msg, isShow = true, tag)` retains the independent diagnostic pipeline: Error stacks, existing script/source IDs and diagnostic batching. Its wire type remains `log`. It requests display by default, subject to idle and other display suppression policies.
 - Ordinary `f.log`/`f.info` output does not attach diagnostic `scriptId`/`sourceId`. Existing `f.log` callers now use informational semantics; use `f.error` explicitly where diagnostic formatting and attribution are required.
 

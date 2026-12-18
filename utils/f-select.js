@@ -1,4 +1,3 @@
-import {environmentDefaults} from './environment-defaults.js'
 import _ from 'lodash'
 import {stepSeries} from './series.js'
 
@@ -847,24 +846,6 @@ export async function ctrlWUntil(cb) {
   return {t, n}
 }
 
-
-/**
- * Call the speech service to read the specified text aloud
- * @param {string} text - Text to process
- * @param {{speechEndpoint?: string}} [options] Explicitly configured speech service URL
- * @returns {Promise<boolean>} True after the speech request completes; false on failure
- */
-export async function speak(text, {speechEndpoint = environmentDefaults().speechEndpoint || ''} = {}) {
-  if(!speechEndpoint) throw new Error('Configure a speechEndpoint before using the speech service')
-  const endpoint = new URL(speechEndpoint)
-  if(!['http:', 'https:'].includes(endpoint.protocol)) throw new TypeError('speechEndpoint must use HTTP or HTTPS')
-  try {
-    await f.post(speechEndpoint, {text})
-    return true
-  } catch (e) {
-    return false
-  }
-}
 
 /**
  * Shrink the current selection the specified number of times

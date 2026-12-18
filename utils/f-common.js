@@ -1162,11 +1162,16 @@ export async function hasCmd(key, cmds) {
  * Normalize an editor navigation path and map the local fastjs-runtime dependency
  * @param {string} file - File path or file URL
  * @param {string} hwnd - Target window handle
- * @param {{sourcePathMappings?: Object<string, string>}} [options] Source prefix to absolute directory mappings
+ * @param {Object<string, string>|{sourcePathMappings?: Object<string, string>}} [sourcePathMappings] - Source prefix to absolute directory mappings
  * @returns {Promise<string>} Path suitable for editor navigation
  */
-export async function normalizeGotoFilePath(file, hwnd, {sourcePathMappings = {}} = {}) {
+export async function normalizeGotoFilePath(file, hwnd, sourcePathMappings = {}) {
   file = _.replace(file, /^file:\/\/\/([a-z]:[\/\\])/i, '$1')
+  // A direct map can also contain a prefix named "sourcePathMappings" with a string target.
+  if(Object.hasOwn(sourcePathMappings, 'sourcePathMappings') &&
+      typeof sourcePathMappings.sourcePathMappings !== 'string') {
+    sourcePathMappings = sourcePathMappings.sourcePathMappings ?? {}
+  }
   // Source-map prefixes are feature settings, never workstation-specific defaults.
   const normalizedFile = file.replaceAll('\\', '/')
   const mappings = Object.entries(sourcePathMappings).map(([sourcePrefix, targetDirectory]) => ({
@@ -1205,7 +1210,7 @@ export async function normalizeGotoFilePath(file, hwnd, {sourcePathMappings = {}
  * @returns {Promise<void>} Resolves after the navigation attempt finishes
  */
 export async function gotoJs(file, {isCurrentWindow, process, hwnd, sourcePathMappings} = {}) {
-  file = await normalizeGotoFilePath(file, hwnd, {sourcePathMappings})
+  file = await normalizeGotoFilePath(file, hwnd, sourcePathMappings)
   if(await openFileWithIdeBridge(file, undefined, undefined, process, hwnd)) {
     return
   }
