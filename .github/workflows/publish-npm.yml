@@ -26,7 +26,7 @@ jobs:
   release:
     if: github.repository == 'mmsan/fastjs-runtime' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       contents: read
       id-token: write
@@ -106,8 +106,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Publish and verify on the public registry
+      - name: Publish to npm
         if: inputs.publish
+        timeout-minutes: 5
         shell: bash
         run: |
           set -euo pipefail
@@ -129,14 +130,26 @@ jobs:
             fi
             exit 1
           fi
-          for attempt in 1 2 3 4 5 6 7 8 9 10; do
-            latest="$(npm view fastjs-runtime dist-tags.latest --registry "$REGISTRY" --prefer-online)"
-            if [[ "$latest" = "$RELEASE_VERSION" ]] &&
-               curl -fsS "$REGISTRY"'fastjs-runtime/-/'"$archive" -o public-download.tgz; then
+          echo 'npm accepted the archive. Registry verification runs in the next step.'
+
+      - name: Verify the public npm release
+        if: inputs.publish
+        timeout-minutes: 16
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/npm-release"
+          archive="fastjs-runtime-$RELEASE_VERSION.tgz"
+          deadline=$((SECONDS + 900))
+          echo "Waiting up to 15 minutes for fastjs-runtime@$RELEASE_VERSION to become npm latest."
+          while (( SECONDS < deadline )); do
+            if latest="$(curl --fail --silent --max-time 15 --header 'Cache-Control: no-cache' "${REGISTRY}fastjs-runtime/latest" | jq -er '.version')" &&
+               [[ "$latest" = "$RELEASE_VERSION" ]] &&
+               curl --fail --silent --max-time 25 --header 'Cache-Control: no-cache' "${REGISTRY}fastjs-runtime/-/$archive" -o public-download.tgz; then
               printf '%s  public-download.tgz\n' "$(cut -d ' ' -f 1 SHA256SUMS)" | sha256sum -c -
               exit 0
             fi
-            sleep 3
+            sleep 15
           done
-          echo 'Publish returned successfully, but registry verification is pending.' >&2
+          echo '::error::npm accepted the upload, but public verification timed out. Check the public registry and the retained archive before attempting another publish.'
           exit 1
