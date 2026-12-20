@@ -2,6 +2,7 @@
 export interface DeviceGrant { id: string; name: string; category?: string; apis: string[]; revision: string; paused?: boolean; connectedAt?: number; tokens?: { id: string; createdAt?: number }[] }
 export interface DeviceAuthorizationSnapshot {
   revision: string; devices: DeviceGrant[]; apis: { id: string; label: string }[];
+  lanAddresses?: string[];
   guideUrl?: string; caFingerprint?: string;
   httpsPreparation?: 'ready' | 'preparing' | 'native-open-required' | 'backup-required' | 'recovery-required' | 'identity-invalid' | 'backup-unlock-required' | 'history-invalid' | 'network-required' | 'disabled' | 'unavailable';
 }

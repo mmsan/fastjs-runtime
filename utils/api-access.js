@@ -30,6 +30,18 @@ export function isApiLAN(value) {
   return !!ip && (/^10\./.test(ip) || /^192\.168\./.test(ip) || /^172\.(?:1[6-9]|2\d|3[01])\./.test(ip) || /^f[cd][0-9a-f]{2}:/.test(ip))
 }
 
+/** List the unique private addresses assigned to local interfaces. */
+export function listApiLanAddresses(interfaces) {
+  const addresses = new Set()
+  for (const entries of Object.values(interfaces)) {
+    for (const entry of entries ?? []) {
+      const ip = normalizeApiIP(entry.address, true)
+      if (!entry.internal && isApiLAN(ip)) addresses.add(ip)
+    }
+  }
+  return [...addresses].sort()
+}
+
 /** A whole octet may be '*'; reject partial octets, leading zeroes and shorthand. */
 export function apiIPv4Pattern(value) {
   if(typeof value !== 'string' || value === '*' || !value.includes('*')) return null

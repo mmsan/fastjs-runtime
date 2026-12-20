@@ -1,3 +1,5 @@
+import { networkInterfaces } from 'node:os'
+import { listApiLanAddresses } from './api-access.js'
 import { createDeviceGrantStore } from './api-device-grants.js'
 /** Trusted controller composition only. call = authenticated admitted Host RPC, never fetch/HTTP. */
 export function createNativeDeviceProvider({ call, assertOwner, catalog, guide, supportsPause = () => false, supportsTokens = () => false, supportsEffectOwner = () => false, supportsZeroScope = () => false, supportsInlineName = () => false, supportsInlineRevoke = () => false, supportsZeroRegistration = () => false, supportsLinkReconcile = () => false, supportsLinkScan = () => false, tlsStatus = async () => ({state: 'unavailable'}) }) {
@@ -17,7 +19,9 @@ export function createNativeDeviceProvider({ call, assertOwner, catalog, guide, 
       const preparation = await tlsStatus(); check()
       if (!preparation || Object.keys(preparation).join(',') !== 'state' ||
           !['ready','preparing','native-open-required','backup-required','recovery-required','identity-invalid','backup-unlock-required','history-invalid','network-required','disabled','unavailable'].includes(preparation.state)) forbidden()
-      return { ...state, apis: catalog().map(({id,label})=>({id,label})),
+      let lanAddresses = []
+      try { lanAddresses = listApiLanAddresses(networkInterfaces()) } catch { /* Keep device management available when enumeration fails. */ }
+      return { ...state, apis: catalog().map(({id,label})=>({id,label})), lanAddresses,
         guideUrl: installation?.guideUrl, caFingerprint: installation?.caFingerprint, httpsPreparation: preparation.state }
     },
     async setupTls(context) {

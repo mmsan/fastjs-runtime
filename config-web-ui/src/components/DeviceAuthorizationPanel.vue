@@ -135,6 +135,7 @@ const preparationKey = computed(() => {
 const blocked = computed(() => busy.value || uncertain.value || linkUnknown.value || props.disabled)
 const connectionDisabled = computed(() => blocked.value || linkBusy.value || !data.value)
 const showingDevice = computed(() => !!selected.value && !showingGuide.value && !showingConnection.value)
+const overviewAddresses = computed(() => !showingDevice.value && !showingConnection.value ? data.value?.lanAddresses ?? [] : [])
 // An unresolved or in-flight request is not a completed connection.
 const connectionInProgress = computed(() => adding.value && (linkBusy.value || linkUnknown.value || !hasEnded(link.value)))
 const showNewConnection = computed(() => showingDevice.value || !showingConnection.value || !connectionInProgress.value)
@@ -729,7 +730,7 @@ defineExpose({ refresh })
             <ElButton class="device-toolbar-action" size="small" type="danger" plain :disabled="blocked" @click="askDelete(selected)"><DeviceToolbarIcon name="delete" />{{ t(pauseAvailable ? 'deleteConnection' : 'revoke') }}</ElButton>
           </template>
         </nav>
-        <div class="device-detail-content">
+        <div class="device-detail-content" :class="{ 'device-detail-overview': overviewAddresses.length }">
         <article v-if="selected && !showingGuide && !showingConnection" class="device-row">
           <div v-if="nameEditable && scopesAvailable && scopeEdit?.id === selected.id" class="device-inline-name">
             <label for="api-device-connection-name">{{ t('connectionName') }}</label>
@@ -844,6 +845,12 @@ defineExpose({ refresh })
             </li>
           </ol>
         </article>
+        <aside v-if="overviewAddresses.length" class="device-lan-addresses" aria-labelledby="device-lan-title">
+          <h3 id="device-lan-title">{{ t('lanAddresses') }}</h3>
+          <ul>
+            <li v-for="address in overviewAddresses" :key="address"><code class="guide-url">{{ address }}</code></li>
+          </ul>
+        </aside>
         </div>
       </main>
     </div>
@@ -897,9 +904,13 @@ defineExpose({ refresh })
 .device-list-item.selected,.device-list-item.selected:hover{background:var(--selection);border-color:var(--accent)}
 .device-list-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .device-detail{display:flex;flex-direction:column;min-height:0;min-width:0}.device-detail-content{padding:0 28px 28px;overflow:auto;min-height:0;min-width:0;flex:1}.device-row,.device-form{display:grid;gap:16px;min-width:0}.device-row h2{overflow-wrap:anywhere;font-size:20px}.device-row h3{font-size:13px;color:var(--muted)}
+.device-detail-overview{display:flex;flex-direction:column}
+.device-lan-addresses{align-self:flex-end;margin-block-start:auto;padding-block-start:24px;max-width:100%;text-align:end;color:var(--secondary)}
+.device-lan-addresses h3{font-size:12px;font-weight:600;margin:0 0 5px}
+.device-lan-addresses ul{display:grid;gap:3px;list-style:none;margin:0;padding:0;font-size:12px}
 .device-row .el-tag{margin:2px 6px 2px 0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere}.device-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .device-delete-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
-.device-tokens{display:grid;gap:8px;max-width:620px}
+.device-tokens{display:grid;gap:8px;max-width:620px;margin-block-start:16px}
 .device-tokens header,.device-tokens li{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .device-tokens ul{list-style:none;margin:0;padding:0}
 .device-tokens li{border-top:1px solid var(--border);padding:7px 0}
@@ -924,6 +935,16 @@ defineExpose({ refresh })
   .device-toolbar-pairing .device-cancel-attention{animation:none}
 }
 .device-inline-name{display:grid;gap:6px;max-width:420px;font-size:13px;color:var(--muted)}
+/* Reserve two 24px tag rows, a 6px gap and 4px padding on each side. */
+:is(.device-scope-editor,.device-new-form) :deep(.el-select__wrapper){min-height:62px}
+:is(.device-scope-editor,.device-new-form) :deep(.el-select__selection){align-self:flex-start;min-height:24px}
+/* Match the Host Markdown accent in each theme and keep the tag text readable. */
+.device-manager :deep(.el-select__selected-item .el-tag){
+  --el-tag-bg-color:light-dark(#8f4618,#bb6622);
+  --el-tag-border-color:var(--el-tag-bg-color);
+  --el-tag-text-color:light-dark(#fff5e6,#100a05);
+  --el-tag-hover-color:light-dark(#6e3612,#8f4618)
+}
 .device-list-meta{display:flex;align-items:center;gap:5px;min-width:0}
 .device-list-meta .device-meta-tag{flex:none;max-width:100%;height:auto;min-height:22px;margin:0;padding:2px 7px;font-size:12px;line-height:1.35;white-space:nowrap}
 .device-list-meta .device-type-tag{flex:0 1 auto;min-width:0;overflow:hidden}

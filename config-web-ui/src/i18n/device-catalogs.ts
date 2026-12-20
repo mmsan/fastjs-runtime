@@ -1,5 +1,6 @@
 export const deviceCatalogs: Record<string, Record<string, string>> = {
   "en": {
+    "lanAddresses": "Local network IP addresses",
     "tokens.title": "Authorization codes",
     "tokens.add": "Add authorization",
     "tokens.empty": "No authorization codes",
@@ -170,6 +171,7 @@ export const deviceCatalogs: Record<string, Record<string, string>> = {
     "trust.windows.enable.title": "Confirm installation"
   },
   "zh-CN": {
+    "lanAddresses": "本机局域网 IP",
     "tokens.title": "授权码",
     "tokens.add": "新增授权",
     "tokens.empty": "还没有授权码",
@@ -340,6 +342,7 @@ export const deviceCatalogs: Record<string, Record<string, string>> = {
     "trust.windows.enable.title": "确认安装"
   },
   "zh-TW": {
+    "lanAddresses": "本機區域網路 IP",
     "tokens.title": "授權碼",
     "tokens.add": "新增授權",
     "tokens.empty": "還沒有授權碼",
@@ -510,6 +513,7 @@ export const deviceCatalogs: Record<string, Record<string, string>> = {
     "trust.windows.enable.title": "確認安裝"
   },
   "ko": {
+    "lanAddresses": "이 컴퓨터의 로컬 네트워크 IP",
     "tokens.title": "인증 코드",
     "tokens.add": "인증 추가",
     "tokens.empty": "인증 코드 없음",
@@ -680,6 +684,7 @@ export const deviceCatalogs: Record<string, Record<string, string>> = {
     "trust.windows.enable.title": "설치 확인"
   },
   "ja": {
+    "lanAddresses": "この PC のローカル IP アドレス",
     "tokens.title": "認証コード",
     "tokens.add": "認証を追加",
     "tokens.empty": "認証コードはありません",
@@ -850,6 +855,7 @@ export const deviceCatalogs: Record<string, Record<string, string>> = {
     "trust.windows.enable.title": "インストールを確認"
   },
   "de": {
+    "lanAddresses": "Lokale IP-Adressen dieses Computers",
     "tokens.title": "Autorisierungscodes",
     "tokens.add": "Autorisierung hinzufügen",
     "tokens.empty": "Keine Autorisierungscodes",
@@ -1020,6 +1026,7 @@ export const deviceCatalogs: Record<string, Record<string, string>> = {
     "trust.windows.enable.title": "Installation bestätigen"
   },
   "fr": {
+    "lanAddresses": "Adresses IP locales de cet ordinateur",
     "tokens.title": "Codes d’autorisation",
     "tokens.add": "Ajouter une autorisation",
     "tokens.empty": "Aucun code d’autorisation",
@@ -1190,6 +1197,7 @@ export const deviceCatalogs: Record<string, Record<string, string>> = {
     "trust.windows.enable.title": "Confirmer l’installation"
   },
   "es": {
+    "lanAddresses": "Direcciones IP locales de este equipo",
     "tokens.title": "Códigos de autorización",
     "tokens.add": "Añadir autorización",
     "tokens.empty": "No hay códigos de autorización",
