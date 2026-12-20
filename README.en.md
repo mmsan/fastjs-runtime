@@ -4,7 +4,7 @@
 
 [FastGoTo website](https://fastgoto.com) · [Installation and quick start](https://github.com/mmsan/fastjs/blob/main/docs/foundation/setup.en.md)
 
-`fastjs-runtime` is FastGoTo's shared JavaScript runtime. It provides common utilities and reusable features for application scripts.
+`fastjs-runtime` is the Node.js script library for FastGoTo and an npm dependency of the [fastjs template](https://github.com/mmsan/fastjs/blob/main/README.en.md). Its APIs include window control, keyboard and mouse input, and OCR. FastGoTo starts the configured script project, which loads the library automatically.
 
 ## What it provides
 
@@ -32,7 +32,7 @@ FastGoTo Windows host
 → shared runtime and application scripts
 ```
 
-The host starts the configured application, which loads the runtime. In source development, the template uses a sibling runtime through `file:../fastjs-runtime`. For complete installation, host configuration and startup troubleshooting, follow the [fastjs setup guide](https://github.com/mmsan/fastjs/blob/main/docs/foundation/setup.en.md).
+By default, `npm install` in the template installs `fastjs-runtime@latest` from npm. To develop against a sibling runtime checkout, set the dependency to `file:../fastjs-runtime` in your local template project and rerun `npm install`. For complete installation, host configuration and startup troubleshooting, follow the [fastjs setup guide](https://github.com/mmsan/fastjs/blob/main/docs/foundation/setup.en.md).
 
 ## Write scripts and find APIs
 

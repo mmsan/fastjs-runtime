@@ -4,7 +4,7 @@
 
 [FastGoTo 官网](https://fastgoto.com) · [安装与快速上手](https://github.com/mmsan/fastjs/blob/main/docs/foundation/setup.md)
 
-`fastjs-runtime` 是 FastGoTo 的共享 JavaScript 运行时，为应用脚本提供公共工具和可复用功能。
+`fastjs-runtime` 是 FastGoTo 的 Node.js 脚本运行库，也是 [fastjs 模板](https://github.com/mmsan/fastjs) 使用的 npm 依赖，提供窗口控制、键鼠操作和 OCR 等 API。FastGoTo 启动配置好的脚本项目，由项目自动加载运行库。
 
 ## 提供哪些能力
 
@@ -32,7 +32,7 @@ FastGoTo Windows 宿主
 → 共享运行时和应用脚本
 ```
 
-宿主启动配置的应用，应用再加载 runtime。源码开发时，模板通过 `file:../fastjs-runtime` 使用同级运行时；完整安装、宿主配置和启动排查统一见 [fastjs 安装和启动文档](https://github.com/mmsan/fastjs/blob/main/docs/foundation/setup.md)。
+模板默认通过 `npm install` 安装 npm 上的 `fastjs-runtime@latest`。如果要联调同级目录中的运行库源码，可在本地将模板的依赖改为 `file:../fastjs-runtime`，再运行 `npm install`。完整安装、宿主配置和启动排查统一见 [fastjs 安装和启动文档](https://github.com/mmsan/fastjs/blob/main/docs/foundation/setup.md)。
 
 ## 写脚本与查 API
 
