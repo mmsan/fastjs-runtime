@@ -1,5 +1,6 @@
 import {loadFeatureModule, assertFeatureEnabled, assertFeatureCandidate, featureConfigurationCandidate, assertFeatureContinuation, withFeatureInvocation, featureInvocationSourceHash, currentFeatureInvocationFile, openFeatureConfiguration} from '../utils/feature-runtime.js'
 import {fileURLToPath} from 'node:url'
+import {AsyncLocalStorage} from 'node:async_hooks'
 import path from 'node:path'
 import _ from 'lodash'
 import {publishToFast} from '../utils/f-message.js'
@@ -11,6 +12,57 @@ const isModuleFile = filePath => ['.js', '.cjs'].includes(f.path.extname(filePat
 
 const handlerState = globalThis[Symbol.for('fast.handlers.state')] ??= {clipboardRunsMap: {}, focusRunsMap: new Map(), clipboardIdIndex: 0, focusCmdIndex: 0}
 const clipboardRunsMap = handlerState.clipboardRunsMap
+const commandCandidates = new AsyncLocalStorage()
+const candidateWindowMs = 500
+const windowReadyMs = 1500
+let latestCommand = 0
+
+/** Start the deadline at dispatch, including module loading time. */
+export function beginCommandCandidates() {
+  return {generation: ++latestCommand, deadline: performance.now() + candidateWindowMs, items: [], closed: false}
+}
+
+/** A newer manual command supersedes all pending candidates from older commands. */
+function isCurrentCommand(batch) {
+  return batch.generation === latestCommand && !f.fast.hasPerfectMatch
+}
+
+/** Only the script, not the window opening on its behalf, consumes the candidate budget. */
+function acceptsCandidates(batch) {
+  return isCurrentCommand(batch) && performance.now() < batch.deadline
+}
+
+/** Keep synchronous addRun calls together and publish only while the original command is live. */
+export async function withCommandCandidates(batch, file, invocation, execute) {
+  return commandCandidates.run(batch, async () => {
+    if (!batch) return execute()
+    try {
+      const result = await execute()
+      batch.closed = true
+      if (!batch.items.length || !acceptsCandidates(batch)) return result
+      assertFeatureContinuation(file, invocation)
+      const readyBy = performance.now() + windowReadyMs
+      await f.openFastCmd()
+      // Leave room for the Host's own delayed open if visibility notifications are unavailable.
+      const pollUntil = readyBy - 200
+      while (!f.isFastVisible && isCurrentCommand(batch) && performance.now() < pollUntil) {
+        await f.sleep(20)
+      }
+      if (!isCurrentCommand(batch) || performance.now() >= readyBy) return result
+      assertFeatureContinuation(file, invocation)
+      const visible = f.isFastVisible
+      const commands = batch.items.map(({cmd, filePath}) => {
+        cmd.isShowLater = visible
+        return addRun_({cmd, run: cmd.run, filePath})
+      })
+      if (isCurrentCommand(batch)) publishToFast(To.ListenClipboardReturnCmd, JSON.stringify(commands))
+      return result
+    } finally {
+      batch.closed = true
+      batch.items.length = 0
+    }
+  })
+}
 
 /** A stored closure stays bound to its registered bytes; every use gets a fresh admission. */
 async function invokeRegisteredCommand(filePath, featureSnapshot, sourceHash, run, args) {
@@ -297,7 +349,7 @@ async function createClipboardCmd_(clipBoardContent) {
           assertFeatureContinuation(filePath, invocation)
           return {cmdsTemp, run, sourceHash: featureInvocationSourceHash(filePath)}
         }, featureSnapshot),
-        new Promise(resolve => { timeoutId = setTimeout(resolve, 500) }),
+        new Promise(resolve => { timeoutId = setTimeout(resolve, candidateWindowMs) }),
       ])
       if(!result) return
       const {cmdsTemp, run, sourceHash} = result
@@ -386,11 +438,13 @@ async function createClipboardCmd_(clipBoardContent) {
 }
 
 /**
- * 添加候选命令
+ * 手动 JS 命令在 500 ms 内返回时自动打开候选窗口。只有 isDefault 为 true 才直接列出。
  * @param cmd {run, name, id, fileNameCmd, isShowLater:不弹窗, isDefault:默认显示命令}
  */
 f.addRun = function({run, name}) {
   if(f.fast.hasPerfectMatch) return
+  const batch = commandCandidates.getStore()
+  if(batch && (batch.closed || !acceptsCandidates(batch))) return
   
   if(!name) return
   
@@ -405,6 +459,10 @@ f.addRun = function({run, name}) {
   if(cmd.filePath) cmd.filePath = commandSourcePath(cmd.filePath)
   let cmd_ = {...cmd, filePath: cmd.fileNameCmd || cmd.filePath}
   if(f.fast.clipboard?.type === 'image') cmd_.__clipGeneration = f.fast.clipboard.__clipGeneration
+  if(batch && !cmd_.isShowLater) {
+    batch.items.push({cmd: cmd_, filePath: cmd.filePath})
+    return
+  }
   let cc = addRun_({cmd: cmd_, run, filePath: cmd.filePath})
   
   cmd_.id = cc.id

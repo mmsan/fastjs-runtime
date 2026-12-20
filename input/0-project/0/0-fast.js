@@ -802,7 +802,6 @@ export async function main({child, argStr}) {
         f.addRun({
           name: '${f.n1}',
           isDefault: true,
-          isShowLater: true,
           run: () => {
             ${f.end}
           }

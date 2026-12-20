@@ -27,21 +27,25 @@ function loopback(value) {
   return ip === '::1' || /^::ffff:7f[0-9a-f]{2}:[0-9a-f]{1,4}$/.test(ip)
 }
 
-/** Read an exact, unique native Authorization header; never URL/body/forwarding data. */
-function bearer(request) {
+/** Read one native auth or Authorization header. Shared-code requests retain their narrower header limits. */
+export function readApiAuthorizationToken(request, sharedCode = false) {
   const headers = request.rawHeaders
-  if(!Array.isArray(headers) || headers.length % 2 || headers.length > 128) return null
-  let bytes = 0, count = 0, value
+  if(!Array.isArray(headers) || headers.length % 2 || sharedCode && headers.length > 128) return null
+  let bytes = 0, value
   for(let index = 0; index < headers.length; index += 2) {
-    if(typeof headers[index] !== 'string' || typeof headers[index + 1] !== 'string') return null
-    bytes += Buffer.byteLength(headers[index]) + Buffer.byteLength(headers[index + 1])
-    if(bytes > 8192) return null
-    if(headers[index].toLowerCase() === 'authorization') {count++;value = headers[index + 1]}
+    const name = headers[index], contents = headers[index + 1]
+    if(typeof name !== 'string' || typeof contents !== 'string') return null
+    if(sharedCode) {
+      bytes += Buffer.byteLength(name) + Buffer.byteLength(contents)
+      if(bytes > 8192) return null
+    }
+    const lower = name.toLowerCase()
+    if(lower === 'auth' || lower === 'authorization') {
+      if(value !== undefined) return null
+      value = contents
+    }
   }
-  if(count !== 1 || !/^Bearer [A-Za-z0-9_-]{43}$/.test(value || '')) return null
-  const text = value.slice(7), decoded = Buffer.from(text, 'base64url')
-  if(decoded.length !== 32 || decoded.toString('base64url') !== text) return null
-  return decoded
+  return value?.length === 43 && !/[^A-Za-z0-9_-]/.test(value) ? value : null
 }
 
 /**
@@ -125,8 +129,9 @@ export function createApiChannelAuthority({isTlsSocket, requestBoundary, httpAll
       if(config.deviceScoped) {
         try {if(!deviceGrant || syncResult(deviceGrant.check()) !== true) fail('unauthorized')} catch {registerFailure(socket.remoteAddress)}
       } else {
-        const supplied = bearer(request)
-        const matches = supplied !== null && timingSafeEqual(supplied, config.expected)
+        const token = readApiAuthorizationToken(request, true)
+        const supplied = token === null ? null : Buffer.from(token, 'base64url')
+        const matches = supplied?.length === 32 && supplied.toString('base64url') === token && timingSafeEqual(supplied, config.expected)
         supplied?.fill(0)
         if(!matches) registerFailure(socket.remoteAddress)
       }

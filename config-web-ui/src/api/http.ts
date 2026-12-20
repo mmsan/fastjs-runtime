@@ -42,6 +42,7 @@ export function normalizeDetails(raw: RawObject): ScriptDetails {
 export class HttpConfigApi implements ConfigApi {
   readonly deviceAuthorization: DeviceAuthorizationApi = {
     list: () => this.boundedRequest('/devices'),
+    dropToken: request => this.request('/devices/dropToken', 'POST', request),
     copyCertificate: async format => {
       if (!['cer', 'crt'].includes(format)) throw new RangeError('Invalid certificate format')
       const result = await this.request('/devices/certificate', 'POST', { format })

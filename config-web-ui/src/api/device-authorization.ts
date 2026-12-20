@@ -1,11 +1,12 @@
 /** Trusted local Host bridge only. Never mount these operations on the public API listener. */
-export interface DeviceGrant { id: string; name: string; category?: string; apis: string[]; revision: string; paused?: boolean; connectedAt?: number }
+export interface DeviceGrant { id: string; name: string; category?: string; apis: string[]; revision: string; paused?: boolean; connectedAt?: number; tokens?: { id: string; createdAt?: number }[] }
 export interface DeviceAuthorizationSnapshot {
   revision: string; devices: DeviceGrant[]; apis: { id: string; label: string }[];
   guideUrl?: string; caFingerprint?: string;
   httpsPreparation?: 'ready' | 'preparing' | 'native-open-required' | 'backup-required' | 'recovery-required' | 'identity-invalid' | 'backup-unlock-required' | 'history-invalid' | 'network-required' | 'disabled' | 'unavailable';
 }
 export type DeviceLinkRequest =
+  | { action: 'open'; deviceId: string; scan: true; revision: string; operationId: string }
   | { action: 'open'; scan?: true; name: string; autoName?: boolean; apis: string[]; zeroScope?: true; registerOnly?: true; revision: string; operationId: string }
   | { action: 'update'; id: string; name: string; autoName?: boolean; apis: string[]; zeroScope?: true; registerOnly?: true; revision: string; operationId: string }
   | { action: 'lease' | 'cancel'; id: string }
@@ -44,6 +45,8 @@ export interface DeviceAuthorizationApi {
   /** Restores a paused grant only after native confirmation of its stored APIs. */
   resume?(request: { id: string; revision: string; operationId: string }): Promise<{ committed: boolean; replayed: boolean }>;
   link?(request: DeviceLinkRequest): Promise<DeviceLinkState>;
+  /** Deletes one credential after native confirmation of the exact device revision. */
+  dropToken?(request: { id: string; tokenId: string; revision: string; operationId: string }): Promise<{ committed: boolean; replayed: boolean }>;
   setupTls?(): Promise<{cancelled?: boolean; enabled?: boolean}>;
   /** Host presents exact device name and API scope for native owner confirmation.
    * Token generation/storage and one-time reveal/copy happen in Host, never in this page.

@@ -8,6 +8,53 @@ const runtimeRoot=process.env.FAST_TEST_RUNTIME_ROOT
 const {createApiPairing,pairingDeviceCategory}=await import(runtimeRoot?pathToFileURL(runtimeRoot+'/utils/api-pairing.js'):new URL('../utils/api-pairing.js',import.meta.url))
 const {createApiPairPipe}=await import(runtimeRoot?pathToFileURL(runtimeRoot+'/utils/api-pair-pipe.js'):new URL('../utils/api-pair-pipe.js',import.meta.url))
 const {createDeviceGrantStore}=await import(runtimeRoot?pathToFileURL(runtimeRoot+'/utils/api-device-grants.js'):new URL('../utils/api-device-grants.js',import.meta.url))
+const {readApiAuthorizationToken}=await import(runtimeRoot?pathToFileURL(runtimeRoot+'/utils/api-channel-authority.js'):new URL('../utils/api-channel-authority.js',import.meta.url))
+
+test('API token headers accept auth or Authorization once, with no prefix', () => {
+  const token = Buffer.alloc(32, 5).toString('base64url')
+  for (const name of ['auth','AUTH','authorization','Authorization']) {
+    assert.equal(readApiAuthorizationToken({rawHeaders:[name,token]}),token)
+  }
+  for (const rawHeaders of [
+    ['auth',token,'Authorization',token], ['auth',token,'Auth',token],
+    ['Authorization',token,'authorization',token], ['auth','Bearer '+token],
+    ['x-forwarded-auth',token], ['auth',token+', '+token], ['auth',token.slice(1)+'\n'], []
+  ]) assert.equal(readApiAuthorizationToken({rawHeaders}),null)
+})
+
+test('device tokens share scopes, list only metadata and revoke independently', async () => {
+  const deviceId = 'abcdef00-0000-4000-8000-000000000001'
+  const newId = 'abcdef00-0000-4000-8000-000000000002'
+  const first = Buffer.alloc(32, 1).toString('base64url')
+  const second = Buffer.alloc(32, 2).toString('base64url')
+  const digest = value => createHash('sha256').update(value).digest('hex')
+  const device = {id:deviceId, name:'Phone', revision:1, paused:false, apis:['copy'], digest:digest(first)}
+  const state = {version:2, revision:1, devices:[device]}
+  const store = createDeviceGrantStore({
+    load:async () => state, save:assert.fail, confirm:assert.fail, deliverSecret:assert.fail,
+    allowedApis:() => ['copy'], supportsTokens:() => true
+  })
+  assert.deepEqual((await store.list()).devices[0].tokens, [{id:deviceId}])
+  assert.equal(await store.authorize(first,'copy'), true)
+  delete device.digest
+  state.version = 3
+  ++device.revision
+  device.tokens = [{id:deviceId, digest:digest(first)}, {id:newId, digest:digest(second), createdAt:1000}]
+  assert.deepEqual((await store.list()).devices[0].tokens, [{id:deviceId}, {id:newId, createdAt:1000}])
+  assert.equal(await store.authorize(first,'copy'), true)
+  assert.equal(await store.authorize(second,'copy'), true)
+  assert.equal(await store.authorize(second,'other'), false)
+  const removed = await store.acquire(first,'copy')
+  device.tokens.shift()
+  ++device.revision
+  await assert.rejects(() => removed.refresh())
+  await assert.rejects(() => store.acquire(first,'copy'))
+  const remaining = await store.acquire(second,'copy')
+  assert.equal(await remaining.refresh(), true)
+  remaining.dispose()
+  device.paused = true
+  assert.equal(await store.authorize(second,'copy'), false)
+})
 
 test('pairing category is a bounded platform hint', () => {
   for (const [userAgent, category] of [

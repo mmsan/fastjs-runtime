@@ -9,15 +9,16 @@ import QRCode from 'qrcode'
 import { useConfigI18n } from '../i18n'
 import { deviceCatalogs } from '../i18n/device-catalogs'
 import { hasValidDevicePairingCode, safeDeviceLinkUrl, safeGuideUrl, safeDevicePairingQrUrl, safeDeviceScanQrUrl, type DeviceAuthorizationApi, type DeviceAuthorizationSnapshot, type DeviceGrant, type DeviceLinkState, type DeviceScopeSaveRequest } from '../api/device-authorization'
-const props = defineProps<{ api: DeviceAuthorizationApi; disabled?: boolean; suspended?: boolean; canPair?: boolean; canInlineLink?: boolean; canCodePairing4?: boolean; canCopyCertificate?: boolean; canEditScopes?: boolean; canZeroScope?: boolean; canRegisterOnly?: boolean; canReconcileLink?: boolean; canScanLink?: boolean; canPause?: boolean; canDirectState?: boolean; canEditName?: boolean; canInlineRevoke?: boolean }>()
+const props = defineProps<{ api: DeviceAuthorizationApi; disabled?: boolean; suspended?: boolean; canPair?: boolean; canInlineLink?: boolean; canCodePairing4?: boolean; canCopyCertificate?: boolean; canEditScopes?: boolean; canZeroScope?: boolean; canRegisterOnly?: boolean; canReconcileLink?: boolean; canScanLink?: boolean; canManageTokens?: boolean; canPause?: boolean; canDirectState?: boolean; canEditName?: boolean; canInlineRevoke?: boolean }>()
 const { locale } = useConfigI18n()
 const t = (key: string) => (deviceCatalogs[locale.value] ?? deviceCatalogs.en)[key]
-function connectionTime(value?: number) {
+function connectionTime(value?: number, seconds = false) {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value <= 0 || value > 253402300799999) return undefined
   const date = new Date(value)
   const pad = (part: number) => String(part).padStart(2, '0')
   const calendar = [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-')
-  return { iso: date.toISOString(), display: `${calendar} ${pad(date.getHours())}:${pad(date.getMinutes())}` }
+  const display = `${calendar} ${pad(date.getHours())}:${pad(date.getMinutes())}`
+  return { iso: date.toISOString(), display: seconds ? `${display}:${pad(date.getSeconds())}` : display }
 }
 const deviceTypeLabel = (category?: string) => t(`category.${category && ['iphone','ipad','android','windows','macos','linux'].includes(category) ? category : 'unknown'}`)
 const deviceCountLabel = computed(() => {
@@ -34,6 +35,12 @@ const showingGuide = ref(true), showingConnection = ref(false), renameName = ref
 const trustPlatforms = ['ios', 'android', 'windows'] as const
 const trustPlatform = ref<(typeof trustPlatforms)[number]>('ios')
 const selected = computed(() => data.value?.devices.find(item => item.id === selectedId.value))
+const tokenTarget = shallowRef<DeviceGrant>()
+const cancelAttention = ref(false)
+let cancelAttentionTimer: ReturnType<typeof setTimeout> | undefined
+const selectedTokens = computed(() => [...(selected.value?.tokens ?? [])].reverse().map(token => ({
+  id: token.id, time: connectionTime(token.createdAt, true)
+})))
 const deleteTarget = shallowRef<Pick<DeviceGrant, 'id' | 'revision' | 'name' | 'category'>>()
 const deleteOpen = computed({
   get: () => !!deleteTarget.value,
@@ -86,7 +93,7 @@ const saveDraftDisabled = computed(() => blocked.value || localScopeLocked.value
 
 const link = shallowRef<DeviceLinkState>(), linkBusy = ref(false), linkUnknown = ref(false), linkStopped = ref(false), linkExpired = ref(false)
 const scanIntentId = ref(''), scanProof = ref('')
-const scanAvailable = computed(() => props.canScanLink === true && registrationOnlyAvailable.value)
+const scanAvailable = computed(() => props.canScanLink === true && (registrationOnlyAvailable.value || !!tokenTarget.value))
 const qrCanvas = ref<HTMLCanvasElement>(), qrReady = ref(false)
 const preparationTimedOut = ref(false), certificateBusy = ref(false), certificateError = ref(false)
 const certificateAvailable = computed(() => props.canCopyCertificate === true && !!props.api.copyCertificate)
@@ -102,12 +109,19 @@ const guide = computed(() => safeGuideUrl(data.value?.guideUrl))
 const pairEntry = computed(() => safeDevicePairingQrUrl(guide.value, data.value?.httpsPreparation))
 const hasPendingPair = computed(() => inlineAvailable.value && adding.value && !props.disabled && !props.suspended &&
   !linkUnknown.value && !linkExpired.value && link.value?.status === 'pending' && link.value.expiresAt > Date.now())
-const linkUrl = computed(() => hasPendingPair.value ? pairEntry.value : undefined)
+const linkUrl = computed(() => {
+  const entry = pairEntry.value, current = link.value
+  if (!hasPendingPair.value || !entry || !current) return
+  if (!tokenTarget.value) return entry
+  const address = new URL(entry)
+  address.searchParams.set('link', current.id)
+  return address.href
+})
 // Only the owner-only canvas sees the scan proof. Copy, address text and the public guide use clean URLs.
 const pairingQrUrl = computed(() => {
-  const url = linkUrl.value, current = link.value
-  if (!url || !current) return
-  return scanAvailable.value ? safeDeviceScanQrUrl(url, current.id, scanIntentId.value === current.id ? scanProof.value : '') : url
+  const entry = pairEntry.value, current = link.value
+  if (!hasPendingPair.value || !entry || !current) return
+  return scanAvailable.value ? safeDeviceScanQrUrl(entry, current.id, scanIntentId.value === current.id ? scanProof.value : '') : linkUrl.value
 })
 const pairingCode = computed(() => hasPendingPair.value ? link.value?.pairingCode ?? '' : '')
 const scanned = computed(() => link.value?.status === 'scanned')
@@ -162,13 +176,34 @@ watch(() => [props.disabled, props.suspended], ([disabled]) => {
     return
   }
   abandonLink(); busy.value = false; data.value = undefined
-  adding.value = false; showingConnection.value = false; renaming.value = false; renameName.value = ''; selectedId.value = ''; name.value = ''; apis.value = []
+  adding.value = false; tokenTarget.value = undefined; showingConnection.value = false; renaming.value = false; renameName.value = ''; selectedId.value = ''; name.value = ''; apis.value = []
   awaitingDeviceRead.value = undefined; localScopeFences.value = new Map(); cancelScopes()
 })
 onBeforeUnmount(() => {
+  clearCancelAttention()
   abandonLink(); copyToast?.close(); copyToastHost?.remove(); alive = false; clearTimeout(pollTimer); clearInterval(refreshTimer)
   document.removeEventListener('visibilitychange', refreshWhenVisible); window.removeEventListener('pagehide', abandonLink); ++epoch; ++qrEpoch
 })
+watch(tokenTarget, clearCancelAttention)
+/** Clear the temporary cancel hint when leaving the current pairing. */
+function clearCancelAttention() {
+  clearTimeout(cancelAttentionTimer)
+  cancelAttention.value = false
+}
+/** Keep the active pairing selected and point to Cancel on a blocked switch. */
+function selectDevice(id: string) {
+  if (tokenTarget.value) {
+    if (id !== tokenTarget.value.id) {
+      clearTimeout(cancelAttentionTimer)
+      cancelAttention.value = true
+      cancelAttentionTimer = setTimeout(clearCancelAttention, 850)
+    }
+    return
+  }
+  selectedId.value = id
+  showingGuide.value = false
+  showingConnection.value = false
+}
 /** Stop this intent's read polling, draft updates and absolute-expiry callback. */
 function stopLinkTimers() {
   clearTimeout(updateTimer); clearInterval(leaseTimer); clearTimeout(expiryTimer)
@@ -234,14 +269,17 @@ async function reconcileLink() {
     if (!alive || current !== linkEpoch || operationId !== linkOperationId || props.disabled) return
     data.value = snapshot // Previously saved devices remain authoritative and visible.
     stopLinkTimers(); link.value = undefined; linkUnknown.value = false; linkReadFailed.value = false
-    linkStopped.value = false; adding.value = false; linkBusy.value = false; linkOperationId = ''
+    linkStopped.value = false; adding.value = false; tokenTarget.value = undefined; linkBusy.value = false; linkOperationId = ''
     error.value = 'link.startFailed'
   } catch { /* Keep blocked; the normal status refresh safely retries only reconciliation. */ }
   finally { recoveringLink = false }
 }
-/** Open one public association with no preselected permissions. */
-async function beginConnection(refreshExpired = false) {
-  showingConnection.value = true; showingGuide.value = false
+/** Open one pairing for the selected device or one new connection without preselected permissions. */
+async function beginConnection(refreshExpired = false, target?: DeviceGrant) {
+  const targetId = target?.id ?? (refreshExpired ? tokenTarget.value?.id : undefined)
+  if (tokenTarget.value && !refreshExpired || target && (connectionInProgress.value || selected.value?.id !== target.id || props.canManageTokens !== true ||
+    props.canScanLink !== true || !props.canReconcileLink || !inlineAvailable.value || pairPrerequisite.value || !target.tokens || target.tokens.length >= 32)) return
+  if (!targetId) { showingConnection.value = true; showingGuide.value = false }
   if (refreshExpired && !linkExpired.value && !scanned.value) return
   // Consumed does not mean finished: waiting/approving/reserved retain the original intent.
   if (adding.value && !hasEnded(link.value) && !linkExpired.value) return
@@ -269,13 +307,18 @@ async function beginConnection(refreshExpired = false) {
     } finally { if (current === linkEpoch) linkBusy.value = false }
     stopLinkTimers()
   }
+  const device = targetId ? data.value.devices.find(item => item.id === targetId) : undefined
+  if (targetId && (!device?.tokens || device.tokens.length >= 32 || selectedId.value !== targetId)) return
   linkReading = undefined; scanProof.value = ''; scanIntentId.value = ''
+  tokenTarget.value = device
   adding.value = true; showingConnection.value = true; showingGuide.value = false; name.value = ''; apis.value = []; linkReadFailed.value = false
   link.value = undefined; linkExpired.value = false; linkUnknown.value = false; linkStopped.value = false; linkCancelled = false; linkAttemptUntil = Date.now() + 300000
   if (!inlineAvailable.value || pairPrerequisite.value) return
   const current = ++linkEpoch, revision = data.value.revision; ++linkVersion; linkBusy.value = true; error.value = ''; linkOperationId = crypto.randomUUID()
   try {
-    const next = await props.api.link!({ action: 'open', ...(scanAvailable.value ? { scan: true as const } : {}), ...(props.canZeroScope ? { zeroScope: true as const } : {}), ...(registrationOnlyAvailable.value ? { registerOnly: true as const } : {}), name: t('autoName'), autoName: true, apis: [], revision, operationId: linkOperationId })
+    const next = await props.api.link!(device
+      ? { action: 'open', scan: true, deviceId: device.id, revision: device.revision, operationId: linkOperationId }
+      : { action: 'open', ...(scanAvailable.value ? { scan: true as const } : {}), ...(props.canZeroScope ? { zeroScope: true as const } : {}), ...(registrationOnlyAvailable.value ? { registerOnly: true as const } : {}), name: t('autoName'), autoName: true, apis: [], revision, operationId: linkOperationId })
     if (!alive || current !== linkEpoch) {
       if (next?.id && /^[a-f0-9]{32}$/.test(next.id)) void props.api.link!({ action: 'cancel', id: next.id }).catch(() => {})
       return
@@ -305,7 +348,7 @@ function draftChanged() {
 }
 /** Serialize a draft update on the existing intent; never rotate or extend it. */
 async function updateLink() {
-  if (frozen.value || !data.value || !link.value || !draftChanged() || scanIntentId.value === link.value.id) return
+  if (tokenTarget.value || frozen.value || !data.value || !link.value || !draftChanged() || scanIntentId.value === link.value.id) return
   const available = apis.value.filter(id => data.value!.apis.some(api => api.id === id))
   if (available.length !== apis.value.length) apis.value = available
   const previous = link.value, current = linkEpoch, version = ++linkVersion, value = name.value.trim(), revision = data.value.revision; linkBusy.value = true
@@ -335,7 +378,7 @@ async function renewLink(checkOutcome = false) {
     }
   } finally { if (linkReading === read) linkReading = undefined }
 }
-/** Acknowledge dialog closure only after attempting cancellation of its exact ID. */
+/** Leave the flow only after attempting cancellation of its exact ID. */
 async function cancelConnection() {
   if (linkBusy.value || busy.value) return
   const id = hasEnded(link.value) ? undefined : link.value?.id
@@ -351,7 +394,7 @@ async function cancelConnection() {
     }
   }
   catch { if (alive && current === linkEpoch) failLink() }
-  finally { if (alive && current === linkEpoch) { linkBusy.value = false; adding.value = false; showingConnection.value = false; closeConnectionDraft() } }
+  finally { if (alive && current === linkEpoch) { linkBusy.value = false; adding.value = false; tokenTarget.value = undefined; showingConnection.value = false; closeConnectionDraft() } }
 }
 /** Read current state without interrupting drafts or replaying a mutation. */
 async function refresh(checkOutcome = false) {
@@ -449,6 +492,16 @@ function confirmDelete() {
   deleteTarget.value = undefined
   const request = { id: target.id, revision: target.revision, operationId: crypto.randomUUID(), inlineConfirmed: true as const }
   void mutate(() => props.api.revoke(request))
+}
+
+/** Ask the native owner to remove just the selected credential at this device revision. */
+function deleteToken(device: DeviceGrant, tokenId: string) {
+  const dropToken = props.api.dropToken
+  if (!dropToken || !props.canManageTokens || tokenTarget.value || !device.tokens?.some(token => token.id === tokenId)) return
+  void mutate(async () => {
+    const result = await dropToken({ id: device.id, tokenId, revision: device.revision, operationId: crypto.randomUUID() })
+    if (!isMutationOutcome(result)) throw new Error('Invalid authorization outcome')
+  })
 }
 /** Rotate or revoke only the selected grant revision on a legacy Host. */
 function change(device: DeviceGrant, action: 'rotate' | 'revoke' | 'pause' | 'resume') {
@@ -627,13 +680,13 @@ defineExpose({ refresh })
             <p v-if="deviceCountLabel" class="device-list-count">{{ deviceCountLabel }}</p>
           </div>
           <ElTooltip v-if="showNewConnection" :trigger="['hover', 'focus']" :content="t('newConnectionAction')" placement="bottom" :show-after="200">
-            <ElButton class="device-list-add" type="primary" plain size="small" :aria-label="t('newConnectionAction')" :disabled="connectionDisabled" @click="beginConnection()">
+            <ElButton class="device-list-add" type="primary" plain size="small" :aria-label="t('newConnectionAction')" :disabled="connectionDisabled || !!tokenTarget" @click="beginConnection()">
               <DeviceToolbarIcon name="add" />
             </ElButton>
           </ElTooltip>
         </header>
         <p v-if="data && !data.devices.length" class="device-empty">{{ t('noDevices') }}</p>
-        <button v-for="device in newestDevices" :key="device.id" class="device-list-item" :class="{selected: selectedId === device.id && !showingGuide && !showingConnection}" :aria-pressed="selectedId === device.id && !showingGuide && !showingConnection" :disabled="busy && !connectionStateWaiting" @click="selectedId = device.id; showingGuide = false; showingConnection = false">
+        <button v-for="device in newestDevices" :key="device.id" class="device-list-item" :class="{selected: selectedId === device.id && !showingGuide && (!showingConnection || !!tokenTarget)}" :aria-pressed="selectedId === device.id && !showingGuide && (!showingConnection || !!tokenTarget)" :aria-disabled="tokenTarget ? true : undefined" :disabled="!tokenTarget && busy && !connectionStateWaiting" @click="selectDevice(device.id)">
           <span class="device-list-glyph" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">
               <g v-if="device.category === 'iphone' || device.category === 'android'" data-device-icon="phone">
@@ -661,8 +714,15 @@ defineExpose({ refresh })
         </button>
       </aside>
       <main class="device-detail">
-        <nav class="device-toolbar" :aria-label="t('connections')">
-          <h2 v-if="!showingDevice">{{ t(showingConnection && connectionInProgress ? 'newConnection' : 'guide') }}</h2>
+        <nav class="device-toolbar" :class="{ 'device-toolbar-pairing': tokenTarget }" :aria-label="t('connections')">
+          <h2 v-if="tokenTarget" class="device-token-heading">
+            <span>{{ t('tokens.add') }}</span>
+            <ElTag type="info">{{ tokenTarget.name }}</ElTag>
+          </h2>
+          <h2 v-else-if="!showingDevice">{{ t(showingConnection && connectionInProgress ? 'newConnection' : 'guide') }}</h2>
+          <ElButton v-if="tokenTarget" class="device-toolbar-action" :class="{ 'device-cancel-attention': cancelAttention }" size="small" :disabled="linkBusy || busy" @click="cancelConnection">
+            {{ t(scanned || linkExpired || link?.status === 'closed' ? 'tokens.close' : 'cancel') }}
+          </ElButton>
           <template v-if="showingDevice && selected">
             <ElButton v-if="scopesAvailable && scopeEdit?.id === selected.id" class="device-toolbar-action" type="primary" size="small" :disabled="saveDraftDisabled" @click="saveScopes"><DeviceToolbarIcon name="save" />{{ t('saveScopes') }}</ElButton>
             <ElButton v-if="pauseAvailable" class="device-toolbar-action" size="small" :disabled="blocked" @click="change(selected, selected.paused ? 'resume' : 'pause')"><DeviceToolbarIcon :name="selected.paused ? 'resume' : 'pause'" />{{ t(selected.paused ? 'resumeConnection' : 'pauseConnection') }}</ElButton>
@@ -692,7 +752,27 @@ defineExpose({ refresh })
             <p v-if="!selected.apis.length">{{ t('noApiAccess') }}</p>
             <div v-else><ElTag v-for="id in selected.apis" :key="id">{{ data?.apis.find(item => item.id === id)?.label ?? id }}</ElTag></div>
           </template>
-          <div v-if="!pauseAvailable" class="device-actions"><ElButton :disabled="blocked" @click="renameName = selected.name; renaming = true">{{ t('rename') }}</ElButton><ElButton :disabled="blocked" @click="change(selected, 'rotate')">{{ t('rotate') }}</ElButton></div>
+          <section v-if="canManageTokens && selected.tokens" class="device-tokens" aria-labelledby="device-tokens-title">
+            <header>
+              <h3 id="device-tokens-title">{{ t('tokens.title') }}</h3>
+              <ElButton size="small" :disabled="connectionDisabled || !!tokenTarget || connectionInProgress || !!pairPrerequisite || !inlineAvailable || !canScanLink || !canReconcileLink || selectedTokens.length >= 32" @click="beginConnection(false, selected)">
+                <DeviceToolbarIcon name="add" />{{ t('tokens.add') }}
+              </ElButton>
+            </header>
+            <p v-if="selectedTokens.length >= 32">{{ t('tokens.limit') }}</p>
+            <p v-if="!selectedTokens.length">{{ t('tokens.empty') }}</p>
+            <ul v-else>
+              <li v-for="token in selectedTokens" :key="token.id">
+                <span>
+                  <time v-if="token.time" :datetime="token.time.iso">{{ token.time.display }}</time>
+                  <span v-else>{{ t('tokens.unknownTime') }}</span>
+                  <small> · {{ token.id.slice(-8) }}</small>
+                </span>
+                <ElButton size="small" type="danger" plain :disabled="blocked || !!tokenTarget" @click="deleteToken(selected, token.id)">{{ t('deleteAction') }}</ElButton>
+              </li>
+            </ul>
+          </section>
+          <div v-if="!pauseAvailable" class="device-actions"><ElButton :disabled="blocked" @click="renameName = selected.name; renaming = true">{{ t('rename') }}</ElButton><ElButton v-if="!canManageTokens" :disabled="blocked" @click="change(selected, 'rotate')">{{ t('rotate') }}</ElButton></div>
         </article>
         <article v-show="!selected || showingGuide || showingConnection" class="device-instructions">
           <ElAlert v-if="adding && showingConnection && error && !awaitingDeviceRead" :title="t(error)" type="error" :closable="false"><p v-if="linkUnknown && !canReconcileLink">{{ t('linkRecovery') }}</p><ElButton v-if="!canReconcileLink || !['link.reconciling', 'link.startFailed'].includes(error)" :disabled="busy || disabled" @click="refresh(true)">{{ t('checkStatus') }}</ElButton></ElAlert>
@@ -721,17 +801,18 @@ defineExpose({ refresh })
             </li>
             <li>
               <span class="device-step-number" aria-hidden="true">2</span>
-              <div class="device-step-heading"><h3>{{ t('flow.scan') }}</h3></div>
+              <div class="device-step-heading"><h3>{{ t(tokenTarget ? 'tokens.scan' : 'flow.scan') }}</h3></div>
               <p>{{ t(scanAvailable ? 'flow.scan.directDetail' : 'flow.scan.detail') }}</p>
               <p v-if="!(adding && showingConnection)">{{ t('pairingCodeHint') }}</p>
               <section v-if="adding" v-show="showingConnection" class="device-guide" :class="{ 'has-qr': !!pairingQrUrl }">
                 <canvas v-if="pairingQrUrl" ref="qrCanvas" v-show="qrReady" role="img" :aria-label="t('flow.scan')" width="192" height="192" />
                 <div class="device-guide-copy">
                   <div v-if="linkUrl" class="device-address"><code class="guide-url">{{ linkUrl }}</code><ElTooltip :trigger="['hover', 'focus']" :content="t('copy')" placement="top" :show-after="200"><ElButton class="device-copy-address" size="small" :aria-label="t('copy')" :disabled="disabled" @click="copy"><!-- Native Markdown copy icon: fast/Resources/iconfont.ttf, E6E5, exact WPF glyph outline. --><svg viewBox="0 0 1024 1024" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="nonzero" transform="translate(0 896)" d="M873,-628L374,-628C354.666656494141,-628 336.833312988281,-623.333312988281 320.5,-614 304.166656494141,-604.666625976563 291.333312988281,-591.833312988281 282,-575.5 272.666656494141,-559.166625976563 268,-541.333312988281 268,-522L268,-23C268,-3.66666722297668 272.666656494141,14 282,30 291.333312988281,45.9999961853027 304.166656494141,58.8333282470703 320.5,68.5 336.833312988281,78.1666641235352 354.666656494141,83 374,83L873,83C892.333312988281,83 910,78.1666641235352 926,68.5 942,58.8333282470703 954.833312988281,45.9999961853027 964.5,30 974.166625976563,14 979,-3.66666722297668 979,-23L979,-522C979,-541.333312988281 974.166625976563,-559.166625976563 964.5,-575.5 954.833312988281,-591.833312988281 942,-604.666625976563 926,-614 910,-623.333312988281 892.333312988281,-628 873,-628z M909,-23C908.999938964844,-13 905.499938964844,-4.49999952316284 898.5,2.5 891.499938964844,9.49999904632568 882.999938964844,13 873,13L374,13C364,13 355.5,9.49999904632568 348.5,2.5 341.5,-4.49999952316284 338,-13 338,-23L338,-522C338,-532 341.5,-540.5 348.5,-547.5 355.5,-554.5 364,-558 374,-558L873,-558C882.999938964844,-558 891.499938964844,-554.5 898.5,-547.5 905.499938964844,-540.5 908.999938964844,-532 909,-522z M196,-201L160,-201C150.666656494141,-200.999984741211 142.33332824707,-204.499984741211 135,-211.5 127.666664123535,-218.499984741211 124,-226.999984741211 124,-237L124,-736C124,-745.333312988281 127.666664123535,-753.666625976563 135,-761 142.33332824707,-768.333312988281 150.666656494141,-772 160,-772L659,-772C669,-772 677.5,-768.333312988281 684.5,-761 691.5,-753.666625976563 695,-745.333312988281 695,-736L695,-700C695,-690 698.5,-681.666625976563 705.5,-675 712.5,-668.333312988281 720.833312988281,-665 730.5,-665 740.166625976563,-665 748.333312988281,-668.333312988281 755,-675 761.666625976563,-681.666625976563 765,-690 765,-700L765,-736C765,-754.666625976563 760.333312988281,-772.166625976563 751,-788.5 741.666625976563,-804.833251953125 728.833312988281,-817.833251953125 712.5,-827.5 696.166625976563,-837.166625976563 678.333312988281,-842 659,-842L160,-842C141.33332824707,-842 123.83332824707,-837.166625976563 107.5,-827.5 91.1666641235352,-817.833251953125 78.1666641235352,-804.833251953125 68.5,-788.5 58.8333282470703,-772.166625976563 53.9999961853027,-754.666625976563 54,-736L54,-237C53.9999961853027,-217.666656494141 58.8333282470703,-199.83332824707 68.5,-183.5 78.1666641235352,-167.166656494141 91.1666641235352,-154.33332824707 107.5,-145 123.83332824707,-135.666656494141 141.33332824707,-131 160,-131L196,-131C206,-131 214.33332824707,-134.33332824707 221,-141 227.666656494141,-147.666656494141 230.999984741211,-155.83332824707 231,-165.5 230.999984741211,-175.166656494141 227.666656494141,-183.5 221,-190.5 214.33332824707,-197.499984741211 206,-200.999984741211 196,-201z" /></svg></ElButton></ElTooltip></div>
-                  <div v-if="pairingCode || linkExpired || scanned" class="device-pairing-code"><div class="device-pairing-row"><span id="device-pairing-code-label">{{ t('pairingCode') }}:</span><code aria-labelledby="device-pairing-code-label">{{ scanned ? t('link.scanned') : linkExpired ? t('expired') : pairingCode }}</code><ElTooltip v-if="linkExpired || scanned" :trigger="['hover', 'focus']" :content="t('refreshCode')" placement="top" :show-after="200"><ElButton class="device-refresh-code" text size="small" :aria-label="t('refreshCode')" :disabled="blocked || linkBusy" @click="beginConnection(true)"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.2 8a7 7 0 1 1 .3 5M3.2 3.5V8h4.5" /></svg></ElButton></ElTooltip></div><small v-if="scanAvailable && pairingCode">{{ t('scanFallback') }}</small><small v-if="!scanned" :role="linkExpired ? 'status' : undefined">{{ t(linkExpired ? 'link.expired' : 'pairingCodeHint') }}</small></div>
+                  <div v-if="pairingCode || linkExpired || scanned" class="device-pairing-code"><div class="device-pairing-row"><span id="device-pairing-code-label">{{ t('pairingCode') }}:</span><code aria-labelledby="device-pairing-code-label">{{ scanned ? t(tokenTarget ? 'tokens.done' : 'link.scanned') : linkExpired ? t('expired') : pairingCode }}</code><ElTooltip v-if="linkExpired || scanned" :trigger="['hover', 'focus']" :content="t('refreshCode')" placement="top" :show-after="200"><ElButton class="device-refresh-code" text size="small" :aria-label="t('refreshCode')" :disabled="blocked || linkBusy" @click="beginConnection(true)"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.2 8a7 7 0 1 1 .3 5M3.2 3.5V8h4.5" /></svg></ElButton></ElTooltip></div><small v-if="scanAvailable && pairingCode">{{ t('scanFallback') }}</small><small v-if="!scanned" :role="linkExpired ? 'status' : undefined">{{ t(linkExpired ? 'link.expired' : 'pairingCodeHint') }}</small></div>
+                  <p v-if="scanned && tokenTarget" role="status">{{ t('tokens.added') }}</p>
                   <p v-if="linkUnknown" role="status">{{ t(canReconcileLink ? 'link.reconciling' : 'uncertain') }}</p>
                   <template v-else-if="!suspended && !scanned">
-                    <p v-if="link && !linkExpired" role="status">{{ t(canReconcileLink && registrationOnlyAvailable && link.status === 'pending' ? 'registrationWaiting' : registrationOnlyAvailable && ['approving', 'reserved'].includes(link.status) ? 'registrationProgress' : `link.${link.status}`) }}</p>
+                    <p v-if="link && !linkExpired" role="status">{{ t(!tokenTarget && canReconcileLink && registrationOnlyAvailable && link.status === 'pending' ? 'registrationWaiting' : !tokenTarget && registrationOnlyAvailable && ['approving', 'reserved'].includes(link.status) ? 'registrationProgress' : `link.${link.status}`) }}</p>
                     <p v-else-if="linkStopped && !linkExpired" role="status">{{ t('link.closed') }}</p>
                     <p v-else-if="linkBusy" role="status">{{ t('link.opening') }}</p>
                     <p v-else-if="pairPrerequisite" role="status">{{ t(pairPrerequisite) }}</p>
@@ -742,9 +823,9 @@ defineExpose({ refresh })
             </li>
             <li>
               <span class="device-step-number" aria-hidden="true">3</span>
-              <div class="device-step-heading"><h3>{{ t(registrationOnlyAvailable ? 'registrationStep' : canZeroScope ? 'zeroScopeConfirm' : 'flow.confirm') }}</h3></div>
-              <p>{{ t(canReconcileLink && registrationOnlyAvailable ? 'registrationDirectDetail' : registrationOnlyAvailable ? 'registrationDetail' : canZeroScope ? 'zeroScopeHint' : 'flow.confirm.detail') }}</p>
-              <section v-if="adding" v-show="showingConnection" class="device-form device-new-form">
+              <div class="device-step-heading"><h3>{{ t(tokenTarget ? 'flow.confirm' : registrationOnlyAvailable ? 'registrationStep' : canZeroScope ? 'zeroScopeConfirm' : 'flow.confirm') }}</h3></div>
+              <p>{{ t(tokenTarget ? 'tokens.approve' : canReconcileLink && registrationOnlyAvailable ? 'registrationDirectDetail' : registrationOnlyAvailable ? 'registrationDetail' : canZeroScope ? 'zeroScopeHint' : 'flow.confirm.detail') }}</p>
+              <section v-if="adding && !tokenTarget" v-show="showingConnection" class="device-form device-new-form">
                 <div v-if="!canZeroScope" class="device-field-row"><label for="api-device-scopes">{{ t('apis') }}</label>
                 <ElSelect id="api-device-scopes" v-model="apis" multiple :placeholder="t('scopeHint')" :disabled="frozen"><template #header><div class="device-scope-actions"><ElButton size="small" :disabled="frozen" @click="selectApis(false, true)">{{ t('selectAll') }}</ElButton><ElButton size="small" :disabled="frozen" @click="selectApis(false, false)">{{ t('selectNone') }}</ElButton></div></template><ElOption v-for="api in data?.apis" :key="api.id" :value="api.id" :label="api.label" /></ElSelect>
                 </div>
@@ -758,8 +839,8 @@ defineExpose({ refresh })
             <li>
               <span class="device-step-number" aria-hidden="true">4</span>
               <div class="device-step-heading"><h3>{{ t('flow.code') }}</h3></div>
-              <p>{{ t(canReconcileLink && registrationOnlyAvailable ? 'registrationDirectCode' : 'flow.code.detail') }}</p>
-              <code v-if="showingConnection" class="guide-url">Authorization: &lt;{{ t('authorizationCode') }}&gt;</code>
+              <p>{{ t(tokenTarget ? 'copyCode' : canReconcileLink && registrationOnlyAvailable ? 'registrationDirectCode' : 'flow.code.detail') }}</p>
+              <code v-if="showingConnection" class="guide-url">auth: &lt;{{ t('authorizationCode') }}&gt;</code>
             </li>
           </ol>
         </article>
@@ -811,12 +892,37 @@ defineExpose({ refresh })
 .device-list-item strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .device-list-identity time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.3;overflow-wrap:anywhere}
 .device-list-item small{flex:none;white-space:nowrap;color:var(--muted)}
-.device-list-item:not(:disabled):hover{background:var(--surface-hover)}
+.device-list-item:not(:disabled):not([aria-disabled="true"]):hover{background:var(--surface-hover)}
+.device-list-item[aria-disabled="true"]:not(.selected){cursor:not-allowed}
 .device-list-item.selected,.device-list-item.selected:hover{background:var(--selection);border-color:var(--accent)}
 .device-list-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .device-detail{display:flex;flex-direction:column;min-height:0;min-width:0}.device-detail-content{padding:0 28px 28px;overflow:auto;min-height:0;min-width:0;flex:1}.device-row,.device-form{display:grid;gap:16px;min-width:0}.device-row h2{overflow-wrap:anywhere;font-size:20px}.device-row h3{font-size:13px;color:var(--muted)}
 .device-row .el-tag{margin:2px 6px 2px 0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere}.device-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .device-delete-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+.device-tokens{display:grid;gap:8px;max-width:620px}
+.device-tokens header,.device-tokens li{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.device-tokens ul{list-style:none;margin:0;padding:0}
+.device-tokens li{border-top:1px solid var(--border);padding:7px 0}
+.device-tokens small{color:var(--muted)}
+.device-toolbar-pairing{--pairing-control-height:28px;gap:10px}
+.device-token-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%;margin:0}
+.device-token-heading .el-tag,.device-toolbar-pairing .device-toolbar-action{
+  box-sizing:border-box;min-height:var(--pairing-control-height);height:auto;padding:3px 10px;font-size:13px;line-height:1.4
+}
+.device-token-heading .el-tag{
+  justify-content:center;min-width:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere
+}
+.device-toolbar-pairing .device-cancel-attention{
+  border-color:var(--accent);background:var(--accent-subtle);color:var(--accent-text);
+  animation:device-cancel-pulse 800ms ease-out
+}
+@keyframes device-cancel-pulse{
+  from{box-shadow:0 0 0 0 var(--accent)}
+  to{box-shadow:0 0 0 6px transparent}
+}
+@media(prefers-reduced-motion:reduce){
+  .device-toolbar-pairing .device-cancel-attention{animation:none}
+}
 .device-inline-name{display:grid;gap:6px;max-width:420px;font-size:13px;color:var(--muted)}
 .device-list-meta{display:flex;align-items:center;gap:5px;min-width:0}
 .device-list-meta .device-meta-tag{flex:none;max-width:100%;height:auto;min-height:22px;margin:0;padding:2px 7px;font-size:12px;line-height:1.35;white-space:nowrap}

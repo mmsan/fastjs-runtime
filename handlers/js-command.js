@@ -3,6 +3,7 @@ import path from 'node:path'
 import _ from 'lodash'
 import {sendToFast, withInputTiming, inputTimingPoint, withAutoDotExecution, drainAutoDotWork} from '../utils/f-message.js'
 import runtimeDb from '../utils/db.js'
+import {beginCommandCandidates, withCommandCandidates} from './clipboard.js'
 
 const __dirname = f.runtimePath
 const handleException = error => {
@@ -44,6 +45,8 @@ async function runJsCmdTimed(msg, isForCopy) {
   f.docFiles.length = 0
   
   if(_.isString(msg)) cmd = JSON.parse(msg)
+  const manualCommand = cmd.isJsCmd && !cmd.isAuto && !cmd.typeEvent && !cmd.systemInitRunId && !isForCopy
+  const candidates = manualCommand ? beginCommandCandidates() : undefined
   let featureSnapshot
   let autoDotSucceeded = false
   try {
@@ -190,7 +193,7 @@ async function runJsCmdTimed(msg, isForCopy) {
     that = f.getProxyInThis(that)
     assertFeatureContinuation(cmd.file, invocation)
     inputTimingPhase = inputTimingPoint('node-command-main-begin', inputTimingPhase)
-    let result = await main.call(that, that)
+    let result = await withCommandCandidates(candidates, cmd.file, invocation, () => main.call(that, that))
     inputTimingPoint('node-command-main-end', inputTimingPhase)
     if(cmd.systemInitRunId) await f.trackStartupFeature?.(cmd.file, mo, result, invocation)
     assertFeatureContinuation(cmd.file, invocation)

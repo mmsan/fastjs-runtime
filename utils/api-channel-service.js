@@ -1,7 +1,7 @@
 import {performance} from 'node:perf_hooks'
 import {X509Certificate, createPrivateKey} from 'node:crypto'
 import {createApiProtocolServer} from './api-protocol-server.js'
-import {createApiChannelAuthority} from './api-channel-authority.js'
+import {createApiChannelAuthority, readApiAuthorizationToken} from './api-channel-authority.js'
 import {isApiRequestBoundaryAllowed, normalizeApiIP, isApiLoopback} from './api-access.js'
 
 const unavailable = () => Object.assign(new Error('API TLS unavailable'), {code: 'API_TLS_UNAVAILABLE', status: 503})
@@ -123,12 +123,13 @@ export function createApiChannelService({onTLSChange = () => {}} = {}) {
             if(!boundary(request)) throw Object.assign(new Error('API access denied'),{code:'API_FORBIDDEN',status:403})
             const active = options.assertActive?.()
             if(active === false || active && typeof active.then === 'function') throw unavailable()
-            if(!uniqueHeader(request,'authorization') || !/^Bearer [A-Za-z0-9_-]{43}$/.test(request.headers?.authorization || '') || typeof options.api !== 'string' || !options.api) throw Object.assign(new Error('API authorization denied'),{code:'API_UNAUTHORIZED',status:401})
+            const token = readApiAuthorizationToken(request)
+            if(token === null || typeof options.api !== 'string' || !options.api) throw Object.assign(new Error('API authorization denied'),{code:'API_UNAUTHORIZED',status:401})
             const peer = normalizeApiIP(request.socket.remoteAddress, true)
             if(!peer) throw unavailable()
             failureWindow(peer)
             try {
-              grant = await bounded(() => store.acquire(request.headers.authorization.slice(7), options.api), value => value?.dispose())
+              grant = await bounded(() => store.acquire(token, options.api), value => value?.dispose())
             } catch(error) {
               if(!['API_RATE_LIMITED','API_TLS_UNAVAILABLE'].includes(error?.code)) failedDeviceCode(peer)
               throw error

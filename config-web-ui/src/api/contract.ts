@@ -27,7 +27,7 @@ export interface ConfigSession {
   environment: 'host' | 'synthetic'
   readOnly?: boolean
   readOnlyReason?: string
-  capabilities?: { apiDevices?: boolean; apiDeviceLink?: boolean; apiDeviceInlineLink?: boolean; apiDeviceCodePairing4?: boolean; apiDeviceCertificateFileCopy?: boolean; apiDeviceScopeEdit?: boolean; apiDeviceZeroScope?: boolean; apiDeviceZeroRegistration?: boolean; apiDeviceLinkReconcile?: boolean; apiDeviceLinkScan?: boolean; apiDevicePause?: boolean; apiDeviceSingleState?: boolean; apiDeviceInlineName?: boolean; apiDeviceInlineRevoke?: boolean; save: boolean; secretWrite: boolean; production: boolean; pickPath?: boolean; backup?: boolean; backupUnified?: boolean; backupPasswordManagement?: boolean; scriptPackage?: boolean; trustModes?: boolean }
+  capabilities?: { apiDevices?: boolean; apiDeviceLink?: boolean; apiDeviceInlineLink?: boolean; apiDeviceCodePairing4?: boolean; apiDeviceCertificateFileCopy?: boolean; apiDeviceScopeEdit?: boolean; apiDeviceZeroScope?: boolean; apiDeviceZeroRegistration?: boolean; apiDeviceLinkReconcile?: boolean; apiDeviceTokens?: boolean; apiDeviceLinkScan?: boolean; apiDevicePause?: boolean; apiDeviceSingleState?: boolean; apiDeviceInlineName?: boolean; apiDeviceInlineRevoke?: boolean; save: boolean; secretWrite: boolean; production: boolean; pickPath?: boolean; backup?: boolean; backupUnified?: boolean; backupPasswordManagement?: boolean; scriptPackage?: boolean; trustModes?: boolean }
 }
 export interface ScriptSummary {
   revision?: string

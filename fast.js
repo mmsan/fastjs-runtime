@@ -1749,10 +1749,24 @@ const apiRequest = ctx => Object.freeze({
 const denyApi = ctx => {ctx.status = 403; ctx.set('Cache-Control', 'no-store'); ctx.body = {error: 'API access denied'}}
 const apiCapability = Symbol('apiCapability')
 const apiChannelError = error => ['API_FORBIDDEN', 'API_TLS_UNAVAILABLE', 'API_UNAUTHORIZED', 'API_RATE_LIMITED', 'API_REQUEST_EXPIRED'].includes(error?.code)
+/** Writes the public API error without disclosing device or credential state. */
 const rejectApiError = (ctx, error) => {
   ctx.status = apiChannelError(error) ? error.status : 403
   ctx.set('Cache-Control', 'no-store')
-  if(ctx.status === 401) ctx.set('WWW-Authenticate', 'Bearer')
+  if(ctx.status === 401) {
+    ctx.set('WWW-Authenticate', 'Bearer')
+    ctx.body = {error: f.tLong({
+      en: 'Authorization failed. Paste the latest device authorization code into the auth field in the request headers. In FastGoTo, open API device authorization and check that the device can use this feature.',
+      'zh-CN': '授权失败。请把最新的设备授权码粘贴到快捷指令请求头里的 auth 字段，并在 FastGoTo 的「API 设备授权」中确认该设备有权使用此功能。',
+      'zh-TW': '授權失敗。請將最新的裝置授權碼貼到捷徑請求標頭中的 auth 欄位，並在 FastGoTo 的「API 裝置授權」中確認此裝置有權使用這項功能。',
+      ja: '認証に失敗しました。最新のデバイス認証コードをリクエストヘッダーの auth 欄に貼り付けてください。FastGoTo の「API デバイス認証」で、このデバイスに対象の機能を使う権限があるか確認してください。',
+      ko: '인증에 실패했습니다. 최신 기기 인증 코드를 요청 헤더의 auth 필드에 붙여 넣으세요. FastGoTo의 「API 기기 인증」에서 이 기기가 해당 기능을 사용할 권한이 있는지 확인하세요.',
+      es: 'Error de autorización. Pega el código de autorización más reciente del dispositivo en el campo auth de las cabeceras de la solicitud. En «Autorización de dispositivos API» de FastGoTo, comprueba que el dispositivo puede usar esta función.',
+      de: 'Autorisierung fehlgeschlagen. Füge den neuesten Geräteautorisierungscode in das Feld auth in den Anfrage-Headern ein. Prüfe in FastGoTo unter „API-Geräteautorisierung“, ob das Gerät diese Funktion nutzen darf.',
+      fr: 'Échec de l’autorisation. Collez le dernier code d’autorisation de l’appareil dans le champ auth des en-têtes de la requête. Dans FastGoTo, ouvrez « Autorisation des appareils API » et vérifiez que l’appareil peut utiliser cette fonction.',
+    })}
+    return
+  }
   ctx.body = {error: ctx.status === 503 ? 'API temporarily unavailable' : 'API access denied'}
 }
 // Configuration retains its independent loopback-only boundary and mount order.
