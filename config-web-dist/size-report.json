@@ -1,11 +1,11 @@
 {
-  "measuredAt": "2026-11-20T13:00:55.509Z",
+  "measuredAt": "2026-12-20T14:42:20.505Z",
   "method": "Actual emitted file bytes; individual gzip level 9; includes HTML, JS, CSS. No sourcemaps.",
   "files": [
     {
       "file": "api-device.html",
       "bytes": 1094,
-      "gzipBytes": 608
+      "gzipBytes": 609
     },
     {
       "file": "assets\\config-DWOP2JFE.js",
@@ -16,6 +16,16 @@
       "file": "assets\\config-hFD4Za9n.css",
       "bytes": 8777,
       "gzipBytes": 2071
+    },
+    {
+      "file": "assets\\devices-86Fp-GdR.css",
+      "bytes": 33308,
+      "gzipBytes": 5373
+    },
+    {
+      "file": "assets\\devices-B_TB4sOw.js",
+      "bytes": 205094,
+      "gzipBytes": 65233
     },
     {
       "file": "assets\\devices-D11zQA6Y.js",
@@ -48,11 +58,16 @@
       "gzipBytes": 221602
     },
     {
+      "file": "assets\\style-yRN2ZlWs.js",
+      "bytes": 745395,
+      "gzipBytes": 221646
+    },
+    {
       "file": "index.html",
       "bytes": 1094,
       "gzipBytes": 621
     }
   ],
-  "totalBytes": 1734232,
-  "totalGzipBytes": 415160
+  "totalBytes": 2718029,
+  "totalGzipBytes": 707413
 }
