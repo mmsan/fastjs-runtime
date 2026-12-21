@@ -165,53 +165,6 @@ export function getFunNameFromException() {
 }
 
 /**
- * Send a message to the iPad serial-port task and wait for a response
- * @param {string|object} msgOrType - Task type or message object
- * @param {number} [timeout] - Response timeout in milliseconds
- * @param {object} [options] - Serial send options
- * @param {boolean} [options.ignoreMissingPort=false] - Skip an absent device during background work
- * @returns {Promise<*>} Task response, or undefined on serial failure, timeout, or a one-way task
- */
-export async function sendIpadTask(msgOrType, timeout = 20000, {ignoreMissingPort = false} = {}) {
-  // let port = 'vid_303A&pid_1001'
-  let port = 'vid_1A86&pid_7523'
-  if(_.isString(msgOrType)) msgOrType = {type: msgOrType}
-  if(!msgOrType.type) {
-    f.error(f.t('sendIpadTask 未指定 type'), true)
-    return
-  }
-  
-  if(msgOrType.type === 'refresh') {
-    await f.emit('sendSerial', {port, data: '|', ignoreMissingPort})
-    return
-  }
-  if(msgOrType.type === 'close') {
-    await f.emit('sendSerial', {port, data: 'close', ignoreMissingPort})
-    return
-  }
-  if(msgOrType.type === 'input') {
-    await f.emit('sendSerial', {port, data: '0', ignoreMissingPort})
-    return
-  }
-  const sent = await f.emit('sendSerial', {port, data: '1', ignoreMissingPort})
-  if(sent?.sent === false) return
-  let tid = _.uniqueId()
-  msgOrType.tid = tid
-  f.__msgToIpadTask = msgOrType
-  
-  let t_ = new Date()
-  while (!_.has(f.__msgsFromIpadTask, tid)) {
-    
-    if(new Date() - t_ > timeout) {
-      return
-    }
-    await f.sleep(1120)
-  }
-  
-  return _.get(f.__msgsFromIpadTask, tid)
-}
-
-/**
  * Create a new Error using an existing Error's message and stack
  * @param {Error} originalError - Original Error object
  * @param {string} [newMessage] - New error message; if omitted, use the original error's message

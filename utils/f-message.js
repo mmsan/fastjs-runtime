@@ -406,7 +406,7 @@ export function error(msg, isShow = true, tag) {
 }
 
 /**
- * Displays informational output and persists identified script messages as Host INFO logs.
+ * Displays informational output and requests Host INFO logging with an optional script ID.
  * @param {*} msg - Message content
  * @param {boolean} [isShow=false] - Whether to display immediately
  * @param {string} [tag] - Message tag. Existing calls may pass a message options object.
@@ -421,7 +421,7 @@ export function log(msg, isShow, tag, isFromSelf) {
   const identity = currentScriptIdentity()
   sendInfo()
   info(msg, isShow, tag, isFromSelf)
-  sendInfo(identity)
+  sendInfo({scriptLog: true, identity})
 }
 
 let infoList = []
@@ -530,7 +530,7 @@ let tagCurrent
 let isShowInfo
 let infoShowTime
 
-function sendInfo(identity) {
+function sendInfo({scriptLog, identity} = {}) {
   if(_.size(infoList) === 0) {
     return
   }
@@ -539,7 +539,8 @@ function sendInfo(identity) {
   content = _.replace(content, /\n{4,}/g, '\n\n\n')
   sendToFast({
     type: 'info',
-    ...(identity?.scriptId ? {scriptLog: true, scriptId: identity.scriptId, sourceId: scriptIdentityDisplayId(identity)} : {}),
+    ...(scriptLog ? {scriptLog: true} : {}),
+    ...(identity?.scriptId ? {scriptId: identity.scriptId, sourceId: scriptIdentityDisplayId(identity)} : {}),
     tag: tagCurrent,
     isLaterDisplay: !isShowInfo,
     content,

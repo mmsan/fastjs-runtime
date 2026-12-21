@@ -1,13 +1,5 @@
 defaultLocale: zh-CN
 text:
-  sendIpadTask 未指定 type:
-    en: sendIpadTask type was not specified
-    zh-TW: sendIpadTask 未指定 type
-    es: No se especificó type en sendIpadTask
-    ja: sendIpadTask で type が指定されていません
-    de: In sendIpadTask wurde kein type angegeben
-    fr: type n’a pas été spécifié dans sendIpadTask
-    ko: "sendIpadTask에 type이 지정되지 않았습니다"
   进度:
     en: Progress
     zh-TW: 進度
