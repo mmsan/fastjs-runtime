@@ -730,7 +730,7 @@ defineExpose({ refresh })
             <ElButton class="device-toolbar-action" size="small" type="danger" plain :disabled="blocked" @click="askDelete(selected)"><DeviceToolbarIcon name="delete" />{{ t(pauseAvailable ? 'deleteConnection' : 'revoke') }}</ElButton>
           </template>
         </nav>
-        <div class="device-detail-content" :class="{ 'device-detail-overview': overviewAddresses.length }">
+        <div class="device-detail-content">
         <article v-if="selected && !showingGuide && !showingConnection" class="device-row">
           <div v-if="nameEditable && scopesAvailable && scopeEdit?.id === selected.id" class="device-inline-name">
             <label for="api-device-connection-name">{{ t('connectionName') }}</label>
@@ -904,9 +904,8 @@ defineExpose({ refresh })
 .device-list-item.selected,.device-list-item.selected:hover{background:var(--selection);border-color:var(--accent)}
 .device-list-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .device-detail{display:flex;flex-direction:column;min-height:0;min-width:0}.device-detail-content{padding:0 28px 28px;overflow:auto;min-height:0;min-width:0;flex:1}.device-row,.device-form{display:grid;gap:16px;min-width:0}.device-row h2{overflow-wrap:anywhere;font-size:20px}.device-row h3{font-size:13px;color:var(--muted)}
-.device-detail-overview{display:flex;flex-direction:column}
-.device-lan-addresses{align-self:flex-end;margin-block-start:auto;padding-block-start:24px;max-width:100%;text-align:end;color:var(--secondary)}
-.device-lan-addresses h3{font-size:12px;font-weight:600;margin:0 0 5px}
+.device-lan-addresses{margin-block-start:16px;color:var(--secondary);overflow-wrap:anywhere}
+.device-lan-addresses h3{font-size:12px;font-weight:600;line-height:21px;margin:0 0 5px}
 .device-lan-addresses ul{display:grid;gap:3px;list-style:none;margin:0;padding:0;font-size:12px}
 .device-row .el-tag{margin:2px 6px 2px 0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere}.device-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .device-delete-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}

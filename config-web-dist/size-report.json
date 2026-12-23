@@ -1,11 +1,11 @@
 {
-  "measuredAt": "2026-12-20T14:42:20.505Z",
+  "measuredAt": "2026-12-23T08:24:17.319Z",
   "method": "Actual emitted file bytes; individual gzip level 9; includes HTML, JS, CSS. No sourcemaps.",
   "files": [
     {
       "file": "api-device.html",
       "bytes": 1094,
-      "gzipBytes": 609
+      "gzipBytes": 610
     },
     {
       "file": "assets\\config-DWOP2JFE.js",
@@ -18,19 +18,19 @@
       "gzipBytes": 2071
     },
     {
-      "file": "assets\\devices-86Fp-GdR.css",
-      "bytes": 33308,
-      "gzipBytes": 5373
-    },
-    {
-      "file": "assets\\devices-B_TB4sOw.js",
-      "bytes": 205094,
-      "gzipBytes": 65233
+      "file": "assets\\devices-BRQKljbE.js",
+      "bytes": 205050,
+      "gzipBytes": 65215
     },
     {
       "file": "assets\\devices-D11zQA6Y.js",
       "bytes": 191814,
       "gzipBytes": 61947
+    },
+    {
+      "file": "assets\\devices-D8t1Y38V.css",
+      "bytes": 33197,
+      "gzipBytes": 5343
     },
     {
       "file": "assets\\devices-HuC8zFwJ.css",
@@ -48,14 +48,14 @@
       "gzipBytes": 254
     },
     {
-      "file": "assets\\style-DuLS7cbA.css",
-      "bytes": 141761,
-      "gzipBytes": 21970
-    },
-    {
       "file": "assets\\style-DXh5vQzL.js",
       "bytes": 745115,
       "gzipBytes": 221602
+    },
+    {
+      "file": "assets\\style-DuLS7cbA.css",
+      "bytes": 141761,
+      "gzipBytes": 21970
     },
     {
       "file": "assets\\style-yRN2ZlWs.js",
@@ -68,6 +68,6 @@
       "gzipBytes": 621
     }
   ],
-  "totalBytes": 2718029,
-  "totalGzipBytes": 707413
+  "totalBytes": 2717874,
+  "totalGzipBytes": 707366
 }
