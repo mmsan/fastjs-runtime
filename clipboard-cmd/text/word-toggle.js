@@ -1,7 +1,7 @@
 /// 反义词切换
 // @id 5WsMlYxTmDivOrUzqbAJ5n
 
-import {configuredCycles, inputToggle, nextInCycle} from '../../utils/word-toggle.js'
+import {configuredCycles, inputToggle, nextInCycle, toggleSelection} from '../../utils/word-toggle.js'
 
 // @config wordGroups list<string>
 // @label 反义词切换
@@ -14,6 +14,8 @@ const cycles = configuredCycles(wordGroups)
 export function getCmds({text, isForCode}) {
   if (!cycles.size || !text || f.fast.hasPerfectMatch || !f.fast.currentWindow ||
       f.fast.currentWindow.process === 'fast') return
+  text = toggleSelection(text)
+  if (!text) return
   const lines = text.split(/\r?\n/)
   const word = lines[0]
   const cycle = cycles.get(word)

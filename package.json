@@ -1,6 +1,6 @@
 {
   "name": "fastjs-runtime",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "js for fast",
   "private": true,
   "type": "module",

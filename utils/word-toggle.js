@@ -41,6 +41,13 @@ function isSpreadsheetWindow({process, title} = {}) {
   return (name === 'soffice' || name === 'soffice.bin') && /(LibreOffice|OpenOffice) Calc\s*$/i.test(title)
 }
 
+/** Remove the spreadsheet row delimiter and reject selections spanning multiple cells. */
+export function toggleSelection(text) {
+  if (!isSpreadsheetWindow(f.fast.currentWindow ?? {})) return text
+  const cell = text.replace(/\r?\n$/, '')
+  return /[\r\n\t]/.test(cell) ? '' : cell
+}
+
 /** Paste and reselect text except where Shift+Left selects adjacent cells. */
 export function inputToggle(str) {
   const spreadsheet = isSpreadsheetWindow(f.fast.currentWindow ?? {})
