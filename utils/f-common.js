@@ -537,6 +537,63 @@ export function getCallPosition(without = 0) {
 
 let sep = `[, {}\\[\\]:;+=\\-()]`
 
+/** Recover a skipped member selection only for an unambiguous path without calls. */
+function jsMemberAtWord(line, word) {
+  if(!line.includes('.' + word) || line.includes('\n') || line.includes('//')) return
+  const token = new RegExp('(?<![\\w$])' + _.escapeRegExp(word) + '(?![\\w$])', 'g')
+  const match = token.exec(line)
+  if(!match || token.test(line)) return
+  const end = match.index + word.length
+  const prefix = line.slice(0, end)
+  if(/['"\x60]/.test(prefix) || /^\s*(?:\?\.)?\(/.test(line.slice(end))) return
+  const path = prefix.split(/[=(,]/).at(-1).trim().replace(/^(?:return|throw)\s+/, '')
+  if(/^[a-zA-Z_$][\w$]*(?:\??\.[a-zA-Z_$][\w$]*|\[(?:[a-zA-Z_$][\w$]*|\d+)\])+$/.test(path)) return path
+}
+
+/** Check local bindings in simple parameters and flat destructuring patterns. */
+function hasJsBinding(pattern, name) {
+  return pattern.split(',').some(part => {
+    const binding = part.split('=')[0].trim().replace(/^[{\[]\s*|\s*[}\]]$/g, '')
+    return binding.replace(/^(?:\.\.\.|[a-zA-Z_$][\w$]*\s*:)\s*/, '') === name
+  })
+}
+
+/** Recover a block header when the editor expands straight from parameters to the body. */
+function jsBlockBinds(line, name) {
+  if(!/^[a-zA-Z_$][\w$]*$/.test(name) || !line.endsWith('{') || line.includes('\n')) return false
+  const header = f.encodeQuotes(line)
+  if(header.includes('//')) return false
+  const arrow = header.match(/(?:\(([^()]*)\)|([a-zA-Z_$][\w$]*))\s*=>\s*\{$/)
+  if(arrow) return hasJsBinding(arrow[1] ?? arrow[2], name)
+  const loop = header.match(/^for\s*(?:await\s*)?\(\s*(?:const|let|var)\s+(.+?)\s+(?:in|of)\s+/)
+  if(loop) return hasJsBinding(loop[1], name)
+  const fn = header.match(/^(.+?)\s*\(([^()]*)\)\s*\{$/)
+  if(!fn) return false
+  const [, head, args] = fn
+  if(/^(?:if|while|switch|for|with)$/.test(head)) return false
+  if(/^(?:export\s+(?:default\s+)?)?(?:async\s+)?function\b\s*\*?\s*[\w$]*$/.test(head) ||
+    /^(?:static\s+)?(?:async\s+)?[a-zA-Z_$][\w$]*$/.test(head) || /^}\s*catch$/.test(head)) {
+    return hasJsBinding(args, name)
+  }
+  return false
+}
+
+/** An assignment elsewhere in the expression does not assign the selected variable. */
+function jsAssignsTarget(text, name) {
+  if(!name || !text.includes('=')) return false
+  const code = f.encodeQuotes(text).split('//')[0]
+  const target = '(?<![\\w$])' + _.escapeRegExp(f.encodeQuotes(name))
+  const member = /(?:\.[\w$]+|\[[\w$]+\])*/.source
+  const assignment = /\s*(?:[+*/%&|^-]|&&|\|\||\?\?|\*\*|<<|>>>?)?=(?![=>])/.source
+  return new RegExp(target + member + assignment).test(code)
+}
+
+/** Match the left side of a declaration or a destructuring reassignment. */
+function jsDestructures(text, name) {
+  const declaration = text.match(/^(?:(?:let|var|const)\s+|\(\s*)?(\{[^{}]*\}|\[[^\[\]]*\])\s*=(?![=>])/)
+  return declaration && hasJsBinding(f.encodeQuotes(declaration[1]), name)
+}
+
 /**
  * Infer a variable name from the current editing context
  * @returns {Promise<object>} Inferred variable name, placement flags, selection count, and last selected text
@@ -585,7 +642,11 @@ export async function getVarName() {
   let varNameFirst
   let line = await f.ctrlC()
   let lineEncode = f.encodeString(line)
+  const js = f.isJs()
+  const sourceLine = js ? _.trim(line) : ''
+  let expansions = 0
   let {n} = await f.ctrlWUntil(async t => {
+    expansions++
     
     if(['rs', 'java'].includes(f.editCodeType)) {
       t = _.replace(t, /(?<!:)::(?!:)/g, v => {
@@ -623,7 +684,7 @@ export async function getVarName() {
             _.startsWith(t, last + '.') || // a.b.c ➞ a.b
             new RegExp(`(${sep}\\s*|^)${_.escapeRegExp(last)}($|\\s*${sep})`, 'g').test(t)) {
             setVarName(last, false)
-            if(new RegExp(`^.*(\\b|^|\\s)${_.escapeRegExp(last)}\\s*(?<![!=><])=(?![=>])`, 'g').test(t)) {
+            if(!js && new RegExp(`^.*(\\b|^|\\s)${_.escapeRegExp(last)}\\s*(?<![!=><])=(?![=>])`, 'g').test(t)) {
               setPositionIsAfter()
             }
           }
@@ -634,14 +695,17 @@ export async function getVarName() {
         setPositionIsAfter()
       }
       let firstLine = _.first(_.split(t, /\r?\n/g))
-      let isAssignment = new RegExp(`\\b${_.escapeRegExp(varName)}\\b.*[^><=!]=(?![=>])`, 'g').test(firstLine)
-      if(varName && (
-        isAssignment
-      )) {
+      let isAssignment = js ? jsAssignsTarget(firstLine, varName) :
+        new RegExp(`\\b${_.escapeRegExp(varName)}\\b.*[^><=!]=(?![=>])`, 'g').test(firstLine)
+      if(varName && isAssignment) {
         setPositionIsAfter()
       }
       if(!firstWord && /^[a-zA-Z$_][a-zA-Z$0-9_]*$/g.test(t)) {
         firstWord = t
+        // A later expansion may contain the entire parameter list instead of the binding.
+        if(js && expansions === 1 && (jsBlockBinds(sourceLine, t) || jsDestructures(sourceLine, t))) {
+          setVarName(t)
+        }
       }
       
       let withMid = `[${last}]`
@@ -877,9 +941,11 @@ export async function getVarName() {
     }
     // Skip the single-line case
     if(/\r?\n.*\r?\n/g.test(t) && !last?.includes('\n')) {
-      do {
+      // With no selection Ctrl+C can keep returning the current line plus a newline.
+      for(let i = 0; i < expansions; i++) {
         await f.ctrlShiftW(1)
-      }while ((await f.ctrlC()).includes('\n'))
+        if(!(await f.ctrlC()).includes('\n')) break
+      }
       return true
     }
     
@@ -906,7 +972,7 @@ export async function getVarName() {
         }
       }
       
-      if(varName && new RegExp(`^\\s*(let|var|const)\\s+\\{(|.+,\\s*)${_.escapeRegExp(varName)}(|\\s*,\\s*.+)\\}`, 'g').test(t)) {
+      if(!js && varName && new RegExp(`^\\s*(let|var|const)\\s+\\{(|.+,\\s*)${_.escapeRegExp(varName)}(|\\s*,\\s*.+)\\}`, 'g').test(t)) {
         setPositionIsAfter()
       }
     }
@@ -921,13 +987,19 @@ export async function getVarName() {
   
   
   isInCtrlW = false
+  if(js && firstWord && varName === firstWord) {
+    const member = jsMemberAtWord(sourceLine, firstWord)
+    if(member) setVarName(member)
+  }
   let lastEncode = f.encodeString(last)
   // if(_.includes(_.trim(last), '\n') &&
   //   !/(\|\||&&|[+\-*/\\=])\s*(\r?\n|$)/g.test(last) &&
   //   !/^\s*(if|switch)\b/g.test(last)) { // Code block
   //   setPositionIsAfter()
   // }
-  let isDefine = new RegExp(`^.*\\b${_.escapeRegExp(varName)}\\b(\\s*,\\s*[a-zA-Z$_][a-zA-Z$0-9_]*)*[}\\]]?\\s*[+*\/-]?(?<![!=><])=(?![=>])`, 'g').test(last)
+  const isDefine = js
+    ? [sourceLine, _.trim(last)].some(text => jsAssignsTarget(text, varName) || jsDestructures(text, varName))
+    : new RegExp(`^.*\\b${_.escapeRegExp(varName)}\\b(\\s*,\\s*[a-zA-Z$_][a-zA-Z$0-9_]*)*[}\\]]?\\s*[+*\/-]?(?<![!=><])=(?![=>])`, 'g').test(last)
   let isEntireVarName = varName && !_.includes(f.encodeString(varName), ' ')
   // let xxx = 123
   //      └── Next line xxx
@@ -946,7 +1018,10 @@ export async function getVarName() {
   varName = varName || ''
   // function fn(xxx)
   //              └── Next line xxx
-  if(isArgOfDefineFun(last, varName)) {
+  // Expanding from a parameter can skip the header and select the entire function.
+  if(isArgOfDefineFun(last, varName) || (js && jsBlockBinds(sourceLine, varName)) ||
+    (varName && js && /^\s*(?:export\s+(?:default\s+)?)?(?:async\s+)?function\b.*\)\s*\{\s*$/.test(line) &&
+      isArgOfDefineFun(line, varName))) {
     if(!isAfter) {
       setPositionIsAfter()
     }
@@ -962,11 +1037,13 @@ export async function getVarName() {
   // (varName = )
   // while ((matchArr = regex.exec(all)) != null) {
   //         └── Next line matchArr
-  if(!isAfterLine && f.isJs() && new RegExp(`^.*\\(.*\\b${_.escapeRegExp(varName)}\\s*=(?![=>])`, 'g').test(last)) {
+  const isReturn = js && /^return\b/.test(sourceLine)
+  if(!isAfterLine && js && !isReturn && new RegExp(`^.*\\(.*\\b${_.escapeRegExp(varName)}\\s*=(?![=>])`, 'g').test(last)) {
     setPositionIsAfter()
     isAfterLine = true
   }
   let isNewLine = false
+  if(isReturn && !isAfterLine && isAfter) setPositionIsAfter(false)
   if(varName !== 'this' && _.includes(f.keywords(), varName)) {
     isNewLine = true
     varName = ''
@@ -1070,7 +1147,7 @@ function isArgOfDefineFun(all, arg) {
   }
   
   if(arg) {
-    args = _.replace(args, /(\.\.\.|[\[\]{}])/g, '')
+    args = _.trim(_.replace(args, /(\.\.\.|[\[\]{}])/g, ''))
     args = _.split(args, /\s*,\s*/g)
     if(!_.includes(args, arg)) {
       return false

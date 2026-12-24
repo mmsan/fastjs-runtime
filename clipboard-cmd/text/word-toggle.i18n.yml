@@ -1,0 +1,20 @@
+config:
+  wordGroups:
+    label:
+      zh-CN: 反义词切换
+      zh-TW: 反義詞切換
+      en: Toggle opposites
+      ja: 対義語の切り替え
+      es: Alternar antónimos
+      de: Gegensatzpaare wechseln
+      fr: Alterner les contraires
+      ko: 반의어 전환
+    desc:
+      zh-CN: 每项一组，用空格分隔，例如“显示 隐藏”或“低 中 高”。按顺序循环，英文兼容首字母大小写和全大写。清空列表可关闭本脚本的切换。
+      zh-TW: 每項一組，以空格分隔，例如「顯示 隱藏」或「低 中 高」。依序循環，英文支援首字母大小寫及全大寫。清空清單可停用此切換。
+      en: Enter one space-separated group per item, e.g. “show hide” or “low medium high”. Words cycle in order and support initial capitals and uppercase. Clear the list to disable switching.
+      ja: 「表示 非表示」「低 中 高」のように、項目ごとにスペースで区切って入力します。英単語の頭文字や全体の大文字表記にも対応し、順番に切り替えます。リストを空にすると無効になります。
+      es: Escribe un grupo por elemento, como «mostrar ocultar» o «bajo medio alto». Se alternan en orden y admiten mayúscula inicial y mayúsculas completas. Vacía la lista para desactivar la función.
+      de: Pro Eintrag eine Gruppe wie „zeigen ausblenden“ oder „niedrig mittel hoch“. Die Wörter wechseln der Reihe nach. Auch mit großem Anfangsbuchstaben oder in Großbuchstaben. Zum Deaktivieren die Liste leeren.
+      fr: Saisissez un groupe par élément, comme « afficher masquer » ou « bas moyen haut ». Les mots défilent dans l’ordre avec prise en charge de la majuscule initiale et des capitales. Videz la liste pour désactiver cette fonction.
+      ko: 항목마다 “표시 숨김” 또는 “낮음 중간 높음”처럼 공백으로 구분하세요. 영어는 첫 글자 또는 전체가 대문자인 경우도 지원하며 순서대로 전환합니다. 목록을 비우면 전환이 꺼집니다.

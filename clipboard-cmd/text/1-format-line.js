@@ -44,8 +44,8 @@ export const getCmds = ({isForCode, text, textTrimEnd, lines}) => {
           v_ = _.replace(v_, /[└─┼ㅡ]/g, '-')
           return _.trimEnd(v_, '-')+'---'
         }
-
-
+        
+        
         let r = _.repeat('-', _.floor(f.getWidth(v)))
         return _.trimEnd(r, '-')+'---'
       })
