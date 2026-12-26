@@ -1,7 +1,7 @@
 import http from 'node:http'
 import os from 'node:os'
 import {isIP} from 'node:net'
-import {isApiLoopback, normalizeApiIP, apiIPList, apiIPv4Pattern} from './api-access.js'
+import {isApiLoopback, isApiLAN, normalizeApiIP, apiIPList, apiIPv4Pattern} from './api-access.js'
 
 /** Route-independent listener selection; source authorization remains per request. */
 export function apiInterfaceMatches(item, peers) {
@@ -40,25 +40,31 @@ export function apiInterfaceBindAddress(item) {
 }
 
 /** Keep discovery stable. Additional listeners never fall back to another port. */
-export function createApiListeners({port, handler, allowedIPs, tlsAddresses = () => [], createServer = handler => http.createServer(handler), report = () => {}}) {
+export function createApiListeners({port, handler, allowedIPs, tlsAddresses = () => [], itemHttpAddress = () => null,
+  createServer = handler => http.createServer(handler), report = () => {}}) {
   const servers = new Map(), failures = new Set()
-  let stopped = false
+  let stopped = false, itemsOnly = null
   const refresh = () => {
     if(stopped) return
     let peers = []
     try { peers = allowedIPs() } catch {}
     let secureAddresses = new Set()
     try {secureAddresses = new Set(tlsAddresses().map(address => normalizeApiIP(address)).filter(Boolean))} catch {}
+    const itemAddress = itemHttpAddress()
     const wanted = new Set(['::1'])
     let interfaces = {}
-    try {if(peers.length || secureAddresses.size) interfaces = os.networkInterfaces(); failures.delete('interfaces')} catch {
+    try {if(peers.length || secureAddresses.size || itemAddress) interfaces = os.networkInterfaces(); failures.delete('interfaces')} catch {
       if(!failures.has('interfaces')) {failures.add('interfaces');report()}
     }
+    itemsOnly = null
     for(const addresses of Object.values(interfaces)) for(const item of addresses || []) {
       if(apiInterfaceMatches(item, peers) || !item.internal && secureAddresses.has(normalizeApiIP(item.address, true))) {
         const address = apiInterfaceBindAddress(item)
         if(address) wanted.add(address)
         else if(!failures.has('scope')) {failures.add('scope');report()}
+      } else if(itemAddress && !item.internal && item.address === itemAddress && isIP(itemAddress) === 4 && isApiLAN(itemAddress)) {
+        itemsOnly = itemAddress
+        wanted.add(itemAddress)
       }
     }
     for(const address of failures) if(!['interfaces', 'scope'].includes(address) && !wanted.has(address)) failures.delete(address)
@@ -68,7 +74,13 @@ export function createApiListeners({port, handler, allowedIPs, tlsAddresses = ()
       server.closeAllConnections()
     }
     for(const address of wanted) if(!servers.has(address)) {
-      const server = createServer(handler)
+      // A listener added solely for item management must never expose API, pairing, or configuration routes.
+      const server = createServer((request, response) => {
+        if(!stopped && servers.get(address) === server && (itemsOnly !== address || request.url?.startsWith('/items/')))
+          return handler(request, response)
+        response.writeHead(404, {'Cache-Control':'no-store', 'Connection':'close'})
+        response.end()
+      })
       servers.set(address, server)
       server.on('error', () => {
         if(servers.get(address) === server) servers.delete(address)
@@ -83,7 +95,25 @@ export function createApiListeners({port, handler, allowedIPs, tlsAddresses = ()
   const timer = setInterval(refresh, 2000)
   timer.unref()
   refresh()
-  return {refresh, close() {
+  /** Confirm the exact bound socket before the PC displays a mobile login code. */
+  async function readyForItems(address) {
+    const server = servers.get(address)
+    if(stopped || !server) return false
+    if(!server.listening) await new Promise(resolve => {
+      const timeout = setTimeout(finish, 1500)
+      const events = ['listening', 'error', 'close']
+      function finish() {
+        clearTimeout(timeout)
+        for(const event of events) server.removeListener(event, finish)
+        resolve()
+      }
+      for(const event of events) server.once(event, finish)
+    })
+    if(stopped || servers.get(address) !== server || !server.listening) return false
+    const bound = server.address()
+    return bound?.address === address && bound.port === port
+  }
+  return {refresh, readyForItems, close() {
     stopped = true
     clearInterval(timer)
     for(const server of servers.values()) {server.close();server.closeAllConnections()}

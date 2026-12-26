@@ -1,16 +1,26 @@
 {
-  "measuredAt": "2026-12-23T08:24:17.319Z",
+  "measuredAt": "2026-12-26T04:21:29.062Z",
   "method": "Actual emitted file bytes; individual gzip level 9; includes HTML, JS, CSS. No sourcemaps.",
   "files": [
     {
       "file": "api-device.html",
-      "bytes": 1094,
-      "gzipBytes": 610
+      "bytes": 1424,
+      "gzipBytes": 670
     },
     {
-      "file": "assets\\config-DWOP2JFE.js",
-      "bytes": 326760,
-      "gzipBytes": 96897
+      "file": "assets\\browser-BgDJqkFe.js",
+      "bytes": 42779,
+      "gzipBytes": 16373
+    },
+    {
+      "file": "assets\\browser-Dh4WAoZV.css",
+      "bytes": 20562,
+      "gzipBytes": 2971
+    },
+    {
+      "file": "assets\\config-ChQheMdC.js",
+      "bytes": 325800,
+      "gzipBytes": 96326
     },
     {
       "file": "assets\\config-hFD4Za9n.css",
@@ -18,24 +28,24 @@
       "gzipBytes": 2071
     },
     {
-      "file": "assets\\devices-BRQKljbE.js",
-      "bytes": 205050,
-      "gzipBytes": 65215
+      "file": "assets\\css-vars-CBmBQdzY.css",
+      "bytes": 67143,
+      "gzipBytes": 10286
     },
     {
-      "file": "assets\\devices-D11zQA6Y.js",
-      "bytes": 191814,
-      "gzipBytes": 61947
+      "file": "assets\\css-vars-D8RyOYzB.js",
+      "bytes": 877644,
+      "gzipBytes": 253904
     },
     {
-      "file": "assets\\devices-D8t1Y38V.css",
-      "bytes": 33197,
-      "gzipBytes": 5343
+      "file": "assets\\devices-B1VB_5Hx.js",
+      "bytes": 162513,
+      "gzipBytes": 48294
     },
     {
-      "file": "assets\\devices-HuC8zFwJ.css",
-      "bytes": 29334,
-      "gzipBytes": 4673
+      "file": "assets\\devices-Di0pjk8h.css",
+      "bytes": 12636,
+      "gzipBytes": 2666
     },
     {
       "file": "assets\\fastgoto-DlXYAD5u.ico",
@@ -48,26 +58,41 @@
       "gzipBytes": 254
     },
     {
-      "file": "assets\\style-DXh5vQzL.js",
-      "bytes": 745115,
-      "gzipBytes": 221602
+      "file": "assets\\items-Bt_q1-Jt.js",
+      "bytes": 272677,
+      "gzipBytes": 89687
     },
     {
-      "file": "assets\\style-DuLS7cbA.css",
-      "bytes": 141761,
-      "gzipBytes": 21970
+      "file": "assets\\items-CW1xTIZF.css",
+      "bytes": 96793,
+      "gzipBytes": 15723
     },
     {
-      "file": "assets\\style-yRN2ZlWs.js",
-      "bytes": 745395,
-      "gzipBytes": 221646
+      "file": "assets\\style-BEUBHe32.css",
+      "bytes": 77168,
+      "gzipBytes": 12762
+    },
+    {
+      "file": "assets\\style-YIK-AzRv.js",
+      "bytes": 33532,
+      "gzipBytes": 10845
+    },
+    {
+      "file": "assets\\validator-Cw8bEyyq.js",
+      "bytes": 1201,
+      "gzipBytes": 624
     },
     {
       "file": "index.html",
-      "bytes": 1094,
-      "gzipBytes": 621
+      "bytes": 1345,
+      "gzipBytes": 668
+    },
+    {
+      "file": "items.html",
+      "bytes": 1491,
+      "gzipBytes": 678
     }
   ],
-  "totalBytes": 2717874,
-  "totalGzipBytes": 707366
+  "totalBytes": 2291968,
+  "totalGzipBytes": 569319
 }

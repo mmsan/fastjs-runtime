@@ -22,3 +22,11 @@ Configuration declaration, type, required/reset and reload rules live in the [au
 The separate cross-language integration delivery also verified the mounted page with the actual Node controller/HTTP and C# session modules. Its local snapshot harness is not a portable frontend unit test and is not included here. It did not start a production Host or read its settings. Unit/module tests are not a live named-pipe handshake acceptance claim.
 
 The enabled marker reflects verified server state. Unsaved toggle state is shown separately. Session continuation preserves drafts and never replays writes. A content hash is used only for cache correctness, not script approval.
+
+## Inventory
+
+`items.html` is a separate entry in the same Vue and Element Plus build. Open it from FastGoTo so the page receives an inventory-only desktop session. The Host owns inventory, hardware operations, pinyin keys and stock movements. The browser keeps unsubmitted edits in memory and never retries a write. Review stale or uncertain stock changes against the refreshed history.
+
+The desktop's Phone access dialog can enable a short-lived LAN connection. The QR code contains only the address. Enter the one-time code separately on the phone. HTTPS requires an eligible existing TLS endpoint. HTTP requires explicit confirmation and carries unencrypted traffic. Closing the Host inventory window or choosing Stop sharing ends phone access. Mobile clients cannot pair devices, create boxes or delete records.
+
+The Host renderer and icon picker share Element Plus identifiers. When updating the pinned icon package, run `node scripts/export-item-icons.mjs <output.json>` and review the resulting path data before updating the Host resource. Custom images are rasterized to bounded PNGs before upload.

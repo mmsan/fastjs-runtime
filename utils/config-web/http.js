@@ -17,6 +17,11 @@ import {isFileViewReference} from './unidentified.js'
 
 const COOKIE = 'fastgoto_config_session'
 const DEVICE_COOKIE = 'fastgoto_api_device_session'
+const ITEMS_COOKIE = 'fastgoto_items_session'
+const ITEMS_LIMIT = 160 * 1024
+const ITEM_REJECTIONS = new Set(['DEVICE_OFFLINE', 'DEVICE_UNAVAILABLE', 'INVALID_ITEM', 'INVALID_QUANTITY',
+  'INSUFFICIENT_STOCK', 'DUPLICATE_CODE', 'ITEM_IN_BATCH', 'LIMIT_EXCEEDED', 'INVALID_ICON', 'UNKNOWN_ACTION', 'DEVICE_UNCONFIRMED'])
+const ITEMS_RECOVERY_HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>FastGoTo</title></head><body><main role="alert"><p>Close this window and reopen item management from FastGoTo.</p><p lang="zh-CN">请关闭此窗口，然后从 FastGoTo 重新打开物品管理。</p></main></body></html>'
 const BODY_LIMIT = 2 * 1024 * 1024
 const STATIC_LIMIT = 8 * 1024 * 1024
 const TOKEN = /^[A-Za-z0-9_-]{43}$/
@@ -77,9 +82,9 @@ const BOOTSTRAP_SCRIPT = String.raw`(() => {
   }).then(async response => {
     if(!response.ok) throw new Error('Sign-in failed');
     const session = await response.json();
-    if(session?.authenticated !== true || (session.entry !== undefined && session.entry !== 'apiDevices')) throw new Error('Invalid page entry');
+    if(session?.authenticated !== true || ![undefined,'apiDevices','items'].includes(session.entry)) throw new Error('Invalid page entry');
     if(session.entry === 'apiDevices' && session.windowManaged) await new Promise(resolve => window.setTimeout(resolve, 2500));
-    window.location.replace(session.entry === 'apiDevices' ? '/config/api-device.html' : '/config/');
+    window.location.replace(session.entry === 'items' ? '/config/items.html' : session.entry === 'apiDevices' ? '/config/api-device.html' : '/config/');
   }).catch(() => {
     showError('Sign-in could not be completed. Open this page again from FastGoTo.');
   }).finally(() => {
@@ -186,7 +191,8 @@ export class ConfigSessions extends EventEmitter {
 
   issueBootstrapTicket(origin, {initialScriptId,initialReviewIds,initialFieldKey,windowManaged=false,entry} = {}) {
     canonicalOrigin(origin)
-    if(entry!==undefined && entry!=='apiDevices')fail(400,'BAD_REQUEST')
+    if(entry!==undefined && entry!=='apiDevices' && entry!=='items')fail(400,'BAD_REQUEST')
+    if(entry==='items' && (!windowManaged || initialScriptId!==undefined || initialFieldKey!==undefined || initialReviewIds!==undefined))fail(400,'BAD_REQUEST')
     if(initialScriptId!==undefined && !isId(initialScriptId)&&!isFileViewReference(initialScriptId))fail(400,'BAD_REQUEST')
     if(initialFieldKey!==undefined && (!initialScriptId || typeof initialFieldKey!=='string' || !initialFieldKey || initialFieldKey.length>200 || ['__proto__','constructor','prototype'].includes(initialFieldKey)))fail(400,'BAD_REQUEST')
     if(initialReviewIds!==undefined && (!Array.isArray(initialReviewIds)||initialReviewIds.length>20000||!initialReviewIds.every(isId)||new Set(initialReviewIds).size!==initialReviewIds.length))fail(400,'BAD_REQUEST')
@@ -222,7 +228,7 @@ export class ConfigSessions extends EventEmitter {
   restore(token, origin, csrfToken, expiresAt, windowManaged=false, entry) {
     this.#prune()
     if(this.#disposed || !TOKEN.test(token || '') || !TOKEN.test(csrfToken || '') || !Number.isSafeInteger(expiresAt) || expiresAt <= this.#now() || expiresAt > this.#now() + this.#sessionTtlMs) return null
-    if(entry!==undefined && entry!=='apiDevices' || entry==='apiDevices' && !windowManaged)return null
+    if(entry!==undefined && (!['apiDevices','items'].includes(entry) || !windowManaged))return null
     const key = digest(token)
     const previous=this.#sessions.get(key)
     if(previous && previous.entry!==entry)return null
@@ -260,7 +266,7 @@ function rawHeader(req, name, required = false) {
   return values[0]
 }
 
-function securityHeaders(ctx) {
+function securityHeaders(ctx, itemsPage = false) {
   ctx.set('Cache-Control', 'no-store')
   ctx.set('Pragma', 'no-cache')
   ctx.set('Referrer-Policy', 'no-referrer')
@@ -269,7 +275,8 @@ function securityHeaders(ctx) {
   ctx.set('Cross-Origin-Resource-Policy', 'same-origin')
   ctx.set('Cross-Origin-Opener-Policy', 'same-origin')
   ctx.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
-  ctx.set('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'")
+  const images = itemsPage ? "'self' data: blob:" : "'self'"
+  ctx.set('Content-Security-Policy', `default-src 'none'; script-src 'self'; style-src 'self'; img-src ${images}; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'`)
   ctx.remove('Access-Control-Allow-Origin')
   ctx.remove('Access-Control-Allow-Credentials')
 }
@@ -302,7 +309,12 @@ function cookieToken(req, name=COOKIE) {
   return TOKEN.test(value) ? value : null
 }
 
-function setCookie(ctx, session, origin, name=session?.entry==='apiDevices'?DEVICE_COOKIE:COOKIE) {
+/** Keep independent managed-window identities even when all tools share a browser profile. */
+function cookieFor(entry) {
+  return entry === 'items' ? ITEMS_COOKIE : entry === 'apiDevices' ? DEVICE_COOKIE : COOKIE
+}
+
+function setCookie(ctx, session, origin, name=cookieFor(session?.entry)) {
   const secure = origin.startsWith('https:') ? '; Secure' : ''
   // The window proof survives sleep in an HttpOnly browser-session cookie; it never authorizes an expired data lease.
   const value = session ? `${name}=${session.token}${session.windowManaged?'':`; Max-Age=${Math.max(1, Math.floor((session.expiresAt - Date.now()) / 1000))}`}` : `${name}=; Max-Age=0`
@@ -382,7 +394,7 @@ export function parseStrictJson(text) {
   return JSON.parse(text)
 }
 
-async function readJson(ctx) {
+async function readJson(ctx, limit = BODY_LIMIT) {
   const req = ctx.req
   const type = rawHeader(req, 'content-type', true)
   if(!/^application\/json(?:\s*;\s*charset\s*=\s*(?:utf-8|"utf-8"))?\s*$/i.test(type)) fail(415, 'UNSUPPORTED_MEDIA_TYPE')
@@ -390,7 +402,7 @@ async function readJson(ctx) {
   if(encoding && encoding.toLowerCase() !== 'identity') fail(415, 'UNSUPPORTED_MEDIA_TYPE')
   const length = rawHeader(req, 'content-length')
   if(length !== undefined && !/^(?:0|[1-9][0-9]*)$/.test(length)) fail(400, 'BAD_REQUEST')
-  if(length !== undefined && Number(length) > BODY_LIMIT) {
+  if(length !== undefined && Number(length) > limit) {
     ctx.set('Connection', 'close')
     fail(413, 'BODY_TOO_LARGE')
   }
@@ -421,7 +433,7 @@ async function readJson(ctx) {
     }
     function data(chunk) {
       size += chunk.length
-      if(size > BODY_LIMIT) return finish(new HttpError(413, 'BODY_TOO_LARGE'))
+      if(size > limit) return finish(new HttpError(413, 'BODY_TOO_LARGE'))
       chunks.push(chunk)
     }
     function end() { finish() }
@@ -502,6 +514,86 @@ async function serveStatic(ctx, root, pathname) {
   } finally { await handle?.close() }
 }
 
+/** Return only a validated inventory result, and keep PC navigation hints on the desktop. */
+function itemResponse(result, desktop) {
+  if(result?.rejected === 'UNAUTHENTICATED') fail(401, 'UNAUTHENTICATED')
+  if(result?.rejected === 'FORBIDDEN') fail(403, 'FORBIDDEN')
+  if(result?.rejected === 'STALE_REVISION') fail(409, 'CONFLICT')
+  if(ITEM_REJECTIONS.has(result?.rejected)) fail(422, result.rejected)
+  if(result?.rejected !== undefined || typeof result?.state?.revision !== 'string' || !result.state.revision) fail(503, 'UNAVAILABLE')
+  if(desktop && typeof result.focusItemId === 'string' && /^[0-9a-f]{32}$/.test(result.focusItemId))
+    return {...result.state, focusItemId:result.focusItemId}
+  return desktop && result.picking === true ? {...result.state, picking:true} : result.state
+}
+
+/** Serve the built item entry and only assets explicitly referenced by that entry, never the configuration tree. */
+async function itemMobilePage(ctx, root, route) {
+  if(route === '/items/startup.css') {
+    ctx.set('Content-Type', 'text/css; charset=utf-8')
+    ctx.body = STARTUP_CSS
+    return
+  }
+  const shell = {method:'GET', set() {}}
+  await serveStatic(shell, root, '/config/items.html')
+  const html = shell.body.toString('utf8')
+  if(route === '/items/') {
+    ctx.set('Content-Type', 'text/html; charset=utf-8')
+    ctx.body = html.replaceAll('/config/', '/items/')
+    return
+  }
+  const match = /^\/items\/assets\/([A-Za-z0-9_-]+\.(?:js|css|ico|svg|png|woff2))$/.exec(route)
+  if(!match || !['href','src'].some(attr => html.includes(attr + '="/config/assets/' + match[1] + '"'))) fail(404, 'NOT_FOUND')
+  await serveStatic(ctx, root, '/config/assets/' + match[1])
+}
+
+/** A separate LAN namespace. Never use desktop cookies, bootstrap, pairing or API authorization. */
+async function itemMobileRequest(ctx, service, root) {
+  const req = ctx.req, route = req.url
+  securityHeaders(ctx, route === '/items/')
+  try {
+    if(!service.itemMobile || route.length > 200 || /[?#%\\]/.test(route)) fail(404, 'NOT_FOUND')
+    const access = service.itemMobile.capture(req)
+    const host = rawHeader(req, 'host', true)
+    const origin = rawHeader(req, 'origin')
+    const site = rawHeader(req, 'sec-fetch-site')
+    if(host !== new URL(access.origin).host || origin !== undefined && origin !== access.origin ||
+      site !== undefined && !['same-origin', 'none'].includes(site) ||
+      req.rawHeaders.some((name, i) => !(i % 2) && /^(?:auth$|authorization$|proxy-authorization$|forwarded$|x-forwarded-|x-real-ip$)/i.test(name)))
+      fail(403, 'FORBIDDEN')
+    const token = rawHeader(req, 'x-items-token')
+    if(['GET','HEAD'].includes(ctx.method)) {
+      if(token !== undefined) fail(400, 'BAD_REQUEST')
+      await itemMobilePage(ctx, root, route)
+      access.check()
+      return
+    }
+    if(ctx.method !== 'POST') fail(405, 'METHOD_NOT_ALLOWED')
+    requireOrigin(ctx, access.origin)
+    if(!['/items/login','/items/state','/items/change'].includes(route)) fail(404, 'NOT_FOUND')
+    const login = route === '/items/login', change = route === '/items/change'
+    if(login ? token !== undefined : !TOKEN.test(token || '')) fail(401, 'UNAUTHENTICATED')
+    const body = await readJson(ctx, change ? ITEMS_LIMIT : 1024)
+    if(login) {
+      if(Object.keys(body).length !== 1 || typeof body.code !== 'string' || !/^[0-9]{8}$/.test(body.code)) fail(400, 'BAD_REQUEST')
+      const result = await access.submit('itemMobileLogin', '', body)
+      if(result?.rejected !== undefined) fail(401, 'UNAUTHENTICATED')
+      const theme = await service.theme()
+      const locale = normalizeHostLocale(await service.locale())
+      access.check()
+      ctx.body = {token:result.token, expiresAt:result.expiresAt, theme:theme === 'dark' ? 'dark' : 'light', locale}
+      return
+    }
+    if(change ? typeof body.revision !== 'string' || typeof body.action !== 'string' : Object.keys(body).length) fail(400, 'BAD_REQUEST')
+    const result = await access.submit(change ? 'itemMobileChange' : 'itemMobileState', token, body)
+    ctx.body = itemResponse(result, false)
+  } catch(error) {
+    const safe = scrubError(error)
+    ctx.status = safe.status
+    ctx.set('Content-Type', 'application/json; charset=utf-8')
+    ctx.body = {error:{code:safe.code}}
+  }
+}
+
 function safeChange(event) {
   if(!event || typeof event !== 'object') return null
   if(event.type==='open-request') {
@@ -561,6 +653,11 @@ export function createConfigMiddleware({service, sessions, staticRoot, origins, 
     const mode = typeof service.hostMode === 'function' ? await service.hostMode() : service.hostMode
     const hostMode = typeof mode === 'string' && /^[a-z-]{1,32}$/.test(mode) ? mode : 'unknown'
     const readOnly = hostMode === 'production' && service.host?.productionReady !== true
+    if(session.entry === 'items') {
+      if(!sessionAuthority || !session.windowManaged) fail(403, 'FORBIDDEN')
+      return {authenticated:true, entry:'items', continuation:true, windowManaged:true, csrfToken:session.csrfToken,
+        expiresAt:session.expiresAt, locale, theme:['light','dark','system'].includes(theme) ? theme : 'system', hostMode, readOnly}
+    }
     return {authenticated: true, ...(session.entry?{entry:session.entry}:{}), continuation: !!sessionAuthority, windowManaged:session.windowManaged===true, ...(session.entry!=='apiDevices'&&sessions.launch?.entry!=='apiDevices'&&sessions.launch?{openRequest:sessions.launch}:{}), csrfToken: session.csrfToken, expiresAt: session.expiresAt,
       locale, theme: ['light', 'dark', 'system'].includes(theme) ? theme : 'system', hostMode, readOnly,
       ...(session.initialScriptId?{initialScriptId:session.initialScriptId}:{}),...(session.initialFieldKey?{initialFieldKey:session.initialFieldKey}:{}),...(session.initialReviewIds?{initialReviewIds:session.initialReviewIds}:{}),
@@ -627,14 +724,19 @@ export function createConfigMiddleware({service, sessions, staticRoot, origins, 
 
   const middleware = async (ctx, next) => {
     const raw = ctx.req.url || ''
+    if(raw.startsWith('/items/')) return itemMobileRequest(ctx, service, staticRoot)
     const externalPath = raw.split('?')[0]
     const deviceRoute = externalPath==='/api/device-authorization' || externalPath.startsWith('/api/device-authorization/')
     const devicePage = externalPath==='/config/api-device.html'
-    const rawPath = deviceRoute ? externalPath.replace('/api/device-authorization','/api/config') : externalPath
-    let cookieName = deviceRoute || devicePage ? DEVICE_COOKIE : COOKIE
+    const itemsRoute = externalPath === '/api/items' || externalPath.startsWith('/api/items/')
+    const itemsPage = externalPath === '/config/items.html'
+    const routeEntry = itemsRoute || itemsPage ? 'items' : deviceRoute || devicePage ? 'apiDevices' : undefined
+    const rawPath = deviceRoute ? externalPath.replace('/api/device-authorization','/api/config')
+      : itemsRoute ? externalPath.replace('/api/items','/api/config') : externalPath
+    let cookieName = cookieFor(routeEntry)
     let decoded
     try { decoded = decodeURIComponent(rawPath) } catch { decoded = rawPath }
-    const owns = value => /^\/(?:api\/config|api\/device-authorization|config)(?:\/|$)/.test(value)
+    const owns = value => /^\/(?:api\/config|api\/device-authorization|api\/items|config)(?:\/|$)/.test(value)
     let absolutePath = ''
     if(/^(?:https?:)?\/\//i.test(raw)) {
       try { absolutePath = new URL(raw, 'http://invalid.local').pathname } catch {}
@@ -649,7 +751,7 @@ export function createConfigMiddleware({service, sessions, staticRoot, origins, 
     const legacyRequest = !reserved && headers.length%2===0 && headers.filter((name,index)=>index%2===0&&String(name).toLowerCase()==='host').length===1 && headers.some((name,index)=>index%2===0&&String(name).toLowerCase()==='host'&&legacy.has(`${scheme}://${headers[index+1]}`))
     if(legacyRequest)return next()
     if(!owns(rawPath) && !owns(decoded) && !owns(absolutePath) && !reserved) return next()
-    securityHeaders(ctx)
+    securityHeaders(ctx, itemsPage)
     let bootstrapOrigin
     let bootstrapEntry
     try {
@@ -663,6 +765,7 @@ export function createConfigMiddleware({service, sessions, staticRoot, origins, 
       if(url.pathname !== externalPath || url.origin !== origin || rawPath.split('/').some(part => part === '.' || part === '..' || part.startsWith('%'))) fail(400, 'BAD_REQUEST')
       if(url.searchParams.has('ticket') || url.searchParams.has('token')) fail(400, 'BAD_REQUEST')
       if(ctx.method === 'OPTIONS') fail(405, 'METHOD_NOT_ALLOWED')
+      if(itemsRoute && !['/api/config/session', '/api/config/session/continue', '/api/config/state', '/api/config/change', '/api/config/mobile'].includes(rawPath)) fail(404, 'NOT_FOUND')
       if(rawPath === '/config/bootstrap' || rawPath === '/config/bootstrap.js' || rawPath === '/config/startup.css') {
         if(!['GET', 'HEAD'].includes(ctx.method)) fail(405, 'METHOD_NOT_ALLOWED')
         queryFor(url, [])
@@ -697,23 +800,26 @@ export function createConfigMiddleware({service, sessions, staticRoot, origins, 
       if(rawPath === '/api/config/session/continue') {
         if(ctx.method !== 'POST') fail(405, 'METHOD_NOT_ALLOWED')
         queryFor(url, []); requireOrigin(ctx, origin)
-        const body = await readJson(ctx)
+        const generation = sessions.generation
+        const body = await readJson(ctx, itemsRoute ? ITEMS_LIMIT : BODY_LIMIT)
+        if(generation !== sessions.generation) fail(503, 'UNAVAILABLE')
         if(Object.keys(body).length) fail(400, 'BAD_REQUEST')
         const token = cookieToken(ctx.req,cookieName), csrfToken = rawHeader(ctx.req, 'x-csrf-token')
         if(!TOKEN.test(token || '') || !TOKEN.test(csrfToken || '')) fail(401, 'UNAUTHENTICATED')
         if(!sessionAuthority) fail(503, 'UNAVAILABLE')
-        const generation = sessions.generation
-        const lease = await sessionAuthority.continue({token,csrfToken,origin,...(deviceRoute?{entry:'apiDevices'}:{})})
+        const lease = await sessionAuthority.continue({token,csrfToken,origin,...(routeEntry?{entry:routeEntry}:{})})
         if(generation !== sessions.generation) fail(503, 'UNAVAILABLE')
         if(!lease) { setCookie(ctx,null,origin,cookieName); fail(401, 'UNAUTHENTICATED') }
-        if((lease.entry==='apiDevices')!==deviceRoute)fail(403,'FORBIDDEN')
+        if(lease.entry!==routeEntry)fail(403,'FORBIDDEN')
         const restored = sessions.restore(token,origin,csrfToken,lease.expiresAt,lease.windowManaged===true,lease.entry)
         if(!restored) fail(401, 'UNAUTHENTICATED')
         const response = await sessionData(restored,lease.apiDeviceSingleSave===true)
         if(generation !== sessions.generation || !sessions.authenticate(token,origin)) fail(503,'UNAVAILABLE')
         setCookie(ctx,restored,origin); ctx.body=response; return
       }
-      if(externalPath.startsWith('/config/assets/') && !sessions.authenticate(cookieToken(ctx.req,COOKIE),origin))cookieName=DEVICE_COOKIE
+      if(externalPath.startsWith('/config/assets/')) {
+        cookieName = [COOKIE, DEVICE_COOKIE, ITEMS_COOKIE].find(name=>sessions.authenticate(cookieToken(ctx.req,name),origin)) ?? COOKIE
+      }
       const token = cookieToken(ctx.req,cookieName)
       const session = sessions.authenticate(token, origin)
       if(!session) {
@@ -721,7 +827,7 @@ export function createConfigMiddleware({service, sessions, staticRoot, origins, 
         // HttpOnly/SameSite and expiry remain unchanged; this does not authorize it.
         fail(401, 'UNAUTHENTICATED')
       }
-      if((session.entry==='apiDevices') !== (cookieName===DEVICE_COOKIE))fail(403,'FORBIDDEN')
+      if(cookieFor(session.entry)!==cookieName)fail(403,'FORBIDDEN')
       if(session.entry==='apiDevices' && rawPath.startsWith('/api/config/') && !['/api/config/session','/api/config/session/revoke','/api/config/events','/api/config/devices'].includes(rawPath) && !rawPath.startsWith('/api/config/devices/'))fail(403,'FORBIDDEN')
       if(session.entry!=='apiDevices' && (rawPath==='/api/config/devices'||rawPath.startsWith('/api/config/devices/')))fail(403,'FORBIDDEN')
       let apiDeviceSingleSave=false
@@ -744,7 +850,7 @@ export function createConfigMiddleware({service, sessions, staticRoot, origins, 
       }
       if(rawPath === '/config' || rawPath.startsWith('/config/')) {
         if(!['GET', 'HEAD'].includes(ctx.method)) fail(405, 'METHOD_NOT_ALLOWED')
-        queryFor(url, rawPath==='/config/api-device.html' ? [] : ['id','idEncoding','fieldKey'])
+        queryFor(url, devicePage || itemsPage ? [] : ['id','idEncoding','fieldKey'])
         await serveStatic(ctx, staticRoot, rawPath)
         return
       }
@@ -752,8 +858,33 @@ export function createConfigMiddleware({service, sessions, staticRoot, origins, 
         if(ctx.method !== 'GET') fail(405, 'METHOD_NOT_ALLOWED')
         queryFor(url, [])
         const response = await sessionData(session,apiDeviceSingleSave)
+        if(itemsRoute && session.generation !== sessions.generation) fail(503, 'UNAVAILABLE')
         if(!sessions.authenticate(token, origin)) fail(401, 'UNAUTHENTICATED')
         ctx.body = response
+        return
+      }
+      if(itemsRoute) {
+        if(ctx.method !== 'POST') fail(405, 'METHOD_NOT_ALLOWED')
+        if(!sessionAuthority || session.entry !== 'items' || !session.windowManaged) fail(403, 'FORBIDDEN')
+        queryFor(url, [])
+        requireOrigin(ctx, origin)
+        if(!equalToken(rawHeader(ctx.req,'x-csrf-token'),session.csrfToken)) fail(403,'INVALID_CSRF')
+        const change = rawPath === '/api/config/change'
+        const mobile = rawPath === '/api/config/mobile'
+        const request = await readJson(ctx, change ? ITEMS_LIMIT : 1024)
+        if(mobile) {
+          if(Object.keys(request).length !== 1 || !['status','https','http','off'].includes(request.action)) fail(400, 'BAD_REQUEST')
+          if(!service.itemMobile) fail(503, 'UNAVAILABLE')
+        } else if(change ? typeof request.revision !== 'string' || typeof request.action !== 'string' : Object.keys(request).length) fail(400, 'BAD_REQUEST')
+        // Continuation can restore the same token in a new generation while a request is streaming.
+        if(session.generation !== sessions.generation) fail(503, 'UNAVAILABLE')
+        if(!sessions.authenticate(token,origin)) fail(401, 'UNAUTHENTICATED')
+        if(typeof service.itemInventory !== 'function') fail(503, 'UNAVAILABLE')
+        const result = mobile
+          ? await service.itemMobile.control(request.action, {browserToken:token, origin, csrfToken:session.csrfToken, authorizationExpiresAt:session.expiresAt})
+          : await service.itemInventory(change, request, {token, origin, csrfToken:session.csrfToken, expiresAt:session.expiresAt})
+        if(session.generation !== sessions.generation || !sessions.authenticate(token,origin)) fail(503, 'UNAVAILABLE')
+        ctx.body = mobile ? result : itemResponse(result, true)
         return
       }
       if(rawPath === '/api/config/events') {
@@ -966,15 +1097,18 @@ export function createConfigMiddleware({service, sessions, staticRoot, origins, 
         ctx.body = await service.openEditor(id, body, authorization) ?? {opened: true}
       } else ctx.body = await service.save(id, body, authorization)
     } catch(error) {
-      if(bootstrapOrigin) setCookie(ctx, null, bootstrapOrigin,bootstrapEntry==='apiDevices'?DEVICE_COOKIE:COOKIE)
+      if(bootstrapOrigin) setCookie(ctx, null, bootstrapOrigin,cookieFor(bootstrapEntry))
       const safe = scrubError(error)
       ctx.status = safe.status
-      if(devicePage && ['GET','HEAD'].includes(ctx.method) && [401,503].includes(safe.status)) {
+      if((devicePage || itemsPage) && ['GET','HEAD'].includes(ctx.method) && [401,503].includes(safe.status)) {
+        const recovery = itemsPage ? ITEMS_RECOVERY_HTML : DEVICE_RECOVERY_HTML
         ctx.set('Content-Type', 'text/html; charset=utf-8')
-        if(ctx.method === 'HEAD') ctx.set('Content-Length', String(Buffer.byteLength(DEVICE_RECOVERY_HTML)))
-        ctx.body = ctx.method === 'HEAD' ? '' : DEVICE_RECOVERY_HTML
+        if(ctx.method === 'HEAD') ctx.set('Content-Length', String(Buffer.byteLength(recovery)))
+        ctx.body = ctx.method === 'HEAD' ? '' : recovery
         return
       }
+      if(itemsRoute && safe.status === 413) safe.message = 'The item request exceeds the 160 KiB limit.'
+      if(itemsRoute && ITEM_REJECTIONS.has(safe.code)) safe.message = 'The item operation was rejected.'
       ctx.set('Content-Type', 'application/json; charset=utf-8')
       ctx.body = {error: {code: safe.code, message: safe.message ?? ERROR_MESSAGES[safe.code]}}
     }
@@ -982,6 +1116,7 @@ export function createConfigMiddleware({service, sessions, staticRoot, origins, 
   middleware.dispose = () => {
     if(disposed) return
     disposed = true
+    service.itemMobile?.revoke()
     closeAll()
     sessions.removeListener('revoke', closeAll)
     if(typeof service.off === 'function') service.off('change', changed)

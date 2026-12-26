@@ -16,15 +16,15 @@ export function mountConfigWeb(app,{service,host,origins,legacyOrigins=[],sessio
   return {
     /** Called only by the authenticated host RPC closure; never register this as an HTTP route. */
     issueHostLaunch(origin,scriptId,initialReviewIds,initialFieldKey,windowManaged=false,nativeRecovery=false,entry){
-      invariant(entry===undefined||entry==='apiDevices','INVALID_OPERATION','Invalid configuration entry.')
+      invariant(entry===undefined||entry==='apiDevices'||entry==='items'&&windowManaged,'INVALID_OPERATION','Invalid configuration entry.')
       if(scriptId!==undefined)service.details(scriptId)
       if(initialFieldKey!==undefined)service.locate({id:scriptId,idEncoding:'uuid',fieldKey:initialFieldKey})
       for(const id of initialReviewIds||[])service.feature(id)
       const ticket=sessions.issueBootstrapTicket(origin,{initialScriptId:scriptId,initialReviewIds,initialFieldKey,windowManaged,...(entry?{entry}:{})})
       const request={type:'open-request',requestId:randomUUID(),...(scriptId?{id:scriptId}:{}),...(initialFieldKey?{fieldKey:initialFieldKey}:{}),...(initialReviewIds?{reviewIds:initialReviewIds}:{}),...(nativeRecovery?{nativeRecovery:true}:{}),...(entry?{entry}:{})}
-      // A dedicated API window navigates through its own bootstrap. Never redirect
+      // Dedicated windows navigate through their own bootstrap. Never redirect
       // or publish a cross-tool open request into existing script configuration pages.
-      if(entry !== 'apiDevices') {sessions.publishLaunch(request);service.emit?.('change',request)}
+      if(entry === undefined) {sessions.publishLaunch(request);service.emit?.('change',request)}
       // A chosen feature is carried as non-secret client navigation AFTER exchange; authorization comes only from ticket.
       return {bootstrapUrl:origin+'/config/bootstrap#ticket='+encodeURIComponent(ticket),scriptId:scriptId||null}
     },

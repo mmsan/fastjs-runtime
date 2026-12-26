@@ -22,6 +22,7 @@ import {migrateLegacyHexoSettings, LEGACY_HEXO_ID} from './legacy-hexo-migration
 import {createIdentityRepairCoordinator} from './identity-repair.js'
 import {discoverConfigInventory,readConfigSource,readConfigFeature,readConfigPackage,configSourceRevision,configModuleFormat,assertPrivateScriptPackageSource,applyConfigFeatureLocale} from './inventory.js'
 import {mountConfigWeb, createRuntimeConfigurationProvider} from './integration.js'
+import {createItemMobile} from './item-mobile.js'
 import {parseConfigYaml} from './yaml.js'
 import {validatePathPickerTarget} from './path-picker.js'
 
@@ -220,7 +221,7 @@ export class HostSnapshotRepository {
  * request is the existing authenticated exe.emit closure, never HTTP input.
  * dispatchAuthenticated is registered ONLY behind requireOpenService in Js RPC.
  */
-export function createRuntimeConfigController({roots, request, isConnected, subscribeGeneration,
+export function createRuntimeConfigController({roots, request, isConnected, subscribeGeneration, itemMobile,
   httpPort, staticRoot, scheduleValidator, onContentItemAction, refreshRuntime, invalidateRuntime, ensureRuntimeReady, openScriptPackage, openScriptFile,
   startupTiming, apiDeviceCatalog, apiDeviceGuide, caPairingFence, installApiTlsConsumer, onApiTlsChange, packageInstaller, packageData, recoverPackageData, createPolicyHooks, identityRepair = false, identityWriter, deferInitialDiscovery = false, isRuntimeReady, currentEditorFile, reconcileStorageIdentity, mode = 'production'} = {}) {
   invariant(typeof request === 'function' && typeof isConnected === 'function' && typeof subscribeGeneration === 'function', 'HOST_BRIDGE_UNAVAILABLE', 'The admitted Node transport is required.', 503)
@@ -239,12 +240,41 @@ export function createRuntimeConfigController({roots, request, isConnected, subs
   let bindingsTimingCount = 0, refreshTimingCount = 0
   let refreshActive, refreshAttempt, bindingsReady = false, hooks = {}, discoveryIssues = [], discoveredFeatures = [], discoveredDrafts = [], discoveredSourceEntries = [], inventorySeeded = false
   const sourceVersions = new Map()
-  const boundedRefreshReads = new Set(['apiDeviceRead','browserSessionEnroll', 'browserSessionContinue', 'browserSessionValidate', 'browserSessionRevoke', 'inspect', 'snapshot', 'credentialStatus', 'getObservations', 'theme'])
+  const boundedRefreshReads = new Set(['apiDeviceRead', 'itemInventoryState', 'itemMobileState', 'itemMobileProbe',
+    'browserSessionEnroll', 'browserSessionContinue', 'browserSessionValidate', 'browserSessionRevoke', 'inspect', 'snapshot', 'credentialStatus', 'getObservations', 'theme'])
   const editors = new Map()
   const credentialEdits = new Map()
   const repository = new HostSnapshotRepository({call, host, inventory: () => service.inventory})
   host.assertMutationAllowed=()=>invariant(!packageInstaller?.held,'PACKAGE_INSTALL_BUSY','Installation is in progress. Retry this change after it completes.',409)
   const service = new ConfigService({repository, host, scheduleValidator})
+  /** Require a fully verified snapshot before issuing an inventory ticket or using its lease. */
+  function assertInventoryReady(generation, snapshot = repository.snapshot) {
+    assertLive(generation)
+    assertBindingsReady()
+    invariant(host.productionReady && snapshot && repository.snapshot === snapshot && !repository.unverifiedView &&
+      !service.backup.hasRestoreBarrier(), 'UNAVAILABLE', 'Item management is unavailable.', 503)
+  }
+  /** Run a single inventory request on the existing admitted channel with a separate window proof. */
+  service.itemInventory = async (change, request, proof) => {
+    const generation = host.generation, snapshot = repository.snapshot
+    assertInventoryReady(generation, snapshot)
+    const result = await call(change ? 'itemInventoryChange' : 'itemInventoryState', {
+      origin: proof.origin, browserToken: proof.token, csrfToken: proof.csrfToken,
+      authorizationExpiresAt: proof.expiresAt, request,
+    }, {deadline: Math.min(proof.expiresAt, Date.now() + 10000)})
+    assertInventoryReady(generation, snapshot)
+    return result
+  }
+  if(itemMobile) service.itemMobile = createItemMobile({...itemMobile, port:httpPort,
+    /** LAN actions never use a browser session, API grant, editor binding or script execution capability. */
+    async invoke(operation, payload) {
+      const generation = host.generation, snapshot = repository.snapshot
+      assertInventoryReady(generation, snapshot)
+      const result = await call(operation, payload, {deadline:Date.now() + 10000})
+      assertInventoryReady(generation, snapshot)
+      return result
+    },
+  })
   // Only the internal storage resolver can select identity-only reconciliation.
   const storageAssignmentContext=Symbol('storageIdentityAssignment')
   service.unidentified=createUnidentifiedConfiguration({service,roots,host,refresh:()=>refresh({inventoryPrepared:true}),assignIdentity:async ({feature,expected,offset,inserted,id,token,context})=>{
@@ -901,7 +931,7 @@ export function createRuntimeConfigController({roots, request, isConnected, subs
         break
       case 'open': {
         invariant(keys(payload, ['protocol', 'operation', 'generation', 'scriptId', 'file', 'fieldKey','sourceWindow','windowManaged','nativeRecovery','entry']) &&
-          (payload.entry===undefined||payload.entry==='apiDevices') &&
+          (payload.entry===undefined||payload.entry==='apiDevices'||payload.entry==='items'&&payload.windowManaged===true) &&
           (payload.entry===undefined||payload.scriptId===undefined&&payload.file===undefined&&payload.fieldKey===undefined) &&
           (payload.nativeRecovery===undefined||payload.nativeRecovery===true) &&
           (payload.windowManaged===undefined||payload.windowManaged===true) &&
@@ -925,6 +955,7 @@ export function createRuntimeConfigController({roots, request, isConnected, subs
           } catch { /* An editor hint never blocks the ordinary list entry. */ }
         }
         if(payload.fieldKey!==undefined)service.locate({id:feature?.id,idEncoding:'uuid',fieldKey:payload.fieldKey})
+        if(payload.entry==='items') assertInventoryReady(generation)
         result = issueLaunch(feature?.id,undefined,payload.fieldKey,payload.windowManaged===true,payload.nativeRecovery===true,payload.entry)
         break
       }
@@ -1159,6 +1190,7 @@ export function createRuntimeConfigController({roots, request, isConnected, subs
     }
   }
   function expire() {
+    service.itemMobile?.revoke()
     publicPairingIntent=undefined;pairingIntentRevision++
     apiTlsBinding?.revoke()
     deviceProvider?.invalidate();deviceProvider = undefined

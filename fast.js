@@ -360,13 +360,14 @@ const {publishToFast, publishToFastAsync, subscribeToFast, sendToFast, waitForGr
 const {Listen, To, Key} = redisConst
 
 globalThis._ = _
-const {currentCredentialSession, waitForOpenService, onOpenServiceChange, hasOpenService, isOpenServiceReconnectError} = await import('./utils/open-service-auth.js')
+const {currentCredentialSession, waitForOpenService, onOpenServiceChange, hasOpenService, isOpenServiceReconnectError, isInventorySessionRpc} = await import('./utils/open-service-auth.js')
 onOpenServiceChange(resetContentHostReady)
 
 /** Fixed configuration effects over the existing authenticated host channel. */
 async function callConfigurationRuntime(payload, options = {}) {
   // Content snapshots must not borrow a replacement session while awaiting authentication.
   const contentSession = payload.operation === 'registerContentItems' ? currentCredentialSession() : undefined
+  const inventorySession = isInventorySessionRpc(payload) ? currentCredentialSession() : undefined
   const budget = ['apiDeviceChange', 'apiDevicePair', 'apiTlsSetup'].includes(payload.operation) ? 100000 : 45000
   const deadline = Math.min(Date.now() + budget, Number.isFinite(options.deadline) ? options.deadline : Infinity)
   try {
@@ -380,6 +381,8 @@ async function callConfigurationRuntime(payload, options = {}) {
     }
     if(payload.operation === 'registerContentItems' && (!contentSession || contentSession !== currentCredentialSession()))
       throw new Error('Content host session changed before registration')
+    if(isInventorySessionRpc(payload) && (!inventorySession || inventorySession !== currentCredentialSession()))
+      throw Object.assign(new Error('Inventory host session changed before dispatch'), {code:'HOST_SESSION_EXPIRED'})
     const readinessSession = currentCredentialSession()
     const inspectLocaleRevision = payload.operation === 'inspect' ? ++localeRevision : 0
     if(payload.operation === 'inspect') traceStartupTiming('host-inspect', 'begin')
@@ -783,6 +786,8 @@ serverKoa.once('close', () => {serverConfigKoa.close();serverConfigKoa.closeAllC
 const caPairingFence = createCaPairingFence(() => pairing.idle())
 const configController = createRuntimeConfigController({
   caPairingFence,
+  itemMobile: {isSecureRequest: isApiSecureRequest, tlsAddresses: getApiTLSAddresses,
+    refreshListeners: () => refreshApiListeners(), listenerReady: address => apiLanListeners.readyForItems(address)},
   apiDeviceGuide: () => getApiDeviceGuide(httpPort),
   installApiTlsConsumer: install => installApiTlsConsumer(install, caPairingFence.acquire), onApiTlsChange: () => refreshApiListeners(),
   apiDeviceCatalog: () => featuresInCategory('api').filter(feature => typeof feature.id === 'string' && feature.id).map(feature => ({id: feature.id, label: path.basename(feature.file, path.extname(feature.file))})),
@@ -1839,6 +1844,7 @@ app.use(async (ctx, next) => {
 httpHandler = app.callback()
 const apiLanListeners = createApiListeners({port: httpPort, handler: serveHttp, createServer: createApiChannelServer,
   tlsAddresses: getApiTLSAddresses,
+  itemHttpAddress: () => configController.service.itemMobile.httpAddress(),
   allowedIPs: () => featuresInCategory('api').flatMap(feature => {
     try {return [...(apiIPList(apiPolicy(feature)) || [])].filter(ip => !isApiLoopback(ip))} catch {return []}
   }),

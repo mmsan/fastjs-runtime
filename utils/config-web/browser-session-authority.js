@@ -4,7 +4,7 @@ export function createBrowserSessionAuthority(call) {
   const invoke = async (operation, proof) => {
     // No scope/app identity may come from HTTP. Host derives it under its admission lease.
     const payload = {browserToken:proof.token,csrfToken:proof.csrfToken,origin:proof.origin,
-      ...(proof.entry==='apiDevices'?{entry:proof.entry}:{}),
+      ...(proof.entry==='apiDevices'||proof.entry==='items'?{entry:proof.entry}:{}),
       ...(operation==='browserSessionEnroll'?{expiresAt:proof.expiresAt,...(proof.windowId?{windowId:proof.windowId}:{})}:{})}
     let result
     try { result=await call(operation,payload,{deadline:Date.now()+10000}) }
@@ -18,7 +18,7 @@ export function createBrowserSessionAuthority(call) {
     invariant(Number.isSafeInteger(result.expiresAt)&&result.expiresAt>Date.now()&&result.expiresAt<=Date.now()+300000,
       'UNAVAILABLE','Invalid browser session lease.',503)
     invariant((result.entry??'')===(proof.entry??''),'UNAVAILABLE','Invalid browser session entry.',503)
-    return {expiresAt:result.expiresAt,windowManaged:result.windowManaged===true,...(result.apiDeviceSingleSave===true?{apiDeviceSingleSave:true}:{}),...(result.entry==='apiDevices'?{entry:result.entry}:{})}
+    return {expiresAt:result.expiresAt,windowManaged:result.windowManaged===true,...(result.apiDeviceSingleSave===true?{apiDeviceSingleSave:true}:{}),...(result.entry==='apiDevices'||result.entry==='items'?{entry:result.entry}:{})}
   }
   return Object.freeze({
     async enroll(proof){invariant(await invoke('browserSessionEnroll',proof),'UNAVAILABLE','Browser session enrollment was rejected.',503)},

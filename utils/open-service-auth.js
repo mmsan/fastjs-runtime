@@ -13,6 +13,13 @@ export function currentCredentialSession() {
   return resumeEnabled ? getCredentialToken() : process.env.FAST_CREDENTIAL_SESSION
 }
 
+/** An item operation or its browser proof may not adopt a replacement Host during transport admission. */
+export function isInventorySessionRpc(payload) {
+  return ['itemInventoryState', 'itemInventoryChange', 'itemInventoryMobile',
+    'itemMobileProbe', 'itemMobileLogin', 'itemMobileState', 'itemMobileChange'].includes(payload?.operation) ||
+    payload?.entry === 'items' && ['browserSessionEnroll', 'browserSessionContinue', 'browserSessionValidate'].includes(payload.operation)
+}
+
 /** Whether the current host session is authenticated. */
 export function hasOpenService() { return !resumeEnabled || !!getRpcToken() }
 
@@ -50,6 +57,9 @@ export function openServiceClientInterceptor(options, nextCall) {
           if(['credential', 'scriptConfiguration', 'scriptPackage', 'configurationRuntime', 'deriveLocalEncryption'].includes(request?.topic)) {
             const payload = JSON.parse(request.data)
             const resumedSession = getCredentialToken()
+            if(request.topic === 'configurationRuntime' && isInventorySessionRpc(payload) &&
+              (!payload.session || payload.session !== resumedSession))
+              throw new Error('Inventory host session changed before dispatch')
             if(request.topic === 'configurationRuntime' && payload.operation === 'registerContentItems' &&
               (!payload.session || payload.session !== resumedSession))
               throw new Error('Content host session changed before registration')
